@@ -1,0 +1,394 @@
+{
+  "$comment": "One proposed change against the worked example: its semantic delta, the budget, and the work breakdown an agent proposed after the investigation. Belongs to this change; superseded with it.",
+  "budget": "standard",
+  "delta": {
+    "request": "Orders above EUR 50,000 require finance approval before they may proceed to fulfilment.",
+    "changes": [
+      {
+        "kind": "ADD",
+        "concept": "FinanceApproval",
+        "statement": "A second approval obligation for orders whose total exceeds EUR 50,000.",
+        "definition": {
+          "name": "Finance approval",
+          "kind": "OBLIGATION"
+        }
+      },
+      {
+        "kind": "ADD",
+        "concept": "FinanceAuthority",
+        "statement": "The authority to grant finance approval.",
+        "definition": {
+          "name": "Finance approver authority",
+          "kind": "AUTHORITY"
+        }
+      },
+      {
+        "kind": "MODIFY",
+        "concept": "Approved",
+        "statement": "Approved comes to mean fully approved: manager approval, plus finance approval where the total exceeds EUR 50,000. What counts as eligible for fulfilment changes."
+      },
+      {
+        "kind": "MODIFY",
+        "concept": "Approve",
+        "statement": "Approval may take two stages; manager approval alone no longer completes it above the threshold."
+      }
+    ],
+    "relationships": [
+      {
+        "from": "FinanceApproval",
+        "relation": "REQUIRES",
+        "to": "FinanceAuthority",
+        "statement": "Only a finance approver may grant finance approval."
+      },
+      {
+        "from": "Approved",
+        "relation": "REQUIRES",
+        "to": "FinanceApproval",
+        "statement": "Above the threshold, Approved requires finance approval."
+      },
+      {
+        "from": "FinanceApproval",
+        "relation": "RECORDS_IN",
+        "to": "ApprovalRecord",
+        "statement": "Finance approval must leave evidence of the approving principal and time."
+      }
+    ]
+  },
+  "breakdown": {
+    "assumptions": [
+      {
+        "id": "A1",
+        "statement": "Historical approved orders require no migration; they are treated as fully approved.",
+        "ifFalse": "A meaning-changing migration of approval_records and a reporting rule for pre-change orders.",
+        "settledBy": "product owner"
+      },
+      {
+        "id": "A2",
+        "statement": "An existing Finance role can carry the finance approver authority.",
+        "ifFalse": "A new role, its administration and its tests.",
+        "settledBy": "identity administrator"
+      },
+      {
+        "id": "A3",
+        "statement": "The ERP receives only the final approval and its contract needs no change.",
+        "ifFalse": "A new approval or release message and reversal handling for orders already exported.",
+        "settledBy": "ERP integration owner, with the vendor's integration guide"
+      },
+      {
+        "id": "A4",
+        "statement": "No mobile or third-party client consumes the approval API contract.",
+        "ifFalse": "Contract versioning and a deprecation window.",
+        "settledBy": "senior engineer"
+      }
+    ],
+    "workItems": [
+      {
+        "id": "W1",
+        "title": "Define and implement multi-stage approval semantics",
+        "purpose": "Approved changes meaning; the domain must say what fully approved is, when finance approval is owed, and preserve single-stage approval below the threshold.",
+        "kind": "CHANGE",
+        "area": "domain",
+        "impacts": [
+          "Approved",
+          "Approve",
+          "FinanceApproval"
+        ],
+        "evidence": [
+          "E-ORDER-AGGREGATE",
+          "E-APPROVAL-POLICY",
+          "E-TEST-LIFECYCLE",
+          "E-TEST-IMMUTABLE"
+        ],
+        "assumptions": [
+          "A1"
+        ],
+        "acceptance": [
+          "Given an order at or below EUR 50,000, when manager approval is granted, then the order is Approved (inferred).",
+          "Given an order above EUR 50,000, when manager approval is granted, then the order is not yet Approved (inferred).",
+          "Given an order above EUR 50,000 with manager approval, when finance approval is granted, then the order is Approved (inferred)."
+        ],
+        "regression": [
+          "Approval at or below the threshold remains single-stage.",
+          "Draft cannot be approved directly."
+        ],
+        "risks": [
+          "Unknown: what happens when an order total crosses EUR 50,000 after manager approval. A product decision; it may add a revocation path."
+        ],
+        "estimate": {
+          "low": 1.5,
+          "high": 3
+        },
+        "confidence": "medium",
+        "uncertainty": [
+          "REQUIREMENTS"
+        ],
+        "why": "The aggregate and its tests are well understood; the threshold-crossing rule is undecided."
+      },
+      {
+        "id": "W2",
+        "title": "Add finance approver authority",
+        "purpose": "A new authority must be enforced at the command boundary alongside the existing manager check.",
+        "kind": "CHANGE",
+        "area": "authorization",
+        "impacts": [
+          "FinanceAuthority",
+          "FinanceApproval"
+        ],
+        "evidence": [
+          "E-APPROVAL-POLICY",
+          "E-TEST-MANAGER"
+        ],
+        "assumptions": [
+          "A2"
+        ],
+        "estimate": {
+          "low": 0.5,
+          "high": 1
+        },
+        "confidence": "high",
+        "why": "The existing policy and its tests show the pattern to extend."
+      },
+      {
+        "id": "W3",
+        "title": "Extend approval evidence to two approvers",
+        "purpose": "The approval record stores exactly one approver; finance approval must leave its own principal and time.",
+        "kind": "CHANGE",
+        "area": "persistence",
+        "impacts": [
+          "ApprovalRecord",
+          "FinanceApproval"
+        ],
+        "evidence": [
+          "E-APPROVAL-TABLE",
+          "E-APPROVER-COLUMN"
+        ],
+        "dependsOn": [
+          "W1"
+        ],
+        "assumptions": [
+          "A1"
+        ],
+        "regression": [
+          "Existing approval records remain readable."
+        ],
+        "estimate": {
+          "low": 0.5,
+          "high": 1.5
+        },
+        "confidence": "medium",
+        "uncertainty": [
+          "IMPLEMENTATION"
+        ],
+        "why": "The schema is known; whether an additive column or a stage table is right depends on W1."
+      },
+      {
+        "id": "W4",
+        "title": "Delay production release until final approval",
+        "purpose": "The release handler consumes OrderApprovedEvent; if the event keeps its timing, orders above the threshold are released on manager approval alone.",
+        "kind": "CHANGE",
+        "area": "fulfilment",
+        "impacts": [
+          "ProductionRelease",
+          "PlanningDemand",
+          "CustomerNotification"
+        ],
+        "evidence": [
+          "E-APPROVED-EVENT",
+          "E-RELEASE-HANDLER",
+          "E-TEST-RELEASE",
+          "E-NOTIFY-HANDLER"
+        ],
+        "dependsOn": [
+          "W1"
+        ],
+        "regression": [
+          "Production release still occurs automatically after final approval.",
+          "Customer notification still goes out once, on final approval."
+        ],
+        "risks": [
+          "Behavioural impact without code change: every consumer of OrderApprovedEvent changes behaviour if the event moves."
+        ],
+        "estimate": {
+          "low": 1,
+          "high": 2
+        },
+        "confidence": "medium",
+        "uncertainty": [
+          "IMPLEMENTATION"
+        ],
+        "why": "The event and handler are traced and tested; the planning demand creation is inferred from the handler alone."
+      },
+      {
+        "id": "W5",
+        "title": "Verify and adapt ERP export timing",
+        "purpose": "Export follows release; if release moves, export moves. Whether the ERP tolerates that, or needs an intermediate state, is unverified.",
+        "kind": "CHANGE",
+        "area": "integration",
+        "impacts": [
+          "ErpExport",
+          "Erp"
+        ],
+        "evidence": [
+          "E-ERP-JOB",
+          "E-ERP-CONTRACT"
+        ],
+        "dependsOn": [
+          "W4"
+        ],
+        "assumptions": [
+          "A3"
+        ],
+        "risks": [
+          "The ERP integration guide documents no reversal; an order exported before finance approval may be irreversible."
+        ],
+        "estimate": {
+          "low": 1,
+          "high": 3
+        },
+        "confidence": "low",
+        "uncertainty": [
+          "EXTERNAL_SYSTEM"
+        ],
+        "why": "The internal path is known; the external contract has not been verified."
+      },
+      {
+        "id": "W6",
+        "title": "Adapt reporting to the new meaning of Approved",
+        "purpose": "The outstanding orders report counts Approved orders awaiting release; orders awaiting finance approval need a place in it.",
+        "kind": "CHANGE",
+        "area": "reporting",
+        "impacts": [
+          "OutstandingOrdersReport"
+        ],
+        "evidence": [
+          "E-REPORT-QUERY"
+        ],
+        "dependsOn": [
+          "W1"
+        ],
+        "assumptions": [
+          "A1"
+        ],
+        "regression": [
+          "Historical report figures keep their meaning."
+        ],
+        "estimate": {
+          "low": 0.5,
+          "high": 1
+        },
+        "confidence": "medium",
+        "uncertainty": [
+          "RECONSTRUCTED_MODEL"
+        ],
+        "why": "One query is known to read the state; other readers may exist."
+      },
+      {
+        "id": "W7",
+        "title": "Show and perform two-stage approval in the approval screen",
+        "purpose": "The screen offers one Approve action and shows one approver.",
+        "kind": "CHANGE",
+        "area": "ui",
+        "impacts": [
+          "ApprovalPage",
+          "Approve"
+        ],
+        "evidence": [
+          "E-APPROVAL-PAGE"
+        ],
+        "dependsOn": [
+          "W1",
+          "W2"
+        ],
+        "assumptions": [
+          "A4"
+        ],
+        "estimate": {
+          "low": 1,
+          "high": 1.5
+        },
+        "confidence": "medium",
+        "why": "A single screen, read once; agent-assisted UI work has been cheap in this environment."
+      },
+      {
+        "id": "W8",
+        "title": "Regression and workflow tests across approval, immutability and release",
+        "purpose": "The change touches behaviour that is heavily reused; the regression surface is larger than the new behaviour.",
+        "kind": "VERIFICATION",
+        "area": "regression",
+        "impacts": [
+          "Approved",
+          "EditOrder",
+          "ProductionRelease"
+        ],
+        "evidence": [
+          "E-TEST-LIFECYCLE",
+          "E-TEST-IMMUTABLE",
+          "E-TEST-RELEASE",
+          "E-ADMIN-UPDATE"
+        ],
+        "dependsOn": [
+          "W1",
+          "W4"
+        ],
+        "regression": [
+          "Approved-order immutability remains as documented and tested.",
+          "Release eligibility below the threshold is unchanged."
+        ],
+        "risks": [
+          "The administration endpoint contradicts the immutability rule; until that is resolved the regression surface for immutability is uncertain."
+        ],
+        "estimate": {
+          "low": 1,
+          "high": 2
+        },
+        "confidence": "low",
+        "uncertainty": [
+          "RECONSTRUCTED_MODEL"
+        ],
+        "why": "One of the rules this item protects is contradicted by implementation evidence."
+      }
+    ],
+    "adjustments": [
+      {
+        "assumption": "A3",
+        "adds": {
+          "low": 3,
+          "high": 5
+        },
+        "note": "A new approval or release message to the ERP and its contract tests."
+      },
+      {
+        "assumption": "A1",
+        "adds": {
+          "low": 2,
+          "high": 4
+        },
+        "note": "Meaning-changing migration of approval records and a reporting rule for pre-change orders."
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "S1",
+        "title": "ERP contract must change",
+        "failing": [
+          "A3"
+        ]
+      },
+      {
+        "id": "S2",
+        "title": "ERP contract must change and historical orders must migrate",
+        "failing": [
+          "A3",
+          "A1"
+        ]
+      }
+    ],
+    "planning": {
+      "range": {
+        "low": 6,
+        "high": 11
+      },
+      "adjustment": "W1, W3 and W8 substantially overlap: the domain change, its persistence and its tests are expected to land as one vertical change, and agent-assisted test generation has been fast here."
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "about": "The shared organisational vocabulary: the kinds of canonical thing every regime ranges over, named without any regime's word. One pack, belonging to no regime, as the owner decided on 2026-09-24. It is documentation: the frozen machinery has no relation from an instance to its class (Q57), and nothing here is read by any derivation. A world's concept says in words which kind it instantiates; a pack's expectation says in words which kind its subject is; a reader checks the two, and no code does.",
+  "concepts": [
+    { "id": "org.Party", "name": "Party", "kind": "ENTITY", "description": "a natural or legal person, or a group of them; who acts, owes, is owed or is reviewed. Roles are propositions with a period, never attributes.", "witnesses": { "dora": ["2(1)", "2(2)", "3(19)", "24(6)", "28(3)", "30(3)"], "gdpr": ["4(7)", "4(8)", "28(3)", "30(1)", "33(1)"] } },
+    { "id": "org.Agreement", "name": "Agreement between parties", "kind": "ENTITY", "description": "parties, a period, content elements; the signed document is evidence of it, read as an observation of what it contains", "witnesses": { "dora": ["28(3)", "30(3)(e)(i)", "30(3)(f)"], "gdpr": ["28(3)(d)", "28(3)(g)", "28(3)(h)"] } },
+    { "id": "org.Service", "name": "Service provided by one party to another", "kind": "ENTITY", "description": "usually under an agreement; whether it supports a function a regime classifies is that regime's proposition", "witnesses": { "dora": ["3(21)", "30(3)"], "gdpr": [] } },
+    { "id": "org.System", "name": "System operated by a party", "kind": "ENTITY", "description": "software and infrastructure in operation, including the records it generates about itself", "witnesses": { "dora": ["24(6)"], "gdpr": ["2(1)"] } },
+    { "id": "org.Operation", "name": "Operation on data", "kind": "ACTION", "description": "an act of processing, by a party, with a purpose. One regime ranges over it in this slice; carried from the design record's section 5, where it was placed in the data-protection reading until a second regime ranges over purpose", "witnesses": { "dora": [], "gdpr": ["2(1)", "30(1)", "33(1)"] } },
+    { "id": "org.Occurrence", "name": "Occurrence: something that happened at a time", "kind": "ENTITY", "description": "an outage, a breach, an attack; every classification of it belongs to a regime, and awareness of it is a separate proposition", "witnesses": { "dora": ["3(8)", "3(10)", "18(1)", "19(4)(a)"], "gdpr": ["4(12)", "33(1)"] } },
+    { "id": "org.Record", "name": "Record kept by a party about a population", "kind": "RECORD", "description": "a register, an inventory, a log, a report; its completeness is a proposition with standing that caps what is read over the population", "witnesses": { "dora": ["28(3)"], "gdpr": ["30(1)"] } },
+    { "id": "org.Product", "name": "Product made available on a market", "kind": "ENTITY", "description": "carried from the design record; no provision in this slice ranges over it", "witnesses": { "dora": [], "gdpr": [] } },
+    { "id": "org.Assignment", "name": "Assignment of a duty to a natural person", "kind": "AUTHORITY", "description": "carried from the design record; no provision in this slice ranges over it", "witnesses": { "dora": [], "gdpr": [] } }
+  ],
+  "matters": [
+    { "id": "ict-arrangement-audit-rights", "packs": ["dora"], "note": "what an ICT arrangement grants by way of access, inspection and audit" },
+    { "id": "ict-arrangement-exit", "packs": ["dora"], "note": "what an ICT arrangement provides for exit and transition" },
+    { "id": "resilience-testing-cif-systems", "packs": ["dora"], "note": "the testing of systems supporting critical or important functions" },
+    { "id": "ict-arrangement-register", "packs": ["dora"], "note": "the keeping of a register of ICT arrangements" },
+    { "id": "ict-arrangement-register-classification", "packs": ["dora"], "note": "how the register classifies each arrangement" },
+    { "id": "incident-first-notification", "packs": ["dora", "nis2"], "note": "the first submission about an incident to the competent authority or CSIRT: DORA Article 19(4)(a)'s initial notification and NIS 2 Article 23(4)(a)'s early warning. One matter, so that the relation DORA Article 1(2) sources can order them; a matter is a cross-pack identifier no pack owns, which is why it is listed here" },
+    { "id": "processor-sub-processing-authorisation", "packs": ["gdpr"], "note": "what governs a processor's engagement of another processor" },
+    { "id": "processor-data-return-deletion", "packs": ["gdpr"], "note": "what governs return or deletion of personal data at the end of services" },
+    { "id": "processor-information-and-audits", "packs": ["gdpr"], "note": "what governs a processor's information duties and audits" },
+    { "id": "processing-record-content", "packs": ["gdpr"], "note": "the content of the record of processing activities" },
+    { "id": "breach-notification-to-authority", "packs": ["gdpr"], "note": "the notification of a personal data breach to the data-protection supervisory authority; a different duty to a different authority from the incident notification, so a different matter, and no source read orders the two" }
+  ],
+  "proposed": [
+    { "id": "org.Function", "status": "not added", "evidence": "all three stage 1 derivations added a concept for a function; in this slice a function appears only inside statements about the systems that support it (DORA 3(22), 24(6), 28(3)) and no expectation has a function as its subject, so no concept was created and the proposal stands on stage 1's evidence" },
+    { "id": "org.Policy", "status": "not added", "evidence": "both blind stage 1 derivations added an adopted framework, programme, policy or plan; no expectation in this slice ranges over one (DORA 24(1) and 28(2) were not read), so nothing forces it" },
+    { "id": "ProcessingActivity", "status": "not added as a new type", "evidence": "GDPR 30(1) calls an Operation a processing activity; that is the regime's word for org.Operation, recorded as a translation in the GDPR pack" },
+    { "id": "Function classification, incident classification, breach classification", "status": "propositions, never types", "evidence": "DORA 3(22), 3(10) and GDPR 4(12): each is one regime's reading of a canonical thing, held as a TARGET proposition about it with a settler, as the design record's section 5 decided" }
+  ]
+}

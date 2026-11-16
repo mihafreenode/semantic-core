@@ -1,0 +1,1101 @@
+{
+  "about": "One synthetic organisational reality, recorded once and read by every pack: Halden Payments, a fictional payment institution; Meridian Grid Services IT, its hosting provider; the agreement G-2031 between them; the systems, records, processing and one occurrence of 14 August 2026. Facts about instances, in words no regime owns; where the organisation's own document uses a regime's word, the proposition says what the document says. Every proposition here is a TARGET proposition. Nothing here comes from any real organisation; the family is designed, one author, and is weighed as the corpus weighs a designed family.",
+  "family": "designed",
+  "concepts": [
+    {
+      "id": "w.Halden",
+      "name": "Halden Payments",
+      "kind": "ENTITY",
+      "description": "a Party: a fictional payment institution authorised in one member state, 180 employees"
+    },
+    {
+      "id": "w.MeridianIT",
+      "name": "Meridian Grid Services IT",
+      "kind": "ENTITY",
+      "description": "a Party: a fictional hosting provider, subsidiary of a regional electricity distributor"
+    },
+    {
+      "id": "w.G2031",
+      "name": "Agreement G-2031, hosting of the customer app",
+      "kind": "ENTITY",
+      "description": "an Agreement between Halden and Meridian IT, signed 3 March 2025"
+    },
+    {
+      "id": "w.Hosting",
+      "name": "Hosting of Halden's customer app",
+      "kind": "ENTITY",
+      "description": "a Service provided by Meridian IT to Halden under G-2031"
+    },
+    {
+      "id": "w.CustomerApp",
+      "name": "Halden's customer app",
+      "kind": "ENTITY",
+      "description": "a System operated by Halden, hosted by Meridian IT; it supports payment initiation"
+    },
+    {
+      "id": "w.CardSwitch",
+      "name": "Halden's card switch",
+      "kind": "ENTITY",
+      "description": "a System operated by Halden; it supports card authorisation"
+    },
+    {
+      "id": "w.Ledger",
+      "name": "Halden's ledger",
+      "kind": "ENTITY",
+      "description": "a System operated by Halden; it supports account keeping"
+    },
+    {
+      "id": "w.Occ0814",
+      "name": "Occurrence of 14 August 2026, customer app unavailable",
+      "kind": "ENTITY",
+      "description": "an Occurrence: something that happened at a time; every classification of it belongs to a regime"
+    },
+    {
+      "id": "w.RegisterOfInformation",
+      "name": "Halden's register of ICT contractual arrangements",
+      "kind": "RECORD",
+      "description": "a Record kept by Halden about its ICT arrangements"
+    },
+    {
+      "id": "w.FunctionRegister",
+      "name": "Halden's function register",
+      "kind": "RECORD",
+      "description": "a Record kept by Halden about its functions and the systems supporting them"
+    },
+    {
+      "id": "w.ProcessingRecord",
+      "name": "Halden's record of processing activities",
+      "kind": "RECORD",
+      "description": "a Record kept by Halden about its processing of personal data"
+    },
+    {
+      "id": "w.ProcAppHosting",
+      "name": "Processing of customers' personal data in the customer app",
+      "kind": "ACTION",
+      "description": "an Operation on data, by Halden, carried out in the app Meridian IT hosts; row 12 of the processing record"
+    },
+    {
+      "id": "w.ProcPayroll",
+      "name": "Processing of employees' personal data for payroll",
+      "kind": "ACTION",
+      "description": "an Operation on data, by Halden; row 3 of the processing record"
+    },
+    {
+      "id": "w.Arr02",
+      "name": "ICT arrangement 02",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information, row 2"
+    },
+    {
+      "id": "w.Arr03",
+      "name": "ICT arrangement 03",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr04",
+      "name": "ICT arrangement 04",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr05",
+      "name": "ICT arrangement 05",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr06",
+      "name": "ICT arrangement 06",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr07",
+      "name": "ICT arrangement 07",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr08",
+      "name": "ICT arrangement 08",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr09",
+      "name": "ICT arrangement 09",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr10",
+      "name": "ICT arrangement 10",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr11",
+      "name": "ICT arrangement 11",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    },
+    {
+      "id": "w.Arr12",
+      "name": "ICT arrangement 12",
+      "kind": "ENTITY",
+      "description": "an Agreement listed in the register of information"
+    }
+  ],
+  "propositions": [
+    { "id": "T-IDENTIFIED", "kind": "STATEMENT", "statement": "Halden Payments is identified as an essential or important entity under national rules transposing Article 3 of Directive (EU) 2022/2555.", "about": ["w.Halden"], "note": "worded in the Directive's terms because the fact is the identification itself, made by an authority under national law" },
+    { "id": "T-OCC-SIGNIFICANT", "kind": "STATEMENT", "statement": "Halden's incident record classifies the occurrence of 14 August 2026 as a significant incident: a severe operational disruption of its services.", "about": ["w.Occ0814", "w.Halden"], "note": "the record uses the Directive's category; the proposition reports what the record says" },
+    { "id": "T-NIS-EARLY-WARNING", "kind": "STATEMENT", "statement": "Halden submitted an early warning of the occurrence of 14 August 2026 to its CSIRT or competent authority under national cybersecurity law.", "about": ["w.Occ0814", "w.Halden"] },
+    {
+      "id": "T01",
+      "kind": "STATEMENT",
+      "statement": "Halden Payments is authorised as a payment institution by its home competent authority.",
+      "about": [
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T02",
+      "kind": "STATEMENT",
+      "statement": "Halden Payments employed 180 persons on 30 June 2026.",
+      "about": [
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T03",
+      "kind": "STATEMENT",
+      "statement": "Under G-2031, Meridian IT provides hosting of the customer app to Halden.",
+      "about": [
+        "w.G2031",
+        "w.MeridianIT",
+        "w.Halden",
+        "w.Hosting",
+        "w.CustomerApp"
+      ]
+    },
+    {
+      "id": "T04",
+      "kind": "STATEMENT",
+      "statement": "G-2031 grants Halden, its appointed auditors and any competent authority unrestricted rights of access, inspection and audit over Meridian IT.",
+      "about": [
+        "w.G2031",
+        "w.Halden",
+        "w.MeridianIT"
+      ]
+    },
+    {
+      "id": "T05",
+      "kind": "STATEMENT",
+      "statement": "G-2031 contains an exit strategy with a transition period during which Meridian IT continues the service.",
+      "about": [
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T06",
+      "kind": "STATEMENT",
+      "statement": "Meridian IT processes personal data of Halden's customers on Halden's behalf under G-2031.",
+      "about": [
+        "w.MeridianIT",
+        "w.G2031",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T07A",
+      "kind": "STATEMENT",
+      "statement": "G-2031 requires Meridian IT to obtain Halden's prior written authorisation before engaging another processor.",
+      "about": [
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T07B",
+      "kind": "STATEMENT",
+      "statement": "G-2031 requires Meridian IT to delete or return all personal data to Halden at the end of the services.",
+      "about": [
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T07H",
+      "kind": "STATEMENT",
+      "statement": "G-2031 clause 9 obliges Meridian IT to make available to Halden the information needed to demonstrate its obligations as processor and to contribute to audits Halden conducts.",
+      "about": [
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T08",
+      "kind": "STATEMENT",
+      "statement": "Halden's function register classifies payment initiation, which the customer app supports, as a critical or important function.",
+      "about": [
+        "w.FunctionRegister",
+        "w.CustomerApp",
+        "w.Halden"
+      ],
+      "note": "the register uses DORA's category; the proposition reports what the register says"
+    },
+    {
+      "id": "T18",
+      "kind": "STATEMENT",
+      "statement": "Halden's function register names three critical or important functions, supported by the customer app, the card switch and the ledger.",
+      "about": [
+        "w.FunctionRegister",
+        "w.CustomerApp",
+        "w.CardSwitch",
+        "w.Ledger"
+      ]
+    },
+    {
+      "id": "T-CIF-SYSTEMS-COMPLETE",
+      "kind": "STATEMENT",
+      "statement": "Halden's function register names every ICT system supporting a critical or important function.",
+      "about": [
+        "w.FunctionRegister",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T12",
+      "kind": "STATEMENT",
+      "statement": "The occurrence of 14 August 2026 made the customer app unavailable for six hours.",
+      "about": [
+        "w.Occ0814",
+        "w.CustomerApp"
+      ]
+    },
+    {
+      "id": "T13A",
+      "kind": "STATEMENT",
+      "statement": "Halden's monitoring system recorded the alert for the occurrence as acknowledged at 07:40 UTC on 14 August 2026.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T13B",
+      "kind": "STATEMENT",
+      "statement": "Halden became aware of the occurrence at 07:40 UTC on 14 August 2026.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T15",
+      "kind": "STATEMENT",
+      "statement": "Halden tested the resilience of the customer app's hosting on 2 October 2025.",
+      "about": [
+        "w.CustomerApp",
+        "w.Hosting",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T22",
+      "kind": "STATEMENT",
+      "statement": "Halden tested the card switch.",
+      "about": [
+        "w.CardSwitch",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T23",
+      "kind": "STATEMENT",
+      "statement": "Halden tested the ledger.",
+      "about": [
+        "w.Ledger",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T17",
+      "kind": "STATEMENT",
+      "statement": "Halden's register of ICT contractual arrangements lists twelve arrangements.",
+      "about": [
+        "w.RegisterOfInformation",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-REGISTER-COMPLETE",
+      "kind": "STATEMENT",
+      "statement": "Halden's register of ICT contractual arrangements lists every ICT contractual arrangement Halden has.",
+      "about": [
+        "w.RegisterOfInformation",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-REGISTER-MAINTAINED",
+      "kind": "STATEMENT",
+      "statement": "Halden's register of ICT contractual arrangements is maintained and up to date.",
+      "about": [
+        "w.RegisterOfInformation",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-REG-G2031-CIF",
+      "kind": "STATEMENT",
+      "statement": "The register of information documents G-2031 as an arrangement covering ICT services that support a critical or important function.",
+      "about": [
+        "w.G2031",
+        "w.RegisterOfInformation"
+      ]
+    },
+    {
+      "id": "T-REG-ARR02-CIF",
+      "kind": "STATEMENT",
+      "statement": "The register of information documents arrangement 02 as an arrangement covering ICT services that do not support a critical or important function.",
+      "about": [
+        "w.Arr02",
+        "w.RegisterOfInformation"
+      ]
+    },
+    {
+      "id": "T20",
+      "kind": "STATEMENT",
+      "statement": "Halden notified the occurrence of 14 August 2026 to the supervisory authority competent for data protection.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-20-INITIAL",
+      "kind": "STATEMENT",
+      "statement": "Halden submitted an initial notification of the occurrence of 14 August 2026 to its competent authority for financial supervision.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T26",
+      "kind": "STATEMENT",
+      "statement": "Halden is not a payment institution exempted under Directive (EU) 2015/2366.",
+      "about": [
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-NOT-EXCLUDED",
+      "kind": "STATEMENT",
+      "statement": "No exclusion under DORA Article 2(3) or Article 2(4) applies to Halden.",
+      "about": [
+        "w.Halden"
+      ],
+      "note": "worded in the regime's terms because the fact is which exclusions apply; whether one applies is counsel's determination"
+    },
+    {
+      "id": "T-MICRO",
+      "kind": "STATEMENT",
+      "statement": "Halden employs fewer than 10 persons and has an annual turnover or balance sheet total not above EUR 2 million.",
+      "about": [
+        "w.Halden"
+      ],
+      "note": "the two limbs of DORA Article 3(60); one contradicted limb contradicts the conjunction"
+    },
+    {
+      "id": "T-DEROG-30-3-E",
+      "kind": "STATEMENT",
+      "statement": "Halden employs fewer than 10 persons with a turnover or balance sheet total not above EUR 2 million, and G-2031 delegates Halden's rights of access, inspection and audit to an independent third party appointed by Meridian IT.",
+      "about": [
+        "w.Halden",
+        "w.G2031"
+      ],
+      "note": "the derogation's two limbs as one claim; a contradicted limb contradicts the claim"
+    },
+    {
+      "id": "T28",
+      "kind": "STATEMENT",
+      "statement": "Halden's incident record classifies the occurrence of 14 August 2026 as a major ICT-related incident.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ],
+      "note": "the record uses DORA's category; the proposition reports what the record says"
+    },
+    {
+      "id": "T-OCC-BREACH",
+      "kind": "STATEMENT",
+      "statement": "The occurrence of 14 August 2026 was a personal data breach: a loss of availability of customers' personal data.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ],
+      "note": "worded in the regime's terms because it is the regime's classification of the occurrence, made by whoever in the organisation has standing to classify"
+    },
+    {
+      "id": "T-33-NO-RISK",
+      "kind": "STATEMENT",
+      "statement": "The loss of availability of 14 August 2026 was unlikely to result in a risk to the rights and freedoms of natural persons.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-33-REASONS",
+      "kind": "STATEMENT",
+      "statement": "Halden's notification of the occurrence of 14 August 2026 was accompanied by reasons for the delay.",
+      "about": [
+        "w.Occ0814",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-HALDEN-ESTABLISHED",
+      "kind": "STATEMENT",
+      "statement": "Halden Payments is established in its home member state, in the Union.",
+      "about": [
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-APP-PROCESSES-PD",
+      "kind": "STATEMENT",
+      "statement": "The customer app processes customers' personal data by automated means.",
+      "about": [
+        "w.ProcAppHosting",
+        "w.CustomerApp",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-HALDEN-CONTROLLER",
+      "kind": "STATEMENT",
+      "statement": "Halden determines the purposes and means of the processing of its customers' personal data in the customer app.",
+      "about": [
+        "w.Halden",
+        "w.ProcAppHosting"
+      ]
+    },
+    {
+      "id": "T-OTHER-ACT-D",
+      "kind": "STATEMENT",
+      "statement": "Another legal act binding Meridian IT requires Halden's prior written authorisation before another processor is engaged for the processing under G-2031.",
+      "about": [
+        "w.MeridianIT",
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T-OTHER-ACT-G",
+      "kind": "STATEMENT",
+      "statement": "Another legal act binding Meridian IT requires it to delete or return all personal data to Halden at the end of the services under G-2031.",
+      "about": [
+        "w.MeridianIT",
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T-OTHER-ACT-H",
+      "kind": "STATEMENT",
+      "statement": "Another legal act binding Meridian IT requires it to make available to Halden the information needed to demonstrate its obligations and to allow and contribute to Halden's audits for the processing under G-2031.",
+      "about": [
+        "w.MeridianIT",
+        "w.G2031"
+      ]
+    },
+    {
+      "id": "T-EXEMPT-30-5",
+      "kind": "STATEMENT",
+      "statement": "Halden employs fewer than 250 persons, and its processing of personal data is occasional, is not likely to result in a risk to the rights and freedoms of data subjects, and includes no special categories of data and no data relating to criminal convictions and offences.",
+      "about": [
+        "w.Halden"
+      ],
+      "note": "the four limbs of GDPR Article 30(5) as one claim; evidence for one limb is not evidence for the claim"
+    },
+    {
+      "id": "T-ROPA-COMPLETE",
+      "kind": "STATEMENT",
+      "statement": "Halden's record of processing activities lists every processing activity under Halden's responsibility.",
+      "about": [
+        "w.ProcessingRecord",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-ROPA-CONTROLLER-NAMED",
+      "kind": "STATEMENT",
+      "statement": "Halden's record of processing activities states the name and contact details of Halden as controller and of its data protection officer.",
+      "about": [
+        "w.ProcessingRecord",
+        "w.Halden"
+      ]
+    },
+    {
+      "id": "T-ROPA-12-PURPOSES",
+      "kind": "STATEMENT",
+      "statement": "Row 12 of Halden's record of processing activities states the purposes of the customer app processing.",
+      "about": [
+        "w.ProcAppHosting",
+        "w.ProcessingRecord"
+      ]
+    },
+    {
+      "id": "T-ROPA-12-CATEGORIES",
+      "kind": "STATEMENT",
+      "statement": "Row 12 of Halden's record of processing activities describes the categories of data subjects and of personal data of the customer app processing.",
+      "about": [
+        "w.ProcAppHosting",
+        "w.ProcessingRecord"
+      ]
+    },
+    {
+      "id": "T-ROPA-12-RECIPIENTS",
+      "kind": "STATEMENT",
+      "statement": "Row 12 of Halden's record of processing activities states the categories of recipients of the customer app processing.",
+      "about": [
+        "w.ProcAppHosting",
+        "w.ProcessingRecord"
+      ]
+    },
+    {
+      "id": "T-ROPA-3-PURPOSES",
+      "kind": "STATEMENT",
+      "statement": "Row 3 of Halden's record of processing activities states the purposes of the payroll processing.",
+      "about": [
+        "w.ProcPayroll",
+        "w.ProcessingRecord"
+      ]
+    },
+    {
+      "id": "T-ROPA-3-CATEGORIES",
+      "kind": "STATEMENT",
+      "statement": "Row 3 of Halden's record of processing activities describes the categories of data subjects and of personal data of the payroll processing.",
+      "about": [
+        "w.ProcPayroll",
+        "w.ProcessingRecord"
+      ]
+    },
+    {
+      "id": "T-ROPA-3-RECIPIENTS",
+      "kind": "STATEMENT",
+      "statement": "Row 3 of Halden's record of processing activities states the categories of recipients of the payroll processing.",
+      "about": [
+        "w.ProcPayroll",
+        "w.ProcessingRecord"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-AUTH-REG",
+      "kind": "OBSERVATION",
+      "anchor": "authority/Register/payment-institutions",
+      "revision": "extract of 2026-09-01",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T09:00:00Z"
+      },
+      "excerpt": "Halden Payments, payment institution, licence PI-0417, authorised 2019-05-02, home member state as registered."
+    },
+    {
+      "id": "E-PAYROLL",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Payroll/headcount-2026-06",
+      "revision": "2026-06-30",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T09:30:00Z"
+      },
+      "excerpt": "Headcount at month end: 180."
+    },
+    {
+      "id": "E-G2031-CL1",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Contract/G-2031.cl1",
+      "revision": "signed 2025-03-03",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-10T10:00:00Z"
+      },
+      "excerpt": "The Provider shall host and operate the Customer Application for the Customer."
+    },
+    {
+      "id": "E-G2031-CL9",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Contract/G-2031.cl9",
+      "revision": "signed 2025-03-03",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-10T10:05:00Z"
+      },
+      "excerpt": "Clause 9, data processing: the Provider processes personal data on behalf of the Customer, shall make available all information needed to demonstrate its obligations and shall contribute to audits conducted by the Customer."
+    },
+    {
+      "id": "E-G2031-CL14",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Contract/G-2031.cl14",
+      "revision": "signed 2025-03-03",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-10T10:10:00Z"
+      },
+      "excerpt": "The Customer, its appointed auditors and any competent authority shall have unrestricted rights of access, inspection and audit."
+    },
+    {
+      "id": "E-SEARCH-EXIT",
+      "kind": "SEARCH",
+      "anchor": "halden/Search/G-2031-exit-terms",
+      "revision": "signed 2025-03-03",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T10:20:00Z"
+      },
+      "excerpt": "No clause on exit, transition, migration or continued service after termination.",
+      "enumeration": {
+        "set": "the 22 clauses and 3 schedules of G-2031 as signed on 2025-03-03",
+        "by": "TEXT"
+      }
+    },
+    {
+      "id": "E-SEARCH-DPA",
+      "kind": "SEARCH",
+      "anchor": "halden/Search/G-2031-processor-terms",
+      "revision": "signed 2025-03-03",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T10:25:00Z"
+      },
+      "excerpt": "No term on engaging another processor, and none on deletion or return of personal data at the end of the services.",
+      "enumeration": {
+        "set": "the 22 clauses and 3 schedules of G-2031 as signed on 2025-03-03",
+        "by": "TEXT"
+      }
+    },
+    {
+      "id": "E-ROPA-INDEX",
+      "kind": "OBSERVATION",
+      "anchor": "halden/ProcessingRecord/index",
+      "revision": "version of 2026-05",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T11:02:00Z"
+      },
+      "excerpt": "Record of processing activities, version of 2026-05, 14 rows, one per processing activity; row 3 payroll, row 12 customer app."
+    },
+    {
+      "id": "E-ROPA-12",
+      "kind": "OBSERVATION",
+      "anchor": "halden/ProcessingRecord/row-12",
+      "revision": "version of 2026-05",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T11:05:00Z"
+      },
+      "excerpt": "Row 12, customer app processing: purposes stated (providing the customer app); categories of data subjects (customers) and of data (identity, account, transaction); recipients (Meridian Grid Services IT, processor); automated."
+    },
+    {
+      "id": "E-ROPA-3-READ",
+      "kind": "OBSERVATION",
+      "anchor": "halden/ProcessingRecord/row-3",
+      "revision": "version of 2026-05",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T11:07:00Z"
+      },
+      "excerpt": "Row 3: purposes stated (payroll); categories of data subjects (employees) and of data (identity, bank account, salary)."
+    },
+    {
+      "id": "E-SEARCH-ROPA-3",
+      "kind": "SEARCH",
+      "anchor": "halden/Search/ProcessingRecord-row-3-recipients",
+      "revision": "version of 2026-05",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T11:08:00Z"
+      },
+      "excerpt": "No recipient or category of recipient stated for row 3.",
+      "enumeration": {
+        "set": "the seven columns of row 3 of the record, version of 2026-05",
+        "by": "TEXT"
+      }
+    },
+    {
+      "id": "E-ROPA-HEADER-READ",
+      "kind": "OBSERVATION",
+      "anchor": "halden/ProcessingRecord/header",
+      "revision": "version of 2026-05",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T11:09:00Z"
+      },
+      "excerpt": "Controller: Halden Payments, address and contact; DPO: name and contact."
+    },
+    {
+      "id": "E-DPO-MEMO",
+      "kind": "DOCUMENTATION",
+      "anchor": "halden/Memo/processing-record-coverage",
+      "revision": "2026-05-30",
+      "provenance": {
+        "source": "halden/Person/dpo",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T11:20:00Z"
+      },
+      "excerpt": "The record covers every processing activity of the entity."
+    },
+    {
+      "id": "E-FUNC-REG",
+      "kind": "DOCUMENTATION",
+      "anchor": "halden/Register/functions",
+      "revision": "version of 2025-11",
+      "provenance": {
+        "source": "halden/Person/cro",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T11:10:00Z"
+      },
+      "excerpt": "This register lists all critical or important functions and every system supporting them. Critical or important: payment initiation (customer app), card authorisation (card switch), account keeping (ledger)."
+    },
+    {
+      "id": "E-STATUS",
+      "kind": "OBSERVATION",
+      "anchor": "meridian-it/StatusLog/2026-08-14",
+      "revision": "2026-08-14",
+      "provenance": {
+        "source": "meridian-it/System/status-page",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T12:00:00Z"
+      },
+      "excerpt": "Customer Application unavailable 07:12 to 13:12 UTC."
+    },
+    {
+      "id": "E-ACK",
+      "kind": "OBSERVATION",
+      "anchor": "halden/MonitoringLog/alert-5521",
+      "revision": "2026-08-14",
+      "provenance": {
+        "source": "halden/System/monitoring",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T12:10:00Z"
+      },
+      "excerpt": "Alert 5521, customer app health check failing, acknowledged 07:40:03Z by on-call engineer."
+    },
+    {
+      "id": "E-IM",
+      "kind": "TESTIMONY",
+      "anchor": "halden/Interview/incident-manager",
+      "provenance": {
+        "source": "halden/Person/incident-manager",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T12:30:00Z"
+      },
+      "excerpt": "We knew at 07:40 that the app was down and that customers could not pay."
+    },
+    {
+      "id": "E-TEST-REPORT",
+      "kind": "OBSERVATION",
+      "anchor": "halden/TestReport/hosting-resilience-2025-10-02",
+      "revision": "2025-10-02",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T13:00:00Z"
+      },
+      "excerpt": "Failover test of customer app hosting, executed 2 October 2025 by an external tester; two findings."
+    },
+    {
+      "id": "E-RI-REG",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Register/ict-arrangements",
+      "revision": "version of 2026-06",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T14:00:00Z"
+      },
+      "excerpt": "Entity-level register, 12 rows, one per ICT contractual arrangement; row 2 (arrangement 02): supports critical or important function: no; row 4 (G-2031): supports critical or important function: yes."
+    },
+    {
+      "id": "E-RI-REG-JAN",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Register/ict-arrangements-extract-2026-01",
+      "revision": "2026-01-15",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T14:05:00Z"
+      },
+      "excerpt": "Register extract dated 15 January 2026, 11 rows, last updated 12 January 2026."
+    },
+    {
+      "id": "E-RI-REG-JUN",
+      "kind": "OBSERVATION",
+      "anchor": "halden/Register/ict-arrangements-extract-2026-06",
+      "revision": "2026-06-20",
+      "provenance": {
+        "source": "reviewer/Person/reviewer",
+        "method": "OBSERVED",
+        "capturedAt": "2026-09-10T14:06:00Z"
+      },
+      "excerpt": "Register extract dated 20 June 2026, 12 rows, last updated 18 June 2026."
+    },
+    {
+      "id": "E-CRO-STATEMENT",
+      "kind": "DOCUMENTATION",
+      "anchor": "halden/Memo/register-completeness",
+      "revision": "2026-06-25",
+      "provenance": {
+        "source": "halden/Person/cro",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T14:10:00Z"
+      },
+      "excerpt": "The register covers every ICT arrangement of the entity."
+    },
+    {
+      "id": "E-CO",
+      "kind": "TESTIMONY",
+      "anchor": "halden/Interview/compliance-officer",
+      "provenance": {
+        "source": "halden/Person/compliance-officer",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T15:00:00Z"
+      },
+      "excerpt": "We are a fully authorised payment institution, not an exempted one."
+    },
+    {
+      "id": "E-INC-RECORD",
+      "kind": "DOCUMENTATION",
+      "anchor": "halden/IncidentRecord/INC-0814",
+      "revision": "2026-08-20",
+      "provenance": {
+        "source": "halden/Person/incident-manager",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T15:30:00Z"
+      },
+      "excerpt": "Classification: major. Duration 6 h; about 41 000 clients unable to initiate payments; no data loss recorded."
+    },
+    {
+      "id": "E-DPO",
+      "kind": "TESTIMONY",
+      "anchor": "halden/Interview/dpo",
+      "provenance": {
+        "source": "halden/Person/dpo",
+        "method": "SUPPLIED",
+        "capturedAt": "2026-09-10T16:00:00Z"
+      },
+      "excerpt": "We decide what the customer app collects and why; it processes identity, account and transaction data automatically; Meridian IT runs it for us. For six hours customers personal data were unavailable to us; I treat that as a loss of availability, a breach."
+    }
+  ],
+  "bearings": [
+    {
+      "evidence": "E-AUTH-REG",
+      "proposition": "T01",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-AUTH-REG",
+      "proposition": "T-HALDEN-ESTABLISHED",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-PAYROLL",
+      "proposition": "T02",
+      "stance": "SUPPORTS",
+      "note": "one month end; the headcount on other dates is not recorded"
+    },
+    {
+      "evidence": "E-PAYROLL",
+      "proposition": "T-MICRO",
+      "stance": "CONTRADICTS",
+      "note": "180 persons contradicts fewer than 10, so the conjunction"
+    },
+    {
+      "evidence": "E-PAYROLL",
+      "proposition": "T-DEROG-30-3-E",
+      "stance": "CONTRADICTS",
+      "note": "the microenterprise limb fails, so the derogation's claim"
+    },
+    {
+      "evidence": "E-G2031-CL1",
+      "proposition": "T03",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-G2031-CL14",
+      "proposition": "T04",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-G2031-CL9",
+      "proposition": "T07H",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-G2031-CL9",
+      "proposition": "T06",
+      "stance": "SUPPORTS",
+      "note": "the contract names the provider as processing on the customer behalf; the role is a question of fact and the settler decides"
+    },
+    {
+      "evidence": "E-SEARCH-EXIT",
+      "proposition": "T05",
+      "stance": "CONTRADICTS"
+    },
+    {
+      "evidence": "E-SEARCH-DPA",
+      "proposition": "T07A",
+      "stance": "CONTRADICTS"
+    },
+    {
+      "evidence": "E-SEARCH-DPA",
+      "proposition": "T07B",
+      "stance": "CONTRADICTS"
+    },
+    {
+      "evidence": "E-ROPA-12",
+      "proposition": "T-ROPA-12-PURPOSES",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ROPA-12",
+      "proposition": "T-ROPA-12-CATEGORIES",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ROPA-12",
+      "proposition": "T-ROPA-12-RECIPIENTS",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ROPA-3-READ",
+      "proposition": "T-ROPA-3-PURPOSES",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ROPA-3-READ",
+      "proposition": "T-ROPA-3-CATEGORIES",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-SEARCH-ROPA-3",
+      "proposition": "T-ROPA-3-RECIPIENTS",
+      "stance": "CONTRADICTS"
+    },
+    {
+      "evidence": "E-ROPA-HEADER-READ",
+      "proposition": "T-ROPA-CONTROLLER-NAMED",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DPO-MEMO",
+      "proposition": "T-ROPA-COMPLETE",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-FUNC-REG",
+      "proposition": "T08",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-FUNC-REG",
+      "proposition": "T18",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-FUNC-REG",
+      "proposition": "T-CIF-SYSTEMS-COMPLETE",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-STATUS",
+      "proposition": "T12",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ACK",
+      "proposition": "T13A",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-IM",
+      "proposition": "T13B",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-TEST-REPORT",
+      "proposition": "T15",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RI-REG",
+      "proposition": "T17",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RI-REG",
+      "proposition": "T-REG-G2031-CIF",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RI-REG",
+      "proposition": "T-REG-ARR02-CIF",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RI-REG-JAN",
+      "proposition": "T-REGISTER-MAINTAINED",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RI-REG-JUN",
+      "proposition": "T-REGISTER-MAINTAINED",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-CRO-STATEMENT",
+      "proposition": "T-REGISTER-COMPLETE",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-CO",
+      "proposition": "T26",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-INC-RECORD",
+      "proposition": "T28",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DPO",
+      "proposition": "T-OCC-BREACH",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DPO",
+      "proposition": "T-HALDEN-CONTROLLER",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DPO",
+      "proposition": "T-APP-PROCESSES-PD",
+      "stance": "SUPPORTS"
+    }
+  ],
+  "acceptances": []
+}

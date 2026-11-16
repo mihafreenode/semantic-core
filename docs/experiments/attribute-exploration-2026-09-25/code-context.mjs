@@ -1,0 +1,75 @@
+// Authored coding, not automated text extraction. Reads held evidence; emits research JSON only.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=path.resolve(here,'../../..');
+const attrs=JSON.parse(fs.readFileSync(path.join(here,'attributes.json'),'utf8'));
+const source=(name)=>`catalog/sources/${name}.md`;
+const precedent=(name)=>`corpus/precedents/${name}.md`;
+const assignments=(attributes,from,to,reason,state='PRESENT')=>attributes.split(' ').map(attribute=>({attribute,state,from,to,reason}));
+const rows=[];
+function add(id,file,family,scope,cells=[],access='Retained source passages; original reading depth is recorded in the entry.',extra={}) {
+ const text=fs.readFileSync(path.join(root,file),'utf8');
+ const lines=text.split(/\r?\n/);
+ const explicit=new Map(cells.map(x=>[x.attribute,x]));
+ if(explicit.size!==cells.length) throw Error(`duplicate cell ${id}`);
+ const cellsOut=Object.fromEntries(attrs.map(a=>{
+   const v=explicit.get(a.id);
+   if(v && (lines[v.from-1]===undefined || lines[v.to-1]===undefined)) throw Error(`bad locator ${id}/${a.id}`);
+   return [a.id,v ? {state:v.state,evidence:{path:file,lines:[v.from,v.to],layer:file.startsWith('corpus/')?'REPORTED_EXECUTABLE_WITNESS':'RETAINED_SOURCE_PASSAGE'},reason:v.reason} : {state:'UNKNOWN',evidence:{path:file,scope},reason:'No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence.'}];
+ }));
+ rows.push({id,path:file,family,scope,access,edition:text.match(/^edition: (.*)$/m)?.[1]??'See source/precedent',researchDepth:text.match(/^research_depth: (.*)$/m)?.[1]??'reported case',sha256:crypto.createHash('sha256').update(text).digest('hex'),...extra,cells:cellsOut});
+}
+const p=assignments;
+add('faa',source('faa-ac-20-174'),'FAA','Recognition of ARP4754A and limits on the recognized route',p('F',54,94,'Named edition and conditional recognition supply force, not publication alone.'));
+add('jcgm',source('jcgm-106-2012'),'JCGM','Clauses 1, 3.3 and 8',p('C',79,97,'Requirement interval, measured result and acceptance rule are distinct.'));
+add('ilac',source('ilac-g8-2019'),'JCGM','Purpose and decision-rule clauses 2/4/6/7',[...p('C',101,115,'Decision rule applies acceptance limits to uncertain results.'),...p('S',95,99,'Recipients specify rules which laboratories apply.')]);
+add('isa320',source('isa-320'),'IAASB','Materiality planning/evaluation, paragraphs 2–6',[...p('C',78,103,'Framework and judgment supply materiality criteria distinct from observed misstatements.'),...p('S',78,87,'Framework supplies reference criteria; auditor applies them, with a fallback where framework is silent.')]);
+add('isa580',source('isa-580'),'IAASB','Written representations, paragraphs 3–4',p('E N',77,83,'Representations are necessary but insufficient alone for the matters they address.'));
+add('fre',source('us-federal-rules-of-evidence'),'US-FRE','Selected rules 801/803/901',[...p('E R',142,153,'Statement made is not statement true; bootstrapping has limits.'),...p('A',155,159,'Record absence requires regular recording or diligent search.')],'Partial selected rules, not the whole Federal Rules.');
+for(const kind of ['book','identity']) add(`coc-${kind}`,source('iso-22095-2020'),'ISO-COC',`Clause 4 common functions/claim limit and 3.3 ${kind==='book'?'book-and-claim':'identity-preserved'} model`,[...p('E',96,101,'Conformity with this framework alone does not support a product/material claim.'),...p('S',103,110,'Requirements setting and conformity assessment are separate functions.'),...p('H',kind==='book'?88:82,kind==='book'?94:85,kind==='book'?'Administrative record flow need not connect to physical flow.':'This scoped model maintains physical source/characteristics continuity; it is not book-and-claim.',kind==='book'?'PRESENT':'ABSENT')],'Full flag, Annex A unread; two scoped rows, one family vote.');
+add('isa600',source('isa-600'),'IAASB','Paragraphs 11, 14 and 53',[...p('D',61,73,'Component performance does not diminish retained group responsibility.'),...p('S',82,90,'Group auditor sets component performance materiality used in component procedures.')]);
+add('bond',source('duranti-guercio-1997-archival-bond'),'ARCHIVAL','1997 conference archival-bond argument',[...p('I',64,79,'Identical documents become different records through their archival bonds.'),...p('R E',81,100,'Record existence is not restricted to complete/reliable probative transactions.')],'Full conference statement, not journal counterpart.');
+add('copies',source('duranti-diplomatics-1989-1992'),'ARCHIVAL','Authentic copies and false originals',p('R E',121,130,'Authentication guarantees copying, not genuineness of the original.'),'Partial series.');
+add('mil',source('mil-hdbk-61a-se-2001'),'DOD-CM','Section 6.3 deviation',[...p('B F W',54,60,'Unit/time-bounded permission to depart leaves configuration documentation unchanged.')],'Section 6.3 full; rest partial; current status unconfirmed.');
+add('isa230',source('isa-230'),'IAASB','Paragraph 12 and A19',[...p('B W',79,82,'Documented alternative achieves a retained requirement aim rather than deleting that requirement.'),...p('F',84,86,'Relevance of requirement depends on ISA relevance and its condition.')]);
+add('ias8',source('ias-8'),'IASB','Paragraph 5 and estimate-change rule',[...p('L T',81,89,'Prior-period error depends on information available/obtainable at authorization.'),...p('B',98,104,'Genuine estimate change is prospective, not a correction of earlier periods.')],'Full EU-endorsed text, not Foundation carrier.');
+add('epcis',source('gs1-epcis-2-0'),'GS1','Event times and ErrorDeclaration',[...p('T',103,108,'eventTime differs from repository recordTime.'),...p('B',110,115,'Error declaration leaves prior event unchanged and queries return both.')]);
+add('isa560',source('isa-560'),'IAASB','Paragraphs 2, 5 and 10–17',[...p('T',68,80,'Events occurring and facts becoming known occupy different temporal roles.'),...p('F',65,75,'Duties differ before report, after report and after issue.')]);
+add('isa705',source('isa-705'),'IAASB','Paragraph 10 interacting uncertainties',p('G E',64,68,'Adequate evidence for each uncertainty may still not permit an overall opinion.'));
+add('iso17021',source('iso-iec-17021-1-2015'),'ISO-MGMT','Definitions 3.12–3.13',[...p('G',67,71,'Related minor findings may demonstrate systemic failure.'),...p('C',59,71,'Severity criterion is effect on system capability, not simply defect magnitude.')],'Partial definitions; operative requirements unread. Conservative ISO-management clustering.');
+add('morey',source('morey-et-al-2016'),'NEyman-CI','Procedure/realized interval distinction',p('U E',51,80,'Repeated coverage does not license corresponding probability for the observed interval.'),'Full article, supplement/code unread.');
+add('gelman',source('gelman-loken-forking-paths-2013'),'SELECTION','Sections 1.2 and data-dependent analysis',[...p('V',46,82,'One actual analysis can hide a data-dependent choice over unobserved alternatives.'),...p('E',84,90,'Selection invalidates the asserted p-value argument without establishing the substantive claim false.')],'Full 2013 working paper; related later article not obtained.');
+add('ich',source('ich-e9-r1-2019'),'ICH','A.3.1–A.3.3',p('Q',77,97,'Intercurrent-event strategy defines the target question; meaningful but uncollected data is different.'));
+add('safety',source('eurocontrol-safety-i-safety-ii-2013'),'SAFETY-II','Work/adaptation table and discussion',[...p('W',65,74,'Work as imagined differs from work as performed.'),...p('G',76,82,'Combinations of ordinary variability can produce failures despite ordinary local behaviour.')],'Full white paper, not later book.');
+add('arrow',source('arrow-1951'),'ARROW','Secondary account of social-choice theorem',[],'Original monograph not read; secondary account not promoted to SOURCE-PRESENT.');
+add('pearce',source('in-re-h-minors-1996'),'UK-COURTS','Pearce 2023 treatment of In re H',p('F E',55,82,'Permitted use of an unproved allegation differs by institutional purpose; not transplantable to parole.'),'Original In re H unavailable; SOURCE object is the actually read later judicial treatment.');
+add('solove',source('solove-2013-privacy-self-management'),'PRIVACY-CRITIQUE','Scale and information aggregation',p('G',73,92,'Acceptable local burdens combine excessively; information combination changes identifiability.'));
+add('marx',source('marx-just-culture-2001'),'JUST-CULTURE','Categories, standards of behaviour and hospital policy',[...p('O',58,62,'Four categories can overlap in one mishap.'),...p('C W',64,78,'Prudent/required behaviour is distinguished from actual conduct and outcome.')],'Full 2001 four-category paper.');
+add('iesba',source('iesba-code-2024'),'IESBA','R120.5 and 120.6',[...p('L',80,85,'Third-party test uses known or reasonably knowable facts at the time.'),...p('O',87,90,'One circumstance can create multiple threat categories.')],'Full held 2024 edition, superseded.');
+add('iec',source('iec-61000-4-15'),'IEC-FLICKER','International publisher scope',p('C',70,74,'Scope expressly supplies no flicker tolerance limits.','ABSENT'),'No requirements read; negative is confined to supplied decision criterion.');
+add('en',source('iec-61000-4-15'),'IEC-FLICKER','Regional adoption identity only',[],'Adoption identity held; do not copy international semantic cells into unread regional text.');
+add('as9100',source('as9100d'),'ISO-MGMT','Publisher inheritance rationale only',[],'Full standard not obtained; ancestry is established, semantic cells not inherited automatically.');
+add('iatf',source('iatf-16949-2016'),'ISO-MGMT','Foreword sanctioned interpretation',p('F',60,69,'Automotive scheme applies with named ISO standards and customer-specific requirements.'),'Partial official exposed text.');
+add('issai',source('intosai-issai-200'),'IAASB','Paragraphs 2/4/6',p('F',48,65,'Principles govern standards within mandates/national law; ISA application ancestry stated.'));
+add('metadata',source('iso-23081-1-2017'),'RECORDS-ISO','Scope and reference only',p('F',57,65,'Metadata guidance has specified reach and leaves organizational/jurisdictional detail open.'),'Partial terms/scope; do not assume archival-bond identity from metadata.');
+add('edpb',source('edpb-guidelines-07-2020-controller-processor'),'GDPR','Legal basis and replacement history',p('F',53,63,'Guidance issued under Article 70 and named territorial/institutional scope.'));
+add('greenland',source('greenland-et-al-2016'),'NEyman-CI','Model selection assumptions and CI item',[...p('E',65,79,'Small p-value does not identify which model assumption failed.'),...p('U',96,104,'Repeated interval coverage is distinguished from the fixed interval.')],'Full article; shared Neyman CI foundation with Morey; selection link to Gelman is conservative sensitivity, not asserted common derivation.');
+// Forty? Refuse expansion beyond preregistered cap instead of silently widening it.
+if(rows.length>35) throw Error(`source cap ${rows.length}`);
+const sources=rows.splice(0);
+function worked(id,name,family,scope,cells,access='Worked example retained in source; not executed here.') {add(id,source(name),family,scope,cells,access,{kind:'WORKED_CASE',designed:true});}
+worked('w-ci-trivial','morey-et-al-2016','W-CI','All-real versus empty interval example',p('U E',77,80,'Procedure has 50% coverage while realized interval certainly covers or does not.'));
+worked('w-ci-subset','morey-et-al-2016','W-CI','Submersible conditional subset example',p('U E',82,93,'Different valid long-run conditional probabilities cannot all be assigned to one realized interval.'));
+worked('w-fork','gelman-loken-forking-paths-2013','W-SELECTION','Testing regimes 2/3/4',p('V E',62,86,'One selected analysis does not establish preselection or its inferential licence.'));
+worked('w-load','solove-2013-privacy-self-management','W-SOLOVE','Student with several professors',p('G',77,82,'Each local workload is reasonable; total workload is excessive.'));
+worked('w-records','duranti-guercio-1997-archival-bond','W-ARCHIVAL','Identical documents, different archival bonds',p('I',77,79,'Bond makes identical documents distinct records.'));
+worked('w-copy','duranti-diplomatics-1989-1992','W-ARCHIVAL','Authentic copy of a false document',p('R E',121,130,'Fidelity of copy does not make original true.'));
+add('w-delivery',precedent('record-time-vs-occurrence-time'),'W-SITUATION','failed-delivery temporal replay',p('T L',30,48,'Later contradiction excluded from earlier decision information.'),'Precedent-reported executable, not rerun; source scenario may be kernel-designed.',{kind:'REPORTED_EXECUTABLE',designed:'MIXED_OR_NOT_REVERIFIED'});
+add('w-credit',precedent('corrections-never-overwrite'),'W-LEDGER','i3-credit-note',p('B',26,39,'Credit note changes current collectible position without retracting original.'),'Precedent-reported executable, not rerun.',{kind:'REPORTED_EXECUTABLE',designed:false});
+const witnesses=rows.splice(0);
+const common={schema:'ternary-context/1',coding:'Authored cell assignments; no lexical extraction.',unknownPolicy:'Uncoded cells are explicit UNKNOWN, never ABSENT.',attributes:attrs.map(x=>x.id)};
+for(const [name,data] of [['source-context.initial.json',{...common,context:'SOURCE',objects:sources}],['witness-context.initial.json',{...common,context:'WITNESS',objects:witnesses}]]) fs.writeFileSync(path.join(here,name),JSON.stringify(data,null,2)+'\n');
+console.log(JSON.stringify({sources:sources.length,witnesses:witnesses.length,attributes:attrs.length}));

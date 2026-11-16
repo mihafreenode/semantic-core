@@ -1,0 +1,216 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order approval</title>
+<style>
+:root{--ink:#1a1a1a;--dim:#6b6b6b;--paper:#fdfcf7;--bg:#f2efe6;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.5}
+body>header,main,footer,.contents{max-width:1100px;margin:0 auto;padding:0 20px}
+body>header{padding-top:22px}
+footer{padding:20px;color:var(--dim);font-size:12px;border-top:1px dashed #0004;margin-top:30px}
+h1{font-size:26px;margin:4px 0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+h4{font-size:15px;margin:10px 0 4px}
+.kicker{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.sub{color:var(--dim);max-width:90ch;font-size:13px}
+.callout{border:1px solid #0003;border-radius:6px;padding:6px 10px;font-size:13px}
+.contents{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:10px}
+.contents a{color:inherit}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#0000000d;padding:1px 4px;border-radius:3px}
+ul{list-style:none;margin:0;padding:0}
+.items>li{padding:3px 0}
+.items ul{margin:2px 0 0 18px;font-size:13px}
+.items ul>li{padding:1px 0}
+section{margin:18px 0}
+.navigation .items li{display:inline-block;margin:0 8px 6px 0}
+.screen{background:var(--paper);border:2px solid var(--ink);border-radius:12px 22px 12px 22px;padding:16px 18px;margin:18px 0;box-shadow:2px 3px 0 #0001}
+.screen>h2{margin-bottom:4px}
+.meta{color:var(--dim);font-size:12px;margin:0}
+.frame{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.frame>section{margin:0}
+.region{border:1px solid #0003;border-radius:6px;padding:10px 12px;background:#fff;min-width:0}
+.frame>section:nth-child(n+3){grid-column:1 / -1}
+.consequences{border-top:1px dashed #0004;padding-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;background:var(--paper)}
+th,td{border:1px solid #0003;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0000000d}
+.field,.action,.rule,.clause,.value,.availability{padding:6px 0;border-bottom:1px dotted #0003}
+.field:last-child,.action:last-child,.rule:last-child,.clause:last-child,.value:last-child,.availability:last-child{border-bottom:none}
+.availability.missing{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0}
+.availability.not-yet,.availability.withheld{color:var(--dim)}
+.rule small{color:var(--dim)}
+.fieldname{display:inline-block;min-width:12ch;border-bottom:1px solid var(--ink);padding:0 2px}
+.kind{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-left:4px}
+.parts{margin:4px 0 0 18px}
+.part{font-size:13px;padding:2px 0}
+.button{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:3px 10px;text-decoration:none;color:inherit;background:var(--paper)}
+.conditions{margin:4px 0 0 12px;font-size:13px}
+.standing{font-size:11px;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.says,.layers{color:var(--dim);font-size:11px;overflow-wrap:anywhere}
+.gap{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+.evidence li{font-size:13px;padding:3px 0;overflow-wrap:anywhere}
+@media (max-width:700px){.frame{grid-template-columns:1fr}.fieldname{min-width:0}.standing{white-space:normal}}
+</style>
+<header>
+<h1>Order approval</h1>
+<p class="sub">Reconstructed understanding of an existing system, rendered from a working model with its evidence beside every statement. Not a specification. A statement marked settled was decided by a person with standing; every other statement stands on the evidence listed, and the executable system wins any disagreement with this page.</p>
+<p class="sub">Standing: DEMONSTRATED (a test or an observation shows it), ASSERTED (documentation says so), INFERRED (implementation, schema or contract alone), CLAIMED (a person's word alone), SUSPECTED (a name alone, a search by name, or a declaration nothing reaches), UNSUPPORTED (nothing bears on it), CONTRADICTED (evidence disagrees). Accepted means the model treats it as current meaning; candidate means it does not yet.</p>
+</header>
+<nav class="contents"><a href="#purpose">Purpose</a> <a href="#concepts">Concepts and terminology</a> <a href="#relationships">Relationships</a> <a href="#rules">Rules</a> <a href="#permissions">Permissions</a> <a href="#workflows">User-visible workflows</a> <a href="#ui">Current UI behaviour</a> <a href="#discrepancies">Known discrepancies and requested changes</a> <a href="#unknowns">Unknowns</a> <a href="#evidence">Evidence</a></nav>
+<main>
+<!-- section purpose -->
+<section id="purpose">
+<h2>Purpose</h2>
+<ul class="items">
+<li>Approve order (ACTION): no description recorded; known by its relationships and the statements below</li>
+<li>Approved (STATE): The order has been approved and may proceed.</li>
+<li>Approval record (RECORD): Persisted evidence of who approved and when.</li>
+</ul>
+</section>
+<!-- /section purpose -->
+<!-- section concepts -->
+<section id="concepts">
+<h2>Concepts and terminology</h2>
+<p>How well each concept is understood is the best standing among everything the model holds about it, capped at medium when part of it is contradicted.</p>
+<table>
+<thead><tr><th>Concept</th><th>Kind</th><th>Understood</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td>Approve order</td><td>ACTION</td><td>DEMONSTRATED, high</td><td></td></tr>
+<tr><td>Approved</td><td>STATE</td><td>DEMONSTRATED (part contradicted), medium</td><td>The order has been approved and may proceed.</td></tr>
+<tr><td>Approval record</td><td>RECORD</td><td>INFERRED, medium</td><td>Persisted evidence of who approved and when.</td></tr>
+<tr><td>Approval screen</td><td>VIEW</td><td>INFERRED, medium</td><td></td></tr>
+<tr><td>Customer approval notification</td><td>ACTION</td><td>INFERRED, medium</td><td></td></tr>
+<tr><td>Edit order</td><td>ACTION</td><td>INFERRED (part contradicted), medium</td><td></td></tr>
+<tr><td>Manager approval authority</td><td>AUTHORITY</td><td>DEMONSTRATED, high</td><td></td></tr>
+<tr><td>Outstanding orders report</td><td>VIEW</td><td>INFERRED, medium</td><td></td></tr>
+<tr><td>Production release</td><td>ACTION</td><td>DEMONSTRATED, high</td><td>The order is released to production.</td></tr>
+<tr><td>Submitted</td><td>STATE</td><td>DEMONSTRATED, high</td><td></td></tr>
+</tbody>
+</table>
+</section>
+<!-- /section concepts -->
+<!-- section relationships -->
+<section id="relationships">
+<h2>Relationships</h2>
+<p>Cardinality, where the evidence states one, is how many of the second one of the first has; the reverse count is its own relationship.</p>
+<div class="rule"><code>P-APPROVE-1</code> Approve order requires Manager approval authority <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-APPROVAL-POLICY, E-TEST-MANAGER</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-APPROVE-2</code> Approve order is recorded in Approval record <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVAL-TABLE, E-APPROVER-COLUMN</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-APPROVED-2</code> Approved forbids Edit order <span class="standing">[CONTRADICTED, low]</span> <small class="says">E-ORDER-VALIDATOR, E-TEST-IMMUTABLE; contradicted by E-ADMIN-UPDATE</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-LIFECYCLE-2</code> Submitted may become Approved <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-ORDER-AGGREGATE, E-TEST-LIFECYCLE</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-NOTIFY-1</code> Approved triggers Customer approval notification <span class="standing">[INFERRED, low]</span> <small class="says">E-NOTIFY-HANDLER, E-NOTIFY-TEMPLATE</small> <small class="layers">read at orders</small><br><small>Note: Suspected from a template file name only at first read.</small></div>
+<div class="rule"><code>P-RELEASE-1</code> Approved enables Production release <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-APPROVED-EVENT, E-DOC-7.5, E-RELEASE-HANDLER, E-TEST-RELEASE</small> <small class="layers">read at docs, orders</small></div>
+<div class="rule"><code>P-REPORT-1</code> Outstanding orders report reads Approved <span class="standing">[INFERRED, low]</span> <small class="says">E-REPORT-QUERY</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-UI-1</code> Approval screen reads Approve order <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVAL-PAGE</small> <small class="layers">read at orders</small></div>
+</section>
+<!-- /section relationships -->
+<!-- section rules -->
+<section id="rules">
+<h2>Rules</h2>
+<p>Statements the model holds about these concepts, each with what says so.</p>
+<div class="rule"><code>P-ADMIN-1</code> An administrator may modify an approved order. <span class="standing">[INFERRED, low]</span> <small class="says">E-ADMIN-UPDATE</small> <small class="layers">read at orders</small></div>
+<div class="rule"><code>P-APPROVE-3</code> Approval is a single, final step performed by a manager. <span class="standing">[ASSERTED, medium]</span> <small class="says">E-DOC-7.4</small> <small class="layers">read at docs</small></div>
+<div class="rule"><code>P-APPROVED-1</code> Approved orders cannot be edited. <span class="standing">[CONTRADICTED, low]</span> <small class="says">E-DOC-7.3, E-ORDER-VALIDATOR, E-SEARCH-EDITORS, E-TEST-IMMUTABLE; contradicted by E-ADMIN-UPDATE</small> <small class="layers">read at docs, orders</small></div>
+<div class="rule"><code>P-RECORD-1</code> An approval record stores exactly one approver. <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVER-COLUMN</small> <small class="layers">read at orders</small></div>
+</section>
+<!-- /section rules -->
+<!-- section permissions -->
+<section id="permissions">
+<h2>Permissions</h2>
+<!-- section permissions-ManagerAuthority -->
+<section id="permissions-ManagerAuthority">
+<h3>Manager approval authority</h3>
+<div class="rule"><code>P-APPROVE-1</code> Approve order requires Manager approval authority <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-APPROVAL-POLICY, E-TEST-MANAGER</small> <small class="layers">read at orders</small></div>
+</section>
+<!-- /section permissions-ManagerAuthority -->
+<!-- section enforcement -->
+<section id="enforcement">
+<h3>Enforcement by layer</h3>
+<p>Which layer of the system bears on each permission, read from the evidence anchors. A dash is silence: nothing read at that layer bears on the permission, which may mean it is not enforced there or that it was not read.</p>
+<table>
+<thead><tr><th>Permission</th><th>orders</th></tr></thead>
+<tbody>
+<tr><td>P-APPROVE-1: Approve order requires Manager approval authority</td><td>supports</td></tr>
+</tbody>
+</table>
+</section>
+<!-- /section enforcement -->
+</section>
+<!-- /section permissions -->
+<!-- section workflows -->
+<section id="workflows">
+<h2>User-visible workflows</h2>
+<p>Each action in this area with what enables it, what it requires, what it triggers, where it leaves a record, and what forbids it, as far as the recorded relationships say.</p>
+<ul class="items">
+<li>Approve order: requires Manager approval authority <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-APPROVAL-POLICY, E-TEST-MANAGER</small>; recorded in Approval record <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVAL-TABLE, E-APPROVER-COLUMN</small>; shown by Approval screen <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVAL-PAGE</small></li>
+<li>Customer approval notification: triggered by Approved <span class="standing">[INFERRED, low]</span> <small class="says">E-NOTIFY-HANDLER, E-NOTIFY-TEMPLATE</small></li>
+<li>Edit order: forbidden when Approved <span class="standing">[CONTRADICTED, low]</span> <small class="says">E-ORDER-VALIDATOR, E-TEST-IMMUTABLE; contradicted by E-ADMIN-UPDATE</small></li>
+<li>Production release: enabled by Approved <span class="standing">[DEMONSTRATED, high]</span> <small class="says">E-APPROVED-EVENT, E-DOC-7.5, E-RELEASE-HANDLER, E-TEST-RELEASE</small>; triggers Planning demand <span class="standing">[INFERRED, low]</span> <small class="says">E-RELEASE-HANDLER</small>; triggers ERP export <span class="standing">[INFERRED, low]</span> <small class="says">E-ERP-JOB, E-RELEASE-HANDLER</small></li>
+</ul>
+</section>
+<!-- /section workflows -->
+<!-- section ui -->
+<section id="ui">
+<h2>Current UI behaviour</h2>
+<p>What screens show, from VIEW concepts and their reads, and what was observed on a running system.</p>
+<ul class="items">
+<li>Approval screen shows Approve order <span class="standing">[INFERRED, low]</span> <small class="says">E-APPROVAL-PAGE</small></li>
+<li>Outstanding orders report shows Approved <span class="standing">[INFERRED, low]</span> <small class="says">E-REPORT-QUERY</small></li>
+</ul>
+</section>
+<!-- /section ui -->
+<!-- section discrepancies -->
+<section id="discrepancies">
+<h2>Known discrepancies and requested changes</h2>
+<ul class="items">
+<li>Open conflict C-1: &quot;Approved orders cannot be edited.&quot; versus &quot;An administrator may modify an approved order.&quot;. Documentation and tests say approved orders are immutable; the administration endpoint appears able to modify one.</li>
+<li>Contradicted: P-APPROVED-2 &quot;Approved forbids Edit order&quot; is supported by E-ORDER-VALIDATOR, E-TEST-IMMUTABLE and contradicted by E-ADMIN-UPDATE. Nobody with standing has settled it.</li>
+<li>Requested: Orders above EUR 50,000 require finance approval before they may proceed to fulfilment.<ul><li>ADD FinanceApproval: A second approval obligation for orders whose total exceeds EUR 50,000.</li><li>ADD FinanceAuthority: The authority to grant finance approval.</li><li>MODIFY Approved: Approved comes to mean fully approved: manager approval, plus finance approval where the total exceeds EUR 50,000. What counts as eligible for fulfilment changes.</li><li>MODIFY Approve order: Approval may take two stages; manager approval alone no longer completes it above the threshold.</li><li>NEW FinanceApproval REQUIRES FinanceAuthority: Only a finance approver may grant finance approval.</li><li>NEW Approved REQUIRES FinanceApproval: Above the threshold, Approved requires finance approval.</li><li>NEW FinanceApproval RECORDS_IN Approval record: Finance approval must leave evidence of the approving principal and time.</li></ul></li>
+</ul>
+</section>
+<!-- /section discrepancies -->
+<!-- section unknowns -->
+<section id="unknowns">
+<h2>Unknowns</h2>
+<p class="meta">Tests bear on 5 of 12 propositions in this area; the rest rest on documentation, implementation or a person's word.</p>
+<div class="gap">Approval screen: no statement says what it means; known by name and relationships only.</div>
+<div class="gap">Customer approval notification: no statement says what it means; known by name and relationships only.</div>
+<div class="gap">Manager approval authority: no statement says what it means; known by name and relationships only.</div>
+<div class="gap">Outstanding orders report: no statement says what it means; known by name and relationships only.</div>
+<div class="gap">Production release: no statement says what it means; known by name and relationships only.</div>
+<div class="gap">Submitted: no statement says what it means; known by name and relationships only.</div>
+<ul class="items">
+<li>Questions people raised, and who can settle each, live in the workspace's open-questions record and are not rendered here.</li>
+</ul>
+</section>
+<!-- /section unknowns -->
+<!-- section evidence -->
+<section id="evidence">
+<h2>Evidence</h2>
+<ul class="evidence">
+<li><code>E-ADMIN-UPDATE</code> IMPLEMENTATION orders/Symbol/AdminOrderController.Update @ a1b2c3d [reached by ui/Route/admin-orders-update (references to AdminOrderController.Update under orders/ and ui/, by references)] -- Updates order fields without consulting OrderValidator.</li>
+<li><code>E-APPROVAL-PAGE</code> IMPLEMENTATION orders/Symbol/ApprovalPage @ a1b2c3d -- Single Approve button; shows approver and time from the approval record.</li>
+<li><code>E-APPROVAL-POLICY</code> IMPLEMENTATION orders/Symbol/ApprovalPolicy @ a1b2c3d [reached by orders/Symbol/ApproveOrderHandler (references to ApprovalPolicy under orders/, by references)] -- Requires the Manager role on the approving principal.</li>
+<li><code>E-APPROVAL-TABLE</code> SCHEMA orders/Table/approval_records @ a1b2c3d</li>
+<li><code>E-APPROVED-EVENT</code> CONTRACT orders/Symbol/OrderApprovedEvent @ a1b2c3d -- Published when an order becomes Approved.</li>
+<li><code>E-APPROVER-COLUMN</code> SCHEMA orders/Column/approval_records.approver_id @ a1b2c3d -- NOT NULL, single column; no approval stage or sequence.</li>
+<li><code>E-DOC-7.3</code> DOCUMENTATION docs/Section/user-manual-7.3 @ v7 -- Once an order is approved it can no longer be changed.</li>
+<li><code>E-DOC-7.4</code> DOCUMENTATION docs/Section/user-manual-7.4 @ v7 -- Approval is final.</li>
+<li><code>E-DOC-7.5</code> DOCUMENTATION docs/Section/user-manual-7.5 @ v7 -- Approved orders are released to production.</li>
+<li><code>E-NOTIFY-HANDLER</code> IMPLEMENTATION orders/Symbol/CustomerNotificationHandler @ a1b2c3d -- Handles OrderApprovedEvent; emails the customer.</li>
+<li><code>E-NOTIFY-TEMPLATE</code> NAMING orders/File/ApprovalNotificationTemplate.html @ a1b2c3d -- A template named for approval notifications; nothing read shows who sends it or when.</li>
+<li><code>E-ORDER-AGGREGATE</code> IMPLEMENTATION orders/Symbol/Order @ a1b2c3d -- Order.Submit(), Order.Approve(); state machine in the aggregate.</li>
+<li><code>E-ORDER-VALIDATOR</code> IMPLEMENTATION orders/Symbol/OrderValidator @ a1b2c3d [reached by orders/Symbol/UpdateOrderHandler, orders/Symbol/ApproveOrderHandler (references to OrderValidator under orders/, by references)] -- Rejects changes when state is Approved.</li>
+<li><code>E-RELEASE-HANDLER</code> IMPLEMENTATION orders/Symbol/ProductionReleaseHandler @ a1b2c3d -- Handles OrderApprovedEvent; creates a PlanningDemand; enqueues ErpExportJob.</li>
+<li><code>E-REPORT-QUERY</code> IMPLEMENTATION orders/Symbol/OutstandingOrdersQuery @ a1b2c3d -- WHERE state = 'Approved' AND released_at IS NULL</li>
+<li><code>E-SEARCH-EDITORS</code> SEARCH orders/Search/approved-order-writers @ a1b2c3d [searched: handlers under orders/ whose name contains Update or Edit, by name] -- No handler named for updating or editing an order accepts an Approved one.</li>
+<li><code>E-TEST-IMMUTABLE</code> TEST orders/Test/ApprovedOrderCannotBeChangedTests @ a1b2c3d</li>
+<li><code>E-TEST-LIFECYCLE</code> TEST orders/Test/OrderLifecycleTests @ a1b2c3d -- Draft to Submitted to Approved; Draft cannot be approved directly.</li>
+<li><code>E-TEST-MANAGER</code> TEST orders/Test/OnlyManagerCanApproveTests @ a1b2c3d</li>
+<li><code>E-TEST-RELEASE</code> TEST orders/Test/CannotReleaseUnapprovedOrderTests @ a1b2c3d</li>
+</ul>
+</section>
+<!-- /section evidence -->
+</main>
+<footer><span class="provenance">Rendered from model <code>sha256:cd59c9858b17b901d8c264337ab9bcf503835a43b0b1cde6f6e81848679a1080</code> by an unpinned semantic-core tree.</span></footer>

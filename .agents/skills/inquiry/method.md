@@ -1,0 +1,128 @@
+# The inquiry method
+
+Everything in this file is a worked consequence of `core.md` for one situation: a question is asked about something Semantic Core has never seen, and the answer must say what it rests on.
+
+## The loop
+
+```
+question / scope, with the facts the asker supplied
+  -> asker evidence      (the turn or the scope note as TESTIMONY under an asker role; what it states as TARGET propositions, CLAIMED)
+  -> interpretations     (what you think the asker means and what the target probably holds: TARGET propositions nothing bears on yet)
+  -> knowledge           (what the terms mean, what the sources expect: DOMAIN propositions, borne on by knowledge evidence)
+  -> questions           (what is material and not established, each with who or what could settle it)
+  -> procedures          (queries or verification steps, each with a purpose and the thing it is for)
+  -> yields              (what each procedure found, as evidence from the target; what it found absent, as a SEARCH)
+  -> working model again (standing derived; interpretations demonstrated, asserted, contradicted or still bare)
+  -> answer              (sentences, each citing one proposition; grounding derived and said aloud where weak)
+  -> document            (mechanical: understood, uncertain, done, found, disagreements, answer, trace)
+```
+
+Run it as many times as the question deserves, not until the target is exhausted. Stop when the directly requested information is located or shown absent, the interpretations that matter are tested, the material unknowns are recorded with their settlers, and another round is unlikely to change a sentence of the answer.
+
+## Two worlds and the boundary
+
+An inquiry has two worlds where a reconnaissance has one. The **domain** is what a term means and what a source expects, and Semantic Core can speak to it: the catalog's router and entries, the packs, a glossary, a precedent. The **target** is the corpus or the supplied material the question is about, and Semantic Core knows nothing of it. Every proposition is scoped to one world (`scopes`, DOMAIN or TARGET), and every evidence record's anchor system is placed with one **party**: the ASKER, KNOWLEDGE, or the TARGET.
+
+The boundary is one sentence and the machinery enforces it: knowledge evidence never bears on a target proposition. "The source expects this control to be performed and recorded" is a DOMAIN proposition borne on by a catalog entry. "The organisation performs and records this control" is a TARGET proposition, and only the organisation's own procedure, records, people or the asker's word may bear on it. "The source applies to the organisation" is a TARGET proposition too: applicability is a fact about the target, and until someone with standing accepts it, it is CLAIMED at best.
+
+Anchor knowledge under roles that say what it is (`knowledge/Entry/...`, `knowledge/Pack/...`, `knowledge/Glossary/...`) and place them with KNOWLEDGE. Anchor the asker's material under a role of its own (`asker/Turn/1`, `reviewer/Note/scope`) and place it with ASKER. Anchor the target's material under roles that name its sources or layers (`corpus/Page/...`, `organisation/Procedure/...`, `organisation/Register/...`, `organisation/Interview/...`) and place them with TARGET. A role placed with nobody is refused; a role placed with two parties is refused.
+
+## The working model, and the vocabularies that map onto it
+
+The model is the reconnaissance model, unchanged: `.agents/skills/reconnaissance/method.md`, "Epistemics you must keep", holds the standings and the refusals. Evidence is what was read, run, seen or said; an inference is a proposition; a proposition cannot be its own evidence; a contradiction is data; standing is derived from bearings and never written.
+
+The two purposes were first drafted with vocabularies of their own. Each maps onto what the model already derives, and the mapping is the whole of the translation. Do not add a field for any of the words on the left.
+
+| drafted word | what it is in the model |
+| --- | --- |
+| stated (rag) | a TARGET proposition supported by the asker's TESTIMONY: standing CLAIMED, grounding ASKER |
+| inferred (rag) | a proposition nothing bears on yet: standing UNSUPPORTED, grounding INFERENCE |
+| supported (rag) | a DOMAIN proposition knowledge bears on: standing ASSERTED, grounding KNOWLEDGE; or a TARGET proposition the corpus bears on: grounding TARGET |
+| unknown (rag), needs verification (audit) | a `Question`: text, what it is about, what exposed it, who or what could settle it; open until a proposition with evidence answers it |
+| conflict (both) | a CONTRADICTS bearing, and where two propositions cannot both hold, a `Conflict` closed only by a `Resolution` naming a refined proposition |
+| expectation (audit) | a DOMAIN proposition supported by knowledge evidence (the source's own words, under the fetch policy) |
+| claim (audit) | a TARGET proposition supported by the reviewed party's DOCUMENTATION (asserts) or TESTIMONY (claims): standing ASSERTED or CLAIMED |
+| evidence (audit) | a TARGET proposition supported by an OBSERVATION, a record, a test or a reconciliation (demonstrates): standing DEMONSTRATED, for the proposition that says what the artefact covered; a wider proposition (the population, the period, the property a one-sided check is run for) is a second proposition the same artefact does not lift |
+| supported (audit) | DEMONSTRATED without contradiction |
+| partially supported (audit) | ASSERTED or CLAIMED: written or said, not shown; or DEMONSTRATED with a contradiction recorded and refined |
+| not evidenced (audit) | UNSUPPORTED: grounding INFERENCE, whichever way the sentence is phrased; the question that would settle it is a `Question` |
+| applicability unresolved (audit) | the TARGET proposition "the expectation applies here" not settled by an `Acceptance` from someone with standing |
+| verify (audit) | a `Procedure` with purpose EVIDENCE, TEST, SETTLE or DISAMBIGUATE, whose text says what kind of evidence would resolve it |
+
+The one distinction the model could not make, and now does, is the scope: a reconnaissance describes one system, and an inquiry keeps two worlds apart. That is recorded as a gap and a question (`docs/inquiry-slice-2026-09-19.md`; `corpus/open-questions.md`, Q47), not as a vocabulary.
+
+## Knowledge: what Semantic Core actually offers, and how it enters
+
+Before retrieving or examining anything, ask whether knowledge materially improves the interpretation of the request: a term the asker used that the domain defines differently, a distinction the request runs together, an applicability condition the request assumes, a relationship the sources state, an unknown the request does not know it has. Where it does, record it: one DOMAIN proposition per thing knowledge says, borne on by a knowledge evidence record whose anchor names the entry, pack section or glossary line, with the retrieval date and an excerpt.
+
+Where knowledge does not materially improve the interpretation, do not force it. A request whose direct retrieval is sufficient still gets a record (the asker's turn, the query as a procedure, the passage as evidence, the answer claim), and the record is small. Using more knowledge is not success.
+
+Knowledge is never used to produce keywords. A TRANSLATE procedure may be informed by what a glossary says a term means; the corpus's own word is then found in the corpus and recorded as a TARGET proposition the corpus bears on.
+
+Use the catalog through its router (`catalog/ROUTER.md`, `npm run route -- <tokens>`) and follow `catalog/fetch-policy.md` before reading a source: the router's verdicts are worth investigating, never determinations, and a source enters as evidence, not as commandment.
+
+## Procedures: each with a purpose
+
+A procedure is a retrieval query or a verification step. Each names a purpose and what it is for, and the purpose fixes what kind of thing that must be:
+
+| purpose | for | what it is |
+| --- | --- | --- |
+| LOCATE | a question | find the directly requested information |
+| TRANSLATE | a concept | learn what the target calls what the asker named |
+| DISAMBIGUATE | a conflict or a question | resolve an ambiguity or a recorded disagreement |
+| EVIDENCE | a proposition | find what bears on a claim, a capability, a process |
+| TEST | a proposition | test an interpretation you proposed and nothing yet bears out |
+| SETTLE | a question | find what is needed to answer an open question |
+
+Prefer a few focused procedures over expansion. Write the query as issued, or the verification step as it would be carried out and what kind of evidence it would produce (a record, a sample, an interview, an observation, system evidence, a transaction history, a test, a reconciliation, an external confirmation).
+
+What a procedure finds is recorded as evidence from the target and linked to the procedure by a `Yield`; a procedure yields target evidence only. What it finds absent is a SEARCH record with its enumeration (what set, delimited how), because an absence is exactly as strong as what was searched. A procedure that yields nothing at all has not been run or has not been recorded; say which.
+
+## Questions: preserve the uncertainty
+
+Record a `Question` when something materially relevant is not established: what is unknown, what it is about, which evidence exposed it, and who or what could settle it. A question is closed by naming the proposition whose evidence answers it, and the machinery refuses a proposition nothing bears on: an unknown is settled by evidence, never by fiat.
+
+Whether to ask the asker before proceeding is `core.md`, 3 and `.agents/skills/semantic-modeling/examples/deciding-when-to-ask.md`: ask when the answer would materially change the plan or the answer and only the asker can give it; otherwise record the question and continue under a stated assumption. Do not manufacture a fact to make retrieval easier.
+
+## The answer
+
+The answer is a list of claims, each a sentence citing one proposition. The machinery derives the grounding of each from the standing and the parties of the evidence:
+
+| grounding | means |
+| --- | --- |
+| ASKER | only the asker's word bears on it; the sentence attributes it ("you said", "as you described") or hedges it |
+| KNOWLEDGE | domain meaning, nothing from the target; the sentence says what a term means or a source expects, never what the target does |
+| TARGET | evidence from the target bears on it; if that evidence only claims (an interview) or suggests (a name), the sentence says so |
+| INFERENCE | nothing bears on it; the sentence says it is not established, or is left out |
+| UNRESOLVED | contradicted, or one side of an open conflict; the sentence says so, or is left out |
+
+A sentence whose grounding is INFERENCE or UNRESOLVED, or whose standing is CLAIMED or SUSPECTED, must carry one of the draft check's qualifiers (`QUALIFIERS` in `src/reconnaissance/draft.ts`) or, for the asker's word, an attribution; otherwise it is refused. A proposition settled by an `Acceptance` is exempt, as in the draft check: a decision by someone with standing is told as decided, and its standing stays visible in the document.
+
+The open questions are part of the answer: what remains uncertain, with who could settle it. Expose the interpretation where useful (what was understood, what was inferred, what remains open); the document's first three sections are that, and nothing in them is hidden reasoning.
+
+## Correction
+
+When new evidence contradicts an interpretation:
+
+1. record the evidence and a CONTRADICTS bearing; the proposition's standing becomes CONTRADICTED and its grounding UNRESOLVED;
+2. where two propositions now cannot both hold, record a `Conflict`; close it only by a `Resolution` naming a refined proposition;
+3. re-read the DOMAIN propositions the interpretation rested on; a knowledge reading that led you wrong is a question for the catalog, recorded upstream as a neutral scenario;
+4. the machinery lists the procedures that are now superseded (a TEST of a contradicted proposition; anything for a question since answered); do not re-run them out of habit;
+5. run the procedures the correction now calls for, and rewrite the answer claims that cited the contradicted proposition or leave them out.
+
+Nothing is deleted. The contradicted interpretation stays in the record with its standing, which is how a reader later sees what was tried.
+
+## What machinery does, and what you do
+
+| deterministic, done for you | interpretive, yours |
+| --- | --- |
+| every reconnaissance refusal over the model; the parties placed and disjoint; every proposition scoped; the boundary between knowledge and the target | deciding what the asker's turn states, what you infer from it, and which knowledge bears |
+| a procedure's purpose fits its referent; a yield is target evidence; a question is about something and is settled by evidence | writing the queries and the verification steps; choosing what to search and how to delimit it |
+| standing, grounding, open questions, superseded procedures, the trace from claim to question | the sentences of the answer; what to hedge; what to leave out |
+| the document, byte-identical across runs, with the digest of the record | handing the right part to the right reader |
+
+If you find yourself writing a standing, a grounding or a state word into a record, stop and record the bearing or the question that would derive it.
+
+## Success criterion
+
+The inquiry succeeds when the answer's sentences rest on what the document says they rest on, the material unknowns are recorded with their settlers, and knowledge changed a query, an interpretation or a question rather than adding words. Using more of Semantic Core is not itself success; an inquiry in which knowledge added nothing and said so is a good inquiry.

@@ -1,0 +1,111 @@
+{
+  "question": "Prepare a review of a rental depot's inspection of returned equipment for April to June, against the depot's own returns procedure and the care code the depot says it follows.",
+  "parties": {
+    "ASKER": ["reviewer"],
+    "KNOWLEDGE": ["knowledge"],
+    "TARGET": ["depot"]
+  },
+  "model": {
+    "concepts": [
+      { "id": "Depot", "name": "Rental depot", "kind": "ENTITY" },
+      { "id": "ReturnInspection", "name": "Inspection of returned equipment", "kind": "ACTION" },
+      { "id": "InspectionRecord", "name": "Inspection log line", "kind": "RECORD" },
+      { "id": "Inspector", "name": "Inspector", "kind": "AUTHORITY" },
+      { "id": "CareCode", "name": "Care code, clause 4.2", "kind": "RULE", "description": "a fictional code of practice for rented equipment" }
+    ],
+    "propositions": [
+      { "id": "P-EXPECT", "kind": "STATEMENT", "statement": "The care code expects returned equipment to be inspected before re-rental and the inspection to be recorded.", "about": ["CareCode", "ReturnInspection", "InspectionRecord"] },
+      { "id": "P-APPLIES", "kind": "STATEMENT", "statement": "The care code applies to the depot's returned equipment.", "about": ["CareCode", "Depot"] },
+      { "id": "P-PROC", "kind": "STATEMENT", "statement": "The depot's returns procedure requires every returned item to be inspected before re-rental.", "about": ["ReturnInspection", "Depot"] },
+      { "id": "P-RECORDED", "kind": "STATEMENT", "statement": "Eighteen of the twenty returns sampled from April to June have a signed inspection line in the inspection log.", "about": ["InspectionRecord", "ReturnInspection"] },
+      { "id": "P-RECORDED-PERIOD", "kind": "STATEMENT", "statement": "Inspections of returned items were recorded in the inspection log throughout April to June.", "about": ["InspectionRecord", "ReturnInspection"] },
+      { "id": "P-ALL-RECORDED", "kind": "STATEMENT", "statement": "Every return in April to June has a recorded inspection.", "about": ["InspectionRecord", "ReturnInspection"] },
+      { "id": "P-RETAINED", "kind": "STATEMENT", "statement": "Inspection records are retained for the period the returns procedure requires.", "about": ["InspectionRecord"] },
+      { "id": "P-TRAINED", "kind": "STATEMENT", "statement": "Inspectors are trained for the return inspection.", "about": ["Inspector", "ReturnInspection"] }
+    ],
+    "evidence": [
+      {
+        "id": "E-SCOPE",
+        "kind": "TESTIMONY",
+        "anchor": "reviewer/Note/scope",
+        "provenance": { "source": "reviewer/Person/reviewer", "method": "SUPPLIED", "capturedAt": "2026-09-19T10:00:00Z" },
+        "excerpt": "The depot states that it follows the care code; the review covers returns from April to June."
+      },
+      {
+        "id": "E-CODE",
+        "kind": "DOCUMENTATION",
+        "anchor": "knowledge/Code/care-code-4.2",
+        "revision": "ed2",
+        "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-19T10:01:00Z" },
+        "excerpt": "Returned equipment is inspected before it is rented again, and the inspection is recorded."
+      },
+      {
+        "id": "E-PROC",
+        "kind": "DOCUMENTATION",
+        "anchor": "depot/Procedure/returns-inspection-3",
+        "revision": "v3",
+        "provenance": { "source": "depot/Person/quality-lead", "method": "SUPPLIED", "capturedAt": "2026-09-19T10:10:00Z" },
+        "excerpt": "Every returned item is inspected and the inspection signed in the log before the item is released for re-rental."
+      },
+      {
+        "id": "E-LOG-SAMPLE",
+        "kind": "OBSERVATION",
+        "anchor": "depot/Register/inspection-log-2026-Q2",
+        "revision": "2026-06-30",
+        "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-19T11:00:00Z" },
+        "excerpt": "Sample of 20 returns drawn from the returns register: 18 have a signed inspection line; 2 have none."
+      },
+      {
+        "id": "E-INTERVIEW",
+        "kind": "TESTIMONY",
+        "anchor": "depot/Interview/depot-manager",
+        "provenance": { "source": "depot/Person/depot-manager", "method": "SUPPLIED", "capturedAt": "2026-09-19T11:30:00Z" },
+        "excerpt": "All inspectors completed the internal training before they were allowed to sign the log."
+      }
+    ],
+    "bearings": [
+      { "evidence": "E-CODE", "proposition": "P-EXPECT", "stance": "SUPPORTS", "note": "What the code says, and nothing about the depot." },
+      { "evidence": "E-SCOPE", "proposition": "P-APPLIES", "stance": "SUPPORTS", "note": "The depot's own statement, relayed by the reviewer; nobody with standing has settled applicability." },
+      { "evidence": "E-PROC", "proposition": "P-PROC", "stance": "SUPPORTS", "note": "The procedure as written; whether it is followed is another proposition." },
+      { "evidence": "E-LOG-SAMPLE", "proposition": "P-RECORDED", "stance": "SUPPORTS", "note": "Eighteen signed lines observed." },
+      { "evidence": "E-LOG-SAMPLE", "proposition": "P-ALL-RECORDED", "stance": "CONTRADICTS", "note": "Two sampled returns have no inspection line." },
+      { "evidence": "E-INTERVIEW", "proposition": "P-TRAINED", "stance": "SUPPORTS", "note": "The manager's word; no record inspected." }
+    ]
+  },
+  "scopes": {
+    "P-EXPECT": "DOMAIN",
+    "P-APPLIES": "TARGET",
+    "P-PROC": "TARGET",
+    "P-RECORDED": "TARGET",
+    "P-RECORDED-PERIOD": "TARGET",
+    "P-ALL-RECORDED": "TARGET",
+    "P-RETAINED": "TARGET",
+    "P-TRAINED": "TARGET"
+  },
+  "questions": [
+    { "id": "Q-APPLIES", "text": "Is the depot bound to the care code, and by what: a contract, a licence, or its own declaration?", "about": ["CareCode", "Depot", "P-APPLIES"], "settledBy": "the depot's contract or licence terms (record), or the engagement letter", "exposedBy": ["E-SCOPE"] },
+    { "id": "Q-TWO", "text": "Why do two sampled returns lack an inspection line: not inspected, recorded elsewhere, or not yet re-rented?", "about": ["P-ALL-RECORDED", "InspectionRecord"], "settledBy": "the depot manager (interview) and the rental history of the two items (system evidence)", "exposedBy": ["E-LOG-SAMPLE"] },
+    { "id": "Q-RETENTION", "text": "How long are inspection records retained, and is the oldest retained record consistent with that?", "about": ["P-RETAINED", "InspectionRecord"], "settledBy": "the retention schedule (record) and the oldest retained log (inspection)" },
+    { "id": "Q-TRAINED", "text": "Were the inspectors who signed the sampled lines trained before signing?", "about": ["P-TRAINED", "Inspector"], "settledBy": "training records for the named inspectors (record)", "exposedBy": ["E-INTERVIEW"] }
+  ],
+  "procedures": [
+    { "id": "V-1", "purpose": "SETTLE", "for": "Q-APPLIES", "text": "Request the contract or licence clause naming the care code; failing that, record applicability as the depot's own declaration." },
+    { "id": "V-2", "purpose": "EVIDENCE", "for": "P-ALL-RECORDED", "text": "Reconcile the returns register against the inspection log for April to June; sample signed lines." },
+    { "id": "V-3", "purpose": "SETTLE", "for": "Q-TWO", "text": "Interview the depot manager about the two returns; pull the rental history of both items." },
+    { "id": "V-4", "purpose": "EVIDENCE", "for": "P-RETAINED", "text": "Request the retention schedule; inspect the oldest retained inspection log." },
+    { "id": "V-5", "purpose": "TEST", "for": "P-TRAINED", "text": "Inspect training records for the inspectors named on the sampled lines." }
+  ],
+  "yields": [
+    { "procedure": "V-2", "evidence": "E-LOG-SAMPLE" }
+  ],
+  "answer": [
+    { "proposition": "P-EXPECT", "text": "The care code expects returned equipment to be inspected before re-rental and the inspection recorded." },
+    { "proposition": "P-APPLIES", "text": "That the care code binds the depot rests on the depot's own statement as relayed by the reviewer; it is not settled." },
+    { "proposition": "P-PROC", "text": "The depot's returns procedure, as written, requires every returned item to be inspected before re-rental." },
+    { "proposition": "P-RECORDED", "text": "A sample of twenty returns showed signed inspection lines for eighteen." },
+    { "proposition": "P-RECORDED-PERIOD", "text": "That inspections were recorded throughout April to June is not established by a sample of twenty; the reconciliation of the returns register against the log would show it." },
+    { "proposition": "P-ALL-RECORDED", "text": "That every return was inspected is contradicted by the sample: two returns have no inspection line, and the reason is unresolved." },
+    { "proposition": "P-RETAINED", "text": "Retention of inspection records is not established; nothing supplied bears on it." },
+    { "proposition": "P-TRAINED", "text": "Inspector training is claimed by the depot manager and not yet evidenced by a record." }
+  ]
+}

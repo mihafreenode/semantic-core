@@ -1,0 +1,1475 @@
+{
+  "schema": "ternary-context/1",
+  "coding": "Authored cell assignments; no lexical extraction.",
+  "unknownPolicy": "Uncoded cells are explicit UNKNOWN, never ABSENT.",
+  "attributes": [
+    "F",
+    "C",
+    "E",
+    "N",
+    "R",
+    "D",
+    "S",
+    "B",
+    "T",
+    "L",
+    "P",
+    "G",
+    "O",
+    "A",
+    "U",
+    "V",
+    "I",
+    "Q",
+    "H",
+    "W"
+  ],
+  "context": "WITNESS",
+  "objects": [
+    {
+      "id": "w-ci-trivial",
+      "path": "catalog/sources/morey-et-al-2016.md",
+      "family": "W-CI",
+      "scope": "All-real versus empty interval example",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "published online 8 October 2015, in print in the issue of February 2016; no correction is recorded at the registration agency or on the publisher's page",
+      "researchDepth": "full",
+      "sha256": "02f431b18b0e135f0129198b76c0c49b69d4873183f85dfd61279a6d9109848b",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "lines": [
+              77,
+              80
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Procedure has 50% coverage while realized interval certainly covers or does not."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "lines": [
+              77,
+              80
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Procedure has 50% coverage while realized interval certainly covers or does not."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "All-real versus empty interval example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-ci-subset",
+      "path": "catalog/sources/morey-et-al-2016.md",
+      "family": "W-CI",
+      "scope": "Submersible conditional subset example",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "published online 8 October 2015, in print in the issue of February 2016; no correction is recorded at the registration agency or on the publisher's page",
+      "researchDepth": "full",
+      "sha256": "02f431b18b0e135f0129198b76c0c49b69d4873183f85dfd61279a6d9109848b",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "lines": [
+              82,
+              93
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Different valid long-run conditional probabilities cannot all be assigned to one realized interval."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "lines": [
+              82,
+              93
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Different valid long-run conditional probabilities cannot all be assigned to one realized interval."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/morey-et-al-2016.md",
+            "scope": "Submersible conditional subset example"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-fork",
+      "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+      "family": "W-SELECTION",
+      "scope": "Testing regimes 2/3/4",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "dated 14 November 2013 on its own title page; a related article by the same authors was published as \"The Statistical Crisis in Science\", American Scientist 102(6), 460 to 465, DOI 10.1511/2014.111.460, which was not obtained",
+      "researchDepth": "full",
+      "sha256": "23ab67c32916ffbb8c5b53f0d000aebb3c6f87208ebdff84ec4cefd57d2d5261",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "lines": [
+              62,
+              86
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "One selected analysis does not establish preselection or its inferential licence."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "lines": [
+              62,
+              86
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "One selected analysis does not establish preselection or its inferential licence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/gelman-loken-forking-paths-2013.md",
+            "scope": "Testing regimes 2/3/4"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-load",
+      "path": "catalog/sources/solove-2013-privacy-self-management.md",
+      "family": "W-SOLOVE",
+      "scope": "Student with several professors",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "published May 2013 as the introduction to the Harvard Law Review symposium on privacy and technology; 24 pages, 1880 to 1903",
+      "researchDepth": "full",
+      "sha256": "d5f391e64aa40678131972dfa55dede43d1bcddfd1dd46c16eb10eb740dace4a",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "lines": [
+              77,
+              82
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Each local workload is reasonable; total workload is excessive."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/solove-2013-privacy-self-management.md",
+            "scope": "Student with several professors"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-records",
+      "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+      "family": "W-ARCHIVAL",
+      "scope": "Identical documents, different archival bonds",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "the statement as published online by Archives and Museum Informatics, compilation copyright 1998, article copyright the authors; ten numbered notes",
+      "researchDepth": "full",
+      "sha256": "057856cd55992ee07bc2b4cec4f076e1cd857850e3ade81ccf7382dc7d1c5b07",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "lines": [
+              77,
+              79
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Bond makes identical documents distinct records."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-guercio-1997-archival-bond.md",
+            "scope": "Identical documents, different archival bonds"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-copy",
+      "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+      "family": "W-ARCHIVAL",
+      "scope": "Authentic copy of a false document",
+      "access": "Worked example retained in source; not executed here.",
+      "edition": "Part I, Archivaria 28 (Summer 1989); Part IV, Archivaria 31 (Winter 1990-91); Part V, Archivaria 32 (Summer 1991); the whole series runs to Part VI",
+      "researchDepth": "partial",
+      "sha256": "3a6ce292f04e870da31ee87e7bccf047d5c12d62352760934e73d66fbbb39ea8",
+      "kind": "WORKED_CASE",
+      "designed": true,
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "lines": [
+              121,
+              130
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Fidelity of copy does not make original true."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "lines": [
+              121,
+              130
+            ],
+            "layer": "RETAINED_SOURCE_PASSAGE"
+          },
+          "reason": "Fidelity of copy does not make original true."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "catalog/sources/duranti-diplomatics-1989-1992.md",
+            "scope": "Authentic copy of a false document"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-delivery",
+      "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+      "family": "W-SITUATION",
+      "scope": "failed-delivery temporal replay",
+      "access": "Precedent-reported executable, not rerun; source scenario may be kernel-designed.",
+      "edition": "See source/precedent",
+      "researchDepth": "reported case",
+      "sha256": "adeda2712342e841035463da4e0b2681b78d1f321740b1b3eb1c680cd2059f2a",
+      "kind": "REPORTED_EXECUTABLE",
+      "designed": "MIXED_OR_NOT_REVERIFIED",
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "T": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "lines": [
+              30,
+              48
+            ],
+            "layer": "REPORTED_EXECUTABLE_WITNESS"
+          },
+          "reason": "Later contradiction excluded from earlier decision information."
+        },
+        "L": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "lines": [
+              30,
+              48
+            ],
+            "layer": "REPORTED_EXECUTABLE_WITNESS"
+          },
+          "reason": "Later contradiction excluded from earlier decision information."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/record-time-vs-occurrence-time.md",
+            "scope": "failed-delivery temporal replay"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    },
+    {
+      "id": "w-credit",
+      "path": "corpus/precedents/corrections-never-overwrite.md",
+      "family": "W-LEDGER",
+      "scope": "i3-credit-note",
+      "access": "Precedent-reported executable, not rerun.",
+      "edition": "See source/precedent",
+      "researchDepth": "reported case",
+      "sha256": "8ebe5617f1c66cf4d0109433fd9668e740df2b4837c1e6cf15da3bc76926f09b",
+      "kind": "REPORTED_EXECUTABLE",
+      "designed": "NOT_REVERIFIED",
+      "cells": {
+        "F": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "C": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "E": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "N": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "R": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "D": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "S": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "B": {
+          "state": "PRESENT",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "lines": [
+              26,
+              39
+            ],
+            "layer": "REPORTED_EXECUTABLE_WITNESS"
+          },
+          "reason": "Credit note changes current collectible position without retracting original."
+        },
+        "T": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "L": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "P": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "G": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "O": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "A": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "U": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "V": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "I": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "Q": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "H": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        },
+        "W": {
+          "state": "UNKNOWN",
+          "evidence": {
+            "path": "corpus/precedents/corrections-never-overwrite.md",
+            "scope": "i3-credit-note"
+          },
+          "reason": "No adequate positive or explicit negative evidence coded for this attribute in the scoped held reading; silence is not absence."
+        }
+      }
+    }
+  ],
+  "review": "The initial designed=false metadata for w-credit was not established by the precedent. Its construction history is not reverified; no count depends on that flag."
+}

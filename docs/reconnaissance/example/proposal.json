@@ -1,0 +1,13 @@
+{
+  "$comment": "A stakeholder's design proposal for the worked example, checked against the model by `node tools/recon.mjs propose`. A proposal is a request: nothing in it is a fact about the system, and nothing here enters the model. Labels are concept names as the proposer uses them; Reject is a command the model does not know.",
+  "name": "Approval workspace",
+  "proposal": "One screen for approvers: the orders awaiting approval on the left, the selected order's approval record and customer on the right, with Approve and Reject buttons under it.",
+  "source": "stakeholder/Note/approval-workspace-2026-09",
+  "shows": ["Order", "Approval record", "Customer", "Approved"],
+  "offers": ["Approve order", "Reject"],
+  "relates": [
+    { "from": "Order", "to": "Approval record" },
+    { "from": "Order", "to": "Customer" }
+  ],
+  "presentation": ["two panes, list left and detail right", "buttons beneath the detail pane"]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gdpr-30-1-population-derogation-default",
+    "title": "Article 30(1) for Halden: two activities read in the record, the payroll row without recipients, the small-organisation derogation unexamined",
+    "shows": "contradicted target inside a population and a labelled default on the exception: the payroll member is contradicted by a search over its row, so the population reads CONTRADICTED; nothing establishes the derogation, so the expectation applies unsettled and the closure names what was closed",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-G-30-1",
+        "pack": "gdpr",
+        "expectation": "30(1)/sub1",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "small-organisation-derogation": "T-EXEMPT-30-5" },
+          "population": {
+            "members": [
+              { "member": "w.ProcAppHosting", "bind": { "purposes-recorded": "T-ROPA-12-PURPOSES", "categories-recorded": "T-ROPA-12-CATEGORIES", "recipients-recorded": "T-ROPA-12-RECIPIENTS" } },
+              { "member": "w.ProcPayroll", "bind": { "purposes-recorded": "T-ROPA-3-PURPOSES", "categories-recorded": "T-ROPA-3-CATEGORIES", "recipients-recorded": "T-ROPA-3-RECIPIENTS" } }
+            ],
+            "enumeratedBy": "E-ROPA-INDEX",
+            "completeness": "T-ROPA-COMPLETE"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-30-1": {
+        "applicability": "APPLIES_UNSETTLED",
+        "conditions": { "T-EXEMPT-30-5": "UNKNOWN" },
+        "population": { "standing": "CONTRADICTED", "counts": { "DEMONSTRATED": 1, "CONTRADICTED": 1 }, "members": { "w.ProcAppHosting": "DEMONSTRATED", "w.ProcPayroll": "CONTRADICTED" } },
+        "qualifications": [
+          "Applies unless T-EXEMPT-30-5; nothing establishes it. Closure: the bearings on T-EXEMPT-30-5 and the acceptances by its declared settlers in this record, which are none; settled by halden/Person/dpo.",
+          "Population: the 2 member(s) listed as enumerated by E-ROPA-INDEX; 0 not examined. Closure: that enumeration, whose completeness is T-ROPA-COMPLETE at ASSERTED, which caps the population's reading."
+        ],
+        "summary": ["population CONTRADICTED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-30-1-derogation-settled",
+    "title": "Article 30(1) for Halden once the data protection officer has accepted that the Article 30(5) conditions all hold",
+    "shows": "exception settled: the declared settler's acceptance settles the derogation as holding and the expectation does not apply; whether the officer's acceptance should bind against the supervisory authority is the open question Q58",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-EXEMPT-30-5", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-06-01T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-30-1",
+        "pack": "gdpr",
+        "expectation": "30(1)/sub1",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "small-organisation-derogation": "T-EXEMPT-30-5" },
+          "population": {
+            "members": [{ "member": "w.ProcAppHosting", "bind": { "purposes-recorded": "T-ROPA-12-PURPOSES", "categories-recorded": "T-ROPA-12-CATEGORIES", "recipients-recorded": "T-ROPA-12-RECIPIENTS" } }],
+            "enumeratedBy": "E-ROPA-INDEX",
+            "completeness": "T-ROPA-COMPLETE"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-30-1": {
+        "applicability": "DOES_NOT_APPLY",
+        "conditions": { "T-EXEMPT-30-5": "SETTLED" },
+        "qualifications": ["Does not apply: the exception T-EXEMPT-30-5 is settled by halden/Person/dpo."]
+      }
+    }
+  },
+  {
+    "id": "gdpr-30-1-derogation-asserted-unsettled",
+    "title": "Article 30(1) for Halden where a memo of the data protection officer claims the four Article 30(5) conditions and nobody has settled it",
+    "shows": "exception unsettled: a document asserts the derogation's claim and its declared settler has not accepted it, so applicability reads UNDETERMINED, apart from the labelled default and from does-not-apply",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-DPO-30-5-MEMO", "kind": "DOCUMENTATION", "anchor": "halden/Memo/article-30-5", "revision": "2026-06-01", "provenance": { "source": "halden/Person/dpo", "method": "SUPPLIED", "capturedAt": "2026-09-10T16:30:00Z" }, "excerpt": "Fewer than 250 staff; processing occasional, low risk, no special categories." }
+      ],
+      "bearings": [{ "evidence": "E-DPO-30-5-MEMO", "proposition": "T-EXEMPT-30-5", "stance": "SUPPORTS" }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-30-1",
+        "pack": "gdpr",
+        "expectation": "30(1)/sub1",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "small-organisation-derogation": "T-EXEMPT-30-5" },
+          "population": {
+            "members": [{ "member": "w.ProcAppHosting", "bind": { "purposes-recorded": "T-ROPA-12-PURPOSES", "categories-recorded": "T-ROPA-12-CATEGORIES", "recipients-recorded": "T-ROPA-12-RECIPIENTS" } }],
+            "enumeratedBy": "E-ROPA-INDEX",
+            "completeness": "T-ROPA-COMPLETE"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-30-1": {
+        "applicability": "UNDETERMINED",
+        "conditions": { "T-EXEMPT-30-5": "UNSETTLED" },
+        "qualifications": ["T-EXEMPT-30-5 is ASSERTED, not settled; settled by halden/Person/dpo."]
+      }
+    }
+  }
+]

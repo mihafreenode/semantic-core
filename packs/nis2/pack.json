@@ -1,0 +1,86 @@
+{
+  "id": "nis2",
+  "title": "NIS 2: Directive (EU) 2022/2555, the smallest slice that meets DORA Article 1(2)",
+  "source": {
+    "catalog": "nis2-directive-2022-2555",
+    "edition": "OJ L 333 2022-12-27",
+    "instrument": "Directive (EU) 2022/2555 of 14 December 2022 on measures for a high common level of cybersecurity across the Union",
+    "identifier": "CELEX 32022L2555; OJ L 333, 27.12.2022, p. 80",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022L2555",
+    "licence": "EUR-Lex legal texts may be reused under Commission Decision 2011/833/EU; only the Official Journal text is authentic"
+  },
+  "inForce": { "start": "2024-10-18T00:00:00Z" },
+  "retrieval": {
+    "date": "2026-09-25",
+    "method": "The English text of OJ L 333 read from the EUR-Lex HTML page in a browser on 2026-09-25: Articles 3(1), 4, 23(1), 23(3), 23(4) and 41, and recital 28. Nothing rests on a summary.",
+    "notRead": "The national transposing statutes, through which alone the Directive binds an entity; the Commission's guidelines under Article 4(3) (one EUR-Lex search on 2026-09-25 did not find them); Articles 21 and 23(2), (5) and (6); Annexes I and II."
+  },
+  "standpoint": "This pack is a reading of the Directive, not the Directive, and not any national law: it reads the Directive's own expectation of an early warning as if it bound directly, which it does not, and says so in every reading's qualification. It exists in this slice for one purpose, to be the other end of the relation DORA Article 1(2) sources, and holds the Directive's own statement of that mechanism as its reading, not as a relation.",
+  "concepts": [
+    { "id": "nis2.Directive", "name": "Directive (EU) 2022/2555 (NIS 2)", "kind": "RULE", "description": "the instrument this pack reads; every DOMAIN proposition of the pack is about it" }
+  ],
+  "propositions": [
+    { "id": "nis2.N-3-1", "kind": "STATEMENT", "statement": "Article 3 makes an entity essential or important by type, size and national identification; which entities are which is settled under national law, and Member States keep the lists.", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-4-1", "kind": "STATEMENT", "statement": "Article 4(1) disapplies the Directive's relevant provisions, supervision and enforcement included, to entities that a sector-specific Union legal act requires to adopt risk-management measures or to notify significant incidents with at least equivalent effect.", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-4-2-B", "kind": "STATEMENT", "statement": "Article 4(2)(b) treats notification requirements as equivalent where the sector-specific act gives the Directive's CSIRTs and authorities immediate access to the notifications and its requirements are at least equivalent to Article 23(1) to (6).", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-23-1", "kind": "STATEMENT", "statement": "Article 23(1) expects essential and important entities to notify, without undue delay, their CSIRT or competent authority of any incident with a significant impact on the provision of their services.", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-23-3", "kind": "STATEMENT", "statement": "Article 23(3) makes an incident significant where it has caused or can cause severe operational disruption or financial loss to the entity, or considerable damage to other persons; whether a given incident is, is the entity's determination in the first instance.", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-23-4-A", "kind": "STATEMENT", "statement": "Article 23(4)(a) expects an essential or important entity to submit an early warning of a significant incident without undue delay and in any event within 24 hours of becoming aware of it.", "about": ["nis2.Directive"] },
+    { "id": "nis2.N-41", "kind": "STATEMENT", "statement": "Article 41 has Member States adopt transposing measures by 17 October 2024 and apply them from 18 October 2024; the Directive binds an entity through those measures.", "about": ["nis2.Directive"] }
+  ],
+  "evidence": [
+    { "id": "nis2.K-3-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.3.1", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "(a) entities of a type referred to in Annex I which exceed the ceilings for medium-sized enterprises" },
+    { "id": "nis2.K-4-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.4.1", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "the relevant provisions of this Directive, including the provisions on supervision and enforcement laid down in Chapter VII, shall not apply to such entities." },
+    { "id": "nis2.K-4-2", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.4.2", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "where requirements to notify significant incidents are at least equivalent in effect to those laid down in Article 23(1) to (6) of this Directive." },
+    { "id": "nis2.K-23-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.23.1", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "notify, without undue delay, its CSIRT or, where applicable, its competent authority in accordance with paragraph 4 of any incident that has a significant impact" },
+    { "id": "nis2.K-23-3", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.23.3", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "An incident shall be considered to be significant if: (a) it has caused or is capable of causing severe operational disruption" },
+    { "id": "nis2.K-23-4-A", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.23.4.a", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "(a) without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning" },
+    { "id": "nis2.K-41", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.41", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "Member States shall adopt and publish the measures necessary to comply with this Directive. They shall apply those measures from 18 October 2024." }
+  ],
+  "bearings": [
+    { "evidence": "nis2.K-3-1", "proposition": "nis2.N-3-1", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-4-1", "proposition": "nis2.N-4-1", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-4-2", "proposition": "nis2.N-4-2-B", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-23-1", "proposition": "nis2.N-23-1", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-23-3", "proposition": "nis2.N-23-3", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-23-4-A", "proposition": "nis2.N-23-4-A", "stance": "SUPPORTS" },
+    { "evidence": "nis2.K-41", "proposition": "nis2.N-41", "stance": "SUPPORTS" }
+  ],
+  "conditionTemplates": {
+    "identified-essential-or-important": { "sense": "IF", "settlers": ["authority/Body/*"], "basis": "3, 23(1)", "shape": "the entity is identified as an essential or important entity under national rules transposing Article 3; the national register shows it and the competent authority settles it" },
+    "incident-significant": { "sense": "IF", "settlers": ["{system}/Person/incident-manager"], "basis": "23(1), 23(3)", "shape": "the entity's incident record classifies the occurrence as a significant incident under Article 23(3); the entity's determination in the first instance, made by its incident manager, which the CSIRT or authority may take a different view of" }
+  },
+  "expectations": [
+    {
+      "point": "23(4)(a)",
+      "proposition": "nis2.N-23-4-A",
+      "matter": "incident-first-notification",
+      "subject": "org.Occurrence",
+      "quote": { "point": "23(4)(a)", "text": "(a) without undue delay and in any event within 24 hours of becoming aware of the significant incident, an early warning" },
+      "interpretation": "The subject is the occurrence; whether it is a significant incident is the entity's classification, settled by its incident manager; whether the entity is essential or important is the authority's identification. The requirement is the early warning, read WITHIN a window of 24 hours from awareness, computed outside the machinery. The expectation is on the same matter as DORA Article 19(4)(a)'s initial notification, so that the relation DORA Article 1(2) sources can order them; without that relation the two are a conflict the machinery reports.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["identified-essential-or-important", "incident-significant"],
+      "requirement": {
+        "term": "early-warning",
+        "leaves": {
+          "early-warning": { "shape": "the entity submitted an early warning of the occurrence to its CSIRT or competent authority", "basis": "23(4)(a)", "evidence": "an OBSERVATION of the CSIRT's or authority's acknowledgement demonstrates it, over the instant of submission" }
+        }
+      },
+      "time": { "mode": "WITHIN", "rule": "eu-1182-71-art3", "basis": "'within 24 hours of becoming aware': a window from awareness to the expiry of the 24th hour, the hour of awareness excluded (Regulation 1182/71, Article 3(1)); whether a transposing statute counts otherwise is not read; computed outside the machinery" },
+      "qualifications": [
+        "The Directive binds through national transposition (Article 41); this pack reads the Directive's own text as the expectation and holds no national statute, so every reading is of the Directive and not of the law that binds the entity (TRANSPOSES is not built, stage 2 reconciliation section 5).",
+        "The window's start rests on the awareness proposition, whose standing the machinery cannot carry (Q52; previous review 2.17), as for GDPR Article 33(1)."
+      ]
+    }
+  ],
+  "relations": [],
+  "translations": [
+    { "term": "essential entity, important entity", "provision": "3", "reads": "a Party in a role conferred by national identification; a condition with the authority as settler, never a type" },
+    { "term": "significant incident", "provision": "23(3)", "reads": "the entity's classification of an Occurrence; a proposition about the occurrence" },
+    { "term": "early warning", "provision": "23(4)(a)", "reads": "the first notification of an incident; the matter incident-first-notification shared with DORA" }
+  ],
+  "observations": [
+    "The relation between this Directive and DORA lives in the DORA pack, sourced by DORA Article 1(2) and supported by this Directive's recital 28, whose knowledge record the DORA pack holds so that no anchor is held twice; this pack holds Article 4(1) and 4(2)(b) as its own reading of the mechanism and consumes them nowhere. A relation between two packs is read only when both are composed, and the binder names it withheld otherwise.",
+    "The 24-hour window is computed under Regulation 1182/71 Article 3(1) as the GDPR pack computes its 72 hours; a national transposition may count hours otherwise, and the rule name records the choice."
+  ]
+}

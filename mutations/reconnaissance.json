@@ -1,0 +1,548 @@
+[
+  {
+    "id": "R1",
+    "why": "a contradiction no longer changes standing, so a proposition with three supports and one contradiction reads as demonstrated",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  if (contradicts.length > 0) summary = \"CONTRADICTED\";\n  else if (supports.demonstrates.length > 0) summary = \"DEMONSTRATED\";",
+    "replace": "  if (supports.demonstrates.length > 0) summary = \"DEMONSTRATED\";"
+  },
+  {
+    "id": "R2",
+    "why": "a name alone counts as implementation, so lexical similarity becomes an inferred relationship",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  NAMING: \"suggests\",",
+    "replace": "  NAMING: \"implements\","
+  },
+  {
+    "id": "R3",
+    "why": "an inferred artefact is accepted as evidence, so an agent's inference can support its own proposition",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  if (!EVIDENCE_METHODS.has(input.method)) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "R4",
+    "why": "implementation-only propositions become accepted meaning, so code accidents propagate as facts",
+    "file": "src/reconnaissance/model.ts",
+    "find": "new Set([\"DEMONSTRATED\", \"ASSERTED\"]);",
+    "replace": "new Set([\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"]);"
+  },
+  {
+    "id": "R5",
+    "why": "a name corroborates, so a template file name plus one handler reads as high confidence",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    (licence) => licence !== \"suggests\" && licence !== \"claims\" && licence !== \"declares\" && supports[licence].length > 0,",
+    "replace": "    (licence) => licence !== \"claims\" && licence !== \"declares\" && supports[licence].length > 0,"
+  },
+  {
+    "id": "R6",
+    "why": "the strongest edge on a path decides its confidence, so a suspected second hop is laundered by a demonstrated first",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "  return STRENGTH[left] <= STRENGTH[right] ? left : right;",
+    "replace": "  return STRENGTH[left] >= STRENGTH[right] ? left : right;"
+  },
+  {
+    "id": "R7",
+    "why": "a multi-hop reach may be high confidence, so a derivation outranks its inputs",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "  if (hops > 1 && confidence === \"high\") confidence = \"medium\";",
+    "replace": ""
+  },
+  {
+    "id": "R8",
+    "why": "the walk ignores the hop budget, so investigation cannot be bounded and truncation is never reported",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "    if (from.path.length >= limits.maxHops) return;",
+    "replace": "    if (false) return;"
+  },
+  {
+    "id": "R9",
+    "why": "a work item may claim more confidence than the weakest path to what it impacts licenses",
+    "file": "src/reconnaissance/work.ts",
+    "find": "    if (RANK[item.confidence] > RANK[evidenceConfidence]) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R10",
+    "why": "a work item may impact a concept the change never reaches, so tickets stop tracing to semantic impact",
+    "file": "src/reconnaissance/work.ts",
+    "find": "      if (!grounded.has(concept)) {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "R11",
+    "why": "the aggregate drops the high end, so a range collapses into a point",
+    "file": "src/reconnaissance/work.ts",
+    "find": "  return { low: left.low + right.low, high: left.high + right.high };",
+    "replace": "  return { low: left.low + right.low, high: left.high + right.low };"
+  },
+  {
+    "id": "R12",
+    "why": "a planning estimate may silently replace the arithmetic without saying why",
+    "file": "src/reconnaissance/work.ts",
+    "find": "    if (input.planning.adjustment.trim() === \"\") {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R13",
+    "why": "a scenario without arithmetic behind its failing assumption is accepted, so a sentence passes as an estimate",
+    "file": "src/reconnaissance/work.ts",
+    "find": "      if (adjustment === undefined) {\n        throw new Error(\n          `Scenario \"${scenario.id}\" fails assumption",
+    "replace": "      if (adjustment === undefined) {\n        continue;\n        throw new Error(\n          `Scenario \"${scenario.id}\" fails assumption"
+  },
+  {
+    "id": "R14",
+    "why": "resolving a conflict may pick a winner, so the losing proposition disappears from history",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    if (conflict !== undefined && conflict.between.includes(resolution.refined)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R15",
+    "why": "a contradicted parallel edge no longer contests the concept it reaches, so whether a contradiction reaches the brief depends on which route the walk recorded",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "        alternativeHops.some((step) => step.standing === \"CONTRADICTED\");",
+    "replace": "        false;"
+  },
+  {
+    "id": "R16",
+    "why": "the shortest path is recorded instead of the strongest, so a one-hop shortcut supported by a name hides a two-hop route supported by tests",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "  const strength = STRENGTH[b.weakest] - STRENGTH[a.weakest];\n  if (strength !== 0) return strength;\n",
+    "replace": ""
+  },
+  {
+    "id": "R17",
+    "why": "a changed concept is grounded at high whatever the model understands about it, so the thing being changed is exempt from the rule that binds everything it reaches",
+    "file": "src/reconnaissance/change.ts",
+    "find": "    ...seeds.map((understanding): Grounding => ({ concept: understanding.concept, role: \"changed\", understanding, confidence: understanding.confidence })),",
+    "replace": "    ...seeds.map((understanding): Grounding => ({ concept: understanding.concept, role: \"changed\", understanding, confidence: \"high\" })),"
+  },
+  {
+    "id": "R18",
+    "why": "overlap is looked for in the optional evidence field only, so two items with identical impacts and no evidence are summed without a word",
+    "file": "src/reconnaissance/work.ts",
+    "find": "      const sharedImpacts = substantialOverlap(a.impacts, b.impacts);",
+    "replace": "      const sharedImpacts: string[] = [];"
+  },
+  {
+    "id": "R19",
+    "why": "the edges the change itself proposes are declined under a quick budget as if somebody had guessed them from a file name",
+    "file": "src/reconnaissance/propagation.ts",
+    "find": "      if (!arc.edge.accepted && !contested && !isProposed && !limits.followCandidates) {",
+    "replace": "      if (!arc.edge.accepted && !contested && !limits.followCandidates) {"
+  },
+  {
+    "id": "R20",
+    "why": "a contradiction about a changed concept no longer caps how well the model claims to understand it",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  if (contradicted && confidence === \"high\") confidence = \"medium\";",
+    "replace": ""
+  },
+  {
+    "id": "R21",
+    "why": "verification work is totalled as change work, so the estimator cannot see how much of the range is proving nothing else broke",
+    "file": "src/reconnaissance/work.ts",
+    "find": "  for (const item of workItems) aggregateByKind[item.kind] = addRanges(aggregateByKind[item.kind], item.estimate);",
+    "replace": "  for (const item of workItems) aggregateByKind.CHANGE = addRanges(aggregateByKind.CHANGE, item.estimate);"
+  },
+  {
+    "id": "R22",
+    "why": "a changed path marks every anchor that merely begins with it, so a changed Order re-evaluates OrderValidator",
+    "file": "src/reconnaissance/model.ts",
+    "find": "        [\".\", \"/\", \":\"].some((boundary) => item.anchor.id.startsWith(`${changed}${boundary}`)),",
+    "replace": "        item.anchor.id.startsWith(changed),"
+  },
+  {
+    "id": "R23",
+    "why": "a REMOVE says nothing about the relationships it severs",
+    "file": "src/reconnaissance/change.ts",
+    "find": "    if (change.kind !== \"REMOVE\") continue;\n    for (const relationship of relationshipsOf(hypothetical, change.concept)) {\n      const other",
+    "replace": "    if (change.kind !== \"REMOVE\" || true) continue;\n    for (const relationship of relationshipsOf(hypothetical, change.concept)) {\n      const other"
+  },
+  {
+    "id": "R24",
+    "why": "a contradicted relationship the direction table never crosses is not threaded, so a contradiction the change lands on can be absent from the brief",
+    "file": "src/reconnaissance/change.ts",
+    "find": "      contradicted.add(relationship.id);\n      weakEdge(relationship.id, concept);",
+    "replace": "      contradicted.add(relationship.id);"
+  },
+  {
+    "id": "R25",
+    "why": "a contradicted statement about a reached concept is no longer threaded unless somebody recorded a Conflict, so a disputed rule in the blast surface can be absent from the deep-analysis agenda",
+    "file": "src/reconnaissance/change.ts",
+    "find": "      if (named.has(statement.id) || statementSeen.has(statement.id)) continue;",
+    "replace": "      if (true) continue;"
+  },
+  {
+    "id": "R26",
+    "why": "a reached concept is graded by its path alone, so work touching a concept whose meaning is partly contradicted may claim high confidence",
+    "file": "src/reconnaissance/change.ts",
+    "find": "        confidence: weakerConfidence(entry.confidence, understanding.confidence),",
+    "replace": "        confidence: entry.confidence,"
+  },
+  {
+    "id": "R27",
+    "why": "a stakeholder's word licenses what documentation licenses, so a note saying the system should do X enters the model as accepted meaning of what it does",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  TESTIMONY: \"claims\",",
+    "replace": "  TESTIMONY: \"asserts\","
+  },
+  {
+    "id": "R28",
+    "why": "a person's word counts as corroboration, so a stakeholder repeating the manual reads as high confidence",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    (licence) => licence !== \"suggests\" && licence !== \"claims\" && licence !== \"declares\" && supports[licence].length > 0,",
+    "replace": "    (licence) => licence !== \"suggests\" && licence !== \"declares\" && supports[licence].length > 0,"
+  },
+  {
+    "id": "R29",
+    "why": "a structural relationship propagates one way only, so a change to what a business partner has never reaches the partner",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  HAS: { phrase: \"has\", forward: true, backward: true },",
+    "replace": "  HAS: { phrase: \"has\", forward: true, backward: false },"
+  },
+  {
+    "id": "R30",
+    "why": "a cardinality accepts prose, so the field meant to be compared reads like a note",
+    "file": "src/reconnaissance/model.ts",
+    "find": "      if (proposition.cardinality !== undefined && !CARDINALITY.test(proposition.cardinality)) {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "R31",
+    "why": "settled is computed as accepted, so a rule the product owner decided reads as unsettled for as long as the UI diverges from it, and the authoritative page cannot say the rule is settled",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    settled: acceptances.length > 0,",
+    "replace": "    settled: accepted,"
+  },
+  {
+    "id": "R32",
+    "why": "a screen that reads nothing is rendered with an empty region instead of a gap in words, so the sketch looks finished where the model is silent",
+    "file": "src/reconnaissance/wireframe.ts",
+    "find": "if (fields.length === 0) shows.push(gap(",
+    "replace": "if (false) shows.push(gap("
+  },
+  {
+    "id": "R33",
+    "why": "the HTML delivery reaches outside itself for a stylesheet, so the page no longer opens from a zip and a reader's browser fetches a URL the model never named",
+    "file": "src/presentation/html.ts",
+    "find": "const CSS = `",
+    "replace": "const CSS = `@import url(\"https://cdn.example.invalid/wireframe.css\");"
+  },
+  {
+    "id": "R34",
+    "why": "the HTML delivery renders a label without its standing, so an inferred field and a demonstrated one look the same and the epistemic distinction is carried by nothing",
+    "file": "src/presentation/html.ts",
+    "find": "<span class=\"standing\">[${escape(words)}]</span>",
+    "replace": "<span class=\"standing\"></span>"
+  },
+  {
+    "id": "R35",
+    "why": "an action in the area that no screen shows is dropped from the perspective, so a system action and an unread screen are indistinguishable from a complete picture",
+    "file": "src/reconnaissance/wireframe.ts",
+    "find": "  for (const id of actions) blocks.push(gap(`No screen in this area shows ${conceptName(model, id)} (ACTION).`));",
+    "replace": ""
+  },
+  {
+    "id": "R36",
+    "why": "the HTML delivery drops a gap block on the way to the page, so the perspective's honesty about what the model cannot say never reaches the reader",
+    "file": "src/presentation/html.ts",
+    "find": "    case \"gap\":\n      return [`<div class=\"gap\">${escape(entry.text)}</div>`];",
+    "replace": "    case \"gap\":\n      return [];"
+  },
+  {
+    "id": "R37",
+    "why": "the Markdown delivery drops a gap block, so the page's unknowns and its absences of rules, permissions and screens vanish from the wiki version while the HTML version still shows them",
+    "file": "src/presentation/markdown.ts",
+    "find": "    case \"gap\":\n      return [`- ${entry.text}`];",
+    "replace": "    case \"gap\":\n      return [];"
+  },
+  {
+    "id": "R38",
+    "why": "the Markdown delivery renders a rule's standing without accepted or candidate, so the page no longer says whether the model treats a rule as current meaning",
+    "file": "src/presentation/markdown.ts",
+    "find": "${value.accepted ? \", accepted\" : \", candidate\"}",
+    "replace": ""
+  },
+  {
+    "id": "R39",
+    "why": "the page perspective grades a settled rule with a diverging implementation as settled without saying so, so the authoritative page hides the layer that still has to move",
+    "file": "src/reconnaissance/document.ts",
+    "find": "      : value.contradicts.length === 0\n        ? settled\n        : isSettledRuleDivergence(model, proposition.id)\n          ? `${settled} Implementation diverges: ${value.contradicts.join(\", \")}; see Known discrepancies.`\n          : `${settled} Contradicted by ${value.contradicts.join(\", \")}; see Known discrepancies.`;",
+    "replace": "      : settled;"
+  },
+  {
+    "id": "R40",
+    "why": "a composed document accepts two sections with one id, so a portal's links and anchors resolve to whichever section a browser finds first",
+    "file": "src/presentation/compose.ts",
+    "find": "    if (seen.has(id)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R41",
+    "why": "the draft check lets a claimed, suspected or unsupported proposition be stated as fact, so a stakeholder's word reaches the reader as how the product works",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "          if (!hedged) {\n            findings.push({\n              kind: \"UNQUALIFIED_WEAK_CLAIM\",",
+    "replace": "          if (false) {\n            findings.push({\n              kind: \"UNQUALIFIED_WEAK_CLAIM\","
+  },
+  {
+    "id": "R42",
+    "why": "the draft check no longer notices an open conflict the draft never cites, so a writer resolves by omission what the model records as undecided",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    if (cited.has(conflict.id)) continue;",
+    "replace": "    continue;"
+  },
+  {
+    "id": "R43",
+    "why": "the draft check accepts a settled rule's diverging implementation missing from the differences, so the section a reader acts on omits what has to change",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "        if (citedInDifferences.has(id)) continue;",
+    "replace": "        continue;"
+  },
+  {
+    "id": "R44",
+    "why": "a consequence in the differences needs neither a citation nor a qualifier, so a writer's inference about what a difference costs reaches the reader unchecked",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "      if (!citesSomething && !hedged) {\n        findings.push({\n          kind: \"CONSEQUENCE_UNSUPPORTED\",",
+    "replace": "      if (false) {\n        findings.push({\n          kind: \"CONSEQUENCE_UNSUPPORTED\","
+  },
+  {
+    "id": "R45",
+    "why": "the page no longer says which layers a rule was read at, so a statement read at the database alone and its opposite read at the application alone sit side by side with nothing to tell them apart",
+    "file": "src/reconnaissance/document.ts",
+    "find": "    layers: [...layersOf(model, proposition.id).keys()],",
+    "replace": "    layers: [],"
+  },
+  {
+    "id": "R49",
+    "why": "a construction fact is demanded in the implementation differences, so a disagreement about a platform version must be presented as a gap between intended and actual product behaviour",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    if (proposition === undefined || proposition.subject === \"CONSTRUCTION\") continue;",
+    "replace": "    if (proposition === undefined) continue;"
+  },
+  {
+    "id": "R50",
+    "why": "two propositions may state one edge, so a reconstruction divided between readers doubles the apparent corroboration of every relationship both of them found",
+    "file": "src/reconnaissance/model.ts",
+    "find": "      if (twin !== undefined) {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "R51",
+    "why": "a settled proposition resting on testimony must be hedged, so a product owner's decision reads as doubtful on the very line that tells the reader what the product does",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "        if (weakStanding && !grade.settled) {",
+    "replace": "        if (weakStanding) {"
+  },
+  {
+    "id": "R52",
+    "why": "a hard-wrapped sentence is read line by line again, so a qualifier two lines down does not count and the check rewards long lines",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    current.parts.push(line.trim());",
+    "replace": "    flush();\n    current = { line: number, parts: [line.trim()] };"
+  },
+  {
+    "id": "R53",
+    "why": "a missing differences section is reported once per proposition again, so one three-character mistake reads as twenty-one missing entries",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    if (!hasDifferences) {\n      const near",
+    "replace": "    if (false) {\n      const near"
+  },
+  {
+    "id": "R46",
+    "why": "a concept known by name only resolves as accepted meaning, so a proposed screen shows a label with nothing behind it and the check calls it truthful",
+    "file": "src/reconnaissance/proposal.ts",
+    "find": "  if (Object.keys(understanding.standings).length === 0) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "R47",
+    "why": "an offered action with no recorded authority passes without a gap, so a proposal puts a button on a screen and nobody asks who may press it",
+    "file": "src/reconnaissance/proposal.ts",
+    "find": "  if (requires.length === 0) {\n    return { ...resolution, gap:",
+    "replace": "  if (false) {\n    return { ...resolution, gap:"
+  },
+  {
+    "id": "R48",
+    "why": "structure a layout assumes is not reported when nothing records it, so a master-detail proposal reads as supported by a model that holds no relationship between the two",
+    "file": "src/reconnaissance/proposal.ts",
+    "find": "  if (relationships.length === 0) {\n    return {\n      from: left,",
+    "replace": "  if (false) {\n    return {\n      from: left,"
+  },
+  {
+    "id": "R54",
+    "why": "a settled proposition of weak standing is counted among the subjects of the weak-claim rule, so a mature area whose decisions all rest on testimony reports zero of many and the silence warning fires on every run until nobody reads it",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    if (grade.settled) settled += 1;\n    else if (WEAK.has(grade.summary) || grade.summary === \"CONTRADICTED\") weak += 1;",
+    "replace": "    if (grade.settled) settled += 1;\n    if (WEAK.has(grade.summary) || grade.summary === \"CONTRADICTED\") weak += 1;"
+  },
+  {
+    "id": "R55",
+    "why": "the Markdown deliverer drops the provenance line, so a committed page no longer says which model it speaks for and check-artefacts lists it as unstamped instead of stale",
+    "file": "src/presentation/markdown.ts",
+    "find": "  if (document.provenance !== undefined) lines.push(provenanceSentence(",
+    "replace": "  if (false) lines.push(provenanceSentence("
+  },
+  {
+    "id": "R56",
+    "why": "acceptances are left out of the model digest, so a decision recorded after a page was rendered leaves the page reading as current while its settlement lines are stale",
+    "file": "src/reconnaissance/digest.ts",
+    "find": "    acceptances: model.acceptances,",
+    "replace": "    acceptances: [],"
+  },
+  {
+    "id": "R57",
+    "why": "the machinery stamp is ignored, so every page says it was rendered by an unpinned tree and a snapshot upgrade never shows as staleness",
+    "file": "src/presentation/document.ts",
+    "find": "  return { ...document, provenance: { model: document.provenance.model, machinery } };",
+    "replace": "  return document;"
+  },
+  {
+    "id": "R58",
+    "why": "a built artefact may bear on an enforcement relationship without saying what reaches it, so an orphan routine declaring a role list enters the model as enforcement and becomes the area's sharpest conflict",
+    "file": "src/reconnaissance/model.ts",
+    "find": "      BUILT_KINDS.has(artefact.kind) &&\n      artefact.reached === undefined\n    ) {",
+    "replace": "      BUILT_KINDS.has(artefact.kind) &&\n      false\n    ) {"
+  },
+  {
+    "id": "R59",
+    "why": "a declaration nothing reaches bears as support or contradiction, so a dead routine contradicts what the running system does and a proposition resting on it alone reads as INFERRED",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    if (isUnreached(artefact)) supports.declares.push(bearing.evidence);",
+    "replace": "    if (false) supports.declares.push(bearing.evidence);"
+  },
+  {
+    "id": "R60",
+    "why": "a conflict may rest on one side declared only by artefacts nothing reaches, so a product owner is asked to decide a disagreement that has no subject",
+    "file": "src/reconnaissance/model.ts",
+    "find": "      if (bearingsOn.length > 0 && unreached.length === bearingsOn.length) {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "R61",
+    "why": "a search by name licenses like a search by text, so an absence written from a naming convention stands INFERRED and the draft check never asks for the hedge",
+    "file": "src/reconnaissance/model.ts",
+    "find": "supports[artefact.enumeration?.by === \"NAME\" ? \"suggests\" : \"searched\"].push(bearing.evidence);",
+    "replace": "supports[\"searched\"].push(bearing.evidence);"
+  },
+  {
+    "id": "R62",
+    "why": "an area no test bears on renders without the gap, so a reconstruction that never opened the test projects hands over a page that does not say so",
+    "file": "src/reconnaissance/document.ts",
+    "find": "  if (all.length > 0 && tested.length === 0) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "R63",
+    "why": "the concordance lists every citation, so the side-by-side reading drowns in single mentions and nobody reads it",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    .filter(([id, entries]) => entries.length > 1 && model.propositions.has(id))",
+    "replace": "    .filter(([id, entries]) => entries.length > 0 && model.propositions.has(id))"
+  },
+  {
+    "id": "R64",
+    "why": "a draft with no review line passes, so a reader cannot tell an unreviewed draft from a reviewed one and the hand-over gate is gone",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "  if (stamp === undefined) {\n    findings.push({\n      kind: \"REVIEW_LINE_MISSING\",",
+    "replace": "  if (false) {\n    findings.push({\n      kind: \"REVIEW_LINE_MISSING\","
+  },
+  {
+    "id": "R65",
+    "why": "a must-trace proposition the review left untraced is not reported, so a settled rule or an enforcement claim can be sampled and the pass reads as complete",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "    if (review.required.length > 0) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R66",
+    "why": "a corrected claim reads as held when an earlier passage said held, so the review line under-reports its corrections",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "        if (current !== undefined && rank(verdict) > rank(current.verdict)) traced[index] = { ...current, verdict };",
+    "replace": "        if (false) traced[index] = { ...current, verdict };"
+  },
+  {
+    "id": "R67",
+    "why": "the reachability guard keys on the relation's name again, so every dependency stated as REQUIRES demands a caller search nobody needs and the guard is answered by rote",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  if (proposition.relation === \"REQUIRES\") return concepts.get(proposition.to)?.kind === \"AUTHORITY\";",
+    "replace": "  if (proposition.relation === \"REQUIRES\") return true;"
+  },
+  {
+    "id": "R68",
+    "why": "a findings file that omits the concepts list crashes the factory on a property of undefined instead of merging as empty, and the writer bisects the file to find out why",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    concepts: inputs.flatMap((input) => input.concepts ?? []),",
+    "replace": "    concepts: inputs.flatMap((input) => input.concepts as ConceptInput[]),"
+  },
+  {
+    "id": "R69",
+    "why": "the first acceptance in input order is the only one read, so reversing a findings file changes the person the model and the page name as settler and drops the other acceptor",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    .filter((entry) => entry.proposition === propositionId)\n    .sort((a, b) => {",
+    "replace": "    .filter((entry) => entry.proposition === propositionId)\n    .slice(0, 1)\n    .sort((a, b) => {"
+  },
+  {
+    "id": "R70",
+    "why": "acceptances by different sources keep their input order, so the order of a findings file decides who is named first",
+    "file": "src/reconnaissance/model.ts",
+    "find": "      if (left !== right) return left < right ? -1 : 1;",
+    "replace": "      if (left !== right) return 0;"
+  },
+  {
+    "id": "R71",
+    "why": "the page names only the first acceptance on the settled line, so a second acceptor disappears from the authoritative page",
+    "file": "src/reconnaissance/document.ts",
+    "find": "  return `settled by ${parts.join(\" And by \")}`;",
+    "replace": "  return `settled by ${parts[0]}`;"
+  },
+  {
+    "id": "R72",
+    "why": "the divergence reading ignores what the proposition is about, so a person's accepted account of a past act reads as a settled rule the implementation departs from",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  if (!conceptsOf(proposition).some((id) => PRESCRIPTIVE_KINDS.has(model.concepts.get(id)?.kind ?? \"ENTITY\"))) return false;\n",
+    "replace": ""
+  },
+  {
+    "id": "R73",
+    "why": "the divergence reading ignores what contradicts the rule, so a document or a person disagreeing with a settled rule reads as the implementation diverging",
+    "file": "src/reconnaissance/model.ts",
+    "find": "  return grade.contradicts.some((id) => {",
+    "replace": "  return true || grade.contradicts.some((id) => {"
+  },
+  {
+    "id": "R74",
+    "why": "a person's word and a document count as what runs, so a dissent from a settled rule reads as an implementation divergence",
+    "file": "src/reconnaissance/model.ts",
+    "find": "new Set<Licence>([\"demonstrates\", \"implements\", \"searched\"]);",
+    "replace": "new Set<Licence>([\"demonstrates\", \"implements\", \"searched\", \"claims\", \"asserts\"]);"
+  },
+  {
+    "id": "R75",
+    "why": "the page's Known discrepancies calls every settled contradiction a settled rule the implementation diverges from, the defect of 2026-09-25",
+    "file": "src/reconnaissance/document.ts",
+    "find": "          isSettledRuleDivergence(model, proposition.id)\n            ? `Settled rule, implementation diverges:",
+    "replace": "          true\n            ? `Settled rule, implementation diverges:"
+  },
+  {
+    "id": "R76",
+    "why": "the rule block says the implementation diverges under every settled contradiction, so a disputed classification reads as a defect in the code",
+    "file": "src/reconnaissance/document.ts",
+    "find": "        : isSettledRuleDivergence(model, proposition.id)\n          ? `${settled} Implementation diverges:",
+    "replace": "        : true\n          ? `${settled} Implementation diverges:"
+  },
+  {
+    "id": "R77",
+    "why": "the draft check calls every settled contradiction diverging evidence, so its finding asserts an implementation divergence the model cannot say",
+    "file": "src/reconnaissance/draft.ts",
+    "find": "            ? isSettledRuleDivergence(model, id)\n              ? \"settled with diverging evidence\"",
+    "replace": "            ? true\n              ? \"settled with diverging evidence\""
+  },
+  {
+    "id": "R-BOUND-1",
+    "why": "standing crosses a relation: a supporting bearing on a RELATIONSHIP whose to-end a statement is about counts for the statement, so a demonstrated support relation lifts the outcome it points at (tests/reconnaissance/boundaries.test.ts, first scenario)",
+    "file": "src/reconnaissance/model.ts",
+    "find": "    if (bearing.proposition !== propositionId) continue;\n    const artefact = model.evidence.get(bearing.evidence);",
+    "replace": "    const target = model.propositions.get(propositionId);\n    const via = model.propositions.get(bearing.proposition);\n    const crosses = target?.kind === \"STATEMENT\" && via?.kind === \"RELATIONSHIP\" && target.about.includes(via.to);\n    if (bearing.proposition !== propositionId && !crosses) continue;\n    const artefact = model.evidence.get(bearing.evidence);"
+  }
+]

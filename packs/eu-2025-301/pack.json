@@ -1,0 +1,60 @@
+{
+  "id": "eu-2025-301",
+  "title": "Commission Delegated Regulation (EU) 2025/301: the time limit DORA Article 19(4)(a) leaves open",
+  "source": {
+    "catalog": "eu-2025-301",
+    "catalogNote": "No catalog entry exists for this act: the entry dora-2022-2554 records it as related material and says the technical standards were deliberately not given entries of their own. The provision keys carry this id; an entry under it is for the catalog's owner to add.",
+    "edition": "OJ L 2025/301 2025-02-20",
+    "instrument": "Commission Delegated Regulation (EU) 2025/301 of 23 October 2024 supplementing Regulation (EU) 2022/2554 with regard to regulatory technical standards specifying the content and time limits for the initial notification of, and intermediate and final report on, major ICT-related incidents",
+    "identifier": "CELEX 32025R0301; OJ L, 2025/301, 20.2.2025",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32025R0301",
+    "licence": "EUR-Lex legal texts may be reused under Commission Decision 2011/833/EU; only the Official Journal text is authentic"
+  },
+  "inForce": { "start": "2025-03-12T00:00:00Z" },
+  "retrieval": {
+    "date": "2026-09-25",
+    "method": "The English text of OJ L 2025/301 read from the EUR-Lex HTML page in a browser on 2026-09-25: the title, Article 1 in part, Article 5 in full and the entry-into-force clause. The Regulation entered into force on the twentieth day after its publication on 20 February 2025, which this pack reads as 12 March 2025, 00:00 UTC, the day boundary a recorded choice. Nothing rests on a summary.",
+    "notRead": "Articles 2 to 4 and 6 onward; the templates the Regulation refers to."
+  },
+  "standpoint": "This pack is a reading of one provision of one technical standard, held for one purpose: to bind an open parameter of the DORA pack by a SPECIFIES relation sourced by a proposition with standing, so that a second authoritative source enters through the machinery and not through prose. It has no expectation of its own in this slice.",
+  "concepts": [
+    { "id": "eu-2025-301.Regulation", "name": "Commission Delegated Regulation (EU) 2025/301", "kind": "RULE", "description": "the instrument this pack reads; every DOMAIN proposition of the pack is about it" }
+  ],
+  "propositions": [
+    { "id": "eu-2025-301.S-5-1-A", "kind": "STATEMENT", "statement": "Article 5(1)(a) sets the time limit for the initial notification under DORA Article 19(4)(a): as early as possible, in any case within four hours from the classification of the incident as major and no later than 24 hours from the moment the financial entity became aware of it.", "about": ["eu-2025-301.Regulation"] },
+    { "id": "eu-2025-301.S-5-3", "kind": "STATEMENT", "statement": "Article 5(3) expects a financial entity unable to submit within the time limits to inform the competent authority no later than those limits and to explain the reasons for the delay; its trigger is the entity's inability, known before the limit, not a reading of whether the limit was met.", "about": ["eu-2025-301.Regulation"] },
+    { "id": "eu-2025-301.S-ENTRY", "kind": "STATEMENT", "statement": "The Regulation entered into force on the twentieth day after its publication of 20 February 2025.", "about": ["eu-2025-301.Regulation"] }
+  ],
+  "evidence": [
+    { "id": "eu-2025-301.K-5-1-A", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/eu-2025-301.5.1.a", "revision": "OJ L 2025/301 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "within four hours from the classification of the ICT-related incident as a major ICT-related incident and no later than 24 hours" },
+    { "id": "eu-2025-301.K-5-3", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/eu-2025-301.5.3", "revision": "OJ L 2025/301 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "no later than the respective time limits for the submission of the notification or report, and shall explain the reasons for the delay." },
+    { "id": "eu-2025-301.K-ENTRY", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/eu-2025-301.entry-into-force", "revision": "OJ L 2025/301 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "This Regulation shall enter into force on the twentieth day following that of its publication in the Official Journal of the European Union." }
+  ],
+  "bearings": [
+    { "evidence": "eu-2025-301.K-5-1-A", "proposition": "eu-2025-301.S-5-1-A", "stance": "SUPPORTS" },
+    { "evidence": "eu-2025-301.K-5-3", "proposition": "eu-2025-301.S-5-3", "stance": "SUPPORTS" },
+    { "evidence": "eu-2025-301.K-ENTRY", "proposition": "eu-2025-301.S-ENTRY", "stance": "SUPPORTS" }
+  ],
+  "conditionTemplates": {},
+  "expectations": [],
+  "relations": [
+    {
+      "id": "S-RTS-5-1-A",
+      "kind": "SPECIFIES",
+      "expectation": "dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)",
+      "parameter": "initial-notification-time-limit",
+      "value": "as early as possible, within four hours from the classification of the incident as major and no later than 24 hours from the moment the financial entity became aware of it",
+      "proposition": "eu-2025-301.S-5-1-A",
+      "source": { "ref": "eu-2025-301", "edition": "OJ L 2025/301 2025-02-20" },
+      "inForce": { "start": "2025-03-12T00:00:00Z" },
+      "basis": "5(1)(a); DORA 19(4) and 20(a)(ii)",
+      "interpretation": "DORA Article 19(4) requires the initial notification within time limits to be laid down under Article 20(a)(ii); this Regulation is the standard adopted under Article 20 and its Article 5(1)(a) states the limit for the initial notification. That is a genuine specification of the open parameter and nothing else: the value is carried as the source's words, compared literally by the machinery and computed by nothing here. It is in force from the Regulation's entry into force, so between 17 January and 12 March 2025 the parameter was open in law as in this record."
+    }
+  ],
+  "translations": [],
+  "observations": [
+    "Article 5(3) is the nearest shape to GDPR Article 33(1), second sentence (Q59), and is not the same need: it conditions on the entity's inability to submit in time, a fact the entity can know before the limit, and its own deadline is that same limit; it does not read whether the first expectation's window was met. It is recorded as a proposition and not built as an expectation.",
+    "The value is a sentence of the source. A policy binding the same parameter to '24 hours' would be a different value to the machinery, which compares literally (previous review 2.11); no normalisation is performed or proposed.",
+    "Article 5(5) refers to financial entities identified as essential or important under Directive (EU) 2022/2555 Article 3, the same identification the DORA and NIS 2 packs read as a condition; it is not read here."
+  ]
+}

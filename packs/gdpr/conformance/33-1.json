@@ -1,0 +1,147 @@
+[
+  {
+    "id": "gdpr-33-1-target-unknown",
+    "title": "Article 33(1), first sentence, for the occurrence of 14 August 2026: the officer treats it as a breach, nobody has recorded a notification",
+    "shows": "applies but target unknown, with a window supplied from outside: the breach classification is the officer's word, not settled; the risk exception is a labelled default; the notification is UNSUPPORTED and the 72-hour window from awareness, computed under Regulation 1182/71 by the officer, is NOT_COVERED; the awareness proposition the window rests on is not among what the evaluation rests on",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-33-1": {
+        "applicability": "APPLIES_UNSETTLED",
+        "conditions": { "T-OCC-BREACH": "UNSETTLED", "T-33-NO-RISK": "UNKNOWN" },
+        "requirement": "UNSUPPORTED",
+        "time": { "reading": "NOT_COVERED" },
+        "notRestsOn": ["T13B", "T13A"],
+        "qualifications": [
+          "T-OCC-BREACH is CLAIMED, not settled; settled by halden/Person/dpo.",
+          "Applies unless T-33-NO-RISK; nothing establishes it.",
+          "The window [2026-08-14T07:40:00.000Z, 2026-08-17T08:00:00.000Z) was computed under rule eu-1182-71-art3 by halden/Person/dpo, outside this machinery."
+        ],
+        "summary": ["requirement UNSUPPORTED", "window NOT_COVERED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-33-1-notified-within-window",
+    "title": "Article 33(1), first sentence, with the authority's receipt of 16 August 2026 and the officer's acceptance of the classification",
+    "shows": "notification within the window: the receipt demonstrates the notification at an instant inside the 72 hours, read WITHIN; other conditions stay unsettled by counsel and the officer",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-SA-NOTICE", "kind": "OBSERVATION", "anchor": "authority/Portal/breach-notice-4471", "revision": "2026-08-16", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T16:40:00Z" }, "excerpt": "Notification received 16 August 2026 15:10 UTC, reference BN-4471." }
+      ],
+      "bearings": [{ "evidence": "E-SA-NOTICE", "proposition": "T20", "stance": "SUPPORTS" }],
+      "acceptances": [{ "proposition": "T-OCC-BREACH", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-08-15T09:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": {
+            "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" },
+            "observations": [{ "leaf": "notified-supervisory-authority", "evidence": "E-SA-NOTICE", "covers": { "start": "2026-08-16T15:10:00Z", "end": "2026-08-16T15:11:00Z" } }]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-33-1": {
+        "applicability": "APPLIES_UNSETTLED",
+        "conditions": { "T-OCC-BREACH": "SETTLED" },
+        "requirement": "DEMONSTRATED",
+        "time": { "reading": "COVERED", "standing": "DEMONSTRATED" },
+        "restsOn": ["E-SA-NOTICE", "T20"],
+        "summary": ["requirement DEMONSTRATED", "window COVERED at DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-33-1-notified-late",
+    "title": "Article 33(1), first sentence, with a receipt of 19 August 2026, after the 72 hours",
+    "shows": "notification outside the window: the requirement is demonstrated and the window is NOT_COVERED; the second sentence of Article 33(1), which applies exactly here, cannot be expressed by the frozen machinery (NEW_GAP in the checkpoint record)",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-SA-NOTICE-LATE", "kind": "OBSERVATION", "anchor": "authority/Portal/breach-notice-4471", "revision": "2026-08-19", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T16:40:00Z" }, "excerpt": "Notification received 19 August 2026 09:00 UTC, reference BN-4471." }
+      ],
+      "bearings": [{ "evidence": "E-SA-NOTICE-LATE", "proposition": "T20", "stance": "SUPPORTS" }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": {
+            "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" },
+            "observations": [{ "leaf": "notified-supervisory-authority", "evidence": "E-SA-NOTICE-LATE", "covers": { "start": "2026-08-19T09:00:00Z", "end": "2026-08-19T09:01:00Z" } }]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-33-1": {
+        "requirement": "DEMONSTRATED",
+        "time": { "reading": "NOT_COVERED" },
+        "summary": ["requirement DEMONSTRATED", "window NOT_COVERED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-33-1-risk-exception-settled",
+    "title": "Article 33(1), first sentence, once the data protection officer has accepted that the breach was unlikely to result in a risk",
+    "shows": "exception settled: the notification duty does not apply on the officer's acceptance of the risk judgement; the supervisory authority may review, which is Q58",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-33-NO-RISK", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-08-15T09:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-33-1": {
+        "applicability": "DOES_NOT_APPLY",
+        "conditions": { "T-33-NO-RISK": "SETTLED" },
+        "qualifications": ["Does not apply: the exception T-33-NO-RISK is settled by halden/Person/dpo."]
+      }
+    }
+  }
+]

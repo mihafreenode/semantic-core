@@ -1,0 +1,86 @@
+[
+  {
+    "id": "I1",
+    "why": "knowledge may bear on a proposition about the target, so a source saying that organisations do X becomes evidence that this one does",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (roles.get(artefact.anchor.system) === \"KNOWLEDGE\" && scopes.get(bearing.proposition) === \"TARGET\") {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I2",
+    "why": "a procedure's purpose no longer constrains what it is for, so a query to test an interpretation may name a question and a translation may name a proposition",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (!REFERENTS[entry.purpose].includes(kind)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I3",
+    "why": "a procedure may yield knowledge or the asker's word as if it had been retrieved from the target",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (party !== \"TARGET\") {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I4",
+    "why": "a question may be closed by a proposition nothing bears on, so an unknown is answered by fiat",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "      if (grade.summary === \"UNSUPPORTED\") {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "I5",
+    "why": "an answer claim on an inference or an unresolved proposition needs no qualifier, so an inference becomes a stated fact by being written in the answer",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (needsQualifier(ground) && !hasQualifier(entry.text, ground.grounding)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I6",
+    "why": "a contradiction no longer makes a proposition unresolved, so a contradicted interpretation grounds as an inference or as target evidence",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "  if (grade.summary === \"CONTRADICTED\" || inOpenConflict) grounding = \"UNRESOLVED\";\n  else if (supportedBy.length === 0) grounding = \"INFERENCE\";",
+    "replace": "  if (supportedBy.length === 0) grounding = \"INFERENCE\";"
+  },
+  {
+    "id": "I7",
+    "why": "the asker's word outranks the target's evidence in grounding, so a fact the corpus establishes is reported as merely stated by the user",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "  else if (supportedBy.includes(\"TARGET\")) grounding = \"TARGET\";\n  else if (supportedBy.includes(\"KNOWLEDGE\")) grounding = \"KNOWLEDGE\";\n  else grounding = \"ASKER\";",
+    "replace": "  else if (supportedBy.includes(\"ASKER\")) grounding = \"ASKER\";\n  else if (supportedBy.includes(\"TARGET\")) grounding = \"TARGET\";\n  else grounding = \"KNOWLEDGE\";"
+  },
+  {
+    "id": "I8",
+    "why": "evidence from a role nobody placed is accepted, so the boundary between knowledge and the target cannot be kept for it",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (!roles.has(artefact.anchor.system)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I9",
+    "why": "a claim resting only on a person's word or a name needs no qualifier, so what the asker said is reported back as established",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "  return ground.grounding === \"INFERENCE\" || ground.grounding === \"UNRESOLVED\" || WEAK.has(ground.standing.summary);",
+    "replace": "  return ground.grounding === \"INFERENCE\" || ground.grounding === \"UNRESOLVED\";"
+  },
+  {
+    "id": "I10",
+    "why": "a test of an interpretation the evidence has contradicted is still listed as current, so a plan is re-run out of habit after the correction",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "      if (grade.summary === \"CONTRADICTED\") out.push(",
+    "replace": "      if (false) out.push("
+  },
+  {
+    "id": "I11",
+    "why": "a proposition without a scope is accepted, so nothing says whether it is about the domain or about the target and the boundary has nothing to check",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (!scopes.has(id)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I12",
+    "why": "one role may be placed with two parties, so the same evidence is knowledge for one check and target for another",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "        if (twin !== undefined) {",
+    "replace": "        if (false) {"
+  }
+]

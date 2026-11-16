@@ -1,0 +1,112 @@
+[
+  {
+    "id": "gdpr-28-3-d-contradicted-target",
+    "title": "Article 28(3)(d) on G-2031: no sub-processor authorisation term in the contract, no other legal act recorded",
+    "shows": "contradicted target under an alternative: the contract branch is contradicted by a bounded search and the other-legal-act branch is unsupported, so the term reads CONTRADICTED; the roles are the controller's own record, not settled",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-G-28-3-D",
+        "pack": "gdpr",
+        "expectation": "28(3)(d)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "processor-engaged": "T06" },
+          "requirement": { "contract-authorisation": "T07A", "other-act-authorisation": "T-OTHER-ACT-D" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-28-3-D": {
+        "applicability": "APPLIES_UNSETTLED",
+        "expectationReading": "ASSERTED",
+        "conditions": { "T-HALDEN-ESTABLISHED": "UNSETTLED", "T-APP-PROCESSES-PD": "UNSETTLED", "T-HALDEN-CONTROLLER": "UNSETTLED", "T06": "UNSETTLED" },
+        "requirement": "CONTRADICTED",
+        "leaves": { "T07A": "CONTRADICTED", "T-OTHER-ACT-D": "UNSUPPORTED" },
+        "qualifications": [
+          "T-HALDEN-ESTABLISHED is DEMONSTRATED, not settled; settled by counsel/Person/*.",
+          "T-HALDEN-CONTROLLER is CLAIMED, not settled; settled by counsel/Person/*, halden/Person/dpo.",
+          "T06 is DEMONSTRATED, not settled; settled by counsel/Person/*, halden/Person/dpo."
+        ],
+        "summary": ["APPLIES_UNSETTLED", "requirement CONTRADICTED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-28-3-h-applies-demonstrated",
+    "title": "Article 28(3)(h) on G-2031 with the roles settled and the processing observed: clause 9 and clause 14 together",
+    "shows": "applies and demonstrated: two clauses joined satisfy the contract branch of the alternative; the audit clause is the same canonical fact DORA reads",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-APP-OBS", "kind": "OBSERVATION", "anchor": "halden/DataStore/customer-app", "revision": "2026-09-10", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T11:30:00Z" }, "excerpt": "Customer identity, account and transaction records processed by the application's services." }
+      ],
+      "bearings": [{ "evidence": "E-APP-OBS", "proposition": "T-APP-PROCESSES-PD", "stance": "SUPPORTS" }],
+      "acceptances": [
+        { "proposition": "T-HALDEN-ESTABLISHED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T-HALDEN-CONTROLLER", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T06", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-G-28-3-H",
+        "pack": "gdpr",
+        "expectation": "28(3)(h)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "processor-engaged": "T06" },
+          "requirement": { "contract-information": "T07H", "contract-audits": "T04", "other-act-information-audits": "T-OTHER-ACT-H" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-28-3-H": {
+        "applicability": "APPLIES",
+        "conditions": { "T-HALDEN-ESTABLISHED": "SETTLED", "T-APP-PROCESSES-PD": "SHOWN", "T-HALDEN-CONTROLLER": "SETTLED", "T06": "SETTLED" },
+        "requirement": "DEMONSTRATED",
+        "leaves": { "T04": "DEMONSTRATED", "T07H": "DEMONSTRATED", "T-OTHER-ACT-H": "UNSUPPORTED" },
+        "restsOn": ["T04", "T07H", "gdpr.G-28-3-H"],
+        "summary": ["APPLIES", "requirement DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "gdpr-28-3-g-conflicting-evidence",
+    "title": "Article 28(3)(g) on G-2031 where a later addendum adds deletion on termination and the search over the signed contract found none",
+    "shows": "conflicting evidence on a target: the contract branch is supported by an observation of the addendum and contradicted by the search over the contract as signed; the term reads CONTRADICTED, the machinery weighs nothing away, and which artefact governs is a question for the contracts specialist",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-DPA-ADDENDUM", "kind": "OBSERVATION", "anchor": "halden/Contract/G-2031.addendum-1", "revision": "signed 2026-03-02", "provenance": { "source": "reviewer/Person/reviewer", "method": "EXTRACTED", "capturedAt": "2026-09-12T10:30:00Z" }, "excerpt": "Addendum 1: on termination the Provider deletes or returns all personal data at the Customer's choice." }
+      ],
+      "bearings": [{ "evidence": "E-DPA-ADDENDUM", "proposition": "T07B", "stance": "SUPPORTS" }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-28-3-G",
+        "pack": "gdpr",
+        "expectation": "28(3)(g)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "processor-engaged": "T06" },
+          "requirement": { "contract-deletion-return": "T07B", "other-act-deletion-return": "T-OTHER-ACT-G" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-G-28-3-G": {
+        "applicability": "APPLIES_UNSETTLED",
+        "requirement": "CONTRADICTED",
+        "leaves": { "T07B": "CONTRADICTED" },
+        "summary": ["requirement CONTRADICTED"]
+      }
+    }
+  }
+]

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "K1",
+    "why": "an instant with no timezone is accepted, so the same moment falls on different days in different offices",
+    "file": "src/kernel/time.ts",
+    "find": "  if (!HAS_TIMEZONE.test(iso)) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "K2",
+    "why": "the label becomes part of identity, so renaming a customer creates a second customer",
+    "file": "src/kernel/refs.ts",
+    "find": "  return left.system === right.system && left.type === right.type && left.id === right.id;",
+    "replace": "  return left.system === right.system && left.type === right.type && left.id === right.id && left.label === right.label;"
+  },
+  {
+    "id": "K3",
+    "why": "a derived value no longer has to name the rule that produced it",
+    "file": "src/kernel/provenance.ts",
+    "find": "  if (VERSION_REQUIRED.has(input.method) && input.methodVersion === undefined) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "K4",
+    "why": "an external observation is demoted to the derived tier, so a subtraction over a bank report is refused as a derived fact; both corpora witness that derivation",
+    "file": "src/kernel/authority.ts",
+    "find": "  EXTERNAL_OBSERVATION: 3,",
+    "replace": "  EXTERNAL_OBSERVATION: 2,"
+  },
+  {
+    "id": "K5",
+    "why": "subject segments are narrowed back to ASCII, so a project whose canonical model language is not English cannot name its subjects",
+    "file": "src/kernel/refs.ts",
+    "find": "const SEGMENT = /^[\\p{L}\\p{N}\\p{M}_.:+@-]+$/u;",
+    "replace": "const SEGMENT = /^[A-Za-z0-9_.:+@-]+$/u;"
+  },
+  {
+    "id": "K6",
+    "why": "the total order is restored (a forecast outranks a simulation), so an ensemble forecast over simulation runs is refused by R1",
+    "file": "src/kernel/authority.ts",
+    "find": "  SIMULATION: 1,",
+    "replace": "  SIMULATION: 0,"
+  },
+  {
+    "id": "L1",
+    "why": "R1 is dropped, so a subtraction over a forecast claims to be a derived fact",
+    "file": "src/library/projection.ts",
+    "find": "        if (!outranks(definition.authority, source.authority)) continue;",
+    "replace": "        continue;"
+  },
+  {
+    "id": "L2",
+    "why": "an inference may be filed as an authoritative fact",
+    "file": "src/library/attributed.ts",
+    "find": "  if (source.method === \"INFERRED\" && authority === \"AUTHORITATIVE_FACT\") {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "L3",
+    "why": "a record may be dated before the moment it records, so a reading of the past can use knowledge that had not arrived",
+    "file": "src/library/events.ts",
+    "find": "  if (isAfter(input.occurredAt, input.provenance.capturedAt)) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "L4",
+    "why": "a human act no longer names the person accountable for it",
+    "file": "src/library/events.ts",
+    "find": "  if (requiresActor(definition.origin) && input.actor === undefined) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "L5",
+    "why": "causation may be asserted without naming the facts that demonstrated it",
+    "file": "src/library/link.ts",
+    "find": "    if (source.basis === undefined || source.basis.length === 0) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "L6",
+    "why": "an absent value silently becomes a default, collapsing the kinds of absence into one",
+    "file": "src/library/knowledge.ts",
+    "find": "    throw new Error(`${what} is not known: ${knowledge.kind}`);",
+    "replace": "    return undefined as T;"
+  },
+  {
+    "id": "L7",
+    "why": "the concern key becomes opaque, so a collision can no longer be diagnosed",
+    "file": "src/library/concern.ts",
+    "find": "  ].join(\"|\");",
+    "replace": "  ].join(\"|\").length.toString(16);"
+  },
+  {
+    "id": "L8",
+    "why": "a resolved concern can be worsened, so REOPENED exists through the back door with resolvedAt still set",
+    "file": "src/library/concern.ts",
+    "find": "  refuseIfResolved(concern, \"worsened\");",
+    "replace": ""
+  },
+  {
+    "id": "L9",
+    "why": "a concern can be recorded as IMPROVED with an identical snapshot, so a lifecycle moves without evidence that anything moved",
+    "file": "src/library/concern.ts",
+    "find": "  refuseIfUnmoved(concern, snapshot, \"improved\");",
+    "replace": ""
+  },
+  {
+    "id": "L10",
+    "why": "event types are narrowed back to ASCII PascalCase, so a canonical model in another language cannot name its events",
+    "file": "src/library/events.ts",
+    "find": "const PASCAL_CASE = /^\\p{Lu}[\\p{L}\\p{N}]*$/u;",
+    "replace": "const PASCAL_CASE = /^[A-Z][A-Za-z0-9]*$/u;"
+  }
+]

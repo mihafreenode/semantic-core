@@ -1,0 +1,38 @@
+{
+  "name": "semantic-core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Executable semantic modeling for humans and coding agents. AI-generated, human-directed.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "corpus": "node tools/validate-corpus.mjs",
+    "corpus:write": "node tools/validate-corpus.mjs --write",
+    "catalog": "node tools/validate-catalog.mjs",
+    "catalog:write": "node tools/validate-catalog.mjs --write",
+    "route": "node tools/catalog-route.mjs",
+    "check": "npm run typecheck && npm test && npm run corpus && npm run catalog && npm run recon && npm run scenario && npm run inquiry",
+    "inquiry": "node tools/inquiry.mjs example",
+    "inquiry:write": "node tools/inquiry.mjs example --write",
+    "mutate:inquiry": "node tools/mutate.mjs mutations/inquiry.json",
+    "scenario": "node tools/scenario.mjs example",
+    "scenario:write": "node tools/scenario.mjs example --write",
+    "mutate:scenario": "node tools/mutate.mjs mutations/scenario.json",
+    "site": "node tools/build-site.mjs",
+    "mutate": "node tools/mutate.mjs mutations/kernel.json",
+    "mutate:recon": "node tools/mutate.mjs mutations/reconnaissance.json",
+    "recon": "node tools/recon.mjs example",
+    "recon:write": "node tools/recon.mjs example --write",
+    "mutate:normative": "node tools/mutate.mjs mutations/normative.json",
+    "mutate:packs": "node tools/mutate.mjs mutations/packs.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.5.0",
+    "typescript": "7.0.2",
+    "vitest": "5.0.0"
+  }
+}

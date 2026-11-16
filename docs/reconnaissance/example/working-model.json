@@ -1,0 +1,495 @@
+{
+  "$comment": "Initial reconstruction of a fictional order-management application, read at repository revision a1b2c3d and user manual v7. Durable product understanding; grows with each investigation. Nothing here is a specification.",
+  "concepts": [
+    {
+      "id": "Order",
+      "name": "Order",
+      "kind": "ENTITY",
+      "description": "A customer order with a lifecycle the application owns."
+    },
+    {
+      "id": "Customer",
+      "name": "Customer",
+      "kind": "ENTITY"
+    },
+    {
+      "id": "Draft",
+      "name": "Draft",
+      "kind": "STATE"
+    },
+    {
+      "id": "Submitted",
+      "name": "Submitted",
+      "kind": "STATE"
+    },
+    {
+      "id": "Approved",
+      "name": "Approved",
+      "kind": "STATE",
+      "description": "The order has been approved and may proceed."
+    },
+    {
+      "id": "Approve",
+      "name": "Approve order",
+      "kind": "ACTION"
+    },
+    {
+      "id": "EditOrder",
+      "name": "Edit order",
+      "kind": "ACTION"
+    },
+    {
+      "id": "ManagerAuthority",
+      "name": "Manager approval authority",
+      "kind": "AUTHORITY"
+    },
+    {
+      "id": "ApprovalRecord",
+      "name": "Approval record",
+      "kind": "RECORD",
+      "description": "Persisted evidence of who approved and when."
+    },
+    {
+      "id": "ProductionRelease",
+      "name": "Production release",
+      "kind": "ACTION",
+      "description": "The order is released to production."
+    },
+    {
+      "id": "CustomerNotification",
+      "name": "Customer approval notification",
+      "kind": "ACTION"
+    },
+    {
+      "id": "StockReservation",
+      "name": "Stock reservation",
+      "kind": "ENTITY"
+    },
+    {
+      "id": "ReserveStock",
+      "name": "Reserve stock",
+      "kind": "ACTION"
+    },
+    {
+      "id": "Warehouse",
+      "name": "Warehouse system",
+      "kind": "EXTERNAL"
+    },
+    {
+      "id": "MonthEndClose",
+      "name": "Month-end close",
+      "kind": "ACTION"
+    },
+    {
+      "id": "GeneralLedger",
+      "name": "General ledger",
+      "kind": "EXTERNAL"
+    }
+  ],
+  "propositions": [
+    {
+      "id": "P-LIFECYCLE-1",
+      "kind": "RELATIONSHIP",
+      "from": "Draft",
+      "relation": "TRANSITIONS_TO",
+      "to": "Submitted"
+    },
+    {
+      "id": "P-LIFECYCLE-2",
+      "kind": "RELATIONSHIP",
+      "from": "Submitted",
+      "relation": "TRANSITIONS_TO",
+      "to": "Approved"
+    },
+    {
+      "id": "P-APPROVE-1",
+      "kind": "RELATIONSHIP",
+      "from": "Approve",
+      "relation": "REQUIRES",
+      "to": "ManagerAuthority"
+    },
+    {
+      "id": "P-APPROVE-2",
+      "kind": "RELATIONSHIP",
+      "from": "Approve",
+      "relation": "RECORDS_IN",
+      "to": "ApprovalRecord"
+    },
+    {
+      "id": "P-APPROVE-3",
+      "kind": "STATEMENT",
+      "statement": "Approval is a single, final step performed by a manager.",
+      "about": [
+        "Approve",
+        "Approved"
+      ]
+    },
+    {
+      "id": "P-APPROVED-1",
+      "kind": "STATEMENT",
+      "statement": "Approved orders cannot be edited.",
+      "about": [
+        "Approved",
+        "EditOrder"
+      ]
+    },
+    {
+      "id": "P-APPROVED-2",
+      "kind": "RELATIONSHIP",
+      "from": "Approved",
+      "relation": "FORBIDS",
+      "to": "EditOrder"
+    },
+    {
+      "id": "P-RELEASE-1",
+      "kind": "RELATIONSHIP",
+      "from": "Approved",
+      "relation": "ENABLES",
+      "to": "ProductionRelease"
+    },
+    {
+      "id": "P-NOTIFY-1",
+      "kind": "RELATIONSHIP",
+      "from": "Approved",
+      "relation": "TRIGGERS",
+      "to": "CustomerNotification",
+      "note": "Suspected from a template file name only at first read."
+    },
+    {
+      "id": "P-STOCK-1",
+      "kind": "RELATIONSHIP",
+      "from": "ReserveStock",
+      "relation": "RECORDS_IN",
+      "to": "StockReservation"
+    },
+    {
+      "id": "P-STOCK-2",
+      "kind": "RELATIONSHIP",
+      "from": "Warehouse",
+      "relation": "READS",
+      "to": "StockReservation"
+    },
+    {
+      "id": "P-LEDGER-1",
+      "kind": "RELATIONSHIP",
+      "from": "GeneralLedger",
+      "relation": "READS",
+      "to": "MonthEndClose"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-DOC-7.3",
+      "kind": "DOCUMENTATION",
+      "anchor": "docs/Section/user-manual-7.3",
+      "revision": "v7",
+      "excerpt": "Once an order is approved it can no longer be changed.",
+      "provenance": {
+        "source": "docs/Document/user-manual",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:00:00Z"
+      }
+    },
+    {
+      "id": "E-DOC-7.4",
+      "kind": "DOCUMENTATION",
+      "anchor": "docs/Section/user-manual-7.4",
+      "revision": "v7",
+      "excerpt": "Approval is final.",
+      "provenance": {
+        "source": "docs/Document/user-manual",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:00:00Z"
+      }
+    },
+    {
+      "id": "E-DOC-7.5",
+      "kind": "DOCUMENTATION",
+      "anchor": "docs/Section/user-manual-7.5",
+      "revision": "v7",
+      "excerpt": "Approved orders are released to production.",
+      "provenance": {
+        "source": "docs/Document/user-manual",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:00:00Z"
+      }
+    },
+    {
+      "id": "E-ORDER-AGGREGATE",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/Order",
+      "revision": "a1b2c3d",
+      "excerpt": "Order.Submit(), Order.Approve(); state machine in the aggregate.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      }
+    },
+    {
+      "id": "E-APPROVAL-POLICY",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/ApprovalPolicy",
+      "revision": "a1b2c3d",
+      "excerpt": "Requires the Manager role on the approving principal.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      },
+      "reached": {
+        "callers": [
+          "orders/Symbol/ApproveOrderHandler"
+        ],
+        "enumeration": {
+          "set": "references to ApprovalPolicy under orders/",
+          "by": "REFERENCES"
+        }
+      }
+    },
+    {
+      "id": "E-ORDER-VALIDATOR",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/OrderValidator",
+      "revision": "a1b2c3d",
+      "excerpt": "Rejects changes when state is Approved.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      },
+      "reached": {
+        "callers": [
+          "orders/Symbol/UpdateOrderHandler",
+          "orders/Symbol/ApproveOrderHandler"
+        ],
+        "enumeration": {
+          "set": "references to OrderValidator under orders/",
+          "by": "REFERENCES"
+        }
+      }
+    },
+    {
+      "id": "E-SEARCH-EDITORS",
+      "kind": "SEARCH",
+      "anchor": "orders/Search/approved-order-writers",
+      "revision": "a1b2c3d",
+      "enumeration": {
+        "set": "handlers under orders/ whose name contains Update or Edit",
+        "by": "NAME"
+      },
+      "excerpt": "No handler named for updating or editing an order accepts an Approved one.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      }
+    },
+    {
+      "id": "E-APPROVAL-TABLE",
+      "kind": "SCHEMA",
+      "anchor": "orders/Table/approval_records",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      }
+    },
+    {
+      "id": "E-APPROVED-EVENT",
+      "kind": "CONTRACT",
+      "anchor": "orders/Symbol/OrderApprovedEvent",
+      "revision": "a1b2c3d",
+      "excerpt": "Published when an order becomes Approved.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:05:00Z"
+      }
+    },
+    {
+      "id": "E-TEST-LIFECYCLE",
+      "kind": "TEST",
+      "anchor": "orders/Test/OrderLifecycleTests",
+      "revision": "a1b2c3d",
+      "excerpt": "Draft to Submitted to Approved; Draft cannot be approved directly.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:10:00Z"
+      }
+    },
+    {
+      "id": "E-TEST-MANAGER",
+      "kind": "TEST",
+      "anchor": "orders/Test/OnlyManagerCanApproveTests",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:10:00Z"
+      }
+    },
+    {
+      "id": "E-TEST-IMMUTABLE",
+      "kind": "TEST",
+      "anchor": "orders/Test/ApprovedOrderCannotBeChangedTests",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:10:00Z"
+      }
+    },
+    {
+      "id": "E-TEST-RELEASE",
+      "kind": "TEST",
+      "anchor": "orders/Test/CannotReleaseUnapprovedOrderTests",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:10:00Z"
+      }
+    },
+    {
+      "id": "E-NOTIFY-TEMPLATE",
+      "kind": "NAMING",
+      "anchor": "orders/File/ApprovalNotificationTemplate.html",
+      "revision": "a1b2c3d",
+      "excerpt": "A template named for approval notifications; nothing read shows who sends it or when.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:12:00Z"
+      }
+    },
+    {
+      "id": "E-STOCK-SERVICE",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/StockReservationService",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:12:00Z"
+      }
+    },
+    {
+      "id": "E-LEDGER-JOB",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/MonthEndCloseJob",
+      "revision": "a1b2c3d",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T09:12:00Z"
+      }
+    }
+  ],
+  "bearings": [
+    {
+      "evidence": "E-TEST-LIFECYCLE",
+      "proposition": "P-LIFECYCLE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-TEST-LIFECYCLE",
+      "proposition": "P-LIFECYCLE-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ORDER-AGGREGATE",
+      "proposition": "P-LIFECYCLE-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-APPROVAL-POLICY",
+      "proposition": "P-APPROVE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-TEST-MANAGER",
+      "proposition": "P-APPROVE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-APPROVAL-TABLE",
+      "proposition": "P-APPROVE-2",
+      "stance": "SUPPORTS",
+      "note": "The table exists; nothing read or tested says the action writes it."
+    },
+    {
+      "evidence": "E-DOC-7.4",
+      "proposition": "P-APPROVE-3",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DOC-7.3",
+      "proposition": "P-APPROVED-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ORDER-VALIDATOR",
+      "proposition": "P-APPROVED-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-SEARCH-EDITORS",
+      "proposition": "P-APPROVED-1",
+      "stance": "SUPPORTS",
+      "note": "A search by name; it enumerates the naming convention, not the writers, and is worth what that is worth."
+    },
+    {
+      "evidence": "E-TEST-IMMUTABLE",
+      "proposition": "P-APPROVED-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ORDER-VALIDATOR",
+      "proposition": "P-APPROVED-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-TEST-IMMUTABLE",
+      "proposition": "P-APPROVED-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-DOC-7.5",
+      "proposition": "P-RELEASE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-APPROVED-EVENT",
+      "proposition": "P-RELEASE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-TEST-RELEASE",
+      "proposition": "P-RELEASE-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-NOTIFY-TEMPLATE",
+      "proposition": "P-NOTIFY-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-STOCK-SERVICE",
+      "proposition": "P-STOCK-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-STOCK-SERVICE",
+      "proposition": "P-STOCK-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-LEDGER-JOB",
+      "proposition": "P-LEDGER-1",
+      "stance": "SUPPORTS"
+    }
+  ]
+}

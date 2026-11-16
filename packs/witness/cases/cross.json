@@ -1,0 +1,109 @@
+[
+  {
+    "id": "cross-one-agreement-two-regimes",
+    "title": "G-2031 read by DORA Article 30(3)(e)(i) and (f) and by GDPR Article 28(3)(d) and (h) in one call",
+    "shows": "one canonical agreement, one audit clause, two regimes: both audit readings rest on the same proposition T04 and the same evidence record, the exit reading is contradicted and the sub-processing reading is contradicted while the audit readings are demonstrated; the four expectations are on four matters and nothing conflicts",
+    "packs": ["dora", "gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-APP-OBS", "kind": "OBSERVATION", "anchor": "halden/DataStore/customer-app", "revision": "2026-09-10", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T11:30:00Z" }, "excerpt": "Customer identity, account and transaction records processed by the application's services." }
+      ],
+      "bearings": [{ "evidence": "E-APP-OBS", "proposition": "T-APP-PROCESSES-PD", "stance": "SUPPORTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T08", "provenance": { "source": "halden/Person/cro", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T-HALDEN-ESTABLISHED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T-HALDEN-CONTROLLER", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T06", "provenance": { "source": "halden/Person/dpo", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-DORA-AUDIT",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      },
+      {
+        "id": "EV-DORA-EXIT",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08" },
+          "requirement": { "exit-strategy": "T05" }
+        }
+      },
+      {
+        "id": "EV-GDPR-AUDIT",
+        "pack": "gdpr",
+        "expectation": "28(3)(h)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "processor-engaged": "T06" },
+          "requirement": { "contract-information": "T07H", "contract-audits": "T04", "other-act-information-audits": "T-OTHER-ACT-H" }
+        }
+      },
+      {
+        "id": "EV-GDPR-SUBPROC",
+        "pack": "gdpr",
+        "expectation": "28(3)(d)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "processor-engaged": "T06" },
+          "requirement": { "contract-authorisation": "T07A", "other-act-authorisation": "T-OTHER-ACT-D" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-DORA-AUDIT": { "applicability": "APPLIES", "requirement": "DEMONSTRATED", "restsOn": ["T04"], "priority": { "conflicts": [], "readAgainst": [], "displacedBy": [] } },
+      "EV-DORA-EXIT": { "applicability": "APPLIES", "requirement": "CONTRADICTED", "priority": { "conflicts": [], "readAgainst": [] } },
+      "EV-GDPR-AUDIT": { "applicability": "APPLIES", "requirement": "DEMONSTRATED", "restsOn": ["T04"], "priority": { "conflicts": [], "readAgainst": [] } },
+      "EV-GDPR-SUBPROC": { "applicability": "APPLIES", "requirement": "CONTRADICTED", "priority": { "conflicts": [], "readAgainst": [] } }
+    }
+  },
+  {
+    "id": "cross-one-occurrence-two-classifications",
+    "title": "The occurrence of 14 August 2026 read by DORA Article 19(4)(a) and GDPR Article 33(1) in one call",
+    "shows": "one occurrence, two regime classifications, each a proposition with its own settler, read as conditions by two packs on two matters; neither evaluation reads the other as a rival",
+    "packs": ["dora", "gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-DORA-19",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      },
+      {
+        "id": "EV-GDPR-33",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-DORA-19": { "applicability": "APPLIES_UNSETTLED", "conditions": { "T28": "UNSETTLED" }, "restsOn": ["T28"], "notRestsOn": ["T-OCC-BREACH"], "priority": { "conflicts": [], "readAgainst": [], "atOtherMoments": [] } },
+      "EV-GDPR-33": { "applicability": "APPLIES_UNSETTLED", "conditions": { "T-OCC-BREACH": "UNSETTLED" }, "restsOn": ["T-OCC-BREACH"], "notRestsOn": ["T28"], "priority": { "conflicts": [], "readAgainst": [], "atOtherMoments": [] } }
+    }
+  }
+]

@@ -1,0 +1,246 @@
+{
+  "id": "dora",
+  "title": "DORA: Regulation (EU) 2022/2554, first slice",
+  "source": {
+    "catalog": "dora-2022-2554",
+    "edition": "OJ L 333 2022-12-27",
+    "instrument": "Regulation (EU) 2022/2554 of 14 December 2022 on digital operational resilience for the financial sector",
+    "identifier": "CELEX 32022R2554; OJ L 333, 27.12.2022, p. 1",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32022R2554",
+    "licence": "EUR-Lex legal texts may be reused under Commission Decision 2011/833/EU; only the Official Journal text is authentic"
+  },
+  "retrieval": {
+    "date": "2026-09-25",
+    "method": "The English text of OJ L 333 read from the EUR-Lex HTML page in a browser. Articles 1(2), 2, 3(19), 3(22), 16(1), 18(1), 19(1) to (4), 20(a), 24, 28(1) to (3) and 30(1) to (3) were extracted on 2026-09-24 for stage 1 (semantic-core-experiments/normative-01/provisions/dora-2022-2554.md) and every sentence this pack rests on was re-read on the same page on 2026-09-25; Article 3(8), 3(10), 3(60) and Article 64 were read on 2026-09-25. Nothing rests on a summary.",
+    "notRead": "The Commission's guidelines under Directive (EU) 2022/2555 Article 4(3), which were not found in one EUR-Lex search on 2026-09-25; the relation's sourcing proposition rests on Article 1(2) and the Directive's recital 28 alone. Commission Delegated Regulation (EU) 2025/301, which sets the time limits Article 19(4) refers to, is read by its own pack (packs/eu-2025-301), not here; this pack leaves the parameter open."
+  },
+  "inForce": { "start": "2025-01-17T00:00:00Z" },
+  "standpoint": "This pack is a reading of DORA, not the Regulation: it says which provisions expect what of which canonical thing, under which conditions settled by whom, and it draws no conclusion. It reads a payment institution's ICT arrangements, its resilience testing, its register of information and its reporting of one incident. It never restates a fact about the subject; every fact is a TARGET proposition of the record it reads.",
+  "concepts": [
+    { "id": "dora.Regulation", "name": "Regulation (EU) 2022/2554 (DORA)", "kind": "RULE", "description": "the instrument this pack reads; every DOMAIN proposition of the pack is about it" }
+  ],
+  "propositions": [
+    { "id": "dora.D-2-1-B", "kind": "STATEMENT", "statement": "Article 2(1)(b) brings payment institutions, exempted ones included, within the Regulation; Article 2(2) calls them financial entities.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-2-3-4", "kind": "STATEMENT", "statement": "Article 2(3) excludes six named populations and Article 2(4) lets a Member State exclude others, so an entity of a listed kind may still be outside the Regulation.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-3-22", "kind": "STATEMENT", "statement": "Article 3(22) defines a critical or important function by the material impairment its disruption or failure would cause; the classification of a function is the financial entity's own.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-3-60", "kind": "STATEMENT", "statement": "Article 3(60) defines a microenterprise as a financial entity, other than four listed kinds, employing fewer than 10 persons with turnover or balance sheet total not above EUR 2 million.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-3-10", "kind": "STATEMENT", "statement": "Article 3(10) defines a major ICT-related incident as one with a high adverse impact on the network and information systems supporting critical or important functions.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-18-1", "kind": "STATEMENT", "statement": "Article 18(1) makes the financial entity classify its ICT-related incidents and determine their impact on six criteria; the classification is the entity's determination.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-19-4-A", "kind": "STATEMENT", "statement": "Article 19(4)(a) expects a financial entity to submit an initial notification of a major ICT-related incident to its competent authority within the time limits laid down under Article 20.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-20-A-II", "kind": "STATEMENT", "statement": "Article 20(a)(ii) leaves the time limits for the initial notification and each report to regulatory technical standards; the Regulation itself sets no hours or days.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-24-6", "kind": "STATEMENT", "statement": "Article 24(6) expects a financial entity other than a microenterprise to ensure, at least yearly, that appropriate tests are conducted on every ICT system and application supporting a critical or important function.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-28-3-SUB1", "kind": "STATEMENT", "statement": "Article 28(3), first subparagraph, expects a financial entity to maintain and update a register of information on all its contractual arrangements on the use of ICT services, at entity level and, where the entity has them, at sub-consolidated and consolidated levels.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-28-3-SUB2", "kind": "STATEMENT", "statement": "Article 28(3), second subparagraph, expects every contractual arrangement in the register to be documented as covering ICT services that support a critical or important function or as not.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-30-3-E-I", "kind": "STATEMENT", "statement": "Article 30(3)(e)(i) expects a contractual arrangement on ICT services supporting a critical or important function to grant the financial entity, an appointed third party and the competent authority unrestricted rights of access, inspection and audit.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-30-3-F", "kind": "STATEMENT", "statement": "Article 30(3)(f) expects a contractual arrangement on ICT services supporting a critical or important function to include an exit strategy with a mandatory adequate transition period.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-30-3-DEROG", "kind": "STATEMENT", "statement": "By way of derogation from Article 30(3)(e), a financial entity that is a microenterprise may agree with the provider that its rights of access, inspection and audit are delegated to an independent third party appointed by the provider.", "about": ["dora.Regulation"] },
+    { "id": "dora.D-1-2", "kind": "STATEMENT", "statement": "Article 1(2) makes the Regulation a sector-specific Union legal act for Article 4 of Directive (EU) 2022/2555 in relation to financial entities identified as essential or important under national rules transposing that Directive, so that for such an entity the Regulation's major-incident reporting applies in place of the Directive's incident notification (Directive (EU) 2022/2555, Article 4(1) and (2)(b), recital 28).", "about": ["dora.Regulation"] },
+    { "id": "dora.D-64", "kind": "STATEMENT", "statement": "Article 64 makes the Regulation apply from 17 January 2025.", "about": ["dora.Regulation"] }
+  ],
+  "evidence": [
+    { "id": "dora.K-2-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.2.1", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "(b) payment institutions, including payment institutions exempted pursuant to Directive (EU) 2015/2366;" },
+    { "id": "dora.K-2-3", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.2.3", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "This Regulation does not apply to: (a) managers of alternative investment funds as referred to in Article 3(2) of Directive 2011/61/EU;" },
+    { "id": "dora.K-3-22", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.3.22", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "'critical or important function' means a function, the disruption of which would materially impair the financial performance of a financial entity" },
+    { "id": "dora.K-3-60", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.3.60", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "which employs fewer than 10 persons and has an annual turnover and/or annual balance sheet total that does not exceed EUR 2 million" },
+    { "id": "dora.K-3-10", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.3.10", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "an ICT-related incident that has a high adverse impact on the network and information systems that support critical or important functions" },
+    { "id": "dora.K-18-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.18.1", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "Financial entities shall classify ICT-related incidents and shall determine their impact based on the following criteria:" },
+    { "id": "dora.K-19-4", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.19.4", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii), submit the following" },
+    { "id": "dora.K-20-A", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.20.a", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "(ii) determine the time limits for the initial notification and for each report referred to in Article 19(4);" },
+    { "id": "dora.K-24-6", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.24.6", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "other than microenterprises, shall ensure, at least yearly, that appropriate tests are conducted on all ICT systems and applications supporting critical or important functions." },
+    { "id": "dora.K-28-3", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.28.3", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "maintain and update at entity level, and at sub-consolidated and consolidated levels, a register of information in relation to all contractual arrangements" },
+    { "id": "dora.K-28-3-SUB2", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.28.3.sub2", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "appropriately documented, distinguishing between those that cover ICT services supporting critical or important functions and those that do not." },
+    { "id": "dora.K-30-3-E-I", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.30.3.e.i", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "unrestricted rights of access, inspection and audit by the financial entity, or an appointed third party, and by the competent authority" },
+    { "id": "dora.K-30-3-F", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.30.3.f", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "(f) exit strategies, in particular the establishment of a mandatory adequate transition period:" },
+    { "id": "dora.K-30-3-DEROG", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.30.3.sub2", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "By way of derogation from point (e), the ICT third-party service provider and the financial entity that is a microenterprise may agree" },
+    { "id": "dora.K-1-2", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.1.2", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "this Regulation shall be considered a sector-specific Union legal act for the purposes of Article 4 of that Directive." },
+    { "id": "dora.K-NIS2-REC-28", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/nis2-directive-2022-2555.recital.28", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:00:00Z" }, "excerpt": "in particular, major ICT-related incident reporting, as well as on digital operational resilience testing, information-sharing arrangements and ICT third-party risk should apply instead" },
+    { "id": "dora.K-64", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/dora-2022-2554.64", "revision": "OJ L 333 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "It shall apply from 17 January 2025." }
+  ],
+  "bearings": [
+    { "evidence": "dora.K-2-1", "proposition": "dora.D-2-1-B", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-2-3", "proposition": "dora.D-2-3-4", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-3-22", "proposition": "dora.D-3-22", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-3-60", "proposition": "dora.D-3-60", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-3-10", "proposition": "dora.D-3-10", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-18-1", "proposition": "dora.D-18-1", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-19-4", "proposition": "dora.D-19-4-A", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-20-A", "proposition": "dora.D-20-A-II", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-24-6", "proposition": "dora.D-24-6", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-28-3", "proposition": "dora.D-28-3-SUB1", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-28-3-SUB2", "proposition": "dora.D-28-3-SUB2", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-30-3-E-I", "proposition": "dora.D-30-3-E-I", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-30-3-F", "proposition": "dora.D-30-3-F", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-30-3-DEROG", "proposition": "dora.D-30-3-DEROG", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-1-2", "proposition": "dora.D-1-2", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-NIS2-REC-28", "proposition": "dora.D-1-2", "stance": "SUPPORTS" },
+    { "evidence": "dora.K-64", "proposition": "dora.D-64", "stance": "SUPPORTS" }
+  ],
+  "conditionTemplates": {
+    "financial-entity": { "sense": "IF", "settlers": [], "basis": "2(1)(b), 2(2)", "shape": "the financial entity the reading concerns is authorised as a payment institution by its home competent authority; the authority's register shows it, so no settler is declared" },
+    "not-excluded": { "sense": "IF", "settlers": ["counsel/Person/*"], "basis": "2(3), 2(4)", "shape": "no exclusion under Article 2(3) or a Member State's option under Article 2(4) applies to the entity; counsel settles it" },
+    "service-under-arrangement": { "sense": "IF", "settlers": [], "basis": "30(3) chapeau, 3(21)", "shape": "the subject arrangement is a contractual arrangement on the use of ICT services provided to the entity; the contract shows it" },
+    "function-critical": { "sense": "IF", "settlers": ["{system}/Person/cro"], "basis": "3(22), 28(3) second subparagraph", "shape": "the ICT service under the arrangement supports a function the entity classifies as critical or important; the classification is the entity's own, made by the officer who keeps its function register, and reviewable by the supervisor" },
+    "microenterprise-delegation": { "sense": "UNLESS", "settlers": [], "basis": "30(3) final subparagraph, 3(60)", "shape": "the entity is a microenterprise and the arrangement delegates its rights of access, inspection and audit to an independent third party appointed by the provider; one claim with two limbs, and a headcount contradicting the first limb contradicts the claim" },
+    "microenterprise": { "sense": "UNLESS", "settlers": [], "basis": "24(6), 3(60)", "shape": "the entity employs fewer than 10 persons and its turnover or balance sheet total does not exceed EUR 2 million; a payroll count shows or contradicts the first limb" },
+    "incident-major": { "sense": "IF", "settlers": ["{system}/Person/incident-manager"], "basis": "18(1), 3(10), 19(1)", "shape": "the entity's incident record classifies the occurrence as a major ICT-related incident; the classification is the entity's own determination under Article 18, made by its incident manager, and the competent authority may take a different view" },
+    "identified-under-nis2": { "sense": "IF", "settlers": ["authority/Body/*"], "basis": "1(2); Directive (EU) 2022/2555, Article 3", "shape": "the entity is identified as an essential or important entity under national rules transposing Article 3 of Directive (EU) 2022/2555; the national register shows it and the competent authority settles it" }
+  },
+  "expectations": [
+    {
+      "point": "30(3)(e)(i)",
+      "proposition": "dora.D-30-3-E-I",
+      "matter": "ict-arrangement-audit-rights",
+      "subject": "org.Agreement",
+      "quote": { "point": "30(3)(e)(i)", "text": "unrestricted rights of access, inspection and audit by the financial entity, or an appointed third party, and by the competent authority" },
+      "interpretation": "One element of the content a critical-or-important arrangement must have. The subject is the arrangement; the obligation is the financial entity's, so the conditions are about the entity and about the arrangement's service. The derogation for microenterprises is an exception of the opposite sense with two limbs, read as one claim.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["financial-entity", "not-excluded", "service-under-arrangement", "function-critical", "microenterprise-delegation"],
+      "requirement": {
+        "term": "audit-rights",
+        "leaves": {
+          "audit-rights": { "shape": "the arrangement grants the entity, an appointed third party and the competent authority unrestricted rights of access, inspection and audit over the provider", "basis": "30(3)(e)(i)", "evidence": "an OBSERVATION of the clause demonstrates it; a SEARCH by TEXT over every clause that finds none contradicts it" }
+        }
+      },
+      "qualifications": [
+        "The derogation is read as one proposition with two limbs; the machinery reads that proposition's standing and does not see the limbs.",
+        "The derogation's own content (delegated rights, information and assurance on request) is not built as an expectation of its own in this slice."
+      ]
+    },
+    {
+      "point": "30(3)(f)",
+      "proposition": "dora.D-30-3-F",
+      "matter": "ict-arrangement-exit",
+      "subject": "org.Agreement",
+      "quote": { "point": "30(3)(f)", "text": "exit strategies, in particular the establishment of a mandatory adequate transition period:" },
+      "interpretation": "The arrangement contains an exit strategy with a transition period during which the provider continues the service and the entity can migrate. Read as one element; points (i) and (ii) describe the transition period and are not split, because a contract either provides such a period or does not.",
+      "classification": "CLEAN",
+      "conditions": ["financial-entity", "not-excluded", "service-under-arrangement", "function-critical"],
+      "requirement": {
+        "term": "exit-strategy",
+        "leaves": {
+          "exit-strategy": { "shape": "the arrangement contains an exit strategy with a mandatory adequate transition period", "basis": "30(3)(f)", "evidence": "an OBSERVATION of the clause demonstrates it; a SEARCH by TEXT over every clause that finds none contradicts it" }
+        }
+      }
+    },
+    {
+      "point": "24(6)",
+      "proposition": "dora.D-24-6",
+      "matter": "resilience-testing-cif-systems",
+      "subject": "org.Party",
+      "quote": { "point": "24(6)", "text": "shall ensure, at least yearly, that appropriate tests are conducted on all ICT systems and applications supporting critical or important functions" },
+      "interpretation": "A recurring expectation over a population: every ICT system supporting a critical or important function, tested at least yearly. The population is enumerated by the entity's own register of functions and the systems supporting them; its completeness is that register's claim. 'At least yearly' is read as a test within the twelve months before the reading, a window computed outside the machinery under a named rule; the other reading (one test in each calendar year) is recorded as open. Whether a test was 'appropriate' is a judgement the pack does not read.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["financial-entity", "not-excluded", "microenterprise"],
+      "population": {
+        "members": "every ICT system or application supporting a critical or important function of the entity (org.System)",
+        "requirement": "tested",
+        "leaves": {
+          "tested": { "shape": "a test of the system was conducted", "basis": "24(6)", "evidence": "an OBSERVATION of the test report demonstrates it, over the period the test covers" }
+        },
+        "enumeratedBy": "the entity's register of functions and supporting systems",
+        "completeness": "the register names every ICT system supporting a critical or important function",
+        "basis": "24(6), 3(22)"
+      },
+      "time": { "mode": "WITHIN", "rule": "rolling-twelve-months", "basis": "'at least yearly': a test within the twelve months before the reading; the machinery computes no window and the rule name records the reading chosen" },
+      "qualifications": [
+        "The window is computed outside the machinery; who computed it carries no standing in the reading (previous review 2.17).",
+        "'At least yearly' has two readings (rolling twelve months; each calendar year); the rule name says which was applied and the choice is the reviewer's, not the source's."
+      ]
+    },
+    {
+      "point": "28(3)/sub1",
+      "proposition": "dora.D-28-3-SUB1",
+      "matter": "ict-arrangement-register",
+      "subject": "org.Party",
+      "quote": { "point": "28(3)/sub1", "text": "maintain and update at entity level, and at sub-consolidated and consolidated levels, a register of information in relation to all contractual arrangements" },
+      "interpretation": "A state that must hold over time: the register exists, is maintained and is updated. Read THROUGHOUT a review period the reviewer supplies; observations of the register at dates cover those dates, and the time between is uncovered, never held. The sub-consolidated and consolidated levels are read as applying where the entity has such levels; this slice reads a single entity and builds no expectation for the other levels.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["financial-entity", "not-excluded"],
+      "requirement": {
+        "term": "register-maintained",
+        "leaves": {
+          "register-maintained": { "shape": "the entity's register of information on its ICT contractual arrangements is maintained and up to date", "basis": "28(3)/sub1", "evidence": "an OBSERVATION of a dated extract demonstrates it for the date of the extract" }
+        }
+      },
+      "time": { "mode": "THROUGHOUT", "rule": "review-period", "basis": "'maintain and update': the record is read over the period under review; what no extract covers is uncovered" },
+      "qualifications": [
+        "The sub-consolidated and consolidated levels are not read; a group condition and a second expectation would be needed for an entity that has them."
+      ]
+    },
+    {
+      "point": "28(3)/sub2",
+      "proposition": "dora.D-28-3-SUB2",
+      "matter": "ict-arrangement-register-classification",
+      "subject": "org.Party",
+      "quote": { "point": "28(3)/sub2", "text": "appropriately documented, distinguishing between those that cover ICT services supporting critical or important functions and those that do not." },
+      "interpretation": "A record about a population: every contractual arrangement is documented in the register as supporting a critical or important function or as not. The population is the arrangements the register itself enumerates; its completeness is the entity's claim that the register lists every arrangement, which caps the reading. Whether the classification of each arrangement is right is not read here; that it is documented is.",
+      "classification": "CLEAN",
+      "conditions": ["financial-entity", "not-excluded"],
+      "population": {
+        "members": "every contractual arrangement on the use of ICT services provided by an ICT third-party service provider (org.Agreement)",
+        "requirement": "documented-cif-or-not",
+        "leaves": {
+          "documented-cif-or-not": { "shape": "the register documents the arrangement as supporting a critical or important function, or as not", "basis": "28(3)/sub2", "evidence": "an OBSERVATION of the register row demonstrates it" }
+        },
+        "enumeratedBy": "the register of information itself",
+        "completeness": "the register lists every ICT contractual arrangement the entity has",
+        "basis": "28(3)/sub1, 28(3)/sub2"
+      }
+    },
+    {
+      "point": "19(4)(a)",
+      "proposition": "dora.D-19-4-A",
+      "matter": "incident-first-notification",
+      "subject": "org.Occurrence",
+      "quote": { "point": "19(4)(a)", "text": "within the time limits to be laid down in accordance with Article 20, first paragraph, point (a), point (ii), submit the following" },
+      "interpretation": "The initial notification of a major ICT-related incident to the competent authority, within a time limit the Regulation leaves to a regulatory technical standard. The subject is the occurrence; whether it is a major ICT-related incident is the entity's own classification under Article 18, a condition settled by its incident manager. The time limit is an open parameter; the technical standard that binds it is not held, so no window can be supplied and the evaluation reads the notification without time.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["financial-entity", "not-excluded", "incident-major"],
+      "requirement": {
+        "term": "initial-notification",
+        "leaves": {
+          "initial-notification": { "shape": "the entity submitted an initial notification of the occurrence to its competent authority", "basis": "19(1), 19(4)(a)", "evidence": "an OBSERVATION of the authority's acknowledgement or of the submitted notification demonstrates it" }
+        }
+      },
+      "parameters": [
+        { "name": "initial-notification-time-limit", "basis": "19(4), 20(a)(ii)", "boundBy": "the regulatory technical standard adopted under Article 20, Commission Delegated Regulation (EU) 2025/301, which the catalog records as not opened; unbound in this pack" }
+      ],
+      "qualifications": [
+        "No window is supplied: the time limit is a parameter bound by a source not held, and the evaluation names that closure.",
+        "The classification's settler is the entity itself; that its acceptance settles the pack's reading and not the law is the open question Q58."
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "R-DORA-1-2",
+      "kind": "PREVAILS",
+      "prevails": "dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)",
+      "over": "nis2-directive-2022-2555@OJ L 333 2022-12-27#23(4)(a)",
+      "proposition": "dora.D-1-2",
+      "source": { "ref": "dora-2022-2554", "edition": "OJ L 333 2022-12-27" },
+      "conditions": ["identified-under-nis2"],
+      "settlers": ["authority/Body/*"],
+      "inForce": { "start": "2025-01-17T00:00:00Z" },
+      "basis": "1(2); Directive (EU) 2022/2555, Article 4(1) and (2)(b) and recital 28",
+      "interpretation": "Article 1(2) deems the Regulation a sector-specific act for the Directive's Article 4; Article 4(1) of the Directive disapplies its own provisions to entities whose sector-specific requirements are at least equivalent, and recital 28 says of this Regulation that its major-incident reporting should apply instead. Read as PREVAILS on the matter of the first notification of an incident: where both expectations apply to an identified financial entity, the Directive's early warning is displaced by the Regulation's initial notification. The relation is doubly conditional: identification under national transposition is a condition on the relation, settled by the competent authority; equivalence is an element of the sourcing proposition, which rests on the two texts and on nothing the Commission's Article 4 guidelines add, since they were not read. The relation is in force from the Regulation's application; the Directive's provisions apply from 18 October 2024 and were the only ones between that date and 17 January 2025. It lives here by provenance, Article 1(2) being the deeming provision; the NIS 2 pack holds the mechanism as its own reading and no relation."
+    }
+  ],
+  "translations": [
+    { "term": "financial entity", "provision": "2(1), 2(2)", "reads": "a Party in a role authorised under other Union financial law; the role, not a type" },
+    { "term": "ICT third-party service provider", "provision": "3(19)", "reads": "a Party providing an ICT Service to the entity; a role under an Agreement" },
+    { "term": "contractual arrangement on the use of ICT services", "provision": "28(3), 30", "reads": "an Agreement" },
+    { "term": "ICT system or application", "provision": "24(6)", "reads": "a System" },
+    { "term": "register of information", "provision": "28(3)", "reads": "a Record about a population of Agreements" },
+    { "term": "critical or important function", "provision": "3(22)", "reads": "the entity's own classification of a function; a proposition, never a type" },
+    { "term": "ICT-related incident, major", "provision": "3(8), 3(10), 18(1)", "reads": "the entity's classification of an Occurrence; a proposition about the occurrence" },
+    { "term": "microenterprise", "provision": "3(60)", "reads": "a proposition about a Party with two limbs" }
+  ],
+  "observations": [
+    "Article 16(1) removes Articles 5 to 15 only, so whether the entity is an exempted payment institution is not a condition of Articles 19, 24, 28(3) or 30; the stage 2 fixture world read it as one, following the design record's example A, and this pack follows the text.",
+    "Matters are chosen so that no DORA expectation shares a matter with a GDPR expectation: the two duties to notify one occurrence go to different authorities under different instruments, and no source read here orders them, so they are two matters and not a conflict. The initial notification of Article 19(4)(a) shares the matter incident-first-notification with NIS 2 Article 23(4)(a)'s early warning, because Article 1(2) orders exactly those; matters are listed in the shared vocabulary because a matter is an identifier two packs must agree on and neither owns.",
+    "The Stage 2 fixture world's relation PREV-DORA-NIS between Article 19(1) and NIS 2 Article 23(4) was sourced by a proposition about both instruments; this pack sources the relation by its own reading of Article 1(2), supported by the Regulation's text and by the Directive's recital 28, which the Directive's pack does not duplicate.",
+    "The edition string is the catalog entry's versions row, Official Journal reference and date; the previous review's 2.12 stands, since nothing checks the spelling against the catalog.",
+    "'Applies from 17 January 2025' is read as a period of force starting at 00:00 UTC on that day; the day boundary's time zone is not fixed by the text and is recorded as a choice."
+  ]
+}

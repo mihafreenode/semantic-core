@@ -1,0 +1,199 @@
+{
+  "id": "gdpr",
+  "title": "GDPR: Regulation (EU) 2016/679, first slice",
+  "source": {
+    "catalog": "gdpr-2016-679",
+    "edition": "OJ L 119 2016-05-04",
+    "instrument": "Regulation (EU) 2016/679 of 27 April 2016 on the protection of natural persons with regard to the processing of personal data",
+    "identifier": "CELEX 32016R0679; OJ L 119, 4.5.2016, p. 1",
+    "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679",
+    "licence": "EUR-Lex legal texts may be reused under Commission Decision 2011/833/EU; only the Official Journal text is authentic"
+  },
+  "retrieval": {
+    "date": "2026-09-25",
+    "method": "The English original text of OJ L 119 read from the EUR-Lex HTML page in a browser (the catalog entry records that no consolidated version differs from it). Articles 4(7), 4(8), 4(12), 5, 28(1) to (3), 30 and 33 were extracted on 2026-09-24 for stage 1 (semantic-core-experiments/normative-01/provisions/gdpr-2016-679.md) and every sentence this pack rests on was re-read on the same page on 2026-09-25; Articles 2(1), 3(1) and 99 were read on 2026-09-25. Nothing rests on a summary.",
+    "notRead": "National law under Articles 6(2), 9(4), 23 and Chapter IX; case law on establishment and on 'solely automated'; the two pending Commission proposals."
+  },
+  "inForce": { "start": "2018-05-25T00:00:00Z" },
+  "standpoint": "This pack is a reading of the GDPR, not the Regulation: it says which provisions expect what of which canonical thing, under which conditions settled by whom, and it draws no conclusion. It reads a controller's use of a processor under one agreement, its record of processing activities and its notification of one breach. Roles are questions of fact and are conditions with settlers, never types; every fact is a TARGET proposition of the record it reads.",
+  "concepts": [
+    { "id": "gdpr.Regulation", "name": "Regulation (EU) 2016/679 (GDPR)", "kind": "RULE", "description": "the instrument this pack reads; every DOMAIN proposition of the pack is about it" }
+  ],
+  "propositions": [
+    { "id": "gdpr.G-2-1", "kind": "STATEMENT", "statement": "Article 2(1) makes the Regulation apply to processing of personal data wholly or partly by automated means, and to non-automated processing within a filing system.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-3-1", "kind": "STATEMENT", "statement": "Article 3(1) makes the Regulation apply to processing in the context of the activities of an establishment of a controller or processor in the Union, wherever the processing takes place.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-4-7", "kind": "STATEMENT", "statement": "Article 4(7) makes the controller the body that determines the purposes and means of the processing; the role is a question of fact, not of designation.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-4-8", "kind": "STATEMENT", "statement": "Article 4(8) makes the processor a body that processes personal data on behalf of the controller; the role attaches to the fact of processing on another's behalf.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-4-12", "kind": "STATEMENT", "statement": "Article 4(12) defines a personal data breach as a breach of security leading to accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data; a loss of availability is a loss.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-28-3-D", "kind": "STATEMENT", "statement": "Article 28(3)(d) expects the contract or other legal act governing a processor's processing to stipulate that the processor respects the conditions of paragraphs 2 and 4 for engaging another processor, among them the controller's prior written authorisation.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-28-3-G", "kind": "STATEMENT", "statement": "Article 28(3)(g) expects the contract or other legal act to stipulate that the processor, at the controller's choice, deletes or returns all the personal data after the end of the services and deletes existing copies, unless Union or Member State law requires storage.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-28-3-H", "kind": "STATEMENT", "statement": "Article 28(3)(h) expects the contract or other legal act to stipulate that the processor makes available to the controller all information necessary to demonstrate compliance with Article 28 and allows for and contributes to audits, including inspections, by the controller or an auditor it mandates.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-30-1-SUB1", "kind": "STATEMENT", "statement": "Article 30(1) expects each controller to maintain a record of the processing activities under its responsibility, containing for each activity at least the purposes, the categories of data subjects and of personal data, and the categories of recipients; further elements apply where applicable or where possible.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-30-5", "kind": "STATEMENT", "statement": "Article 30(5) relieves an organisation employing fewer than 250 persons of the record only where its processing is occasional, is not likely to result in a risk, and includes no special categories or criminal-conviction data; four limbs that must all hold.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-33-1-SENT1", "kind": "STATEMENT", "statement": "Article 33(1), first sentence, expects the controller to notify a personal data breach to the competent supervisory authority without undue delay and, where feasible, not later than 72 hours after having become aware of it, unless the breach is unlikely to result in a risk to the rights and freedoms of natural persons.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-33-1-SENT2", "kind": "STATEMENT", "statement": "Article 33(1), second sentence, expects a notification not made within 72 hours to be accompanied by reasons for the delay; it applies exactly where the first sentence's window was not met.", "about": ["gdpr.Regulation"] },
+    { "id": "gdpr.G-99", "kind": "STATEMENT", "statement": "Article 99(2) makes the Regulation apply from 25 May 2018.", "about": ["gdpr.Regulation"] }
+  ],
+  "evidence": [
+    { "id": "gdpr.K-2-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.2.1", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "This Regulation applies to the processing of personal data wholly or partly by automated means" },
+    { "id": "gdpr.K-3-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.3.1", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "processing of personal data in the context of the activities of an establishment of a controller or a processor in the Union" },
+    { "id": "gdpr.K-4-7", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.4.7", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "which, alone or jointly with others, determines the purposes and means of the processing of personal data" },
+    { "id": "gdpr.K-4-8", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.4.8", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "'processor' means a natural or legal person, public authority, agency or other body which processes personal data on behalf of the controller;" },
+    { "id": "gdpr.K-4-12", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.4.12", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "a breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data" },
+    { "id": "gdpr.K-28-3", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.28.3", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "Processing by a processor shall be governed by a contract or other legal act under Union or Member State law" },
+    { "id": "gdpr.K-28-3-D", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.28.3.d", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "(d) respects the conditions referred to in paragraphs 2 and 4 for engaging another processor;" },
+    { "id": "gdpr.K-28-2", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.28.2", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "The processor shall not engage another processor without prior specific or general written authorisation of the controller." },
+    { "id": "gdpr.K-28-3-G", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.28.3.g", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "at the choice of the controller, deletes or returns all the personal data to the controller after the end of the provision of services" },
+    { "id": "gdpr.K-28-3-H", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.28.3.h", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "all information necessary to demonstrate compliance with the obligations laid down in this Article and allow for and contribute to audits" },
+    { "id": "gdpr.K-30-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.30.1", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "shall maintain a record of processing activities under its responsibility. That record shall contain all of the following information:" },
+    { "id": "gdpr.K-30-5", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.30.5", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "shall not apply to an enterprise or an organisation employing fewer than 250 persons unless" },
+    { "id": "gdpr.K-33-1", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.33.1", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach" },
+    { "id": "gdpr.K-33-1-SENT2", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.33.1.sent2", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-24 and 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "Where the notification to the supervisory authority is not made within 72 hours, it shall be accompanied by reasons for the delay." },
+    { "id": "gdpr.K-99", "kind": "DOCUMENTATION", "anchor": "knowledge/Provision/gdpr-2016-679.99", "revision": "OJ L 119 English text, EUR-Lex HTML, read 2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T09:00:00Z" }, "excerpt": "It shall apply from 25 May 2018." }
+  ],
+  "bearings": [
+    { "evidence": "gdpr.K-2-1", "proposition": "gdpr.G-2-1", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-3-1", "proposition": "gdpr.G-3-1", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-4-7", "proposition": "gdpr.G-4-7", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-4-8", "proposition": "gdpr.G-4-8", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-4-12", "proposition": "gdpr.G-4-12", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3", "proposition": "gdpr.G-28-3-D", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3-D", "proposition": "gdpr.G-28-3-D", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-2", "proposition": "gdpr.G-28-3-D", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3", "proposition": "gdpr.G-28-3-G", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3-G", "proposition": "gdpr.G-28-3-G", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3", "proposition": "gdpr.G-28-3-H", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-28-3-H", "proposition": "gdpr.G-28-3-H", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-30-1", "proposition": "gdpr.G-30-1-SUB1", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-30-5", "proposition": "gdpr.G-30-5", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-33-1", "proposition": "gdpr.G-33-1-SENT1", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-33-1-SENT2", "proposition": "gdpr.G-33-1-SENT2", "stance": "SUPPORTS" },
+    { "evidence": "gdpr.K-99", "proposition": "gdpr.G-99", "stance": "SUPPORTS" }
+  ],
+  "conditionTemplates": {
+    "established-in-union": { "sense": "IF", "settlers": ["counsel/Person/*"], "basis": "3(1)", "shape": "the controller is established in the Union and the processing is in the context of that establishment's activities; an authority's register shows the establishment, and counsel settles the Article 3 question, which case law reads" },
+    "personal-data-processing": { "sense": "IF", "settlers": [], "basis": "2(1)", "shape": "the processing concerned is processing of personal data wholly or partly by automated means; the record of the processing shows it" },
+    "controller": { "sense": "IF", "settlers": ["counsel/Person/*", "{system}/Person/dpo"], "basis": "4(7)", "shape": "the subject determines the purposes and means of the processing concerned; a question of fact its own record asserts, settled by counsel or its data protection officer" },
+    "processor-engaged": { "sense": "IF", "settlers": ["counsel/Person/*", "{system}/Person/dpo"], "basis": "4(8), 28(3) chapeau", "shape": "the provider under the subject agreement processes personal data on the controller's behalf; a question of fact the controller's record asserts, settled by counsel or its data protection officer" },
+    "breach": { "sense": "IF", "settlers": ["{system}/Person/dpo"], "basis": "4(12), 33(1)", "shape": "the occurrence was a personal data breach; the controller's classification, made by its data protection officer in the first instance" },
+    "unlikely-risk": { "sense": "UNLESS", "settlers": ["{system}/Person/dpo"], "basis": "33(1)", "shape": "the breach was unlikely to result in a risk to the rights and freedoms of natural persons; the controller's risk judgement, made by its data protection officer, which the supervisory authority may review" },
+    "small-organisation-derogation": { "sense": "UNLESS", "settlers": ["{system}/Person/dpo"], "basis": "30(5)", "shape": "the controller employs fewer than 250 persons and its processing is occasional, not likely to result in a risk, and free of special categories and criminal-conviction data; four limbs as one claim, which its data protection officer settles" }
+  },
+  "expectations": [
+    {
+      "point": "28(3)(d)",
+      "proposition": "gdpr.G-28-3-D",
+      "matter": "processor-sub-processing-authorisation",
+      "subject": "org.Agreement",
+      "quote": { "point": "28(3)(d)", "text": "(d) respects the conditions referred to in paragraphs 2 and 4 for engaging another processor;" },
+      "interpretation": "One stipulation of the instrument governing a processor's processing. The instrument is 'a contract or other legal act', so the requirement is an alternative: the agreement stipulates it, or another legal act binding the processor does. The subject is the agreement; the conditions are that the agreement's provider processes on the controller's behalf.",
+      "classification": "CLEAN",
+      "conditions": ["established-in-union", "personal-data-processing", "controller", "processor-engaged"],
+      "requirement": {
+        "term": { "alternative": ["contract-authorisation", "other-act-authorisation"] },
+        "leaves": {
+          "contract-authorisation": { "shape": "the agreement requires the provider to obtain the controller's prior written authorisation before engaging another processor", "basis": "28(2), 28(3)(d)", "evidence": "an OBSERVATION of the clause demonstrates it; a SEARCH by TEXT over every clause that finds none contradicts it" },
+          "other-act-authorisation": { "shape": "another legal act binding the provider requires the same", "basis": "28(3) chapeau", "evidence": "an OBSERVATION of the act demonstrates it" }
+        }
+      }
+    },
+    {
+      "point": "28(3)(g)",
+      "proposition": "gdpr.G-28-3-G",
+      "matter": "processor-data-return-deletion",
+      "subject": "org.Agreement",
+      "quote": { "point": "28(3)(g)", "text": "at the choice of the controller, deletes or returns all the personal data to the controller after the end of the provision of services" },
+      "interpretation": "As for (d): an alternative between the agreement and another legal act. The exception for storage required by law is not read in this slice.",
+      "classification": "CLEAN",
+      "conditions": ["established-in-union", "personal-data-processing", "controller", "processor-engaged"],
+      "requirement": {
+        "term": { "alternative": ["contract-deletion-return", "other-act-deletion-return"] },
+        "leaves": {
+          "contract-deletion-return": { "shape": "the agreement requires the provider to delete or return all personal data at the end of the services", "basis": "28(3)(g)", "evidence": "an OBSERVATION of the clause demonstrates it; a SEARCH by TEXT over every clause that finds none contradicts it" },
+          "other-act-deletion-return": { "shape": "another legal act binding the provider requires the same", "basis": "28(3) chapeau", "evidence": "an OBSERVATION of the act demonstrates it" }
+        }
+      }
+    },
+    {
+      "point": "28(3)(h)",
+      "proposition": "gdpr.G-28-3-H",
+      "matter": "processor-information-and-audits",
+      "subject": "org.Agreement",
+      "quote": { "point": "28(3)(h)", "text": "all information necessary to demonstrate compliance with the obligations laid down in this Article and allow for and contribute to audits" },
+      "interpretation": "Two elements in one point, information and audits, joined; the agreement may carry them in two clauses. The audit element reads the same canonical fact DORA Article 30(3)(e)(i) reads, the clause granting audit rights, without restating it.",
+      "classification": "CLEAN",
+      "conditions": ["established-in-union", "personal-data-processing", "controller", "processor-engaged"],
+      "requirement": {
+        "term": { "alternative": [{ "joint": ["contract-information", "contract-audits"] }, "other-act-information-audits"] },
+        "leaves": {
+          "contract-information": { "shape": "the agreement obliges the provider to make available the information needed to demonstrate its obligations and to contribute to audits", "basis": "28(3)(h)", "evidence": "an OBSERVATION of the clause demonstrates it" },
+          "contract-audits": { "shape": "the agreement grants the controller rights of access, inspection and audit over the provider", "basis": "28(3)(h)", "evidence": "an OBSERVATION of the clause demonstrates it" },
+          "other-act-information-audits": { "shape": "another legal act binding the provider requires both", "basis": "28(3) chapeau", "evidence": "an OBSERVATION of the act demonstrates it" }
+        }
+      }
+    },
+    {
+      "point": "30(1)/sub1",
+      "proposition": "gdpr.G-30-1-SUB1",
+      "matter": "processing-record-content",
+      "subject": "org.Party",
+      "quote": { "point": "30(1)", "text": "shall maintain a record of processing activities under its responsibility. That record shall contain all of the following information:" },
+      "interpretation": "A record about a population: every processing activity under the controller's responsibility, with at least its purposes (b), the categories of data subjects and data (c) and the categories of recipients (d), read as three joint elements per activity. Point (a) is about the record as a whole and points (e) to (g) apply where applicable or where possible; none is read in this slice. The population is enumerated by the record itself and capped by the controller's claim that the record lists every activity. The Article 30(5) derogation is an exception with four limbs read as one claim.",
+      "classification": "CLEAN_WITH_QUALIFICATION",
+      "conditions": ["established-in-union", "personal-data-processing", "controller", "small-organisation-derogation"],
+      "population": {
+        "members": "every processing activity under the controller's responsibility (org.Operation)",
+        "requirement": { "joint": ["purposes-recorded", "categories-recorded", "recipients-recorded"] },
+        "leaves": {
+          "purposes-recorded": { "shape": "the record states the purposes of the activity", "basis": "30(1)(b)", "evidence": "an OBSERVATION of the record row demonstrates it" },
+          "categories-recorded": { "shape": "the record describes the categories of data subjects and of personal data of the activity", "basis": "30(1)(c)", "evidence": "an OBSERVATION of the record row demonstrates it" },
+          "recipients-recorded": { "shape": "the record states the categories of recipients of the activity", "basis": "30(1)(d)", "evidence": "an OBSERVATION of the record row demonstrates it; a SEARCH by TEXT over the row that finds none contradicts it" }
+        },
+        "enumeratedBy": "the record of processing activities itself",
+        "completeness": "the record lists every processing activity under the controller's responsibility",
+        "basis": "30(1)"
+      },
+      "qualifications": [
+        "The derogation's four limbs are one proposition; a headcount bearing on it would lift the whole claim from one limb, so the world bears only a judgement over all four on it.",
+        "Point (a) and points (e) to (g) are not read."
+      ]
+    },
+    {
+      "point": "33(1)/sent1",
+      "proposition": "gdpr.G-33-1-SENT1",
+      "matter": "breach-notification-to-authority",
+      "subject": "org.Occurrence",
+      "quote": { "point": "33(1)", "text": "without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach" },
+      "interpretation": "The subject is the occurrence; whether it was a personal data breach is the controller's classification, settled by its data protection officer; the risk exception is of the opposite sense. The requirement is the notification, read WITHIN a window of 72 hours from awareness, computed outside the machinery under Regulation (EEC, Euratom) No 1182/71 Article 3 by the officer who computed it. The window's start is the awareness moment, a claimed fact whose standing the machinery cannot carry into the window.",
+      "classification": "KNOWN_LIMITATION",
+      "conditions": ["established-in-union", "personal-data-processing", "controller", "breach", "unlikely-risk"],
+      "requirement": {
+        "term": "notified-supervisory-authority",
+        "leaves": {
+          "notified-supervisory-authority": { "shape": "the controller notified the breach to the competent supervisory authority", "basis": "33(1)", "evidence": "an OBSERVATION of the authority's receipt demonstrates it, over the instant of the notification" }
+        }
+      },
+      "time": { "mode": "WITHIN", "rule": "eu-1182-71-art3", "basis": "'not later than 72 hours after having become aware': a window from awareness to the expiry of the 72nd hour, the hour of awareness excluded (Article 3(1) of Regulation 1182/71); computed outside the machinery" },
+      "qualifications": [
+        "The window's start rests on the awareness proposition, whose standing is CLAIMED; the machinery reads the window as supplied and the awareness proposition is not in what the evaluation rests on (Q52; previous review 2.17).",
+        "'Where feasible' hedges the 72 hours; the second sentence, which applies where the window was not met, cannot be expressed (NEW_GAP, recorded in the checkpoint).",
+        "A notification is an act at an instant; it is listed as an observation covering a one-minute period, which is a convention the machinery does not check."
+      ]
+    }
+  ],
+  "relations": [],
+  "pendingRelations": [],
+  "translations": [
+    { "term": "controller", "provision": "4(7)", "reads": "a Party in a role that is a question of fact; a condition with settlers, never a type" },
+    { "term": "processor", "provision": "4(8)", "reads": "a Party in a role attached to the fact of processing on another's behalf; a condition, never a type" },
+    { "term": "contract or other legal act", "provision": "28(3)", "reads": "an Agreement, or another instrument; an alternative in the requirement term" },
+    { "term": "processing activity", "provision": "30(1)", "reads": "an Operation on data" },
+    { "term": "record of processing activities", "provision": "30(1)", "reads": "a Record about a population of Operations" },
+    { "term": "personal data breach", "provision": "4(12)", "reads": "the controller's classification of an Occurrence; a proposition about the occurrence" }
+  ],
+  "observations": [
+    "One artefact, one evidence record: the reconnaissance factory refuses two records of one artefact at one revision, so the controller's record of processing activities cannot be both a document its data protection officer supplied (asserting that Meridian IT is its processor) and an observation the reviewer made (demonstrating that row 12 states the purposes). The pack keeps the reviewer's observation and bears it only on propositions about the record's content; the world facts about roles rest on the contract and on the officer's word, and the settlers decide them. Whether one artefact should license differently for what it says of itself and for what it says of the world is a reconnaissance-vocabulary question, recorded in the checkpoint (stage 1, N23, again).",
+    "The 72-hour window under Regulation 1182/71 Article 3(1) excludes the hour of awareness: from awareness at 07:40 UTC on 14 August the period runs from 08:00 and ends with the expiry of the 72nd hour, 08:00 UTC on 17 August; whether that Regulation governs a period in this Regulation is itself a question for counsel and the rule name records the choice.",
+    "No GDPR expectation shares a matter with a DORA expectation; the notification of one occurrence to two authorities under two instruments is two duties."
+  ]
+}

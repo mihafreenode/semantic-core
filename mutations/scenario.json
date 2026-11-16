@@ -1,0 +1,44 @@
+[
+  {
+    "id": "S1",
+    "why": "NOT_YET collapses into MISSING, so every early frame of a story invents gaps for things a later moment answers",
+    "file": "src/scenario/labels.ts",
+    "find": "    if (later !== undefined) return { label, availability: \"NOT_YET\", knownFrom: later.at };",
+    "replace": ""
+  },
+  {
+    "id": "S2",
+    "why": "WITHHELD collapses into whatever the model says, so a presentation judgement for a viewer is silently dropped and every viewer sees everything",
+    "file": "src/scenario/labels.ts",
+    "find": "    if (viewer !== undefined && (declared.withheldFrom ?? []).includes(viewer)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "S3",
+    "why": "a fixture gap is filed as a modelling gap, so a label another story answers is sent to the modelling table as a concept the model lacks",
+    "file": "src/scenario/labels.ts",
+    "find": "        kind: resolvedIn.length === 0 ? \"MODELLING\" : \"FIXTURE\",",
+    "replace": "        kind: \"MODELLING\","
+  },
+  {
+    "id": "S4",
+    "why": "an event may be recorded at any capture time, so the record clock and the world clock come apart and a record can predate its occurrence unnoticed",
+    "file": "src/scenario/world.ts",
+    "find": "      if (at !== clock.now()) {",
+    "replace": "      if (false) {"
+  },
+  {
+    "id": "S5",
+    "why": "a moment keeps a reference to the live state instead of a copy, so a later step changes what an earlier moment appears to have known and time travel reads the ending at the beginning",
+    "file": "src/scenario/world.ts",
+    "find": "    const snapshot = structuredClone(state);",
+    "replace": "    const snapshot = state;"
+  },
+  {
+    "id": "S6",
+    "why": "the story renders a MISSING label with the wording of a value, so a reader cannot tell what the model said from what it could not",
+    "file": "src/scenario/story.ts",
+    "find": "          availability: \"MISSING\",\n          note:",
+    "replace": "          availability: \"NOT_YET\",\n          note:"
+  }
+]

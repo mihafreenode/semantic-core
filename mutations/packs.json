@@ -1,0 +1,198 @@
+[
+  {
+    "id": "P1",
+    "why": "a wrong provision point: the pack reads Article 24(5) where the case and the source say 24(6)",
+    "file": "packs/dora/pack.json",
+    "find": "\"point\": \"24(6)\",\n      \"proposition\": \"dora.D-24-6\"",
+    "replace": "\"point\": \"24(5)\",\n      \"proposition\": \"dora.D-24-6\""
+  },
+  {
+    "id": "P2",
+    "why": "a dropped applicability condition: the microenterprise exception of Article 24(6) disappears from the pack",
+    "file": "packs/dora/pack.json",
+    "find": "\"conditions\": [\"financial-entity\", \"not-excluded\", \"microenterprise\"],",
+    "replace": "\"conditions\": [\"financial-entity\", \"not-excluded\"],"
+  },
+  {
+    "id": "P3",
+    "why": "IF changed to UNLESS: the breach classification becomes an exception to Article 33(1)",
+    "file": "packs/gdpr/pack.json",
+    "find": "\"breach\": { \"sense\": \"IF\",",
+    "replace": "\"breach\": { \"sense\": \"UNLESS\","
+  },
+  {
+    "id": "P4",
+    "why": "a wrong target term: 'a contract or other legal act' read as a conjunction in Article 28(3)(h)",
+    "file": "packs/gdpr/pack.json",
+    "find": "\"term\": { \"alternative\": [{ \"joint\": [\"contract-information\", \"contract-audits\"] }, \"other-act-information-audits\"] },",
+    "replace": "\"term\": { \"joint\": [{ \"joint\": [\"contract-information\", \"contract-audits\"] }, \"other-act-information-audits\"] },"
+  },
+  {
+    "id": "P5",
+    "why": "a missing exception: Article 30(5) disappears from Article 30(1)",
+    "file": "packs/gdpr/pack.json",
+    "find": "\"conditions\": [\"established-in-union\", \"personal-data-processing\", \"controller\", \"small-organisation-derogation\"],",
+    "replace": "\"conditions\": [\"established-in-union\", \"personal-data-processing\", \"controller\"],"
+  },
+  {
+    "id": "P6",
+    "why": "'at least yearly' read THROUGHOUT the year instead of WITHIN it",
+    "file": "packs/dora/pack.json",
+    "find": "\"time\": { \"mode\": \"WITHIN\", \"rule\": \"rolling-twelve-months\",",
+    "replace": "\"time\": { \"mode\": \"THROUGHOUT\", \"rule\": \"rolling-twelve-months\","
+  },
+  {
+    "id": "P7",
+    "why": "duplicated canonical reality: a pack proposition about the organisation instead of the instrument",
+    "file": "packs/dora/pack.json",
+    "find": "\"statement\": \"Article 64 makes the Regulation apply from 17 January 2025.\", \"about\": [\"dora.Regulation\"] }",
+    "replace": "\"statement\": \"Article 64 makes the Regulation apply from 17 January 2025.\", \"about\": [\"w.Halden\"] }"
+  },
+  {
+    "id": "P8",
+    "why": "missing source provenance: the retrieval date is dropped",
+    "file": "packs/dora/pack.json",
+    "find": "\"date\": \"2026-09-25\",",
+    "replace": "\"date\": \"\","
+  },
+  {
+    "id": "P9",
+    "why": "the settler placeholder is not bound to the case's system, so a template settler never matches anybody",
+    "file": "packs/bind.ts",
+    "find": "return (template.settlers ?? []).map((s) => s.replaceAll(\"{system}\", system));",
+    "replace": "return (template.settlers ?? []).map((s) => s);"
+  },
+  {
+    "id": "P10",
+    "why": "an open parameter dropped from Article 19(4)(a), so the unbound time limit is no longer named",
+    "file": "packs/dora/pack.json",
+    "find": "{ \"name\": \"initial-notification-time-limit\", \"basis\": \"19(4), 20(a)(ii)\", \"boundBy\": \"the regulatory technical standard adopted under Article 20, Commission Delegated Regulation (EU) 2025/301, which the catalog records as not opened; unbound in this pack\" }",
+    "replace": ""
+  },
+  {
+    "id": "P11",
+    "why": "a wrong period of force: the GDPR read as applying from 2030",
+    "file": "packs/gdpr/pack.json",
+    "find": "\"inForce\": { \"start\": \"2018-05-25T00:00:00Z\" },",
+    "replace": "\"inForce\": { \"start\": \"2030-05-25T00:00:00Z\" },"
+  },
+  {
+    "id": "P12",
+    "why": "a knowledge bearing dropped, so the expectation's reading of Article 30(3)(f) is unsupported and no evaluation says so",
+    "file": "packs/dora/pack.json",
+    "find": "    { \"evidence\": \"dora.K-30-3-F\", \"proposition\": \"dora.D-30-3-F\", \"stance\": \"SUPPORTS\" },\n",
+    "replace": ""
+  },
+  {
+    "id": "P13",
+    "why": "pack propositions scoped as TARGET, so a regime's reading could be cited as a fact",
+    "file": "packs/bind.ts",
+    "find": "for (const pack of packs) for (const p of pack.propositions) scopes.set(p.id, \"DOMAIN\");",
+    "replace": "for (const pack of packs) for (const p of pack.propositions) scopes.set(p.id, \"TARGET\");"
+  },
+  {
+    "id": "P14",
+    "why": "a pack prefix leaks into canonical identity: the occurrence becomes DORA's",
+    "file": "packs/witness/halden.json",
+    "find": "\"id\": \"w.Occ0814\",",
+    "replace": "\"id\": \"dora.Occ0814\","
+  },
+  {
+    "id": "P15",
+    "why": "the function classification loses its settler, so the entity's own document is read as the record showing it",
+    "file": "packs/dora/pack.json",
+    "find": "\"function-critical\": { \"sense\": \"IF\", \"settlers\": [\"{system}/Person/cro\"],",
+    "replace": "\"function-critical\": { \"sense\": \"IF\", \"settlers\": [],"
+  },
+  {
+    "id": "P16",
+    "why": "a NEW_GAP enters the pack as if it were expressible",
+    "file": "packs/dora/pack.json",
+    "find": "\"classification\": \"CLEAN\",\n      \"conditions\": [\"financial-entity\", \"not-excluded\", \"service-under-arrangement\", \"function-critical\"],",
+    "replace": "\"classification\": \"NEW_GAP\",\n      \"conditions\": [\"financial-entity\", \"not-excluded\", \"service-under-arrangement\", \"function-critical\"],"
+  },
+  {
+    "id": "P17",
+    "why": "two duties to notify one occurrence collapsed onto one matter, so DORA and the GDPR read each other as rivals",
+    "file": "packs/gdpr/pack.json",
+    "find": "\"matter\": \"breach-notification-to-authority\",",
+    "replace": "\"matter\": \"incident-first-notification\","
+  },
+  {
+    "id": "P18",
+    "why": "a condition template silently added by a case is accepted, so a case could author conditions the pack never read",
+    "file": "packs/bind.ts",
+    "find": "    if (!e.conditions.includes(slot)) throw new Error(`${what} binds condition \"${slot}\", which ${e.point} does not name; a case binds the pack's conditions and adds none`);",
+    "replace": "    if (!e.conditions.includes(slot)) continue;"
+  },
+  {
+    "id": "P19",
+    "why": "a wrong NIS 2 provision point: the pack reads 23(4)(b) where the case and the source say 23(4)(a)",
+    "file": "packs/nis2/pack.json",
+    "find": "\"point\": \"23(4)(a)\",\n      \"proposition\"",
+    "replace": "\"point\": \"23(4)(b)\",\n      \"proposition\""
+  },
+  {
+    "id": "P20",
+    "why": "the cross-pack relation names the wrong pair, so DORA Article 1(2) orders nothing",
+    "file": "packs/dora/pack.json",
+    "find": "\"over\": \"nis2-directive-2022-2555@OJ L 333 2022-12-27#23(4)(a)\",",
+    "replace": "\"over\": \"dora-2022-2554@OJ L 333 2022-12-27#30(3)(f)\","
+  },
+  {
+    "id": "P21",
+    "why": "the PREVAILS direction reversed: the early warning would displace the initial notification",
+    "file": "packs/dora/pack.json",
+    "find": "\"prevails\": \"dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)\",\n      \"over\": \"nis2-directive-2022-2555@OJ L 333 2022-12-27#23(4)(a)\",",
+    "replace": "\"prevails\": \"nis2-directive-2022-2555@OJ L 333 2022-12-27#23(4)(a)\",\n      \"over\": \"dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)\","
+  },
+  {
+    "id": "P22",
+    "why": "the relation applied without its identification condition, so DORA displaces NIS 2 for an entity nobody identified",
+    "file": "packs/dora/pack.json",
+    "find": "\"conditions\": [\"identified-under-nis2\"],",
+    "replace": "\"conditions\": [],"
+  },
+  {
+    "id": "P23",
+    "why": "SPECIFIES bound to the wrong expectation",
+    "file": "packs/eu-2025-301/pack.json",
+    "find": "\"expectation\": \"dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)\",",
+    "replace": "\"expectation\": \"dora-2022-2554@OJ L 333 2022-12-27#30(3)(f)\","
+  },
+  {
+    "id": "P24",
+    "why": "SPECIFIES bound to a parameter the expectation does not leave open",
+    "file": "packs/eu-2025-301/pack.json",
+    "find": "\"parameter\": \"initial-notification-time-limit\",",
+    "replace": "\"parameter\": \"time-limit\","
+  },
+  {
+    "id": "P25",
+    "why": "a specification whose source nothing supports, applied as if asserted",
+    "file": "packs/eu-2025-301/pack.json",
+    "find": "    { \"evidence\": \"eu-2025-301.K-5-1-A\", \"proposition\": \"eu-2025-301.S-5-1-A\", \"stance\": \"SUPPORTS\" },\n",
+    "replace": ""
+  },
+  {
+    "id": "P26",
+    "why": "duplicated canonical reality: the NIS 2 pack states a fact about the organisation",
+    "file": "packs/nis2/pack.json",
+    "find": "\"statement\": \"Article 41 has Member States adopt transposing measures by 17 October 2024 and apply them from 18 October 2024; the Directive binds an entity through those measures.\", \"about\": [\"nis2.Directive\"] }",
+    "replace": "\"statement\": \"Article 41 has Member States adopt transposing measures by 17 October 2024 and apply them from 18 October 2024; the Directive binds an entity through those measures.\", \"about\": [\"w.Halden\"] }"
+  },
+  {
+    "id": "P27",
+    "why": "a regime-specific branch in the generic binder",
+    "file": "packs/bind.ts",
+    "find": "  const keys = new Set(expectations.map((e) => provisionKey(e.provision)));",
+    "replace": "  const keys = new Set(expectations.map((e) => provisionKey(e.provision)));\n  if (packs.some((p) => p.id === \"nis2\")) keys.add(\"nis2\");"
+  },
+  {
+    "id": "P28",
+    "why": "a relation whose other end is not composed is passed anyway, so no pack stands alone",
+    "file": "packs/bind.ts",
+    "find": "      if (missing.length === 0) relations.push({ pack, relation });\n      else withheld.push",
+    "replace": "      relations.push({ pack, relation });\n      if (missing.length > 0) withheld.push"
+  }
+]

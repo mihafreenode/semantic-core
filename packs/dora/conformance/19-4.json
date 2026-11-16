@@ -1,0 +1,72 @@
+[
+  {
+    "id": "dora-19-4-a-target-unknown-parameter-unbound",
+    "title": "Article 19(4)(a) for the occurrence of 14 August 2026: the incident record classifies it major, nobody has recorded a notification, and the time limit is set by a source not held",
+    "shows": "applies but target unknown, with an unbound parameter: the classification is the entity's own record and its incident manager has not settled it; the notification is UNSUPPORTED; the time limit is unbound and the closure names the relations that would bind it; no window is supplied",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-19-4-A",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-19-4-A": {
+        "applicability": "APPLIES_UNSETTLED",
+        "conditions": { "T28": "UNSETTLED" },
+        "requirement": "UNSUPPORTED",
+        "parameters": [{ "name": "initial-notification-time-limit", "state": "UNBOUND" }],
+        "qualifications": [
+          "T28 is ASSERTED, not settled; settled by halden/Person/incident-manager.",
+          "Parameter initial-notification-time-limit of dora-2022-2554@OJ L 333 2022-12-27#19(4)(a) is unbound. Closure: the SPECIFIES relations for initial-notification-time-limit in force at 2026-09-25T12:00:00.000Z in this record, which are none."
+        ],
+        "summary": ["APPLIES_UNSETTLED", "requirement UNSUPPORTED"]
+      }
+    }
+  },
+  {
+    "id": "dora-19-4-a-classification-settled",
+    "title": "Article 19(4)(a) for the occurrence of 14 August 2026 once the incident manager has accepted the classification",
+    "shows": "applies, target still unknown: the declared settler's acceptance settles the classification as holding; the acceptance settles the pack's reading, not the law (Q58)",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-19-4-A",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-19-4-A": {
+        "applicability": "APPLIES",
+        "conditions": { "T28": "SETTLED" },
+        "requirement": "UNSUPPORTED",
+        "parameters": [{ "name": "initial-notification-time-limit", "state": "UNBOUND" }]
+      }
+    }
+  }
+]

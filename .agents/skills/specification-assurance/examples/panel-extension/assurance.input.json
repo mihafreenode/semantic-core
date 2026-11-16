@@ -1,0 +1,1378 @@
+{
+  "format": "specification-assurance/1",
+  "subject": "A host implementing the Panel extension, which lets a plugin render an interactive panel inside a chat host (synthetic)",
+  "targetEdition": "2.0",
+  "inquiry": {
+    "question": "Before we implement a Panel host against edition 2.0: what is authoritative, what is ambiguous or contradictory, what do the SDK and the example host actually demonstrate, and what must be resolved first?",
+    "parties": {
+      "ASKER": [
+        "implementer"
+      ],
+      "KNOWLEDGE": [
+        "knowledge"
+      ],
+      "TARGET": [
+        "spec-stable",
+        "spec-draft",
+        "sdk",
+        "sdk-tests",
+        "example-host",
+        "prototype",
+        "issues"
+      ]
+    },
+    "model": {
+      "concepts": [
+        {
+          "id": "Host",
+          "name": "Host application that embeds panels",
+          "kind": "ENTITY"
+        },
+        {
+          "id": "Panel",
+          "name": "Panel rendered by a plugin",
+          "kind": "ENTITY"
+        },
+        {
+          "id": "FramePolicy",
+          "name": "Content policy applied to a panel's frame",
+          "kind": "RULE"
+        },
+        {
+          "id": "Handshake",
+          "name": "Panel initialisation handshake",
+          "kind": "ACTION"
+        },
+        {
+          "id": "ToolResult",
+          "name": "Result of a plugin tool call forwarded to a panel",
+          "kind": "RECORD"
+        },
+        {
+          "id": "ProtocolVersion",
+          "name": "Protocol version identifier",
+          "kind": "RULE"
+        },
+        {
+          "id": "Teardown",
+          "name": "Notice sent to a panel before it is removed",
+          "kind": "ACTION"
+        },
+        {
+          "id": "DisplayMode",
+          "name": "How a panel is displayed (inline, full screen)",
+          "kind": "STATE"
+        }
+      ],
+      "propositions": [
+        {
+          "id": "S-HANDSHAKE",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0's message definitions name the panel's first request panel/initialize.",
+          "about": [
+            "Handshake",
+            "Panel"
+          ]
+        },
+        {
+          "id": "S-HANDSHAKE-EX",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0's transport example sends a first request named initialize.",
+          "about": [
+            "Handshake",
+            "Panel"
+          ]
+        },
+        {
+          "id": "S-POLICY-DEFAULT",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says that when a panel declares no content policy the host MUST apply a default that allows no network connections (connect-src none).",
+          "about": [
+            "FramePolicy",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-SANDBOX",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says the host MUST render every panel in a sandboxed frame.",
+          "about": [
+            "FramePolicy",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-TEARDOWN",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says the host MUST send a teardown notice before removing a panel.",
+          "about": [
+            "Teardown",
+            "Host"
+          ]
+        },
+        {
+          "id": "D-TEARDOWN",
+          "kind": "STATEMENT",
+          "statement": "The next-edition draft says the host SHOULD send a teardown notice before removing a panel.",
+          "about": [
+            "Teardown",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-RESULT",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says the host MUST forward the tool result to the panel when execution completes, if the panel is displayed during execution.",
+          "about": [
+            "ToolResult",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-ERROR-SILENT",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says nothing about what a host does with a tool result marked as an error.",
+          "about": [
+            "ToolResult",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-RESULT-TYPE",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 types the forwarded result as the base protocol's result, whose structured data field is optional.",
+          "about": [
+            "ToolResult"
+          ]
+        },
+        {
+          "id": "S-TYPES",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 defines the message types inline in its text.",
+          "about": [
+            "ProtocolVersion"
+          ]
+        },
+        {
+          "id": "S-METHODS",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 defines the methods listed in its section 4, which do not include a download method.",
+          "about": [
+            "ProtocolVersion"
+          ]
+        },
+        {
+          "id": "S-DISPLAY",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says a host MAY decline a panel's request to change display mode.",
+          "about": [
+            "DisplayMode",
+            "Host"
+          ]
+        },
+        {
+          "id": "D-DOWNLOAD",
+          "kind": "STATEMENT",
+          "statement": "The next-edition draft says a host MAY offer a download method to panels.",
+          "about": [
+            "ProtocolVersion",
+            "Host"
+          ]
+        },
+        {
+          "id": "SDK-TYPES",
+          "kind": "STATEMENT",
+          "statement": "The SDK defines the message types in its own types file.",
+          "about": [
+            "ProtocolVersion"
+          ]
+        },
+        {
+          "id": "SDK-DRAFT-METHOD",
+          "kind": "STATEMENT",
+          "statement": "The SDK implements the next-edition download method while announcing protocol version 2.0.",
+          "about": [
+            "ProtocolVersion"
+          ]
+        },
+        {
+          "id": "SDK-EXAMPLES-STRUCT",
+          "kind": "STATEMENT",
+          "statement": "The SDK's example panels render only from the structured data field of the forwarded result.",
+          "about": [
+            "ToolResult",
+            "Panel"
+          ]
+        },
+        {
+          "id": "HOST-POLICY",
+          "kind": "STATEMENT",
+          "statement": "The example host's default content policy allows connections to its own origin (connect-src self).",
+          "about": [
+            "FramePolicy",
+            "Host"
+          ]
+        },
+        {
+          "id": "HOST-HANDSHAKE",
+          "kind": "STATEMENT",
+          "statement": "The example host waits for the panel's initialized notice before sending it anything.",
+          "about": [
+            "Handshake",
+            "Host"
+          ]
+        },
+        {
+          "id": "PROTO-PATTERNS",
+          "kind": "STATEMENT",
+          "statement": "The prototype named by edition 2.0 uses message patterns that predate the specification.",
+          "about": [
+            "Handshake"
+          ]
+        },
+        {
+          "id": "T-HANDSHAKE",
+          "kind": "STATEMENT",
+          "statement": "The SDK's tests check that a panel built with the SDK sends panel/initialize first.",
+          "about": [
+            "Handshake"
+          ]
+        },
+        {
+          "id": "T-SANDBOX",
+          "kind": "STATEMENT",
+          "statement": "The SDK's tests check the sandbox attributes of the example host's frame.",
+          "about": [
+            "FramePolicy"
+          ]
+        },
+        {
+          "id": "R-ERROR-DIVERGE",
+          "kind": "STATEMENT",
+          "statement": "Users report that hosts differ on an error result: one removes the panel, one never shows it, one shows it without the error flag.",
+          "about": [
+            "ToolResult",
+            "Host"
+          ]
+        },
+        {
+          "id": "DEC-ERRORS",
+          "kind": "STATEMENT",
+          "statement": "Our host keeps the panel displayed and forwards the error flag when a tool result is an error.",
+          "about": [
+            "ToolResult",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-NO-EARLY-SEND",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says the host MUST NOT send any request or notice to a panel before it receives the panel's initialized notice.",
+          "about": [
+            "Handshake",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-POLICY-SAMPLE",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0's sample host code builds a default policy that allows same-origin connections (connect-src self).",
+          "about": [
+            "FramePolicy",
+            "Host"
+          ]
+        },
+        {
+          "id": "S-RESTORE",
+          "kind": "STATEMENT",
+          "statement": "Edition 2.0 says the host MUST restore a panel's state after a reconnection.",
+          "about": [
+            "Host"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "id": "E-SCOPE",
+          "kind": "TESTIMONY",
+          "anchor": "implementer/Note/scope",
+          "provenance": {
+            "source": "implementer/Person/lead",
+            "method": "SUPPLIED",
+            "capturedAt": "2026-10-10T08:00:00Z"
+          },
+          "excerpt": "The Panel extension specification governs this host. We build against the stable edition 2.0 and track the next-edition draft."
+        },
+        {
+          "id": "E-S-KEYWORDS",
+          "kind": "SEARCH",
+          "anchor": "spec-stable/Document/panel-2.0",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:10:00Z"
+          },
+          "excerpt": "no keyword convention clause (no reference to a requirement-keyword standard) in the edition 2.0 text",
+          "enumeration": {
+            "set": "the whole edition 2.0 text",
+            "by": "TEXT"
+          }
+        },
+        {
+          "id": "E-D-KEYWORDS",
+          "kind": "SEARCH",
+          "anchor": "spec-draft/Document/panel-next",
+          "revision": "next",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:10:00Z"
+          },
+          "excerpt": "no keyword convention clause in the draft text",
+          "enumeration": {
+            "set": "the whole draft text",
+            "by": "TEXT"
+          }
+        },
+        {
+          "id": "E-S-EXAMPLES",
+          "kind": "SEARCH",
+          "anchor": "spec-stable/Document/panel-2.0:examples",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:10:00Z"
+          },
+          "excerpt": "no statement that examples are or are not normative in the edition 2.0 text",
+          "enumeration": {
+            "set": "the whole edition 2.0 text",
+            "by": "TEXT"
+          }
+        },
+        {
+          "id": "E-S-HANDSHAKE",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/4.1:L756",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:12:00Z"
+          },
+          "excerpt": "method: \"panel/initialize\""
+        },
+        {
+          "id": "E-S-HANDSHAKE-EX",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Example/transport:L461",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:12:00Z"
+          },
+          "excerpt": "await sendRequest(\"initialize\", { ... })"
+        },
+        {
+          "id": "E-S-POLICY",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/3.2:L275-293",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:14:00Z"
+          },
+          "excerpt": "If no policy is declared, Host MUST use: default-src 'none'; ... connect-src 'none';"
+        },
+        {
+          "id": "E-S-SANDBOX",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/7:L1698",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:14:00Z"
+          },
+          "excerpt": "All panel content MUST be rendered in sandboxed frames with restricted permissions."
+        },
+        {
+          "id": "E-S-TEARDOWN",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/5.4:L1201",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:15:00Z"
+          },
+          "excerpt": "Host MUST send this notification before tearing down the panel, for any reason."
+        },
+        {
+          "id": "E-D-TEARDOWN",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-draft/Section/5.4:L1290",
+          "revision": "next",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:15:00Z"
+          },
+          "excerpt": "Host SHOULD send this notification before tearing down the panel."
+        },
+        {
+          "id": "E-S-RESULT",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/5.2:L1155",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:16:00Z"
+          },
+          "excerpt": "Host MUST send this notification when tool execution completes (if the panel is displayed during tool execution)."
+        },
+        {
+          "id": "E-S-ERROR",
+          "kind": "SEARCH",
+          "anchor": "spec-stable/Document/panel-2.0:error-flag",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:16:00Z"
+          },
+          "excerpt": "no occurrence of the error flag in the edition 2.0 text",
+          "enumeration": {
+            "set": "the whole edition 2.0 text",
+            "by": "TEXT"
+          }
+        },
+        {
+          "id": "E-S-RESULT-TYPE",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/5.2:L1150",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:16:00Z"
+          },
+          "excerpt": "params: ToolResult  // base protocol type; structured?: object"
+        },
+        {
+          "id": "E-S-TYPES",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/4:L400-520",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:17:00Z"
+          },
+          "excerpt": "interface PanelInitializeRequest { method: \"panel/initialize\"; params: { ... } }"
+        },
+        {
+          "id": "E-S-METHODS",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/4:L380",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:17:00Z"
+          },
+          "excerpt": "The methods of this edition are listed below."
+        },
+        {
+          "id": "E-S-DISPLAY",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/6.1:L790",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:18:00Z"
+          },
+          "excerpt": "Host MAY decline a display mode request."
+        },
+        {
+          "id": "E-D-DOWNLOAD",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-draft/Section/4.9:L1610",
+          "revision": "next",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:18:00Z"
+          },
+          "excerpt": "Host MAY offer panel/download."
+        },
+        {
+          "id": "E-SDK-TYPES",
+          "kind": "IMPLEMENTATION",
+          "anchor": "sdk/Source/types.ts:L1-11",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:20:00Z"
+          },
+          "excerpt": "These types are the source of truth and are used to generate the schemas."
+        },
+        {
+          "id": "E-SDK-VERSION",
+          "kind": "IMPLEMENTATION",
+          "anchor": "sdk/Source/types.ts:L28",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:20:00Z"
+          },
+          "excerpt": "LATEST_VERSION = \"2.0\"; ... method: \"panel/download\""
+        },
+        {
+          "id": "E-SDK-EXAMPLES",
+          "kind": "IMPLEMENTATION",
+          "anchor": "sdk/Source/examples:render",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:21:00Z"
+          },
+          "excerpt": "const items = result.structured.items; // in each example panel"
+        },
+        {
+          "id": "E-HOST-README",
+          "kind": "DOCUMENTATION",
+          "anchor": "example-host/Doc/README:L207",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:22:00Z"
+          },
+          "excerpt": "the reference host implementation"
+        },
+        {
+          "id": "E-HOST-POLICY",
+          "kind": "IMPLEMENTATION",
+          "anchor": "example-host/Source/serve.ts:L74-101",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:22:00Z"
+          },
+          "excerpt": "\"default-src 'self'\" ... \"connect-src 'self'\""
+        },
+        {
+          "id": "E-HOST-SEQ",
+          "kind": "IMPLEMENTATION",
+          "anchor": "example-host/Source/host.ts:L228-233",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:22:00Z"
+          },
+          "excerpt": "await initialized; ... sendToolInput(...)"
+        },
+        {
+          "id": "E-S-PROTO",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/9:L1674",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:23:00Z"
+          },
+          "excerpt": "The prototype is a reference implementation demonstrating the concept."
+        },
+        {
+          "id": "E-PROTO",
+          "kind": "DOCUMENTATION",
+          "anchor": "prototype/Doc/README:L12",
+          "revision": "1.4",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:23:00Z"
+          },
+          "excerpt": "uses the message patterns of the pre-specification proposal"
+        },
+        {
+          "id": "E-T-HANDSHAKE",
+          "kind": "IMPLEMENTATION",
+          "anchor": "sdk-tests/TestSource/panel.test.ts:L104",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:24:00Z",
+            "note": "test source read, not run"
+          },
+          "excerpt": "expect(firstRequest.method).toBe(\"panel/initialize\")"
+        },
+        {
+          "id": "E-T-SANDBOX",
+          "kind": "IMPLEMENTATION",
+          "anchor": "sdk-tests/TestSource/security.spec.ts:L40",
+          "revision": "3.1.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:24:00Z",
+            "note": "test source read, not run"
+          },
+          "excerpt": "expect(frame.sandbox).toContain(\"allow-scripts\")"
+        },
+        {
+          "id": "E-R-694",
+          "kind": "TESTIMONY",
+          "anchor": "issues/Issue/694",
+          "provenance": {
+            "source": "issues/Person/reporter",
+            "method": "SUPPLIED",
+            "capturedAt": "2026-10-10T08:25:00Z",
+            "note": "a user report, not reproduced"
+          },
+          "excerpt": "error result: one host removes the panel, one never mounts it, one renders it without the flag"
+        },
+        {
+          "id": "E-S-NO-EARLY",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/3.4:L485",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:13:00Z"
+          },
+          "excerpt": "The Host MUST NOT send any request or notification to the panel before it receives an initialized notification."
+        },
+        {
+          "id": "E-S-POLICY-SAMPLE",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Example/sample-host:L1737",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:14:00Z"
+          },
+          "excerpt": "connect-src 'self' ${declared.connect.join(' ')}"
+        },
+        {
+          "id": "E-S-RESTORE",
+          "kind": "DOCUMENTATION",
+          "anchor": "spec-stable/Section/5.6:L1240",
+          "revision": "2.0",
+          "provenance": {
+            "source": "implementer/Person/assessor",
+            "method": "EXTRACTED",
+            "capturedAt": "2026-10-10T08:20:00Z"
+          },
+          "excerpt": "After a reconnection the host MUST restore the panel's state."
+        }
+      ],
+      "bearings": [
+        {
+          "evidence": "E-S-HANDSHAKE",
+          "proposition": "S-HANDSHAKE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-HANDSHAKE-EX",
+          "proposition": "S-HANDSHAKE-EX",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-POLICY",
+          "proposition": "S-POLICY-DEFAULT",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-SANDBOX",
+          "proposition": "S-SANDBOX",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-TEARDOWN",
+          "proposition": "S-TEARDOWN",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-D-TEARDOWN",
+          "proposition": "D-TEARDOWN",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-RESULT",
+          "proposition": "S-RESULT",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-ERROR",
+          "proposition": "S-ERROR-SILENT",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-RESULT-TYPE",
+          "proposition": "S-RESULT-TYPE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-TYPES",
+          "proposition": "S-TYPES",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-METHODS",
+          "proposition": "S-METHODS",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-DISPLAY",
+          "proposition": "S-DISPLAY",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-D-DOWNLOAD",
+          "proposition": "D-DOWNLOAD",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-SDK-TYPES",
+          "proposition": "SDK-TYPES",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-SDK-VERSION",
+          "proposition": "SDK-DRAFT-METHOD",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-SDK-EXAMPLES",
+          "proposition": "SDK-EXAMPLES-STRUCT",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-HOST-POLICY",
+          "proposition": "HOST-POLICY",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-HOST-SEQ",
+          "proposition": "HOST-HANDSHAKE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-PROTO",
+          "proposition": "PROTO-PATTERNS",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-T-HANDSHAKE",
+          "proposition": "T-HANDSHAKE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-T-SANDBOX",
+          "proposition": "T-SANDBOX",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-R-694",
+          "proposition": "R-ERROR-DIVERGE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-NO-EARLY",
+          "proposition": "S-NO-EARLY-SEND",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-POLICY-SAMPLE",
+          "proposition": "S-POLICY-SAMPLE",
+          "stance": "SUPPORTS"
+        },
+        {
+          "evidence": "E-S-RESTORE",
+          "proposition": "S-RESTORE",
+          "stance": "SUPPORTS"
+        }
+      ],
+      "conflicts": [
+        {
+          "id": "K-HANDSHAKE",
+          "between": [
+            "S-HANDSHAKE",
+            "S-HANDSHAKE-EX"
+          ],
+          "note": "The body and the transport example name the first request differently, and the text does not say which governs."
+        },
+        {
+          "id": "K-POLICY",
+          "between": [
+            "S-POLICY-DEFAULT",
+            "HOST-POLICY"
+          ],
+          "note": "The example host's default policy allows connections that the edition's default forbids."
+        },
+        {
+          "id": "K-METHODS",
+          "between": [
+            "S-METHODS",
+            "SDK-DRAFT-METHOD"
+          ],
+          "note": "The SDK offers a method edition 2.0 does not define, under the 2.0 version identifier."
+        },
+        {
+          "id": "K-POLICY-SAMPLE",
+          "between": [
+            "S-POLICY-DEFAULT",
+            "S-POLICY-SAMPLE"
+          ],
+          "note": "The edition's own sample host code builds a default that allows the connections its requirement forbids."
+        }
+      ]
+    },
+    "scopes": {
+      "S-HANDSHAKE": "TARGET",
+      "S-HANDSHAKE-EX": "TARGET",
+      "S-POLICY-DEFAULT": "TARGET",
+      "S-SANDBOX": "TARGET",
+      "S-TEARDOWN": "TARGET",
+      "D-TEARDOWN": "TARGET",
+      "S-RESULT": "TARGET",
+      "S-ERROR-SILENT": "TARGET",
+      "S-RESULT-TYPE": "TARGET",
+      "S-TYPES": "TARGET",
+      "S-METHODS": "TARGET",
+      "S-DISPLAY": "TARGET",
+      "D-DOWNLOAD": "TARGET",
+      "SDK-TYPES": "TARGET",
+      "SDK-DRAFT-METHOD": "TARGET",
+      "SDK-EXAMPLES-STRUCT": "TARGET",
+      "HOST-POLICY": "TARGET",
+      "HOST-HANDSHAKE": "TARGET",
+      "PROTO-PATTERNS": "TARGET",
+      "T-HANDSHAKE": "TARGET",
+      "T-SANDBOX": "TARGET",
+      "R-ERROR-DIVERGE": "TARGET",
+      "DEC-ERRORS": "TARGET",
+      "S-NO-EARLY-SEND": "TARGET",
+      "S-POLICY-SAMPLE": "TARGET",
+      "S-RESTORE": "TARGET"
+    },
+    "questions": [
+      {
+        "id": "Q-HANDSHAKE",
+        "text": "Which name does a panel's first request carry in edition 2.0: panel/initialize (body) or initialize (example)?",
+        "about": [
+          "K-HANDSHAKE",
+          "S-HANDSHAKE"
+        ],
+        "settledBy": "the specification's maintainers (an erratum or a statement that examples are non-normative)",
+        "exposedBy": [
+          "E-S-HANDSHAKE-EX",
+          "E-S-EXAMPLES"
+        ]
+      },
+      {
+        "id": "Q-ERRORS",
+        "text": "What does our host do with a tool result marked as an error: keep the panel and forward the flag, remove it, or never show it?",
+        "about": [
+          "S-ERROR-SILENT",
+          "DEC-ERRORS"
+        ],
+        "settledBy": "our product owner (a decision for this host; the specification is silent)",
+        "exposedBy": [
+          "E-S-ERROR",
+          "E-R-694"
+        ]
+      },
+      {
+        "id": "Q-TYPES",
+        "text": "If the inline types of edition 2.0 and the SDK's types file differ, which do we follow?",
+        "about": [
+          "S-TYPES",
+          "SDK-TYPES"
+        ],
+        "settledBy": "the specification's maintainers; until then, the edition text",
+        "exposedBy": [
+          "E-SDK-TYPES"
+        ]
+      },
+      {
+        "id": "Q-RESTORE",
+        "text": "Does a reconnection in section 5.6 include a reload of the host page, or only a dropped transport that comes back?",
+        "about": [
+          "S-RESTORE"
+        ],
+        "settledBy": "the specification maintainers (a definition of reconnection)",
+        "exposedBy": [
+          "E-S-RESTORE"
+        ]
+      }
+    ],
+    "procedures": [
+      {
+        "id": "V-POLICY",
+        "purpose": "EVIDENCE",
+        "for": "HOST-POLICY",
+        "text": "Read the example host's policy construction before copying it; compare with the edition's default."
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "spec-stable",
+      "title": "Panel extension, edition 2.0",
+      "role": "NORMATIVE_TEXT",
+      "edition": "2.0",
+      "status": "stable",
+      "anchorSystem": "spec-stable",
+      "keywordConvention": {
+        "declared": false,
+        "evidence": "E-S-KEYWORDS"
+      },
+      "examples": {
+        "marked": "UNMARKED",
+        "evidence": "E-S-EXAMPLES"
+      }
+    },
+    {
+      "id": "spec-draft",
+      "title": "Panel extension, next-edition draft",
+      "role": "NORMATIVE_TEXT",
+      "edition": "next",
+      "status": "draft",
+      "anchorSystem": "spec-draft",
+      "keywordConvention": {
+        "declared": false,
+        "evidence": "E-D-KEYWORDS"
+      }
+    },
+    {
+      "id": "sdk",
+      "title": "Panel SDK 3.1.0",
+      "role": "SDK",
+      "anchorSystem": "sdk",
+      "claims": {
+        "authority": "SOURCE_OF_TRUTH",
+        "evidence": "E-SDK-TYPES"
+      }
+    },
+    {
+      "id": "example-host",
+      "title": "Example host in the SDK repository",
+      "role": "EXAMPLE",
+      "anchorSystem": "example-host",
+      "claims": {
+        "authority": "REFERENCE",
+        "evidence": "E-HOST-README"
+      }
+    },
+    {
+      "id": "prototype",
+      "title": "Prototype named by the specification",
+      "role": "REFERENCE_IMPLEMENTATION",
+      "anchorSystem": "prototype"
+    },
+    {
+      "id": "sdk-tests",
+      "title": "SDK test suite",
+      "role": "TEST_SUITE",
+      "anchorSystem": "sdk-tests"
+    },
+    {
+      "id": "issues",
+      "title": "Issue reports",
+      "role": "ISSUE_REPORT",
+      "anchorSystem": "issues"
+    }
+  ],
+  "designations": [
+    {
+      "source": "spec-stable",
+      "as": "NORMATIVE",
+      "evidence": "E-SCOPE"
+    },
+    {
+      "source": "spec-draft",
+      "as": "NORMATIVE",
+      "evidence": "E-SCOPE"
+    }
+  ],
+  "grants": [
+    {
+      "grantor": "spec-stable",
+      "grantee": "prototype",
+      "as": "REFERENCE",
+      "evidence": "E-S-PROTO"
+    }
+  ],
+  "clauses": [
+    {
+      "id": "S-HANDSHAKE",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-HANDSHAKE",
+      "concern": "panel.handshake-method",
+      "form": "PROSE",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "party": "panel"
+    },
+    {
+      "id": "S-HANDSHAKE-EX",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-HANDSHAKE-EX",
+      "concern": "panel.handshake-method",
+      "form": "EXAMPLE",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "party": "panel"
+    },
+    {
+      "id": "S-POLICY-DEFAULT",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-POLICY",
+      "concern": "frame.default-policy",
+      "form": "PROSE",
+      "modality": "MUST",
+      "scope": "STATIC",
+      "party": "host",
+      "condition": "the panel declares no content policy"
+    },
+    {
+      "id": "S-SANDBOX",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-SANDBOX",
+      "concern": "frame.sandbox",
+      "form": "PROSE",
+      "modality": "MUST",
+      "scope": "STATIC",
+      "party": "host"
+    },
+    {
+      "id": "S-TEARDOWN",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-TEARDOWN",
+      "concern": "panel.teardown-notice",
+      "form": "PROSE",
+      "modality": "MUST",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "D-TEARDOWN",
+      "source": "spec-draft",
+      "edition": "next",
+      "evidence": "E-D-TEARDOWN",
+      "concern": "panel.teardown-notice",
+      "form": "PROSE",
+      "modality": "SHOULD",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "S-RESULT",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-RESULT",
+      "concern": "panel.tool-result",
+      "form": "PROSE",
+      "modality": "MUST",
+      "scope": "SINGLE_RUN",
+      "party": "host",
+      "condition": "the panel is displayed during tool execution"
+    },
+    {
+      "id": "S-ERROR-SILENT",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-ERROR",
+      "concern": "panel.error-result",
+      "form": "PROSE",
+      "modality": "SILENT",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "S-RESULT-TYPE",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-RESULT-TYPE",
+      "concern": "panel.result-payload",
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "party": "host",
+      "variation": "the structured data field is optional"
+    },
+    {
+      "id": "S-TYPES",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-TYPES",
+      "concern": "message.types",
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "S-METHODS",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-METHODS",
+      "concern": "protocol.methods",
+      "form": "PROSE",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "S-DISPLAY",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-DISPLAY",
+      "concern": "panel.display-mode",
+      "form": "PROSE",
+      "modality": "MAY",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "D-DOWNLOAD",
+      "source": "spec-draft",
+      "edition": "next",
+      "evidence": "E-D-DOWNLOAD",
+      "concern": "panel.download",
+      "form": "PROSE",
+      "modality": "MAY",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "SDK-TYPES",
+      "source": "sdk",
+      "evidence": "E-SDK-TYPES",
+      "concern": "message.types",
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "SDK-DRAFT-METHOD",
+      "source": "sdk",
+      "evidence": "E-SDK-VERSION",
+      "concern": "protocol.methods",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "SDK-EXAMPLES-STRUCT",
+      "source": "sdk",
+      "evidence": "E-SDK-EXAMPLES",
+      "concern": "panel.result-payload",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "party": "panel"
+    },
+    {
+      "id": "HOST-POLICY",
+      "source": "example-host",
+      "evidence": "E-HOST-POLICY",
+      "concern": "frame.default-policy",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "party": "host"
+    },
+    {
+      "id": "HOST-HANDSHAKE",
+      "source": "example-host",
+      "evidence": "E-HOST-SEQ",
+      "concern": "panel.send-before-initialized",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "PROTO-PATTERNS",
+      "source": "prototype",
+      "evidence": "E-PROTO",
+      "concern": "panel.handshake-method",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "T-HANDSHAKE",
+      "source": "sdk-tests",
+      "evidence": "E-T-HANDSHAKE",
+      "concern": "panel.handshake-method",
+      "form": "TEST",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN"
+    },
+    {
+      "id": "T-SANDBOX",
+      "source": "sdk-tests",
+      "evidence": "E-T-SANDBOX",
+      "concern": "frame.sandbox",
+      "form": "TEST",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC"
+    },
+    {
+      "id": "R-ERROR-DIVERGE",
+      "source": "issues",
+      "evidence": "E-R-694",
+      "concern": "panel.error-result",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "S-NO-EARLY-SEND",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-NO-EARLY",
+      "concern": "panel.send-before-initialized",
+      "form": "PROSE",
+      "modality": "MUST_NOT",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    },
+    {
+      "id": "S-POLICY-SAMPLE",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-POLICY-SAMPLE",
+      "concern": "frame.default-policy",
+      "form": "EXAMPLE",
+      "modality": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "party": "host"
+    },
+    {
+      "id": "S-RESTORE",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "evidence": "E-S-RESTORE",
+      "concern": "panel.state-restore",
+      "form": "PROSE",
+      "modality": "MUST",
+      "scope": "SINGLE_RUN",
+      "party": "host"
+    }
+  ],
+  "discrepancies": [
+    {
+      "id": "X-HANDSHAKE",
+      "kind": "EXAMPLE_CONTRADICTS",
+      "clauses": [
+        "S-HANDSHAKE",
+        "S-HANDSHAKE-EX"
+      ],
+      "conflict": "K-HANDSHAKE",
+      "interoperability": true,
+      "note": "The body names the first request panel/initialize; the transport example sends initialize. Follow the body and do not copy the example; the text marks no example as non-normative, so report it to the maintainers (Q-HANDSHAKE). The SDK follows the body."
+    },
+    {
+      "id": "X-POLICY",
+      "kind": "DEVIATES",
+      "clauses": [
+        "S-POLICY-DEFAULT",
+        "HOST-POLICY"
+      ],
+      "conflict": "K-POLICY",
+      "interoperability": false,
+      "note": "The example host, which its repository calls the reference host, applies a default policy that allows same-origin connections; edition 2.0 requires a default that allows none. Do not copy the example host's default."
+    },
+    {
+      "id": "X-METHODS",
+      "kind": "DEVIATES",
+      "clauses": [
+        "S-METHODS",
+        "SDK-DRAFT-METHOD"
+      ],
+      "conflict": "K-METHODS",
+      "interoperability": true,
+      "note": "The SDK announces version 2.0 but offers the next edition's download method. A host built on the SDK may expose a method other 2.0 hosts do not have."
+    },
+    {
+      "id": "X-STRUCT",
+      "kind": "RELIES_ON_UNREQUIRED",
+      "clauses": [
+        "S-RESULT-TYPE",
+        "SDK-EXAMPLES-STRUCT"
+      ],
+      "interoperability": true,
+      "note": "Edition 2.0 makes the structured data field optional, and nothing requires a host to forward it unchanged; the SDK's examples render only from it. A host that drops the field breaks panels written like the examples."
+    },
+    {
+      "id": "X-ERRORS",
+      "kind": "PERMITTED_VARIATION",
+      "clauses": [
+        "S-RESULT",
+        "S-ERROR-SILENT",
+        "R-ERROR-DIVERGE"
+      ],
+      "interoperability": true,
+      "note": "Edition 2.0 requires forwarding a result only if the panel is displayed and says nothing about error results; hosts reportedly differ (remove, never show, show without the flag). Each conforms; a panel behaves differently on each."
+    },
+    {
+      "id": "X-POLICY-SAMPLE",
+      "kind": "EXAMPLE_CONTRADICTS",
+      "clauses": [
+        "S-POLICY-DEFAULT",
+        "S-POLICY-SAMPLE"
+      ],
+      "conflict": "K-POLICY-SAMPLE",
+      "interoperability": false,
+      "note": "The edition's own sample host code allows same-origin connections by default, against its MUST. Examples are unmarked; the requirement keyword is taken to govern. Ask the maintainers to correct the sample."
+    },
+    {
+      "id": "X-RESTORE",
+      "kind": "AMBIGUITY",
+      "clauses": [
+        "S-RESTORE"
+      ],
+      "question": "Q-RESTORE",
+      "interoperability": true,
+      "note": "The edition never defines a reconnection. Restoring across a page reload needs persistent storage that restoring across a dropped transport does not, and a panel cannot tell which one its host chose."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "question": "Q-ERRORS",
+      "proposition": "DEC-ERRORS",
+      "recommendation": "Keep the panel displayed and forward the error flag; it is the behaviour that loses the least information and matches the base protocol's result type.",
+      "concerns": [
+        "S-RESULT"
+      ]
+    }
+  ],
+  "notAssessed": [
+    "Sections 8 (theming) and 10 (accessibility) of edition 2.0 were not extracted into clauses."
+  ]
+}

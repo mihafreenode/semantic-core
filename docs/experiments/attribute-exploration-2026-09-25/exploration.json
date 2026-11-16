@@ -1,0 +1,2116 @@
+{
+  "scope": "Eight frozen questions; no source expansion; support survival is not truth. Interpretation is authored, calculations are mechanical.",
+  "results": [
+    {
+      "key": "R -> E",
+      "initial": {
+        "premise": [
+          "R"
+        ],
+        "conclusion": "E",
+        "key": "R -> E",
+        "positiveProjectionValid": true,
+        "rawSupport": 3,
+        "familySupport": 2,
+        "support": [
+          "fre",
+          "bond",
+          "copies"
+        ],
+        "supportFamilies": [
+          "ARCHIVAL",
+          "US-FRE"
+        ],
+        "violations": [],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "iso17021",
+          "ich",
+          "safety",
+          "arrow",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb"
+        ],
+        "sensitivityFamilies": [
+          "RECORDS-CONSERVATIVE",
+          "US-FRE"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "R"
+        ],
+        "conclusion": "E",
+        "key": "R -> E",
+        "positiveProjectionValid": true,
+        "rawSupport": 3,
+        "familySupport": 2,
+        "support": [
+          "fre",
+          "bond",
+          "copies"
+        ],
+        "supportFamilies": [
+          "ARCHIVAL",
+          "US-FRE"
+        ],
+        "violations": [],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "iso17021",
+          "ich",
+          "safety",
+          "arrow",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb"
+        ],
+        "sensitivityFamilies": [
+          "RECORDS-CONSERVATIVE",
+          "US-FRE"
+        ]
+      },
+      "verdict": "DEFINITION_DOMINATED",
+      "interpretation": "R explicitly separates record/content from world truth; E is an inference boundary. No new empirical dependency. FRE 801/901 and archival-bond identity answer different questions.",
+      "evidence": "catalog/sources/us-federal-rules-of-evidence.md:142-181; catalog/sources/duranti-guercio-1997-archival-bond.md:64-100",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "WEAKENS_MATERIALLY"
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 3,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "WEAKENS_MATERIALLY"
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "U -> E",
+      "initial": {
+        "premise": [
+          "U"
+        ],
+        "conclusion": "E",
+        "key": "U -> E",
+        "positiveProjectionValid": true,
+        "rawSupport": 2,
+        "familySupport": 1,
+        "support": [
+          "morey",
+          "greenland"
+        ],
+        "supportFamilies": [
+          "NEyman-CI"
+        ],
+        "violations": [],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "iso17021",
+          "ich",
+          "safety",
+          "arrow",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb"
+        ],
+        "sensitivityFamilies": [
+          "STATS-CONSERVATIVE"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "U"
+        ],
+        "conclusion": "E",
+        "key": "U -> E",
+        "positiveProjectionValid": true,
+        "rawSupport": 2,
+        "familySupport": 1,
+        "support": [
+          "morey",
+          "greenland"
+        ],
+        "supportFamilies": [
+          "NEyman-CI"
+        ],
+        "violations": [],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "iso17021",
+          "ich",
+          "safety",
+          "arrow",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb"
+        ],
+        "sensitivityFamilies": [
+          "STATS-CONSERVATIVE"
+        ]
+      },
+      "verdict": "SOURCE_FAMILY_ONLY",
+      "interpretation": "Two source rows and two Morey worked cases do not supply four discoveries. No cross-family procedure rule follows. ILAC global/specific risk is a useful comparison, not automatic U coding.",
+      "evidence": "catalog/sources/morey-et-al-2016.md:51-93; catalog/sources/greenland-et-al-2016.md:98-102; catalog/sources/ilac-g8-2019.md:111-115",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "DISAPPEARS"
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 2,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "F&B -> W",
+      "initial": {
+        "premise": [
+          "F",
+          "B"
+        ],
+        "conclusion": "W",
+        "key": "F&B -> W",
+        "positiveProjectionValid": true,
+        "rawSupport": 2,
+        "familySupport": 2,
+        "support": [
+          "mil",
+          "isa230"
+        ],
+        "supportFamilies": [
+          "DOD-CM",
+          "IAASB"
+        ],
+        "violations": [],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "arrow",
+          "pearce",
+          "solove",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "AUDIT-CONSERVATIVE",
+          "DOD-CM"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "F",
+          "B"
+        ],
+        "conclusion": "W",
+        "key": "F&B -> W",
+        "positiveProjectionValid": false,
+        "rawSupport": 0,
+        "familySupport": 0,
+        "support": [],
+        "supportFamilies": [],
+        "violations": [],
+        "unknownConclusion": [
+          "mil"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "arrow",
+          "pearce",
+          "solove",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": []
+      },
+      "verdict": "CODING_WITHDRAWAL",
+      "interpretation": "After distinguishing retained aim from retained original, and permission from observed act, the apparent two-family implication has no complete premise/conclusion support. This is a coding correction, not a discovered semantic law.",
+      "evidence": "catalog/sources/isa-230.md:77-86; catalog/sources/mil-hdbk-61a-se-2001.md:54-60",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "CANNOT_TELL"
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "C -> S",
+      "initial": {
+        "premise": [
+          "C"
+        ],
+        "conclusion": "S",
+        "key": "C -> S",
+        "positiveProjectionValid": false,
+        "rawSupport": 2,
+        "familySupport": 2,
+        "support": [
+          "ilac",
+          "isa320"
+        ],
+        "supportFamilies": [
+          "IAASB",
+          "JCGM"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "jcgm",
+          "iso17021",
+          "marx"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "isa580",
+          "fre",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "iesba",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "AUDIT-CONSERVATIVE",
+          "JCGM"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "C"
+        ],
+        "conclusion": "S",
+        "key": "C -> S",
+        "positiveProjectionValid": false,
+        "rawSupport": 2,
+        "familySupport": 2,
+        "support": [
+          "ilac",
+          "isa320"
+        ],
+        "supportFamilies": [
+          "IAASB",
+          "JCGM"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "jcgm",
+          "iso17021",
+          "marx"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "isa580",
+          "fre",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "iesba",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "AUDIT-CONSERVATIVE",
+          "JCGM"
+        ]
+      },
+      "verdict": "UNRESOLVED",
+      "interpretation": "JCGM, certification definitions and Marx do not establish a separate setter in the coded passages. ISO 22095 distinguishes functions, not necessarily organizations; it does not refute S. Unknown is not counterexample.",
+      "evidence": "catalog/sources/iso-22095-2020.md:103-110; catalog/sources/ilac-g8-2019.md:95-99",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "WEAKENS_MATERIALLY"
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "WEAKENS_MATERIALLY"
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 2,
+          "familySupport": 2,
+          "status": "SURVIVES"
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "R -> I",
+      "initial": {
+        "premise": [
+          "R"
+        ],
+        "conclusion": "I",
+        "key": "R -> I",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "bond"
+        ],
+        "supportFamilies": [
+          "ARCHIVAL"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "fre",
+          "copies"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "RECORDS-CONSERVATIVE"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "R"
+        ],
+        "conclusion": "I",
+        "key": "R -> I",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "bond"
+        ],
+        "supportFamilies": [
+          "ARCHIVAL"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "fre",
+          "copies"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "RECORDS-CONSERVATIVE"
+        ]
+      },
+      "verdict": "UNRESOLVED",
+      "interpretation": "Authentication of an identity claim and constitution of identity are different questions. FRE 901 does not state that constitutive relations are absent; no negative cell is earned.",
+      "evidence": "catalog/sources/us-federal-rules-of-evidence.md:172-181; catalog/sources/duranti-guercio-1997-archival-bond.md:64-100",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "DISAPPEARS"
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "T -> L",
+      "initial": {
+        "premise": [
+          "T"
+        ],
+        "conclusion": "L",
+        "key": "T -> L",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "ias8"
+        ],
+        "supportFamilies": [
+          "IASB"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "epcis",
+          "isa560"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "IASB"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "T"
+        ],
+        "conclusion": "L",
+        "key": "T -> L",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "ias8"
+        ],
+        "supportFamilies": [
+          "IASB"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "epcis",
+          "isa560"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "IASB"
+        ]
+      },
+      "verdict": "UNRESOLVED",
+      "interpretation": "EPCIS separates timestamps and retains erroneous assertions without giving a decision-review rule. ISA 560 reallocates duties across time; IAS 8 separately defines prior error. No general preservation rule follows.",
+      "evidence": "catalog/sources/gs1-epcis-2-0.md:103-115; catalog/sources/isa-560.md:65-80; catalog/sources/ias-8.md:81-104",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "DISAPPEARS"
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "E&S -> H",
+      "initial": {
+        "premise": [
+          "E",
+          "S"
+        ],
+        "conclusion": "H",
+        "key": "E&S -> H",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "coc-book"
+        ],
+        "supportFamilies": [
+          "ISO-COC"
+        ],
+        "violations": [
+          "coc-identity"
+        ],
+        "unknownConclusion": [],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "isa600",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "ISO-COC"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "E",
+          "S"
+        ],
+        "conclusion": "H",
+        "key": "E&S -> H",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "coc-book"
+        ],
+        "supportFamilies": [
+          "ISO-COC"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "coc-identity"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "isa600",
+          "bond",
+          "copies",
+          "mil",
+          "isa230",
+          "ias8",
+          "epcis",
+          "isa560",
+          "isa705",
+          "iso17021",
+          "morey",
+          "gelman",
+          "ich",
+          "safety",
+          "arrow",
+          "pearce",
+          "solove",
+          "marx",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "ISO-COC"
+        ]
+      },
+      "verdict": "NEGATIVE_CODING_WITHDRAWAL",
+      "interpretation": "Identity-preserved is a positive physical-continuity contrast but not an explicit prohibition of all administrative separation. Initial counterexample is downgraded to UNKNOWN; scheme-specific rules would be needed.",
+      "evidence": "catalog/sources/iso-22095-2020.md:82-110",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "DISAPPEARS"
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        }
+      ],
+      "novelSemanticFinding": false
+    },
+    {
+      "key": "G -> W",
+      "initial": {
+        "premise": [
+          "G"
+        ],
+        "conclusion": "W",
+        "key": "G -> W",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "safety"
+        ],
+        "supportFamilies": [
+          "SAFETY-II"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "isa705",
+          "iso17021",
+          "solove"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "ias8",
+          "epcis",
+          "isa560",
+          "morey",
+          "gelman",
+          "ich",
+          "arrow",
+          "pearce",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "SAFETY-II"
+        ]
+      },
+      "reviewed": {
+        "premise": [
+          "G"
+        ],
+        "conclusion": "W",
+        "key": "G -> W",
+        "positiveProjectionValid": false,
+        "rawSupport": 1,
+        "familySupport": 1,
+        "support": [
+          "safety"
+        ],
+        "supportFamilies": [
+          "SAFETY-II"
+        ],
+        "violations": [],
+        "unknownConclusion": [
+          "isa705",
+          "iso17021",
+          "solove"
+        ],
+        "unresolvedPremise": [
+          "faa",
+          "jcgm",
+          "ilac",
+          "isa320",
+          "isa580",
+          "fre",
+          "coc-book",
+          "coc-identity",
+          "isa600",
+          "bond",
+          "copies",
+          "mil",
+          "ias8",
+          "epcis",
+          "isa560",
+          "morey",
+          "gelman",
+          "ich",
+          "arrow",
+          "pearce",
+          "iesba",
+          "iec",
+          "en",
+          "as9100",
+          "iatf",
+          "issai",
+          "metadata",
+          "edpb",
+          "greenland"
+        ],
+        "sensitivityFamilies": [
+          "SAFETY-II"
+        ]
+      },
+      "verdict": "SEPARATING_CASE_ALREADY_KNOWN",
+      "interpretation": "Solove workload adds quantities; information aggregation changes identifiability. Neither establishes a prescription/practice distinction. Cumulative burden refutes the stronger, human-proposed claim that every aggregate failure requires pairwise interactions, not G -> W itself.",
+      "evidence": "catalog/sources/solove-2013-privacy-self-management.md:73-92; catalog/sources/isa-705.md:64-68",
+      "leaveOneFamilyOut": [
+        {
+          "removed": "ARCHIVAL",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ARROW",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "DOD-CM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "FAA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GDPR",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "GS1",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IAASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IASB",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ICH",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IEC-FLICKER",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "IESBA",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-COC",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "ISO-MGMT",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JCGM",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "JUST-CULTURE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "NEyman-CI",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "PRIVACY-CRITIQUE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "RECORDS-ISO",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "SAFETY-II",
+          "rawSupport": 0,
+          "familySupport": 0,
+          "status": "DISAPPEARS"
+        },
+        {
+          "removed": "SELECTION",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "UK-COURTS",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        },
+        {
+          "removed": "US-FRE",
+          "rawSupport": 1,
+          "familySupport": 1,
+          "status": "CANNOT_TELL",
+          "qualification": "Unchanged single-family support cannot establish cross-family recurrence."
+        }
+      ],
+      "novelSemanticFinding": false
+    }
+  ]
+}

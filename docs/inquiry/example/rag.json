@@ -1,0 +1,108 @@
+{
+  "question": "Can a customer extend a rental that has already been invoiced?",
+  "parties": {
+    "ASKER": ["asker"],
+    "KNOWLEDGE": ["knowledge"],
+    "TARGET": ["wiki"]
+  },
+  "model": {
+    "concepts": [
+      { "id": "Rental", "name": "Rental", "kind": "ENTITY" },
+      { "id": "Extension", "name": "Rental extension", "kind": "ACTION", "description": "the asker's word; the corpus's word is found by translation" },
+      { "id": "Invoice", "name": "Invoice", "kind": "RECORD" },
+      { "id": "ChargingPeriod", "name": "Charging period", "kind": "ENTITY" },
+      { "id": "Customer", "name": "Customer", "kind": "ENTITY" }
+    ],
+    "propositions": [
+      { "id": "P-EXTENSION-MEANING", "kind": "STATEMENT", "statement": "An extension of a rental changes the agreed return date of the same rental; it is not a new rental.", "about": ["Extension", "Rental"] },
+      { "id": "P-INVOICED", "kind": "STATEMENT", "statement": "The rental in question has already been invoiced.", "about": ["Rental", "Invoice"] },
+      { "id": "P-AMENDS-INVOICE", "kind": "STATEMENT", "statement": "A rental extended after invoicing is handled by amending the issued invoice.", "about": ["Extension", "Invoice"], "note": "The agent's first interpretation, proposed before retrieval so that it could be tested rather than assumed." },
+      { "id": "P-NEW-PERIOD", "kind": "STATEMENT", "statement": "A rental extended after invoicing is billed as a separate charging period on the next invoice.", "about": ["Extension", "ChargingPeriod", "Invoice"] },
+      { "id": "P-ALLOWED", "kind": "STATEMENT", "statement": "A rental may be extended after it has been invoiced.", "about": ["Extension", "Invoice", "Customer"] },
+      { "id": "P-TERM", "kind": "STATEMENT", "statement": "The corpus calls a rental extension a prolongation.", "about": ["Extension"] }
+    ],
+    "evidence": [
+      {
+        "id": "E-TURN-1",
+        "kind": "TESTIMONY",
+        "anchor": "asker/Turn/1",
+        "provenance": { "source": "asker/Person/asker", "method": "SUPPLIED", "capturedAt": "2026-09-19T09:00:00Z" },
+        "excerpt": "Can a customer extend a rental that has already been invoiced?"
+      },
+      {
+        "id": "E-GLOSSARY",
+        "kind": "DOCUMENTATION",
+        "anchor": "knowledge/Glossary/rental-terms",
+        "revision": "2026-09",
+        "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-19T09:01:00Z" },
+        "excerpt": "Extension: a change to the agreed return date of an existing rental. Distinct from a new rental of the same equipment."
+      },
+      {
+        "id": "E-WIKI-EXTEND",
+        "kind": "DOCUMENTATION",
+        "anchor": "wiki/Page/prolongations",
+        "revision": "r14",
+        "provenance": { "source": "wiki/Repository/corpus", "method": "EXTRACTED", "capturedAt": "2026-09-19T09:05:00Z" },
+        "excerpt": "A prolongation may be requested at any time before the equipment is returned, including after the rental has been invoiced."
+      },
+      {
+        "id": "E-WIKI-BILLING",
+        "kind": "DOCUMENTATION",
+        "anchor": "wiki/Page/billing-of-prolongations",
+        "revision": "r14",
+        "provenance": { "source": "wiki/Repository/corpus", "method": "EXTRACTED", "capturedAt": "2026-09-19T09:06:00Z" },
+        "excerpt": "Prolonged days form a separate charging period and appear on the next invoice. Issued invoices are not amended."
+      },
+      {
+        "id": "E-SEARCH-PRICING",
+        "kind": "SEARCH",
+        "anchor": "wiki/Search/prolongation-rate",
+        "revision": "r14",
+        "provenance": { "source": "wiki/Repository/corpus", "method": "OBSERVED", "capturedAt": "2026-09-19T09:08:00Z" },
+        "enumeration": { "set": "the billing section of the corpus", "by": "TEXT" },
+        "excerpt": "No page in the billing section states the rate applied to prolonged days."
+      }
+    ],
+    "bearings": [
+      { "evidence": "E-TURN-1", "proposition": "P-INVOICED", "stance": "SUPPORTS", "note": "The question states it; the asker's word." },
+      { "evidence": "E-GLOSSARY", "proposition": "P-EXTENSION-MEANING", "stance": "SUPPORTS", "note": "Domain meaning of the asker's term." },
+      { "evidence": "E-WIKI-EXTEND", "proposition": "P-ALLOWED", "stance": "SUPPORTS", "note": "The page says so in one sentence." },
+      { "evidence": "E-WIKI-EXTEND", "proposition": "P-TERM", "stance": "SUPPORTS", "note": "The page uses the word for what the asker described." },
+      { "evidence": "E-WIKI-BILLING", "proposition": "P-NEW-PERIOD", "stance": "SUPPORTS", "note": "Stated directly." },
+      { "evidence": "E-WIKI-BILLING", "proposition": "P-AMENDS-INVOICE", "stance": "CONTRADICTS", "note": "The page says issued invoices are not amended." }
+    ]
+  },
+  "scopes": {
+    "P-EXTENSION-MEANING": "DOMAIN",
+    "P-INVOICED": "TARGET",
+    "P-AMENDS-INVOICE": "TARGET",
+    "P-NEW-PERIOD": "TARGET",
+    "P-ALLOWED": "TARGET",
+    "P-TERM": "TARGET"
+  },
+  "questions": [
+    { "id": "Q-ALLOWED", "text": "Does the corpus permit extending a rental after it has been invoiced?", "about": ["Extension", "Invoice"], "settledBy": "the target corpus: its rental-terms and billing pages", "exposedBy": ["E-TURN-1"], "answeredBy": "P-ALLOWED" },
+    { "id": "Q-TERM", "text": "Does the asker's word 'extend' name something the corpus calls differently?", "about": ["Extension"], "settledBy": "the target corpus's own terminology", "exposedBy": ["E-TURN-1"], "answeredBy": "P-TERM" },
+    { "id": "Q-RATE", "text": "At what rate are prolonged days priced when the rental was already invoiced?", "about": ["Extension", "ChargingPeriod"], "settledBy": "the target corpus's pricing pages, or the asker's billing team", "exposedBy": ["E-WIKI-BILLING"] }
+  ],
+  "procedures": [
+    { "id": "PR-1", "purpose": "TRANSLATE", "for": "Extension", "text": "extend rental OR extension OR prolong OR prolongation OR change return date" },
+    { "id": "PR-2", "purpose": "LOCATE", "for": "Q-ALLOWED", "text": "prolongation after invoice" },
+    { "id": "PR-3", "purpose": "TEST", "for": "P-AMENDS-INVOICE", "text": "amend invoice prolongation OR credit note prolongation" },
+    { "id": "PR-4", "purpose": "SETTLE", "for": "Q-RATE", "text": "prolongation rate OR prolonged days price" }
+  ],
+  "yields": [
+    { "procedure": "PR-1", "evidence": "E-WIKI-EXTEND" },
+    { "procedure": "PR-2", "evidence": "E-WIKI-EXTEND" },
+    { "procedure": "PR-2", "evidence": "E-WIKI-BILLING" },
+    { "procedure": "PR-3", "evidence": "E-WIKI-BILLING" },
+    { "procedure": "PR-4", "evidence": "E-SEARCH-PRICING" }
+  ],
+  "answer": [
+    { "proposition": "P-INVOICED", "text": "You said the rental has already been invoiced." },
+    { "proposition": "P-EXTENSION-MEANING", "text": "An extension changes the return date of the same rental; it is not a new rental." },
+    { "proposition": "P-TERM", "text": "The corpus calls this a prolongation." },
+    { "proposition": "P-ALLOWED", "text": "A prolongation may be requested at any time before the equipment is returned, including after invoicing." },
+    { "proposition": "P-NEW-PERIOD", "text": "The prolonged days form a separate charging period on the next invoice; the issued invoice is not amended." }
+  ]
+}

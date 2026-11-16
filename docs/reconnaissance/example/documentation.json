@@ -1,0 +1,5 @@
+{
+  "$comment": "One product-documentation page over the worked example's model plus findings: the order-approval area, named by its root concepts. Requested changes come from change-analysis.json via --request; nothing here is a fact about the system.",
+  "title": "Order approval",
+  "roots": ["Approve", "Approved", "ApprovalRecord"]
+}

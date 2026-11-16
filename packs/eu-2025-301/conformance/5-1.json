@@ -1,0 +1,133 @@
+[
+  {
+    "id": "rts-5-1-a-binds-the-initial-notification-time-limit",
+    "title": "DORA Article 19(4)(a) for the occurrence of 14 August 2026 with Regulation 2025/301 composed and the authority's acknowledgement of the initial notification",
+    "shows": "one accepted specification: the parameter reads BOUND to the words of Article 5(1)(a) at ASSERTED, the demonstrated notification is read through the binding and capped at ASSERTED (R1), and the value is compared by nothing",
+    "packs": ["dora", "eu-2025-301"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-CA-ACK", "kind": "OBSERVATION", "anchor": "authority/Portal/incident-notification-IN-0814", "revision": "2026-08-14", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-12T09:20:00Z" }, "excerpt": "Initial notification received 14 August 2026 10:30 UTC, reference IN-0814, template DORA-IN v1." }
+      ],
+      "bearings": [{ "evidence": "E-CA-ACK", "proposition": "T-20-INITIAL", "stance": "SUPPORTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-19-4-A",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-19-4-A": {
+        "applicability": "APPLIES",
+        "requirement": "ASSERTED",
+        "leaves": { "T-20-INITIAL": "DEMONSTRATED" },
+        "parameters": [{ "name": "initial-notification-time-limit", "state": "BOUND" }],
+        "restsOn": ["S-RTS-5-1-A", "eu-2025-301.S-5-1-A"],
+        "notQualifications": ["is unbound"],
+        "summary": ["requirement ASSERTED"]
+      }
+    }
+  },
+  {
+    "id": "rts-5-1-a-not-yet-in-force-in-february-2025",
+    "title": "DORA Article 19(4)(a) read as at 1 February 2025, after DORA applied and before Regulation 2025/301 entered into force",
+    "shows": "specification outside its period: DORA applies and the parameter is open, because the standard that binds it was not yet in force; the closure names the moment",
+    "packs": ["dora", "eu-2025-301"],
+    "system": "halden",
+    "at": "2025-02-01T00:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2025-01-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-19-4-A-2025",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-19-4-A-2025": {
+        "applicability": "APPLIES",
+        "parameters": [{ "name": "initial-notification-time-limit", "state": "UNBOUND" }],
+        "notRestsOn": ["S-RTS-5-1-A"],
+        "qualifications": ["is unbound. Closure: the SPECIFIES relations for initial-notification-time-limit in force at 2025-02-01T00:00:00.000Z in this record, which are none."]
+      }
+    }
+  },
+  {
+    "id": "rts-5-1-a-specification-contradicted",
+    "title": "DORA Article 19(4)(a) with Regulation 2025/301 composed and a knowledge record disputing the pack's reading of Article 5(1)(a)",
+    "shows": "contradicted specification: the binding reads CONTESTED, is not applied, and the requirement is read without it",
+    "packs": ["dora", "eu-2025-301"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "K-DISPUTE-5-1-A", "kind": "DOCUMENTATION", "anchor": "knowledge/Reading/synthetic-dispute-of-article-5-1-a", "revision": "2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:30:00Z" }, "excerpt": "A synthetic reading disputing that Article 5(1)(a) sets the limit for the initial notification." }
+      ],
+      "bearings": [{ "evidence": "K-DISPUTE-5-1-A", "proposition": "eu-2025-301.S-5-1-A", "stance": "CONTRADICTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-19-4-A",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" },
+          "requirement": { "initial-notification": "T-20-INITIAL" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-19-4-A": {
+        "applicability": "APPLIES",
+        "requirement": "UNSUPPORTED",
+        "parameters": [{ "name": "initial-notification-time-limit", "state": "CONTESTED" }],
+        "qualifications": ["is bound to as early as possible, within four hours from the classification of the incident as major and no later than 24 hours from the moment the financial entity became aware of it by S-RTS-5-1-A, and eu-2025-301.S-5-1-A, which sources the binding, is contradicted; the binding is contested, not applied, and the requirement is read without it."]
+      }
+    }
+  },
+  {
+    "id": "rts-refuses-a-request-for-a-pack-it-does-not-compose",
+    "title": "The specifying source composed alone, asked for a DORA expectation",
+    "shows": "a specification binds a parameter of another pack's expectation and reads nothing by itself",
+    "packs": ["eu-2025-301"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-19-4-A",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": { "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" }, "requirement": { "initial-notification": "T-20-INITIAL" } }
+      }
+    ],
+    "refused": "names pack \"dora\", which the case does not compose"
+  }
+]

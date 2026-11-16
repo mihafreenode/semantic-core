@@ -1,0 +1,108 @@
+[
+  {
+    "id": "dora-24-6-population-partly-tested",
+    "title": "Article 24(6) for Halden: three systems supporting critical or important functions, one tested within the year",
+    "shows": "incomplete population and temporal coverage incomplete: the register enumerates three systems, one has a demonstrated test inside the rolling year, two are not examined; the microenterprise exception is refuted by the payroll and no settler is needed",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-24-6",
+        "pack": "dora",
+        "expectation": "24(6)",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "microenterprise": "T-MICRO" },
+          "population": {
+            "members": [
+              { "member": "w.CustomerApp", "bind": { "tested": "T15" } },
+              { "member": "w.CardSwitch", "bind": { "tested": "T22" } },
+              { "member": "w.Ledger", "bind": { "tested": "T23" } }
+            ],
+            "enumeratedBy": "E-FUNC-REG",
+            "completeness": "T-CIF-SYSTEMS-COMPLETE"
+          },
+          "time": {
+            "window": { "period": { "start": "2025-09-25T12:00:00Z", "end": "2026-09-25T12:00:00Z" }, "computedBy": "reviewer/Person/reviewer" },
+            "observations": [{ "leaf": "T15", "evidence": "E-TEST-REPORT", "covers": { "start": "2025-10-02T00:00:00Z", "end": "2025-10-03T00:00:00Z" } }]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-24-6": {
+        "applicability": "APPLIES",
+        "conditions": { "T01": "SHOWN", "T-NOT-EXCLUDED": "SETTLED", "T-MICRO": "REFUTED" },
+        "population": { "standing": "UNSUPPORTED", "counts": { "DEMONSTRATED": 1, "UNSUPPORTED": 2 }, "members": { "w.CustomerApp": "DEMONSTRATED", "w.CardSwitch": "UNSUPPORTED", "w.Ledger": "UNSUPPORTED" } },
+        "time": { "reading": "NOT_COVERED", "members": { "w.CustomerApp": "COVERED", "w.CardSwitch": "NOT_COVERED", "w.Ledger": "NOT_COVERED" } },
+        "qualifications": [
+          "The exception does not hold on the record: T-MICRO is contradicted and nothing supports it.",
+          "Population: the 3 member(s) listed as enumerated by E-FUNC-REG; 2 not examined. Closure: that enumeration, whose completeness is T-CIF-SYSTEMS-COMPLETE at ASSERTED, which caps the population's reading.",
+          "was computed under rule rolling-twelve-months by reviewer/Person/reviewer, outside this machinery.",
+          "Members covered: 1 of 3."
+        ],
+        "summary": ["population UNSUPPORTED", "window NOT_COVERED"]
+      }
+    }
+  },
+  {
+    "id": "dora-24-6-all-tested-capped-by-register",
+    "title": "Article 24(6) for Halden with test reports for all three systems inside the year",
+    "shows": "applies and demonstrated, capped: every listed member has a demonstrated test in the window, and the population and its coverage rest at ASSERTED because the register's completeness is the officer's own claim",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-TEST-CARD", "kind": "OBSERVATION", "anchor": "halden/TestReport/card-switch-2026-03-11", "revision": "2026-03-11", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T13:10:00Z" }, "excerpt": "Failover test of the card switch, executed 11 March 2026 by an external tester." },
+        { "id": "E-TEST-LEDGER", "kind": "OBSERVATION", "anchor": "halden/TestReport/ledger-2026-05-06", "revision": "2026-05-06", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T13:12:00Z" }, "excerpt": "Restoration test of the ledger, executed 6 May 2026 by an internal tester." }
+      ],
+      "bearings": [
+        { "evidence": "E-TEST-CARD", "proposition": "T22", "stance": "SUPPORTS" },
+        { "evidence": "E-TEST-LEDGER", "proposition": "T23", "stance": "SUPPORTS" }
+      ],
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-24-6",
+        "pack": "dora",
+        "expectation": "24(6)",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "microenterprise": "T-MICRO" },
+          "population": {
+            "members": [
+              { "member": "w.CustomerApp", "bind": { "tested": "T15" } },
+              { "member": "w.CardSwitch", "bind": { "tested": "T22" } },
+              { "member": "w.Ledger", "bind": { "tested": "T23" } }
+            ],
+            "enumeratedBy": "E-FUNC-REG",
+            "completeness": "T-CIF-SYSTEMS-COMPLETE"
+          },
+          "time": {
+            "window": { "period": { "start": "2025-09-25T12:00:00Z", "end": "2026-09-25T12:00:00Z" }, "computedBy": "reviewer/Person/reviewer" },
+            "observations": [
+              { "leaf": "T15", "evidence": "E-TEST-REPORT", "covers": { "start": "2025-10-02T00:00:00Z", "end": "2025-10-03T00:00:00Z" } },
+              { "leaf": "T22", "evidence": "E-TEST-CARD", "covers": { "start": "2026-03-11T00:00:00Z", "end": "2026-03-12T00:00:00Z" } },
+              { "leaf": "T23", "evidence": "E-TEST-LEDGER", "covers": { "start": "2026-05-06T00:00:00Z", "end": "2026-05-07T00:00:00Z" } }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-24-6": {
+        "applicability": "APPLIES",
+        "population": { "standing": "ASSERTED", "counts": { "DEMONSTRATED": 3 } },
+        "time": { "reading": "COVERED", "standing": "ASSERTED", "members": { "w.CustomerApp": "COVERED", "w.CardSwitch": "COVERED", "w.Ledger": "COVERED" } },
+        "qualifications": ["Members covered: 3 of 3."],
+        "summary": ["population ASSERTED", "window COVERED at ASSERTED"]
+      }
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "reviewer":"Same analyst, not an independent coding review. Initial coding and first questions remain preserved.",
+  "changes":[
+    {"object":"isa230","attribute":"B","from":"PRESENT","to":"UNKNOWN","reason":"Paragraph 12 explicitly preserves the requirement's aim through alternative procedures. It does not explicitly establish retention of the baseline/original as B defines it. Do not silently merge preserved purpose with preserved baseline."},
+    {"object":"mil","attribute":"W","from":"PRESENT","to":"UNKNOWN","reason":"The passage defines authorization to depart, not an actual observed departure. Permitted practice and observed practice cannot be silently merged."},
+    {"object":"edpb","attribute":"F","from":"PRESENT","to":"UNKNOWN","reason":"Adoption basis, EEA reference and replacement history establish ancestry/status. The scoped passage does not supply an explicit conditional force rule beyond those labels; F excludes labels alone."},
+    {"object":"coc-identity","attribute":"H","from":"ABSENT","to":"UNKNOWN","reason":"Maintaining material origin/characteristics contrasts with book-and-claim but does not explicitly prohibit every administrative separation. The initial negative overreached the retained summary. It is a separating physical-continuity case, not a coded explicit negation of H."},
+    {"object":"greenland","attribute":"E","from":"PRESENT","to":"PRESENT","lines":[98,102],"reason":"Anchor E to the confidence-interval limit, the same inferential object as U, rather than joining a p-value passage to the interval passage merely because they occur in one article."}
+  ],
+  "unchangedButQualified":[
+    {"object":"bond","attribute":"R","reason":"Retained record identity/existence without reliability meets the broad R definition. It is not the same authenticity test as FRE or a diplomatic copy. R bundles alternative subcases, so R -> E largely reflects its definition."},
+    {"object":"ias8","attribute":"B","reason":"Prospective estimate treatment leaves prior-period treatment unchanged; this is retention of the earlier reading, not evidence of an immutable physical record. Do not generalize it to storage semantics."}
+  ]
+}

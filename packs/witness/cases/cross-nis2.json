@@ -1,0 +1,167 @@
+[
+  {
+    "id": "cross-dora-nis2-relation-applied",
+    "title": "The occurrence of 14 August 2026 read by DORA Article 19(4)(a) and NIS 2 Article 23(4)(a), the authority having identified Halden and the incident manager having classified the occurrence under both",
+    "shows": "both with the relation applicable: the NIS 2 early warning is displaced by the DORA initial notification under the relation DORA Article 1(2) sources, whose condition the authority settled; DORA prevails; neither pack restates the other's facts",
+    "packs": ["dora", "nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } },
+        { "proposition": "T-IDENTIFIED", "provenance": { "source": "authority/Body/nca", "method": "CONFIRMED", "capturedAt": "2025-02-03T10:00:00Z" } },
+        { "proposition": "T-OCC-SIGNIFICANT", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-14T10:00:00Z" } }
+      ]
+    },
+    "relations": { "R-DORA-1-2": { "identified-under-nis2": "T-IDENTIFIED" } },
+    "requests": [
+      {
+        "id": "EV-DORA-19",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": { "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" }, "requirement": { "initial-notification": "T-20-INITIAL" } }
+      },
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-DORA-19": { "applicability": "APPLIES", "priority": { "prevailsOver": ["EV-NIS-23"], "conflicts": [], "displacedBy": [], "unsettled": [], "readAgainst": ["EV-NIS-23"] }, "restsOn": ["R-DORA-1-2", "dora.D-1-2", "T-IDENTIFIED"] },
+      "EV-NIS-23": {
+        "applicability": "APPLIES",
+        "priority": { "displacedBy": ["EV-DORA-19"], "conflicts": [], "unsettled": [], "readAgainst": ["EV-DORA-19"] },
+        "restsOn": ["R-DORA-1-2", "dora.D-1-2", "T-IDENTIFIED"],
+        "qualifications": ["Displaced by EV-DORA-19 (dora-2022-2554@OJ L 333 2022-12-27#19(4)(a)) under R-DORA-1-2, sourced by dora.D-1-2 (ASSERTED), whose conditions are met."],
+        "summary": ["displaced by EV-DORA-19"]
+      }
+    }
+  },
+  {
+    "id": "cross-dora-nis2-relation-condition-unsettled",
+    "title": "The same two readings where the national register shows the identification and the authority has not settled it",
+    "shows": "relation applicability unsettled: NIS 2 applies unsettled on the register's evidence, the relation's own condition is not met until the authority accepts, so the pair stays a conflict with the relation reported as unsettled",
+    "packs": ["dora", "nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-NIS-REGISTER", "kind": "OBSERVATION", "anchor": "authority/Register/nis2-entities", "revision": "extract of 2026-09-01", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-12T09:00:00Z" }, "excerpt": "Halden Payments, important entity, sector banking, registered 2025-02-03." }
+      ],
+      "bearings": [{ "evidence": "E-NIS-REGISTER", "proposition": "T-IDENTIFIED", "stance": "SUPPORTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } },
+        { "proposition": "T-OCC-SIGNIFICANT", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-14T10:00:00Z" } }
+      ]
+    },
+    "relations": { "R-DORA-1-2": { "identified-under-nis2": "T-IDENTIFIED" } },
+    "requests": [
+      {
+        "id": "EV-DORA-19",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": { "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" }, "requirement": { "initial-notification": "T-20-INITIAL" } }
+      },
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-DORA-19": { "applicability": "APPLIES", "priority": { "conflicts": ["EV-NIS-23"], "unsettled": ["R-DORA-1-2"], "prevailsOver": [], "displacedBy": [] }, "qualifications": ["depends on T-IDENTIFIED, not met; it is reported, not applied."], "summary": ["in conflict with EV-NIS-23"] },
+      "EV-NIS-23": { "applicability": "APPLIES_UNSETTLED", "priority": { "conflicts": ["EV-DORA-19"], "unsettled": ["R-DORA-1-2"], "displacedBy": [] }, "summary": ["in conflict with EV-DORA-19"] }
+    }
+  },
+  {
+    "id": "cross-dora-nis2-relation-source-contradicted",
+    "title": "The same two readings, the identification settled, with a knowledge record disputing the DORA pack's reading of Article 1(2)",
+    "shows": "relation source contradicted: the ordering is withheld and the pair stays a conflict; the disputed reading is named",
+    "packs": ["dora", "nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "K-DISPUTE-1-2", "kind": "DOCUMENTATION", "anchor": "knowledge/Reading/synthetic-dispute-of-article-1-2", "revision": "2026-09-25", "provenance": { "source": "knowledge/Repository/semantic-core", "method": "EXTRACTED", "capturedAt": "2026-09-25T15:30:00Z" }, "excerpt": "A synthetic reading disputing that Article 1(2) displaces the early warning." }
+      ],
+      "bearings": [{ "evidence": "K-DISPUTE-1-2", "proposition": "dora.D-1-2", "stance": "CONTRADICTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T28", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-20T10:00:00Z" } },
+        { "proposition": "T-IDENTIFIED", "provenance": { "source": "authority/Body/nca", "method": "CONFIRMED", "capturedAt": "2025-02-03T10:00:00Z" } },
+        { "proposition": "T-OCC-SIGNIFICANT", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-14T10:00:00Z" } }
+      ]
+    },
+    "relations": { "R-DORA-1-2": { "identified-under-nis2": "T-IDENTIFIED" } },
+    "requests": [
+      {
+        "id": "EV-DORA-19",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": { "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" }, "requirement": { "initial-notification": "T-20-INITIAL" } }
+      },
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-DORA-19": { "priority": { "conflicts": ["EV-NIS-23"], "unsettled": ["R-DORA-1-2"], "prevailsOver": [] }, "qualifications": ["depends on dora.D-1-2, which is contradicted; it is reported, not applied."] },
+      "EV-NIS-23": { "priority": { "conflicts": ["EV-DORA-19"], "unsettled": ["R-DORA-1-2"], "displacedBy": [] } }
+    }
+  },
+  {
+    "id": "cross-dora-nis2-refuses-an-unbound-relation-condition",
+    "title": "The same two readings with the relation's condition left unbound by the case",
+    "shows": "a case that composes a relation with conditions must bind them; the binder refuses silence",
+    "packs": ["dora", "nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-DORA-19",
+        "pack": "dora",
+        "expectation": "19(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": { "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "incident-major": "T28" }, "requirement": { "initial-notification": "T-20-INITIAL" } }
+      },
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "refused": "leaves its condition \"identified-under-nis2\" unbound"
+  }
+]

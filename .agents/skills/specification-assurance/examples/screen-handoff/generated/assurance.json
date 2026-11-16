@@ -1,0 +1,806 @@
+{
+  "format": "specification-assurance-derived/1",
+  "contract": {
+    "frozen": "2026-10-10",
+    "format": "specification-assurance/1",
+    "claims": [
+      "authority and provenance structure: which sources are designated or granted, which only claim, and the anchor of every statement",
+      "decision ownership: open decisions with who settles them, recommendations kept apart from decisions",
+      "evidence limitations: what was read, run, not obtained and not assessed",
+      "do-not-copy classification: where an SDK, example, reference, design or report disagrees with or goes beyond the normative text"
+    ],
+    "advisory": "Candidate waits (blocked clauses and waiting cases) are advisory and need an independent reviewer's confirmation; they never prevent implementation by themselves. This is not a conformance oracle and not an implementation gate."
+  },
+  "subject": "Implementing a rental depot's web screens from a design kit and its implementation handoff (synthetic)",
+  "targetEdition": "v3",
+  "digest": "6f1af2130353e70f9f56d6fb8455677bd8f4791cd5a2857fd9cd1de02fa696e5",
+  "sources": [
+    {
+      "id": "adr-7",
+      "role": "DECISION_RECORD",
+      "edition": null,
+      "claims": null,
+      "holds": "NORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    },
+    {
+      "id": "adr-9",
+      "role": "DECISION_RECORD",
+      "edition": null,
+      "claims": null,
+      "holds": "NORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    },
+    {
+      "id": "app",
+      "role": "APPLICATION_CODE",
+      "edition": "r412",
+      "claims": null,
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "app-tests",
+      "role": "TEST_SUITE",
+      "edition": "r412",
+      "claims": null,
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "kit",
+      "role": "DESIGN",
+      "edition": "1.0",
+      "claims": "NORMATIVE",
+      "holds": "INFORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    },
+    {
+      "id": "requirements",
+      "role": "NORMATIVE_TEXT",
+      "edition": "v3",
+      "claims": null,
+      "holds": "NORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "id": "ADR7-REFETCH",
+      "concern": "workspace.change-notice",
+      "source": "adr-7",
+      "edition": null,
+      "form": "DECISION",
+      "modality": "INDICATIVE",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-ADR7"
+    },
+    {
+      "id": "ADR9-GRID",
+      "concern": "table.component",
+      "source": "adr-9",
+      "edition": null,
+      "form": "DECISION",
+      "modality": "INDICATIVE",
+      "classification": "REQUIREMENT",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-ADR9"
+    },
+    {
+      "id": "APP-ARCHIVE",
+      "concern": "screen.archive",
+      "source": "app",
+      "edition": "r412",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-APP-ARCHIVE"
+    },
+    {
+      "id": "APP-GRID",
+      "concern": "table.component",
+      "source": "app",
+      "edition": "r412",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-APP-GRID"
+    },
+    {
+      "id": "APP-PICKER",
+      "concern": "component.tenant-picker",
+      "source": "app",
+      "edition": "r412",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-APP-PICKER"
+    },
+    {
+      "id": "APP-REFETCH",
+      "concern": "workspace.change-notice",
+      "source": "app",
+      "edition": "r412",
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-APP-REFETCH"
+    },
+    {
+      "id": "KIT-A11Y-PASSED",
+      "concern": "screen.accessibility",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-A11Y"
+    },
+    {
+      "id": "KIT-ALL-MANDATORY",
+      "concern": "screen.archive",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-MANDATORY"
+    },
+    {
+      "id": "KIT-ARCHIVE-NEW",
+      "concern": "screen.archive",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-ARCHIVE-NEW"
+    },
+    {
+      "id": "KIT-COUNT-HANDOFF",
+      "concern": "kit.surface-count",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-KIT-COUNT-HANDOFF"
+    },
+    {
+      "id": "KIT-COUNT-README",
+      "concern": "kit.surface-count",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-KIT-COUNT-README"
+    },
+    {
+      "id": "KIT-GRID",
+      "concern": "table.component",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-KIT-GRID"
+    },
+    {
+      "id": "KIT-NOTICE",
+      "concern": "workspace.change-notice",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-KIT-NOTICE"
+    },
+    {
+      "id": "KIT-PERF",
+      "concern": "timeline.performance",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-PERF"
+    },
+    {
+      "id": "KIT-PICKER",
+      "concern": "component.tenant-picker",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-PICKER"
+    },
+    {
+      "id": "KIT-PROPOSED-GUARD",
+      "concern": "screen.archive-guard",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-GUARD"
+    },
+    {
+      "id": "KIT-QUERY",
+      "concern": "query.return-condition",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-QUERY"
+    },
+    {
+      "id": "KIT-RANK",
+      "concern": "authority.ranking",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-RANK"
+    },
+    {
+      "id": "KIT-ROUTE",
+      "concern": "screen.return-inspection",
+      "source": "kit",
+      "edition": "1.0",
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-KIT-ROUTE"
+    },
+    {
+      "id": "REQ-A11Y",
+      "concern": "screen.accessibility",
+      "source": "requirements",
+      "edition": "v3",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": true,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-REQ-A11Y"
+    },
+    {
+      "id": "REQ-ARCHIVE",
+      "concern": "screen.archive",
+      "source": "requirements",
+      "edition": "v3",
+      "form": "PROSE",
+      "modality": "MAY",
+      "classification": "OPTION",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": true,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-REQ-ARCHIVE"
+    },
+    {
+      "id": "REQ-RETURN",
+      "concern": "screen.return-inspection",
+      "source": "requirements",
+      "edition": "v3",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": true,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-REQ-RETURN"
+    },
+    {
+      "id": "T-NOTICE",
+      "concern": "workspace.change-notice",
+      "source": "app-tests",
+      "edition": "r412",
+      "form": "TEST",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "DEMONSTRATED",
+      "grounding": "TARGET",
+      "evidence": "E-T-NOTICE"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D-CLAIM-kit",
+      "kind": "AUTHORITY_CLAIM_NOT_GRANTED",
+      "origin": "derived",
+      "clauses": [],
+      "sources": [
+        "kit"
+      ],
+      "note": "\"Screen design kit 1.0 and its implementation handoff\" says of itself that it is normative (E-KIT-RANK), but no designation or grant from a normative source gives it that authority (held: INFORMATIVE). Treat what it says as informative material, not as the specification.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "D-CONFORMANCE-CLAIM-1",
+      "kind": "UNSUPPORTED_CONFORMANCE_CLAIM",
+      "origin": "derived",
+      "clauses": [
+        "REQ-A11Y"
+      ],
+      "sources": [
+        "app"
+      ],
+      "note": "\"The depot screens meet the accessibility requirement.\" is not supported: not observed for REQ-A11Y.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-CONTRADICTED-KIT-ARCHIVE-NEW",
+      "kind": "CONTRADICTED_BY_EVIDENCE",
+      "origin": "derived",
+      "clauses": [
+        "KIT-ARCHIVE-NEW"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "\"KIT-ARCHIVE-NEW\" asserts \"At r412 the app has no archive screen.\", which E-APP-ARCHIVE contradicts: The archive page exists at r412. Do not rely on this statement.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "D-COVERAGE",
+      "kind": "NO_TEST_COVERAGE",
+      "origin": "derived",
+      "clauses": [
+        "ADR9-GRID",
+        "REQ-A11Y",
+        "REQ-RETURN"
+      ],
+      "sources": [
+        "app-tests"
+      ],
+      "note": "3 mandatory requirement(s) in the target edition have no test in the supplied suites (app-tests) on the same concern for the same party. A recorded test says a test exists, not that it passes.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-INDICATIVE-adr-7",
+      "kind": "INDICATIVE_READ_AS_BINDING",
+      "origin": "derived",
+      "clauses": [
+        "ADR7-REFETCH"
+      ],
+      "sources": [
+        "adr-7"
+      ],
+      "note": "1 statement(s) in \"ADR-7 Workspace change notices\" carry no requirement keyword and are read as binding because the source is normative and states them as fact (ADR7-REFETCH). Whether each is mandatory or only a description is the assessor's reading.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-INDICATIVE-adr-9",
+      "kind": "INDICATIVE_READ_AS_BINDING",
+      "origin": "derived",
+      "clauses": [
+        "ADR9-GRID"
+      ],
+      "sources": [
+        "adr-9"
+      ],
+      "note": "1 statement(s) in \"ADR-9 Table component\" carry no requirement keyword and are read as binding because the source is normative and states them as fact (ADR9-GRID). Whether each is mandatory or only a description is the assessor's reading.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-NONORM-kit",
+      "kind": "NO_NORMATIVE_SOURCE",
+      "origin": "derived",
+      "clauses": [
+        "KIT-COUNT-HANDOFF",
+        "KIT-COUNT-README",
+        "KIT-PERF",
+        "KIT-PICKER",
+        "KIT-PROPOSED-GUARD",
+        "KIT-QUERY",
+        "KIT-RANK"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "\"Screen design kit 1.0 and its implementation handoff\" is the only source on 6 concern(s) (authority.ranking, component.tenant-picker, kit.surface-count, query.return-condition, screen.archive-guard, timeline.performance). What it says there is its own choice, not a requirement, until a normative source or a recorded decision adopts it.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-A11Y",
+      "kind": "UNVERIFIED_CLAIM",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-A11Y-PASSED"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "Gate G7 is marked passed with no accessibility run supplied. Requirements v3 make the checks mandatory; nothing shows they were run.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-COUNT",
+      "kind": "INCONSISTENT",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-COUNT-HANDOFF",
+        "KIT-COUNT-README"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "The kit's README and its handoff disagree on how many surfaces it contains. Count from the surfaces themselves, not from either summary.",
+      "interoperability": false,
+      "blocks": [],
+      "conflict": "K-COUNT",
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-GRID",
+      "kind": "DEVIATES",
+      "origin": "recorded",
+      "clauses": [
+        "ADR9-GRID",
+        "KIT-GRID"
+      ],
+      "sources": [
+        "adr-9",
+        "kit"
+      ],
+      "note": "The handoff adopts an open-source grid; accepted ADR-9 requires the depot grid component, which the app already uses. Build to ADR-9.",
+      "interoperability": false,
+      "blocks": [],
+      "conflict": "K-GRID",
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-MANDATORY",
+      "kind": "STRENGTH_INFLATED",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-ALL-MANDATORY",
+        "REQ-ARCHIVE"
+      ],
+      "sources": [
+        "kit",
+        "requirements"
+      ],
+      "note": "The handoff makes every drawn surface mandatory, the archive included; requirements v3 make the archive optional and propose it for a later release.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-NOTICE",
+      "kind": "DEVIATES",
+      "origin": "recorded",
+      "clauses": [
+        "ADR7-REFETCH",
+        "KIT-NOTICE"
+      ],
+      "sources": [
+        "adr-7",
+        "kit"
+      ],
+      "note": "The kit draws a reload prompt with the other user's name; accepted ADR-7 requires an automatic refetch with no prompt. Build to ADR-7.",
+      "interoperability": false,
+      "blocks": [],
+      "conflict": "K-NOTICE",
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-PERF",
+      "kind": "UNVERIFIED_CLAIM",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-PERF"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "A spike benchmark is stated as a product invariant; no test or measurement of the product supports it. Treat it as a design target, not a requirement or a fact.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-QUERY",
+      "kind": "UNSUPPORTED_REFERENCE",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-QUERY"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "The handoff lists GetReturnConditionQuery as existing; the app source has no such query. It has to be built, or the handoff is wrong about what exists.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-ROUTE",
+      "kind": "UNSUPPORTED_REFERENCE",
+      "origin": "recorded",
+      "clauses": [
+        "KIT-ROUTE"
+      ],
+      "sources": [
+        "kit"
+      ],
+      "note": "The route the handoff gives for the return inspection screen does not exist in the app, and the requirements name no route. Decide the route (Q-ROUTE).",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "question": "Q-ARCHIVE",
+      "status": "AWAITING_DECISION",
+      "acceptedBy": [],
+      "recommendation": "Leave the archive out of release 1, as the requirements propose; the app already has an archive page that may be enough."
+    }
+  ],
+  "preflight": {
+    "doNotCopy": [
+      "D-CLAIM-kit",
+      "D-CONTRADICTED-KIT-ARCHIVE-NEW",
+      "X-A11Y",
+      "X-COUNT",
+      "X-GRID",
+      "X-MANDATORY",
+      "X-NOTICE",
+      "X-PERF",
+      "X-QUERY",
+      "X-ROUTE"
+    ],
+    "safe": [
+      {
+        "clause": "ADR7-REFETCH",
+        "warnings": [
+          "D-INDICATIVE-adr-7",
+          "X-NOTICE"
+        ]
+      },
+      {
+        "clause": "ADR9-GRID",
+        "warnings": [
+          "D-COVERAGE",
+          "D-INDICATIVE-adr-9",
+          "X-GRID"
+        ]
+      },
+      {
+        "clause": "REQ-A11Y",
+        "warnings": [
+          "D-CONFORMANCE-CLAIM-1",
+          "D-COVERAGE",
+          "X-A11Y"
+        ]
+      },
+      {
+        "clause": "REQ-RETURN",
+        "warnings": [
+          "D-COVERAGE",
+          "X-ROUTE"
+        ]
+      }
+    ],
+    "clarify": [
+      {
+        "clause": "REQ-ARCHIVE",
+        "because": [
+          "DEC-1"
+        ]
+      }
+    ],
+    "undecided": [],
+    "silences": [],
+    "risks": [],
+    "warnings": [
+      "D-CONFORMANCE-CLAIM-1",
+      "D-COVERAGE",
+      "D-INDICATIVE-adr-7",
+      "D-INDICATIVE-adr-9",
+      "D-NONORM-kit"
+    ],
+    "checks": [
+      {
+        "clause": "ADR7-REFETCH, REQ-RETURN",
+        "check": "A test that drives one execution (under each clause's condition) and inspects the observable result.",
+        "establishes": "A failing run shows a violation; passing runs show conformance for the inputs and environment run, nothing wider."
+      },
+      {
+        "clause": "ADR9-GRID, REQ-A11Y",
+        "check": "Inspect the artefact (schema validation, configuration or code review) (under each clause's condition).",
+        "establishes": "Shows the artefact as built at that revision; not its behaviour at run time."
+      }
+    ],
+    "limits": [
+      "Coverage: 5 clause(s) on 5 concern(s) were extracted from the target edition's normative sources. Anything those sources say that is not in the register was not assessed, and is neither safe nor blocked here.",
+      "Not assessed: The kit's printed component sheets were not extracted; only its handoff, surface matrix, contracts and gates were read.",
+      "A PASS or FAIL in an observation is the assessor's reading of the evidence it cites; the machinery checks whose evidence it is and at which revision, not what it says.",
+      "1 record(s) are reports or statements (TESTIMONY): they say what someone reported, not what was observed here: E-SCOPE.",
+      "4 record(s) are code or contracts that were read, not run: what they implement is inferred, not observed: E-APP-ARCHIVE, E-APP-GRID, E-APP-PICKER, E-APP-REFETCH.",
+      "Open: Is the archive screen in scope for release 1, given that the requirements make it optional and propose it for later? (settled by: the product owner (a scope decision)).",
+      "Open: Where does the return inspection screen live, since the route in the handoff does not exist? (settled by: the tech lead (a routing decision; requirements v3 name no route))."
+    ]
+  },
+  "conformance": {
+    "rows": [
+      {
+        "clause": "ADR7-REFETCH",
+        "outcome": "OBSERVED_CONFORMANCE",
+        "evidence": [
+          "E-T-NOTICE"
+        ]
+      },
+      {
+        "clause": "ADR9-GRID",
+        "outcome": "IMPLEMENTED_NOT_OBSERVED",
+        "evidence": [
+          "E-APP-GRID"
+        ]
+      },
+      {
+        "clause": "REQ-A11Y",
+        "outcome": "CLAIMED_ONLY",
+        "evidence": [
+          "E-KIT-A11Y"
+        ]
+      },
+      {
+        "clause": "REQ-ARCHIVE",
+        "outcome": "UNTESTED",
+        "evidence": []
+      },
+      {
+        "clause": "REQ-RETURN",
+        "outcome": "UNTESTED",
+        "evidence": []
+      }
+    ],
+    "claims": [
+      {
+        "statement": "The depot screens meet the accessibility requirement.",
+        "supported": false,
+        "because": "not observed for REQ-A11Y"
+      },
+      {
+        "statement": "The app follows ADR-7 on workspace changes.",
+        "supported": true,
+        "because": "observed for every clause in scope, in app at r412 (CI, one Chromium run)"
+      }
+    ]
+  }
+}

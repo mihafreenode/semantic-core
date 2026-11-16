@@ -1,0 +1,42 @@
+{
+  "format": "specification-assurance/1",
+  "subject": "Replace: what you are implementing, against what",
+  "targetEdition": "1.0",
+  "inquiry": {
+    "question": "Replace: before we implement X against edition 1.0, what is authoritative, ambiguous or contradictory, and what can we build now?",
+    "parties": {
+      "ASKER": ["implementer"],
+      "KNOWLEDGE": ["knowledge"],
+      "TARGET": ["spec"]
+    },
+    "model": {
+      "concepts": [
+        { "id": "Subject", "name": "Replace: the thing the clauses are about", "kind": "ENTITY" }
+      ],
+      "propositions": [
+        { "id": "S-EXAMPLE-RULE", "kind": "STATEMENT", "statement": "Edition 1.0 says the server MUST do Y.", "about": ["Subject"] }
+      ],
+      "evidence": [
+        { "id": "E-SCOPE", "kind": "TESTIMONY", "anchor": "implementer/Note/scope", "provenance": { "source": "implementer/Person/lead", "method": "SUPPLIED", "capturedAt": "2026-01-01T00:00:00Z" }, "excerpt": "Replace: which documents govern this work, and which edition we target." },
+        { "id": "E-KEYWORDS", "kind": "SEARCH", "anchor": "spec/Document/1.0", "revision": "1.0", "provenance": { "source": "implementer/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-01-01T00:00:00Z" }, "excerpt": "Replace: what was searched for (a keyword convention clause) and what was found", "enumeration": { "set": "the whole edition 1.0 text", "by": "TEXT" } },
+        { "id": "E-S-RULE", "kind": "DOCUMENTATION", "anchor": "spec/Section/3.1:L10", "revision": "1.0", "provenance": { "source": "implementer/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-01-01T00:00:00Z" }, "excerpt": "Replace: the exact passage" }
+      ],
+      "bearings": [
+        { "evidence": "E-S-RULE", "proposition": "S-EXAMPLE-RULE", "stance": "SUPPORTS" }
+      ]
+    },
+    "scopes": { "S-EXAMPLE-RULE": "TARGET" }
+  },
+  "sources": [
+    { "id": "spec", "title": "Replace: specification title and edition", "role": "NORMATIVE_TEXT", "edition": "1.0", "status": "stable", "anchorSystem": "spec", "keywordConvention": { "declared": false, "evidence": "E-KEYWORDS" } }
+  ],
+  "designations": [
+    { "source": "spec", "as": "NORMATIVE", "evidence": "E-SCOPE" }
+  ],
+  "clauses": [
+    { "id": "S-EXAMPLE-RULE", "source": "spec", "edition": "1.0", "evidence": "E-S-RULE", "concern": "subject.rule", "form": "PROSE", "modality": "MUST", "scope": "SINGLE_RUN", "party": "server" }
+  ],
+  "discrepancies": [],
+  "decisions": [],
+  "notAssessed": ["Replace: the parts of the material you did not extract into clauses, or remove this entry"]
+}

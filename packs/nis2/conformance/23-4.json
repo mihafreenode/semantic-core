@@ -1,0 +1,135 @@
+[
+  {
+    "id": "nis2-23-4-a-alone-undetermined",
+    "title": "Article 23(4)(a) for the occurrence of 14 August 2026, the NIS 2 pack alone: nobody has recorded the identification or the classification",
+    "shows": "the NIS 2 expectation alone: identification and significance are unknown, so applicability is undetermined; the early warning is unsupported and the 24-hour window from awareness is not covered; the relation DORA holds is not composed and plays no part",
+    "packs": ["nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-NIS-23": {
+        "applicability": "UNDETERMINED",
+        "expectationReading": "ASSERTED",
+        "conditions": { "T-IDENTIFIED": "UNKNOWN", "T-OCC-SIGNIFICANT": "UNKNOWN" },
+        "requirement": "UNSUPPORTED",
+        "time": { "reading": "NOT_COVERED" },
+        "priority": { "conflicts": [], "readAgainst": [], "displacedBy": [], "unsettled": [] },
+        "qualifications": [
+          "T-IDENTIFIED is not established; nothing bears on it. Settled by authority/Body/*.",
+          "was computed under rule eu-1182-71-art3 by halden/Person/incident-manager, outside this machinery."
+        ],
+        "summary": ["UNDETERMINED", "requirement UNSUPPORTED", "window NOT_COVERED"]
+      }
+    }
+  },
+  {
+    "id": "nis2-23-4-a-identified-by-register-unsettled",
+    "title": "Article 23(4)(a) with the national register naming Halden an important entity and the incident manager's classification accepted",
+    "shows": "the register demonstrates the identification and the authority has not settled it, so the expectation applies unsettled; the early warning is demonstrated within the window by the CSIRT's acknowledgement",
+    "packs": ["nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-NIS-REGISTER", "kind": "OBSERVATION", "anchor": "authority/Register/nis2-entities", "revision": "extract of 2026-09-01", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-12T09:00:00Z" }, "excerpt": "Halden Payments, important entity, sector banking, registered 2025-02-03." },
+        { "id": "E-CSIRT-ACK", "kind": "OBSERVATION", "anchor": "csirt/Portal/early-warning-EW-2026-0912", "revision": "2026-08-14", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-12T09:10:00Z" }, "excerpt": "Early warning received 14 August 2026 11:05 UTC, reference EW-2026-0912." }
+      ],
+      "bearings": [
+        { "evidence": "E-NIS-REGISTER", "proposition": "T-IDENTIFIED", "stance": "SUPPORTS" },
+        { "evidence": "E-CSIRT-ACK", "proposition": "T-NIS-EARLY-WARNING", "stance": "SUPPORTS" }
+      ],
+      "acceptances": [{ "proposition": "T-OCC-SIGNIFICANT", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-14T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": {
+            "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" },
+            "observations": [{ "leaf": "early-warning", "evidence": "E-CSIRT-ACK", "covers": { "start": "2026-08-14T11:05:00Z", "end": "2026-08-14T11:06:00Z" } }]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-NIS-23": {
+        "applicability": "APPLIES_UNSETTLED",
+        "conditions": { "T-IDENTIFIED": "UNSETTLED", "T-OCC-SIGNIFICANT": "SETTLED" },
+        "requirement": "DEMONSTRATED",
+        "time": { "reading": "COVERED", "standing": "DEMONSTRATED" },
+        "qualifications": ["T-IDENTIFIED is DEMONSTRATED, not settled; settled by authority/Body/*."],
+        "summary": ["APPLIES_UNSETTLED", "requirement DEMONSTRATED", "window COVERED at DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "nis2-23-4-a-identification-settled-by-authority",
+    "title": "Article 23(4)(a) with the competent authority having accepted the identification",
+    "shows": "the declared settler's acceptance settles the identification as holding and the expectation applies",
+    "packs": ["nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-IDENTIFIED", "provenance": { "source": "authority/Body/nca", "method": "CONFIRMED", "capturedAt": "2025-02-03T10:00:00Z" } },
+        { "proposition": "T-OCC-SIGNIFICANT", "provenance": { "source": "halden/Person/incident-manager", "method": "CONFIRMED", "capturedAt": "2026-08-14T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "T-IDENTIFIED", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "expected": {
+      "EV-NIS-23": { "applicability": "APPLIES", "conditions": { "T-IDENTIFIED": "SETTLED", "T-OCC-SIGNIFICANT": "SETTLED" }, "requirement": "UNSUPPORTED" }
+    }
+  },
+  {
+    "id": "nis2-refuses-a-relation-condition-bound-to-knowledge",
+    "title": "Article 23(4)(a) with the identification bound to the Directive's own Article 3 reading",
+    "shows": "knowledge never becomes a condition",
+    "packs": ["nis2"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-NIS-23",
+        "pack": "nis2",
+        "expectation": "23(4)(a)",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "identified-essential-or-important": "nis2.N-3-1", "incident-significant": "T-OCC-SIGNIFICANT" },
+          "requirement": { "early-warning": "T-NIS-EARLY-WARNING" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-15T08:00:00Z" }, "computedBy": "halden/Person/incident-manager" }, "observations": [] }
+        }
+      }
+    ],
+    "refused": "scoped DOMAIN"
+  }
+]

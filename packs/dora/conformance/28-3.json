@@ -1,0 +1,123 @@
+[
+  {
+    "id": "dora-28-3-sub1-register-maintained-throughout",
+    "title": "Article 28(3), first subparagraph, for Halden over the first half of 2026: two dated extracts of the register",
+    "shows": "temporal coverage incomplete on a state that must hold over time: the register is demonstrated maintained on two dates and the window reads PARTLY_COVERED with three gaps; nothing between the extracts is read as held",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-28-3-SUB1",
+        "pack": "dora",
+        "expectation": "28(3)/sub1",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED" },
+          "requirement": { "register-maintained": "T-REGISTER-MAINTAINED" },
+          "time": {
+            "window": { "period": { "start": "2026-01-01T00:00:00Z", "end": "2026-07-01T00:00:00Z" }, "computedBy": "reviewer/Person/reviewer" },
+            "observations": [
+              { "leaf": "register-maintained", "evidence": "E-RI-REG-JAN", "covers": { "start": "2026-01-15T00:00:00Z", "end": "2026-01-16T00:00:00Z" } },
+              { "leaf": "register-maintained", "evidence": "E-RI-REG-JUN", "covers": { "start": "2026-06-20T00:00:00Z", "end": "2026-06-21T00:00:00Z" } }
+            ]
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-28-3-SUB1": {
+        "applicability": "APPLIES",
+        "requirement": "DEMONSTRATED",
+        "time": { "reading": "PARTLY_COVERED", "standing": "DEMONSTRATED", "uncovered": [["2026-01-01T00:00:00.000Z", "2026-01-15T00:00:00.000Z"], ["2026-01-16T00:00:00.000Z", "2026-06-20T00:00:00.000Z"], ["2026-06-21T00:00:00.000Z", "2026-07-01T00:00:00.000Z"]] },
+        "qualifications": ["was computed under rule review-period by reviewer/Person/reviewer, outside this machinery.", "What no observation covers is not read as held."],
+        "summary": ["window PARTLY_COVERED at DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "dora-28-3-sub2-register-population",
+    "title": "Article 28(3), second subparagraph, for Halden: twelve arrangements enumerated by the register, two examined",
+    "shows": "incomplete population: two rows read, ten members not examined, the population capped at the completeness the chief risk officer asserts; the closure names the enumeration",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-28-3-SUB2",
+        "pack": "dora",
+        "expectation": "28(3)/sub2",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED" },
+          "population": {
+            "members": [
+              { "member": "w.G2031", "bind": { "documented-cif-or-not": "T-REG-G2031-CIF" } },
+              { "member": "w.Arr02", "bind": { "documented-cif-or-not": "T-REG-ARR02-CIF" } },
+              { "member": "w.Arr03" }, { "member": "w.Arr04" }, { "member": "w.Arr05" }, { "member": "w.Arr06" }, { "member": "w.Arr07" },
+              { "member": "w.Arr08" }, { "member": "w.Arr09" }, { "member": "w.Arr10" }, { "member": "w.Arr11" }, { "member": "w.Arr12" }
+            ],
+            "enumeratedBy": "E-RI-REG",
+            "completeness": "T-REGISTER-COMPLETE"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-28-3-SUB2": {
+        "applicability": "APPLIES",
+        "population": { "standing": "UNSUPPORTED", "counts": { "DEMONSTRATED": 2, "UNSUPPORTED": 10 }, "members": { "w.G2031": "DEMONSTRATED", "w.Arr02": "DEMONSTRATED", "w.Arr03": "UNSUPPORTED" } },
+        "restsOn": ["E-RI-REG", "T-REGISTER-COMPLETE", "T-REG-G2031-CIF", "w.Arr12"],
+        "qualifications": ["Population: the 12 member(s) listed as enumerated by E-RI-REG; 10 not examined. Closure: that enumeration, whose completeness is T-REGISTER-COMPLETE at ASSERTED, which caps the population's reading."],
+        "summary": ["population UNSUPPORTED"]
+      }
+    }
+  },
+  {
+    "id": "dora-28-3-sub2-completeness-contradicted",
+    "title": "Article 28(3), second subparagraph, for Halden where a search of the procurement ledger finds a thirteenth ICT contract",
+    "shows": "incomplete population, completeness contradicted: the enumeration may omit members, so nothing is read of the population beyond UNSUPPORTED whatever the listed members show, and the sentence says so",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-SEARCH-PROCUREMENT", "kind": "SEARCH", "anchor": "halden/Search/procurement-ict-contracts-2026", "revision": "2026-09-01", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-12T11:00:00Z" }, "excerpt": "A thirteenth ICT service contract, PO-2026-118, not in the register.", "enumeration": { "set": "the 2026 procurement ledger, 340 entries", "by": "TEXT" } }
+      ],
+      "bearings": [{ "evidence": "E-SEARCH-PROCUREMENT", "proposition": "T-REGISTER-COMPLETE", "stance": "CONTRADICTS" }],
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-28-3-SUB2",
+        "pack": "dora",
+        "expectation": "28(3)/sub2",
+        "subject": "w.Halden",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED" },
+          "population": {
+            "members": [
+              { "member": "w.G2031", "bind": { "documented-cif-or-not": "T-REG-G2031-CIF" } },
+              { "member": "w.Arr02", "bind": { "documented-cif-or-not": "T-REG-ARR02-CIF" } }
+            ],
+            "enumeratedBy": "E-RI-REG",
+            "completeness": "T-REGISTER-COMPLETE"
+          }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-28-3-SUB2": {
+        "applicability": "APPLIES",
+        "population": { "standing": "UNSUPPORTED", "counts": { "DEMONSTRATED": 2 } },
+        "qualifications": ["The completeness of E-RI-REG, T-REGISTER-COMPLETE, is contradicted: the enumeration may omit members, so nothing is read of the population as a whole beyond UNSUPPORTED, whatever its listed members show."]
+      }
+    }
+  }
+]

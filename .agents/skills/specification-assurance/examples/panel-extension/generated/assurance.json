@@ -1,0 +1,842 @@
+{
+  "format": "specification-assurance-derived/1",
+  "contract": {
+    "frozen": "2026-10-10",
+    "format": "specification-assurance/1",
+    "claims": [
+      "authority and provenance structure: which sources are designated or granted, which only claim, and the anchor of every statement",
+      "decision ownership: open decisions with who settles them, recommendations kept apart from decisions",
+      "evidence limitations: what was read, run, not obtained and not assessed",
+      "do-not-copy classification: where an SDK, example, reference, design or report disagrees with or goes beyond the normative text"
+    ],
+    "advisory": "Candidate waits (blocked clauses and waiting cases) are advisory and need an independent reviewer's confirmation; they never prevent implementation by themselves. This is not a conformance oracle and not an implementation gate."
+  },
+  "subject": "A host implementing the Panel extension, which lets a plugin render an interactive panel inside a chat host (synthetic)",
+  "targetEdition": "2.0",
+  "digest": "55e4ae46581ae025010205e37b5813191fdc90e3d596fb319943df4ddd425d61",
+  "sources": [
+    {
+      "id": "example-host",
+      "role": "EXAMPLE",
+      "edition": null,
+      "claims": "REFERENCE",
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "issues",
+      "role": "ISSUE_REPORT",
+      "edition": null,
+      "claims": null,
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "prototype",
+      "role": "REFERENCE_IMPLEMENTATION",
+      "edition": null,
+      "claims": null,
+      "holds": "REFERENCE",
+      "grantedBy": [
+        "E-S-PROTO"
+      ]
+    },
+    {
+      "id": "sdk",
+      "role": "SDK",
+      "edition": null,
+      "claims": "SOURCE_OF_TRUTH",
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "sdk-tests",
+      "role": "TEST_SUITE",
+      "edition": null,
+      "claims": null,
+      "holds": "NONE",
+      "grantedBy": []
+    },
+    {
+      "id": "spec-draft",
+      "role": "NORMATIVE_TEXT",
+      "edition": "next",
+      "claims": null,
+      "holds": "NORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    },
+    {
+      "id": "spec-stable",
+      "role": "NORMATIVE_TEXT",
+      "edition": "2.0",
+      "claims": null,
+      "holds": "NORMATIVE",
+      "grantedBy": [
+        "E-SCOPE"
+      ]
+    }
+  ],
+  "clauses": [
+    {
+      "id": "D-DOWNLOAD",
+      "concern": "panel.download",
+      "source": "spec-draft",
+      "edition": "next",
+      "form": "PROSE",
+      "modality": "MAY",
+      "classification": "OPTION",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": false,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-D-DOWNLOAD"
+    },
+    {
+      "id": "D-TEARDOWN",
+      "concern": "panel.teardown-notice",
+      "source": "spec-draft",
+      "edition": "next",
+      "form": "PROSE",
+      "modality": "SHOULD",
+      "classification": "RECOMMENDATION",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": false,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-D-TEARDOWN"
+    },
+    {
+      "id": "HOST-HANDSHAKE",
+      "concern": "panel.send-before-initialized",
+      "source": "example-host",
+      "edition": null,
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-HOST-SEQ"
+    },
+    {
+      "id": "HOST-POLICY",
+      "concern": "frame.default-policy",
+      "source": "example-host",
+      "edition": null,
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-HOST-POLICY"
+    },
+    {
+      "id": "PROTO-PATTERNS",
+      "concern": "panel.handshake-method",
+      "source": "prototype",
+      "edition": null,
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-PROTO"
+    },
+    {
+      "id": "R-ERROR-DIVERGE",
+      "concern": "panel.error-result",
+      "source": "issues",
+      "edition": null,
+      "form": "DESIGN",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "CLAIMED",
+      "grounding": "TARGET",
+      "evidence": "E-R-694"
+    },
+    {
+      "id": "S-DISPLAY",
+      "concern": "panel.display-mode",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MAY",
+      "classification": "OPTION",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-DISPLAY"
+    },
+    {
+      "id": "S-ERROR-SILENT",
+      "concern": "panel.error-result",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "SILENT",
+      "classification": "SILENCE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-S-ERROR"
+    },
+    {
+      "id": "S-HANDSHAKE",
+      "concern": "panel.handshake-method",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "DESCRIPTIVE",
+      "classification": "DESCRIPTIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-S-HANDSHAKE"
+    },
+    {
+      "id": "S-HANDSHAKE-EX",
+      "concern": "panel.handshake-method",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "EXAMPLE",
+      "modality": "DESCRIPTIVE",
+      "classification": "ILLUSTRATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-S-HANDSHAKE-EX"
+    },
+    {
+      "id": "S-METHODS",
+      "concern": "protocol.methods",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "DESCRIPTIVE",
+      "classification": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-S-METHODS"
+    },
+    {
+      "id": "S-NO-EARLY-SEND",
+      "concern": "panel.send-before-initialized",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST_NOT",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-NO-EARLY"
+    },
+    {
+      "id": "S-POLICY-DEFAULT",
+      "concern": "frame.default-policy",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-S-POLICY"
+    },
+    {
+      "id": "S-POLICY-SAMPLE",
+      "concern": "frame.default-policy",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "EXAMPLE",
+      "modality": "DESCRIPTIVE",
+      "classification": "ILLUSTRATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-S-POLICY-SAMPLE"
+    },
+    {
+      "id": "S-RESTORE",
+      "concern": "panel.state-restore",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-RESTORE"
+    },
+    {
+      "id": "S-RESULT",
+      "concern": "panel.tool-result",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-RESULT"
+    },
+    {
+      "id": "S-RESULT-TYPE",
+      "concern": "panel.result-payload",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "classification": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-RESULT-TYPE"
+    },
+    {
+      "id": "S-SANDBOX",
+      "concern": "frame.sandbox",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-SANDBOX"
+    },
+    {
+      "id": "S-TEARDOWN",
+      "concern": "panel.teardown-notice",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "PROSE",
+      "modality": "MUST",
+      "classification": "REQUIREMENT",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-TEARDOWN"
+    },
+    {
+      "id": "S-TYPES",
+      "concern": "message.types",
+      "source": "spec-stable",
+      "edition": "2.0",
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "classification": "DESCRIPTIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "ASSERTED",
+      "grounding": "TARGET",
+      "evidence": "E-S-TYPES"
+    },
+    {
+      "id": "SDK-DRAFT-METHOD",
+      "concern": "protocol.methods",
+      "source": "sdk",
+      "edition": null,
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "UNRESOLVED",
+      "evidence": "E-SDK-VERSION"
+    },
+    {
+      "id": "SDK-EXAMPLES-STRUCT",
+      "concern": "panel.result-payload",
+      "source": "sdk",
+      "edition": null,
+      "form": "CODE",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-SDK-EXAMPLES"
+    },
+    {
+      "id": "SDK-TYPES",
+      "concern": "message.types",
+      "source": "sdk",
+      "edition": null,
+      "form": "SCHEMA",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-SDK-TYPES"
+    },
+    {
+      "id": "T-HANDSHAKE",
+      "concern": "panel.handshake-method",
+      "source": "sdk-tests",
+      "edition": null,
+      "form": "TEST",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "SINGLE_RUN",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-T-HANDSHAKE"
+    },
+    {
+      "id": "T-SANDBOX",
+      "concern": "frame.sandbox",
+      "source": "sdk-tests",
+      "edition": null,
+      "form": "TEST",
+      "modality": "DESCRIPTIVE",
+      "classification": "NOT_NORMATIVE",
+      "scope": "STATIC",
+      "keywordMeaningDeclared": false,
+      "inTargetEdition": true,
+      "standing": "INFERRED",
+      "grounding": "TARGET",
+      "evidence": "E-T-SANDBOX"
+    }
+  ],
+  "findings": [
+    {
+      "id": "D-CLAIM-example-host",
+      "kind": "AUTHORITY_CLAIM_NOT_GRANTED",
+      "origin": "derived",
+      "clauses": [],
+      "sources": [
+        "example-host"
+      ],
+      "note": "\"Example host in the SDK repository\" says of itself that it is reference (E-HOST-README), but no designation or grant from a normative source gives it that authority (held: NONE). Treat what it says as an implementation choice, not as the specification.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "D-CLAIM-sdk",
+      "kind": "AUTHORITY_CLAIM_NOT_GRANTED",
+      "origin": "derived",
+      "clauses": [],
+      "sources": [
+        "sdk"
+      ],
+      "note": "\"Panel SDK 3.1.0\" says of itself that it is source of truth (E-SDK-TYPES), but no designation or grant from a normative source gives it that authority (held: NONE). Treat what it says as an implementation choice, not as the specification.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "D-COVERAGE",
+      "kind": "NO_TEST_COVERAGE",
+      "origin": "derived",
+      "clauses": [
+        "S-NO-EARLY-SEND",
+        "S-POLICY-DEFAULT",
+        "S-RESTORE",
+        "S-RESULT",
+        "S-SANDBOX",
+        "S-TEARDOWN"
+      ],
+      "sources": [
+        "sdk-tests"
+      ],
+      "note": "6 mandatory requirement(s) in the target edition have no test in the supplied suites (sdk-tests) on the same concern for the same party. A recorded test says a test exists, not that it passes.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-EDITION-panel.teardown-notice",
+      "kind": "EDITION_CHANGE",
+      "origin": "derived",
+      "clauses": [
+        "D-TEARDOWN",
+        "S-TEARDOWN"
+      ],
+      "sources": [
+        "spec-draft",
+        "spec-stable"
+      ],
+      "note": "\"panel.teardown-notice\" is MUST in 2.0 and SHOULD in next. Implement the target edition (2.0); code written to another edition differs here.",
+      "interoperability": true,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-EXAMPLES-spec-stable",
+      "kind": "UNMARKED_EXAMPLES",
+      "origin": "derived",
+      "clauses": [
+        "S-HANDSHAKE-EX",
+        "S-POLICY-SAMPLE"
+      ],
+      "sources": [
+        "spec-stable"
+      ],
+      "note": "\"Panel extension, edition 2.0\" does not mark its examples as normative or not (E-S-EXAMPLES). Examples are read as illustrations; where one disagrees with the prose, follow the prose and do not copy the example.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-KEYWORDS-spec-draft",
+      "kind": "UNDECLARED_KEYWORDS",
+      "origin": "derived",
+      "clauses": [],
+      "sources": [
+        "spec-draft"
+      ],
+      "note": "\"Panel extension, next-edition draft\" uses requirement keywords without declaring how they are to be read, and no governing text imposes a convention (E-D-KEYWORDS). Strengths below read them in their usual sense; that reading is an assumption, not the text's.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-KEYWORDS-spec-stable",
+      "kind": "UNDECLARED_KEYWORDS",
+      "origin": "derived",
+      "clauses": [],
+      "sources": [
+        "spec-stable"
+      ],
+      "note": "\"Panel extension, edition 2.0\" uses requirement keywords without declaring how they are to be read, and no governing text imposes a convention (E-S-KEYWORDS). Strengths below read them in their usual sense; that reading is an assumption, not the text's.",
+      "interoperability": false,
+      "blocks": [],
+      "defectIn": "specification"
+    },
+    {
+      "id": "D-PRECEDENCE-message.types",
+      "kind": "MISSING_PRECEDENCE",
+      "origin": "derived",
+      "clauses": [
+        "S-TYPES",
+        "SDK-TYPES"
+      ],
+      "sources": [
+        "sdk",
+        "spec-stable"
+      ],
+      "note": "\"message.types\" is defined by sdk and spec-stable; only spec-stable is granted normative authority, and no text states the precedence. Follow the granted source; the other may be what implementers actually copy.",
+      "interoperability": true,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-ERRORS",
+      "kind": "PERMITTED_VARIATION",
+      "origin": "recorded",
+      "clauses": [
+        "R-ERROR-DIVERGE",
+        "S-ERROR-SILENT",
+        "S-RESULT"
+      ],
+      "sources": [
+        "issues",
+        "spec-stable"
+      ],
+      "note": "Edition 2.0 requires forwarding a result only if the panel is displayed and says nothing about error results; hosts reportedly differ (remove, never show, show without the flag). Each conforms; a panel behaves differently on each.",
+      "interoperability": true,
+      "blocks": [],
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-HANDSHAKE",
+      "kind": "EXAMPLE_CONTRADICTS",
+      "origin": "recorded",
+      "clauses": [
+        "S-HANDSHAKE",
+        "S-HANDSHAKE-EX"
+      ],
+      "sources": [
+        "spec-stable"
+      ],
+      "note": "The body names the first request panel/initialize; the transport example sends initialize. Follow the body and do not copy the example; the text marks no example as non-normative, so report it to the maintainers (Q-HANDSHAKE). The SDK follows the body.",
+      "interoperability": true,
+      "blocks": [],
+      "conflict": "K-HANDSHAKE",
+      "defectIn": "specification"
+    },
+    {
+      "id": "X-METHODS",
+      "kind": "DEVIATES",
+      "origin": "recorded",
+      "clauses": [
+        "S-METHODS",
+        "SDK-DRAFT-METHOD"
+      ],
+      "sources": [
+        "sdk",
+        "spec-stable"
+      ],
+      "note": "The SDK announces version 2.0 but offers the next edition's download method. A host built on the SDK may expose a method other 2.0 hosts do not have.",
+      "interoperability": true,
+      "blocks": [],
+      "conflict": "K-METHODS",
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-POLICY",
+      "kind": "DEVIATES",
+      "origin": "recorded",
+      "clauses": [
+        "HOST-POLICY",
+        "S-POLICY-DEFAULT"
+      ],
+      "sources": [
+        "example-host",
+        "spec-stable"
+      ],
+      "note": "The example host, which its repository calls the reference host, applies a default policy that allows same-origin connections; edition 2.0 requires a default that allows none. Do not copy the example host's default.",
+      "interoperability": false,
+      "blocks": [],
+      "conflict": "K-POLICY",
+      "defectIn": "other source"
+    },
+    {
+      "id": "X-POLICY-SAMPLE",
+      "kind": "EXAMPLE_CONTRADICTS",
+      "origin": "recorded",
+      "clauses": [
+        "S-POLICY-DEFAULT",
+        "S-POLICY-SAMPLE"
+      ],
+      "sources": [
+        "spec-stable"
+      ],
+      "note": "The edition's own sample host code allows same-origin connections by default, against its MUST. Examples are unmarked; the requirement keyword is taken to govern. Ask the maintainers to correct the sample.",
+      "interoperability": false,
+      "blocks": [],
+      "conflict": "K-POLICY-SAMPLE",
+      "defectIn": "specification"
+    },
+    {
+      "id": "X-RESTORE",
+      "kind": "AMBIGUITY",
+      "origin": "recorded",
+      "clauses": [
+        "S-RESTORE"
+      ],
+      "sources": [
+        "spec-stable"
+      ],
+      "note": "The edition never defines a reconnection. Restoring across a page reload needs persistent storage that restoring across a dropped transport does not, and a panel cannot tell which one its host chose.",
+      "interoperability": true,
+      "blocks": [
+        "S-RESTORE"
+      ],
+      "question": "Q-RESTORE",
+      "defectIn": "specification"
+    },
+    {
+      "id": "X-STRUCT",
+      "kind": "RELIES_ON_UNREQUIRED",
+      "origin": "recorded",
+      "clauses": [
+        "S-RESULT-TYPE",
+        "SDK-EXAMPLES-STRUCT"
+      ],
+      "sources": [
+        "sdk",
+        "spec-stable"
+      ],
+      "note": "Edition 2.0 makes the structured data field optional, and nothing requires a host to forward it unchanged; the SDK's examples render only from it. A host that drops the field breaks panels written like the examples.",
+      "interoperability": true,
+      "blocks": [],
+      "defectIn": "other source"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "question": "Q-ERRORS",
+      "status": "AWAITING_DECISION",
+      "acceptedBy": [],
+      "recommendation": "Keep the panel displayed and forward the error flag; it is the behaviour that loses the least information and matches the base protocol's result type."
+    }
+  ],
+  "preflight": {
+    "doNotCopy": [
+      "D-CLAIM-example-host",
+      "D-CLAIM-sdk",
+      "X-HANDSHAKE",
+      "X-METHODS",
+      "X-POLICY",
+      "X-POLICY-SAMPLE",
+      "X-STRUCT"
+    ],
+    "safe": [
+      {
+        "clause": "S-DISPLAY",
+        "warnings": []
+      },
+      {
+        "clause": "S-HANDSHAKE",
+        "warnings": [
+          "D-EXAMPLES-spec-stable",
+          "X-HANDSHAKE"
+        ]
+      },
+      {
+        "clause": "S-METHODS",
+        "warnings": [
+          "X-METHODS"
+        ]
+      },
+      {
+        "clause": "S-NO-EARLY-SEND",
+        "warnings": [
+          "D-COVERAGE"
+        ]
+      },
+      {
+        "clause": "S-POLICY-DEFAULT",
+        "warnings": [
+          "D-COVERAGE",
+          "D-EXAMPLES-spec-stable",
+          "X-POLICY",
+          "X-POLICY-SAMPLE"
+        ]
+      },
+      {
+        "clause": "S-RESULT",
+        "warnings": [
+          "D-COVERAGE",
+          "X-ERRORS",
+          "DEC-1"
+        ]
+      },
+      {
+        "clause": "S-RESULT-TYPE",
+        "warnings": [
+          "X-STRUCT"
+        ]
+      },
+      {
+        "clause": "S-SANDBOX",
+        "warnings": [
+          "D-COVERAGE"
+        ]
+      },
+      {
+        "clause": "S-TEARDOWN",
+        "warnings": [
+          "D-COVERAGE",
+          "D-EDITION-panel.teardown-notice"
+        ]
+      },
+      {
+        "clause": "S-TYPES",
+        "warnings": [
+          "D-PRECEDENCE-message.types"
+        ]
+      }
+    ],
+    "clarify": [
+      {
+        "clause": "S-RESTORE",
+        "because": [
+          "X-RESTORE"
+        ]
+      }
+    ],
+    "undecided": [],
+    "silences": [
+      {
+        "clause": "S-ERROR-SILENT",
+        "heldBy": []
+      }
+    ],
+    "risks": [
+      "D-EDITION-panel.teardown-notice",
+      "D-PRECEDENCE-message.types",
+      "X-ERRORS"
+    ],
+    "warnings": [
+      "D-COVERAGE",
+      "D-EXAMPLES-spec-stable",
+      "D-KEYWORDS-spec-draft",
+      "D-KEYWORDS-spec-stable"
+    ],
+    "checks": [
+      {
+        "clause": "S-DISPLAY, S-NO-EARLY-SEND, S-RESULT, S-TEARDOWN",
+        "check": "A test that drives one execution (under each clause's condition) and inspects the observable result.",
+        "establishes": "A failing run shows a violation; passing runs show conformance for the inputs and environment run, nothing wider."
+      },
+      {
+        "clause": "S-POLICY-DEFAULT, S-SANDBOX",
+        "check": "Inspect the artefact (schema validation, configuration or code review) (under each clause's condition).",
+        "establishes": "Shows the artefact as built at that revision; not its behaviour at run time."
+      }
+    ],
+    "limits": [
+      "Coverage: 12 clause(s) on 12 concern(s) were extracted from the target edition's normative sources. Anything those sources say that is not in the register was not assessed, and is neither safe nor blocked here.",
+      "Not assessed: Sections 8 (theming) and 10 (accessibility) of edition 2.0 were not extracted into clauses.",
+      "2 record(s) are reports or statements (TESTIMONY): they say what someone reported, not what was observed here: E-R-694, E-SCOPE.",
+      "7 record(s) are code or contracts that were read, not run: what they implement is inferred, not observed: E-HOST-POLICY, E-HOST-SEQ, E-SDK-EXAMPLES, E-SDK-TYPES, E-SDK-VERSION, E-T-HANDSHAKE, E-T-SANDBOX.",
+      "No test or observation was run for this assessment; every statement about behaviour rests on reading.",
+      "Open: Which name does a panel's first request carry in edition 2.0: panel/initialize (body) or initialize (example)? (settled by: the specification's maintainers (an erratum or a statement that examples are non-normative)).",
+      "Open: What does our host do with a tool result marked as an error: keep the panel and forward the flag, remove it, or never show it? (settled by: our product owner (a decision for this host; the specification is silent)).",
+      "Open: If the inline types of edition 2.0 and the SDK's types file differ, which do we follow? (settled by: the specification's maintainers; until then, the edition text).",
+      "Open: Does a reconnection in section 5.6 include a reload of the host page, or only a dropped transport that comes back? (settled by: the specification maintainers (a definition of reconnection))."
+    ]
+  },
+  "conformance": null
+}

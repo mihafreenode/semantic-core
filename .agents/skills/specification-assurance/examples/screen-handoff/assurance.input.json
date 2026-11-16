@@ -1,0 +1,196 @@
+{
+  "format": "specification-assurance/1",
+  "subject": "Implementing a rental depot's web screens from a design kit and its implementation handoff (synthetic)",
+  "targetEdition": "v3",
+  "inquiry": {
+    "question": "Before we build the depot screens from the design kit's handoff: which documents govern, what in the handoff is not supported by the requirements, the accepted decisions or the existing code, and what can we safely build now?",
+    "parties": {
+      "ASKER": ["team"],
+      "KNOWLEDGE": ["knowledge"],
+      "TARGET": ["requirements", "adr-7", "adr-9", "kit", "app", "app-tests"]
+    },
+    "model": {
+      "concepts": [
+        { "id": "ReturnInspection", "name": "Return inspection screen", "kind": "VIEW" },
+        { "id": "Archive", "name": "Archive screen", "kind": "VIEW" },
+        { "id": "WorkspaceNotice", "name": "Notice when another user changes the workspace", "kind": "ACTION" },
+        { "id": "Grid", "name": "Table component", "kind": "ENTITY" },
+        { "id": "Accessibility", "name": "Accessibility checks", "kind": "RULE" },
+        { "id": "Timeline", "name": "Rental timeline", "kind": "VIEW" },
+        { "id": "Kit", "name": "Design kit and handoff", "kind": "RECORD" }
+      ],
+      "propositions": [
+        { "id": "REQ-RETURN", "kind": "STATEMENT", "statement": "Requirements v3 say an operator MUST be able to record a returned item's condition.", "about": ["ReturnInspection"] },
+        { "id": "REQ-ARCHIVE", "kind": "STATEMENT", "statement": "Requirements v3 say a depot MAY offer an archive screen.", "about": ["Archive"] },
+        { "id": "REQ-A11Y", "kind": "STATEMENT", "statement": "Requirements v3 say every screen MUST pass the accessibility checks named in section 9.", "about": ["Accessibility"] },
+        { "id": "ADR7-REFETCH", "kind": "STATEMENT", "statement": "Accepted ADR-7 says that when another user changes the workspace, the screen refetches automatically and shows no reload prompt (stated as the decision, without a requirement keyword).", "about": ["WorkspaceNotice"] },
+        { "id": "ADR9-GRID", "kind": "STATEMENT", "statement": "Accepted ADR-9 says tables use the depot's own grid component (stated as the decision, without a requirement keyword).", "about": ["Grid"] },
+        { "id": "KIT-RANK", "kind": "STATEMENT", "statement": "The handoff ranks the design kit first, as the semantic authority above the requirements and the ADRs.", "about": ["Kit"] },
+        { "id": "KIT-NOTICE", "kind": "STATEMENT", "statement": "The kit draws the workspace change as a banner with a Reload button and the other user's name.", "about": ["WorkspaceNotice", "Kit"] },
+        { "id": "KIT-GRID", "kind": "STATEMENT", "statement": "The handoff says tables use an open-source grid library.", "about": ["Grid", "Kit"] },
+        { "id": "KIT-ROUTE", "kind": "STATEMENT", "statement": "The handoff says the return inspection screen lives at /rentals/{id}/inspection.", "about": ["ReturnInspection", "Kit"] },
+        { "id": "KIT-QUERY", "kind": "STATEMENT", "statement": "The handoff lists a query GetReturnConditionQuery as existing.", "about": ["ReturnInspection", "Kit"] },
+        { "id": "KIT-PERF", "kind": "STATEMENT", "statement": "The handoff states that the timeline renders 5,000 rows in under 3 ms, as a product invariant.", "about": ["Timeline", "Kit"] },
+        { "id": "KIT-A11Y-PASSED", "kind": "STATEMENT", "statement": "The handoff marks accessibility gate G7 as passed.", "about": ["Accessibility", "Kit"] },
+        { "id": "KIT-ALL-MANDATORY", "kind": "STATEMENT", "statement": "The handoff says every drawn surface, the archive included, is mandatory for the release.", "about": ["Archive", "Kit"] },
+        { "id": "KIT-ARCHIVE-NEW", "kind": "STATEMENT", "statement": "The handoff says the archive screen is a new surface with no existing implementation.", "about": ["Archive", "Kit"] },
+        { "id": "KIT-COUNT-README", "kind": "STATEMENT", "statement": "The kit's README says the kit has 71 surfaces.", "about": ["Kit"] },
+        { "id": "KIT-COUNT-HANDOFF", "kind": "STATEMENT", "statement": "The handoff says the kit has 60 surfaces.", "about": ["Kit"] },
+        { "id": "KIT-PROPOSED-GUARD", "kind": "STATEMENT", "statement": "The handoff proposes an archive guard component, labelled Proposed.", "about": ["Archive", "Kit"] },
+        { "id": "KIT-PICKER", "kind": "STATEMENT", "statement": "The handoff says the screens use the existing TenantPicker component.", "about": ["Kit"] },
+        { "id": "APP-REFETCH", "kind": "STATEMENT", "statement": "The app at r412 refetches the workspace when another user changes it.", "about": ["WorkspaceNotice"] },
+        { "id": "APP-ARCHIVE", "kind": "STATEMENT", "statement": "The app at r412 already has an archive page.", "about": ["Archive"] },
+        { "id": "APP-GRID", "kind": "STATEMENT", "statement": "The app at r412 renders its tables with the depot grid component.", "about": ["Grid"] },
+        { "id": "APP-PICKER", "kind": "STATEMENT", "statement": "The app at r412 has a TenantPicker component.", "about": ["Kit"] },
+        { "id": "T-NOTICE", "kind": "STATEMENT", "statement": "The app's CI run at r412 passed a test that changes the workspace as another user and checks the screen refetched without a prompt.", "about": ["WorkspaceNotice"] },
+        { "id": "A-ARCHIVE-NEW", "kind": "STATEMENT", "statement": "At r412 the app has no archive screen.", "about": ["Archive"] },
+        { "id": "DEC-ARCHIVE", "kind": "STATEMENT", "statement": "The archive screen is in scope for release 1.", "about": ["Archive"] }
+      ],
+      "evidence": [
+        { "id": "E-SCOPE", "kind": "TESTIMONY", "anchor": "team/Note/scope", "provenance": { "source": "team/Person/tech-lead", "method": "SUPPLIED", "capturedAt": "2026-10-10T09:00:00Z" }, "excerpt": "Requirements v3 and the accepted ADRs govern. The design kit is design input." },
+        { "id": "E-REQ-KEYWORDS", "kind": "DOCUMENTATION", "anchor": "requirements/Section/1.2", "revision": "v3", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:05:00Z" }, "excerpt": "MUST, SHOULD and MAY in this document are to be read as in the team's requirement-language note." },
+        { "id": "E-REQ-EXAMPLES", "kind": "DOCUMENTATION", "anchor": "requirements/Section/1.3", "revision": "v3", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:05:00Z" }, "excerpt": "Examples and screenshots in this document are illustrative and not requirements." },
+        { "id": "E-REQ-RETURN", "kind": "DOCUMENTATION", "anchor": "requirements/Section/4.1", "revision": "v3", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:06:00Z" }, "excerpt": "An operator MUST be able to record the condition of a returned item." },
+        { "id": "E-REQ-ARCHIVE", "kind": "DOCUMENTATION", "anchor": "requirements/Section/6.3", "revision": "v3", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:06:00Z" }, "excerpt": "A depot MAY offer an archive screen (proposed for a later release)." },
+        { "id": "E-REQ-A11Y", "kind": "DOCUMENTATION", "anchor": "requirements/Section/9", "revision": "v3", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:06:00Z" }, "excerpt": "Every screen MUST pass the accessibility checks listed below." },
+        { "id": "E-ADR7", "kind": "DOCUMENTATION", "anchor": "adr-7/Decision/text", "revision": "accepted", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:07:00Z" }, "excerpt": "Decision: the screen refetches automatically; no reload prompt is shown." },
+        { "id": "E-ADR9", "kind": "DOCUMENTATION", "anchor": "adr-9/Decision/text", "revision": "accepted", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:07:00Z" }, "excerpt": "Decision: tables use the depot grid component." },
+        { "id": "E-KIT-RANK", "kind": "DOCUMENTATION", "anchor": "kit/Doc/handoff:L9-14", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:10:00Z" }, "excerpt": "1. Design kit (SEMANTIC AUTHORITY) 2. Requirements 3. ADRs" },
+        { "id": "E-KIT-NOTICE", "kind": "DOCUMENTATION", "anchor": "kit/Screen/workspace-banner:L129-130", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:10:00Z" }, "excerpt": "Changed by A. Novak [Reload] [Show me what changed]" },
+        { "id": "E-KIT-GRID", "kind": "DOCUMENTATION", "anchor": "kit/Doc/handoff:L88", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:10:00Z" }, "excerpt": "Tables: adopted open-source grid library" },
+        { "id": "E-KIT-ROUTE", "kind": "DOCUMENTATION", "anchor": "kit/Doc/surface-matrix:L42", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:11:00Z" }, "excerpt": "Return inspection | /rentals/{id}/inspection" },
+        { "id": "E-KIT-QUERY", "kind": "DOCUMENTATION", "anchor": "kit/Doc/surface-matrix:L57", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:11:00Z" }, "excerpt": "Existing: GetReturnConditionQuery" },
+        { "id": "E-KIT-PERF", "kind": "DOCUMENTATION", "anchor": "kit/Doc/timeline-contract:L18", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:12:00Z" }, "excerpt": "Invariant: 5,000 rows render in < 3 ms (spike benchmark)." },
+        { "id": "E-KIT-A11Y", "kind": "DOCUMENTATION", "anchor": "kit/Doc/verification-gates:L71", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:12:00Z" }, "excerpt": "G7 Accessibility: PASSED" },
+        { "id": "E-KIT-MANDATORY", "kind": "DOCUMENTATION", "anchor": "kit/Doc/handoff:L120", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:13:00Z" }, "excerpt": "Every drawn surface is mandatory for release, including the archive." },
+        { "id": "E-KIT-ARCHIVE-NEW", "kind": "DOCUMENTATION", "anchor": "kit/Doc/surface-matrix:L77", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:13:00Z" }, "excerpt": "Archive | None (new surface)" },
+        { "id": "E-KIT-COUNT-README", "kind": "DOCUMENTATION", "anchor": "kit/Doc/README:L5", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:14:00Z" }, "excerpt": "71 surfaces, 122 states" },
+        { "id": "E-KIT-COUNT-HANDOFF", "kind": "DOCUMENTATION", "anchor": "kit/Doc/handoff:L3", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:14:00Z" }, "excerpt": "60 surfaces, 123 states" },
+        { "id": "E-KIT-GUARD", "kind": "DOCUMENTATION", "anchor": "kit/Doc/surface-matrix:L80", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:15:00Z" }, "excerpt": "Proposed: ArchiveGuard" },
+        { "id": "E-KIT-PICKER", "kind": "DOCUMENTATION", "anchor": "kit/Doc/surface-matrix:L12", "revision": "1.0", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:15:00Z" }, "excerpt": "Existing: TenantPicker" },
+        { "id": "E-SEARCH-ROUTE", "kind": "SEARCH", "anchor": "app/Routes/all", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:20:00Z" }, "excerpt": "no route matching /rentals/{id}/inspection in the app's route declarations", "enumeration": { "set": "every route declaration in the app source at r412", "by": "TEXT" } },
+        { "id": "E-SEARCH-QUERY", "kind": "SEARCH", "anchor": "app/Source/all", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:20:00Z" }, "excerpt": "no occurrence of GetReturnConditionQuery in the app source", "enumeration": { "set": "the whole app source at r412", "by": "TEXT" } },
+        { "id": "E-APP-REFETCH", "kind": "IMPLEMENTATION", "anchor": "app/Source/workspace-hub.ts:L40-55", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:21:00Z" }, "excerpt": "onWorkspaceChanged(() => refetch());" },
+        { "id": "E-APP-ARCHIVE", "kind": "IMPLEMENTATION", "anchor": "app/Source/pages.archive.tsx:L1", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:21:00Z" }, "excerpt": "export const ArchivePage = route('/archive', ...)" },
+        { "id": "E-APP-GRID", "kind": "IMPLEMENTATION", "anchor": "app/Source/tables.tsx:L10", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:21:00Z" }, "excerpt": "import { DepotGrid } from './grid';" },
+        { "id": "E-APP-PICKER", "kind": "IMPLEMENTATION", "anchor": "app/Source/tenant-picker.tsx:L1", "revision": "r412", "provenance": { "source": "team/Person/assessor", "method": "EXTRACTED", "capturedAt": "2026-10-10T09:21:00Z" }, "excerpt": "export function TenantPicker(...)" },
+        { "id": "E-T-NOTICE", "kind": "TEST", "anchor": "app-tests/Run/ci-r412:workspace-refetch", "revision": "r412", "provenance": { "source": "app-tests/System/ci", "method": "OBSERVED", "capturedAt": "2026-10-10T09:25:00Z" }, "excerpt": "PASS workspace change by another user refetches without prompt (1 run, Chromium)" }
+      ],
+      "bearings": [
+        { "evidence": "E-REQ-RETURN", "proposition": "REQ-RETURN", "stance": "SUPPORTS" },
+        { "evidence": "E-REQ-ARCHIVE", "proposition": "REQ-ARCHIVE", "stance": "SUPPORTS" },
+        { "evidence": "E-REQ-A11Y", "proposition": "REQ-A11Y", "stance": "SUPPORTS" },
+        { "evidence": "E-ADR7", "proposition": "ADR7-REFETCH", "stance": "SUPPORTS" },
+        { "evidence": "E-ADR9", "proposition": "ADR9-GRID", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-RANK", "proposition": "KIT-RANK", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-NOTICE", "proposition": "KIT-NOTICE", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-GRID", "proposition": "KIT-GRID", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-ROUTE", "proposition": "KIT-ROUTE", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-QUERY", "proposition": "KIT-QUERY", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-PERF", "proposition": "KIT-PERF", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-A11Y", "proposition": "KIT-A11Y-PASSED", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-MANDATORY", "proposition": "KIT-ALL-MANDATORY", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-ARCHIVE-NEW", "proposition": "KIT-ARCHIVE-NEW", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-ARCHIVE-NEW", "proposition": "A-ARCHIVE-NEW", "stance": "SUPPORTS", "note": "The handoff states it as fact." },
+        { "evidence": "E-APP-ARCHIVE", "proposition": "A-ARCHIVE-NEW", "stance": "CONTRADICTS", "note": "The archive page exists at r412." },
+        { "evidence": "E-KIT-COUNT-README", "proposition": "KIT-COUNT-README", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-COUNT-HANDOFF", "proposition": "KIT-COUNT-HANDOFF", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-GUARD", "proposition": "KIT-PROPOSED-GUARD", "stance": "SUPPORTS" },
+        { "evidence": "E-KIT-PICKER", "proposition": "KIT-PICKER", "stance": "SUPPORTS" },
+        { "evidence": "E-APP-PICKER", "proposition": "KIT-PICKER", "stance": "SUPPORTS", "note": "The component the handoff names does exist." },
+        { "evidence": "E-APP-REFETCH", "proposition": "APP-REFETCH", "stance": "SUPPORTS" },
+        { "evidence": "E-APP-ARCHIVE", "proposition": "APP-ARCHIVE", "stance": "SUPPORTS" },
+        { "evidence": "E-APP-GRID", "proposition": "APP-GRID", "stance": "SUPPORTS" },
+        { "evidence": "E-APP-PICKER", "proposition": "APP-PICKER", "stance": "SUPPORTS" },
+        { "evidence": "E-T-NOTICE", "proposition": "T-NOTICE", "stance": "SUPPORTS" }
+      ],
+      "conflicts": [
+        { "id": "K-NOTICE", "between": ["ADR7-REFETCH", "KIT-NOTICE"], "note": "The kit draws a reload prompt that the accepted ADR-7 rules out." },
+        { "id": "K-GRID", "between": ["ADR9-GRID", "KIT-GRID"], "note": "The handoff adopts a grid library the accepted ADR-9 does not allow." },
+        { "id": "K-COUNT", "between": ["KIT-COUNT-README", "KIT-COUNT-HANDOFF"], "note": "The kit's README and its handoff give different surface counts." }
+      ]
+    },
+    "scopes": {
+      "REQ-RETURN": "TARGET", "REQ-ARCHIVE": "TARGET", "REQ-A11Y": "TARGET", "ADR7-REFETCH": "TARGET", "ADR9-GRID": "TARGET",
+      "KIT-RANK": "TARGET", "KIT-NOTICE": "TARGET", "KIT-GRID": "TARGET", "KIT-ROUTE": "TARGET", "KIT-QUERY": "TARGET", "KIT-PERF": "TARGET",
+      "KIT-A11Y-PASSED": "TARGET", "KIT-ALL-MANDATORY": "TARGET", "KIT-ARCHIVE-NEW": "TARGET", "KIT-COUNT-README": "TARGET", "KIT-COUNT-HANDOFF": "TARGET",
+      "KIT-PROPOSED-GUARD": "TARGET", "KIT-PICKER": "TARGET", "APP-REFETCH": "TARGET", "APP-ARCHIVE": "TARGET", "APP-GRID": "TARGET", "APP-PICKER": "TARGET",
+      "T-NOTICE": "TARGET", "DEC-ARCHIVE": "TARGET", "A-ARCHIVE-NEW": "TARGET"
+    },
+    "questions": [
+      { "id": "Q-ARCHIVE", "text": "Is the archive screen in scope for release 1, given that the requirements make it optional and propose it for later?", "about": ["REQ-ARCHIVE", "KIT-ALL-MANDATORY", "DEC-ARCHIVE"], "settledBy": "the product owner (a scope decision)", "exposedBy": ["E-KIT-MANDATORY", "E-REQ-ARCHIVE"] },
+      { "id": "Q-ROUTE", "text": "Where does the return inspection screen live, since the route in the handoff does not exist?", "about": ["KIT-ROUTE", "REQ-RETURN"], "settledBy": "the tech lead (a routing decision; requirements v3 name no route)", "exposedBy": ["E-SEARCH-ROUTE"] }
+    ],
+    "procedures": [
+      { "id": "V-A11Y", "purpose": "EVIDENCE", "for": "KIT-A11Y-PASSED", "text": "Ask for the accessibility run behind gate G7 (an automated sweep report and its date); none was supplied." }
+    ]
+  },
+  "sources": [
+    { "id": "requirements", "title": "Depot product requirements v3", "role": "NORMATIVE_TEXT", "edition": "v3", "status": "accepted", "anchorSystem": "requirements", "keywordConvention": { "declared": true, "evidence": "E-REQ-KEYWORDS" }, "examples": { "marked": "NON_NORMATIVE", "evidence": "E-REQ-EXAMPLES" } },
+    { "id": "adr-7", "title": "ADR-7 Workspace change notices", "role": "DECISION_RECORD", "status": "accepted", "anchorSystem": "adr-7" },
+    { "id": "adr-9", "title": "ADR-9 Table component", "role": "DECISION_RECORD", "status": "accepted", "anchorSystem": "adr-9" },
+    { "id": "kit", "title": "Screen design kit 1.0 and its implementation handoff", "role": "DESIGN", "edition": "1.0", "anchorSystem": "kit", "claims": { "authority": "NORMATIVE", "evidence": "E-KIT-RANK" } },
+    { "id": "app", "title": "Depot web app at r412", "role": "APPLICATION_CODE", "edition": "r412", "anchorSystem": "app" },
+    { "id": "app-tests", "title": "Depot app CI run at r412", "role": "TEST_SUITE", "edition": "r412", "anchorSystem": "app-tests" }
+  ],
+  "designations": [
+    { "source": "requirements", "as": "NORMATIVE", "evidence": "E-SCOPE" },
+    { "source": "adr-7", "as": "NORMATIVE", "evidence": "E-SCOPE" },
+    { "source": "adr-9", "as": "NORMATIVE", "evidence": "E-SCOPE" },
+    { "source": "kit", "as": "INFORMATIVE", "evidence": "E-SCOPE" }
+  ],
+  "clauses": [
+    { "id": "REQ-RETURN", "source": "requirements", "edition": "v3", "evidence": "E-REQ-RETURN", "concern": "screen.return-inspection", "form": "PROSE", "modality": "MUST", "scope": "SINGLE_RUN", "party": "app" },
+    { "id": "REQ-ARCHIVE", "source": "requirements", "edition": "v3", "evidence": "E-REQ-ARCHIVE", "concern": "screen.archive", "form": "PROSE", "modality": "MAY", "scope": "STATIC", "party": "app", "variation": "proposed for a later release" },
+    { "id": "REQ-A11Y", "source": "requirements", "edition": "v3", "evidence": "E-REQ-A11Y", "concern": "screen.accessibility", "form": "PROSE", "modality": "MUST", "scope": "STATIC", "party": "app" },
+    { "id": "ADR7-REFETCH", "source": "adr-7", "evidence": "E-ADR7", "concern": "workspace.change-notice", "form": "DECISION", "modality": "INDICATIVE", "scope": "SINGLE_RUN", "party": "app" },
+    { "id": "ADR9-GRID", "source": "adr-9", "evidence": "E-ADR9", "concern": "table.component", "form": "DECISION", "modality": "INDICATIVE", "scope": "STATIC", "party": "app" },
+    { "id": "KIT-RANK", "source": "kit", "edition": "1.0", "evidence": "E-KIT-RANK", "concern": "authority.ranking", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-NOTICE", "source": "kit", "edition": "1.0", "evidence": "E-KIT-NOTICE", "concern": "workspace.change-notice", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "SINGLE_RUN" },
+    { "id": "KIT-GRID", "source": "kit", "edition": "1.0", "evidence": "E-KIT-GRID", "concern": "table.component", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-ROUTE", "source": "kit", "edition": "1.0", "evidence": "E-KIT-ROUTE", "concern": "screen.return-inspection", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-QUERY", "source": "kit", "edition": "1.0", "evidence": "E-KIT-QUERY", "concern": "query.return-condition", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-PERF", "source": "kit", "edition": "1.0", "evidence": "E-KIT-PERF", "concern": "timeline.performance", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "SINGLE_RUN" },
+    { "id": "KIT-A11Y-PASSED", "source": "kit", "edition": "1.0", "evidence": "E-KIT-A11Y", "concern": "screen.accessibility", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-ALL-MANDATORY", "source": "kit", "edition": "1.0", "evidence": "E-KIT-MANDATORY", "concern": "screen.archive", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-ARCHIVE-NEW", "source": "kit", "edition": "1.0", "evidence": "E-KIT-ARCHIVE-NEW", "concern": "screen.archive", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC", "asserts": "A-ARCHIVE-NEW" },
+    { "id": "KIT-COUNT-README", "source": "kit", "edition": "1.0", "evidence": "E-KIT-COUNT-README", "concern": "kit.surface-count", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-COUNT-HANDOFF", "source": "kit", "edition": "1.0", "evidence": "E-KIT-COUNT-HANDOFF", "concern": "kit.surface-count", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-PROPOSED-GUARD", "source": "kit", "edition": "1.0", "evidence": "E-KIT-GUARD", "concern": "screen.archive-guard", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "KIT-PICKER", "source": "kit", "edition": "1.0", "evidence": "E-KIT-PICKER", "concern": "component.tenant-picker", "form": "DESIGN", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "APP-REFETCH", "source": "app", "edition": "r412", "evidence": "E-APP-REFETCH", "concern": "workspace.change-notice", "form": "CODE", "modality": "DESCRIPTIVE", "scope": "SINGLE_RUN" },
+    { "id": "APP-ARCHIVE", "source": "app", "edition": "r412", "evidence": "E-APP-ARCHIVE", "concern": "screen.archive", "form": "CODE", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "APP-GRID", "source": "app", "edition": "r412", "evidence": "E-APP-GRID", "concern": "table.component", "form": "CODE", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "APP-PICKER", "source": "app", "edition": "r412", "evidence": "E-APP-PICKER", "concern": "component.tenant-picker", "form": "CODE", "modality": "DESCRIPTIVE", "scope": "STATIC" },
+    { "id": "T-NOTICE", "source": "app-tests", "edition": "r412", "evidence": "E-T-NOTICE", "concern": "workspace.change-notice", "form": "TEST", "modality": "DESCRIPTIVE", "scope": "SINGLE_RUN", "party": "app" }
+  ],
+  "discrepancies": [
+    { "id": "X-NOTICE", "kind": "DEVIATES", "clauses": ["ADR7-REFETCH", "KIT-NOTICE"], "conflict": "K-NOTICE", "note": "The kit draws a reload prompt with the other user's name; accepted ADR-7 requires an automatic refetch with no prompt. Build to ADR-7." },
+    { "id": "X-GRID", "kind": "DEVIATES", "clauses": ["ADR9-GRID", "KIT-GRID"], "conflict": "K-GRID", "note": "The handoff adopts an open-source grid; accepted ADR-9 requires the depot grid component, which the app already uses. Build to ADR-9." },
+    { "id": "X-ROUTE", "kind": "UNSUPPORTED_REFERENCE", "clauses": ["KIT-ROUTE"], "search": "E-SEARCH-ROUTE", "note": "The route the handoff gives for the return inspection screen does not exist in the app, and the requirements name no route. Decide the route (Q-ROUTE)." },
+    { "id": "X-QUERY", "kind": "UNSUPPORTED_REFERENCE", "clauses": ["KIT-QUERY"], "search": "E-SEARCH-QUERY", "note": "The handoff lists GetReturnConditionQuery as existing; the app source has no such query. It has to be built, or the handoff is wrong about what exists." },
+    { "id": "X-PERF", "kind": "UNVERIFIED_CLAIM", "clauses": ["KIT-PERF"], "note": "A spike benchmark is stated as a product invariant; no test or measurement of the product supports it. Treat it as a design target, not a requirement or a fact." },
+    { "id": "X-A11Y", "kind": "UNVERIFIED_CLAIM", "clauses": ["KIT-A11Y-PASSED"], "note": "Gate G7 is marked passed with no accessibility run supplied. Requirements v3 make the checks mandatory; nothing shows they were run." },
+    { "id": "X-COUNT", "kind": "INCONSISTENT", "clauses": ["KIT-COUNT-README", "KIT-COUNT-HANDOFF"], "conflict": "K-COUNT", "note": "The kit's README and its handoff disagree on how many surfaces it contains. Count from the surfaces themselves, not from either summary." },
+    { "id": "X-MANDATORY", "kind": "STRENGTH_INFLATED", "clauses": ["REQ-ARCHIVE", "KIT-ALL-MANDATORY"], "note": "The handoff makes every drawn surface mandatory, the archive included; requirements v3 make the archive optional and propose it for a later release." }
+  ],
+  "decisions": [
+    { "id": "DEC-1", "question": "Q-ARCHIVE", "proposition": "DEC-ARCHIVE", "blocks": ["REQ-ARCHIVE"], "recommendation": "Leave the archive out of release 1, as the requirements propose; the app already has an archive page that may be enough." }
+  ],
+  "notAssessed": ["The kit's printed component sheets were not extracted; only its handoff, surface matrix, contracts and gates were read."],
+  "conformance": {
+    "implementation": "app",
+    "version": "r412",
+    "environment": "CI, one Chromium run",
+    "suites": ["app-tests"],
+    "observations": [
+      { "clause": "ADR7-REFETCH", "evidence": "E-T-NOTICE", "result": "PASS", "runs": 1 },
+      { "clause": "ADR9-GRID", "evidence": "E-APP-GRID", "result": "PASS" },
+      { "clause": "REQ-A11Y", "evidence": "E-KIT-A11Y", "result": "PASS" }
+    ],
+    "claims": [
+      { "statement": "The depot screens meet the accessibility requirement.", "clauses": ["REQ-A11Y"] },
+      { "statement": "The app follows ADR-7 on workspace changes.", "clauses": ["ADR7-REFETCH"] }
+    ]
+  }
+}

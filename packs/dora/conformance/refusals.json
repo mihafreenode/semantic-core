@@ -1,0 +1,86 @@
+[
+  {
+    "id": "dora-refuses-leaf-about-another-instance",
+    "title": "Article 30(3)(f) on G-2031 with the exit-strategy slot bound to a proposition about the register",
+    "shows": "a requirement reads propositions about what it is evaluated for; a proposition about one instance does not stand for another",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-F",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08" },
+          "requirement": { "exit-strategy": "T-REGISTER-MAINTAINED" }
+        }
+      }
+    ],
+    "refused": "does not stand for another"
+  },
+  {
+    "id": "dora-refuses-unbound-condition",
+    "title": "Article 30(3)(f) on G-2031 with the function's classification left unbound",
+    "shows": "every condition the pack names must be bound to a world proposition; a case cannot drop one",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-F",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03" },
+          "requirement": { "exit-strategy": "T05" }
+        }
+      }
+    ],
+    "refused": "leaves condition \"function-critical\" unbound"
+  },
+  {
+    "id": "dora-refuses-condition-the-pack-never-named",
+    "title": "Article 30(3)(f) on G-2031 with a condition the case invents",
+    "shows": "a case binds the pack's conditions and adds none; an applicability condition the pack never read is refused",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-F",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "register-complete": "T-REGISTER-COMPLETE" },
+          "requirement": { "exit-strategy": "T05" }
+        }
+      }
+    ],
+    "refused": "binds condition \"register-complete\", which 30(3)(f) does not name"
+  },
+  {
+    "id": "dora-refuses-knowledge-as-condition",
+    "title": "Article 30(3)(f) on G-2031 with a condition bound to the pack's own DOMAIN proposition",
+    "shows": "a regime never restates a canonical fact and knowledge is never a fact: a DOMAIN proposition is refused as a condition",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-F",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "dora.D-2-1-B", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08" },
+          "requirement": { "exit-strategy": "T05" }
+        }
+      }
+    ],
+    "refused": "scoped DOMAIN"
+  }
+]

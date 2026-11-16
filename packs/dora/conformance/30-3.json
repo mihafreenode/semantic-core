@@ -1,0 +1,206 @@
+[
+  {
+    "id": "dora-30-3-e-i-applicability-unsettled",
+    "title": "Article 30(3)(e)(i) on G-2031: the audit-rights clause is demonstrated, and whether DORA applies is undetermined",
+    "shows": "applicability unsettled: the Article 2(3) exclusion is unexamined (UNKNOWN, settled by counsel), the function's classification is the entity's own document (ASSERTED, not settled by its officer), the microenterprise derogation is refuted by the payroll; the clause is read as demonstrated whatever the applicability",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-E-I",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-E-I": {
+        "applicability": "UNDETERMINED",
+        "expectationReading": "ASSERTED",
+        "conditions": { "T01": "SHOWN", "T-NOT-EXCLUDED": "UNKNOWN", "T03": "SHOWN", "T08": "UNSETTLED", "T-DEROG-30-3-E": "REFUTED" },
+        "requirement": "DEMONSTRATED",
+        "leaves": { "T04": "DEMONSTRATED" },
+        "restsOn": ["dora.D-30-3-E-I", "T04", "T-DEROG-30-3-E", "dora-2022-2554@OJ L 333 2022-12-27#30(3)(e)(i)"],
+        "qualifications": [
+          "T-NOT-EXCLUDED is not established; nothing bears on it. Settled by counsel/Person/*.",
+          "T08 is ASSERTED, not settled; settled by halden/Person/cro.",
+          "The exception does not hold on the record: T-DEROG-30-3-E is contradicted and nothing supports it."
+        ],
+        "summary": ["UNDETERMINED", "requirement DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "dora-30-3-e-i-applies-demonstrated",
+    "title": "Article 30(3)(e)(i) on G-2031 with counsel and the chief risk officer having settled their conditions",
+    "shows": "applies and demonstrated: every condition settled or shown, the clause demonstrated by an observation of the contract, no compliance word anywhere",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T08", "provenance": { "source": "halden/Person/cro", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-30-3-E-I",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-E-I": {
+        "applicability": "APPLIES",
+        "conditions": { "T-NOT-EXCLUDED": "SETTLED", "T08": "SETTLED" },
+        "requirement": "DEMONSTRATED",
+        "priority": { "conflicts": [], "readAgainst": [], "displacedBy": [] },
+        "notQualifications": ["not established"],
+        "summary": ["APPLIES", "requirement DEMONSTRATED"]
+      }
+    }
+  },
+  {
+    "id": "dora-30-3-f-contradicted-target",
+    "title": "Article 30(3)(f) on G-2031: no exit strategy, found by a bounded search over every clause",
+    "shows": "contradicted target: the requirement reads CONTRADICTED on a SEARCH by TEXT whose enumeration names the whole contract; the pack draws no conclusion from it",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T08", "provenance": { "source": "halden/Person/cro", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-30-3-F",
+        "pack": "dora",
+        "expectation": "30(3)(f)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08" },
+          "requirement": { "exit-strategy": "T05" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-F": {
+        "applicability": "APPLIES",
+        "expectationReading": "ASSERTED",
+        "requirement": "CONTRADICTED",
+        "leaves": { "T05": "CONTRADICTED" },
+        "summary": ["requirement CONTRADICTED"]
+      }
+    }
+  },
+  {
+    "id": "dora-30-3-e-i-exception-contested",
+    "title": "Article 30(3)(e)(i) on G-2031 where a procurement memo says the derogation was agreed and the payroll says the entity is no microenterprise",
+    "shows": "exception contested: evidence supports and contradicts the derogation's claim, so applicability reads CONTESTED and the machinery chooses no side",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-DELEG-MEMO", "kind": "DOCUMENTATION", "anchor": "halden/Memo/audit-delegation", "revision": "2025-03-01", "provenance": { "source": "halden/Person/procurement", "method": "SUPPLIED", "capturedAt": "2026-09-12T09:00:00Z" }, "excerpt": "As a microenterprise we agreed that audit rights are delegated to the provider's independent auditor." }
+      ],
+      "bearings": [{ "evidence": "E-DELEG-MEMO", "proposition": "T-DEROG-30-3-E", "stance": "SUPPORTS" }],
+      "acceptances": [
+        { "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } },
+        { "proposition": "T08", "provenance": { "source": "halden/Person/cro", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }
+      ]
+    },
+    "requests": [
+      {
+        "id": "EV-D-30-3-E-I",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-E-I": {
+        "applicability": "CONTESTED",
+        "conditions": { "T-DEROG-30-3-E": "CONTESTED" },
+        "qualifications": ["T-DEROG-30-3-E is contested: evidence supports and contradicts it; settled by the record."]
+      }
+    }
+  },
+  {
+    "id": "dora-30-3-e-i-not-in-force",
+    "title": "Article 30(3)(e)(i) on G-2031 read as at 1 June 2024, before the Regulation applied",
+    "shows": "outside period of force: the expectation is not in force at the moment and the evaluation says over which period it is",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2024-06-01T00:00:00Z",
+    "requests": [
+      {
+        "id": "EV-D-30-3-E-I-2024",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-E-I-2024": {
+        "applicability": "NOT_IN_FORCE",
+        "qualifications": ["is in force over [2025-01-17T00:00:00.000Z, open), which does not contain 2024-06-01T00:00:00.000Z."]
+      }
+    }
+  },
+  {
+    "id": "dora-30-3-e-i-classification-contested",
+    "title": "Article 30(3)(e)(i) on G-2031 where an architecture note denies that the customer app supports payment initiation",
+    "shows": "conflicting evidence on a condition: the function register and an architecture note disagree on the classification, so applicability reads CONTESTED and names the officer who settles it",
+    "packs": ["dora"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-ARCH-NOTE", "kind": "DOCUMENTATION", "anchor": "halden/Architecture/customer-app-scope", "revision": "2026-04", "provenance": { "source": "halden/Person/architect", "method": "SUPPLIED", "capturedAt": "2026-09-12T10:00:00Z" }, "excerpt": "Payment initiation runs on the card switch; the customer app only displays balances." }
+      ],
+      "bearings": [{ "evidence": "E-ARCH-NOTE", "proposition": "T08", "stance": "CONTRADICTS" }],
+      "acceptances": [{ "proposition": "T-NOT-EXCLUDED", "provenance": { "source": "counsel/Person/firm-a", "method": "CONFIRMED", "capturedAt": "2026-09-20T10:00:00Z" } }]
+    },
+    "requests": [
+      {
+        "id": "EV-D-30-3-E-I",
+        "pack": "dora",
+        "expectation": "30(3)(e)(i)",
+        "subject": "w.G2031",
+        "bind": {
+          "conditions": { "financial-entity": "T01", "not-excluded": "T-NOT-EXCLUDED", "service-under-arrangement": "T03", "function-critical": "T08", "microenterprise-delegation": "T-DEROG-30-3-E" },
+          "requirement": { "audit-rights": "T04" }
+        }
+      }
+    ],
+    "expected": {
+      "EV-D-30-3-E-I": {
+        "applicability": "CONTESTED",
+        "conditions": { "T08": "CONTESTED" },
+        "qualifications": ["T08 is contested: evidence supports and contradicts it; settled by halden/Person/cro."]
+      }
+    }
+  }
+]

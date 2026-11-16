@@ -1,0 +1,611 @@
+[
+  {
+    "id": "N1",
+    "why": "an alternative lets a supported route outweigh a contradicted one, so a contradiction is weighed away",
+    "file": "src/normative/normative.ts",
+    "find": "  if (standings.includes(\"CONTRADICTED\")) return \"CONTRADICTED\";\n  return standings.reduce((best, next)",
+    "replace": "  return standings.reduce((best, next)"
+  },
+  {
+    "id": "N2",
+    "why": "a joint reads its strongest part, so one demonstrated element stands for a conjunction (the stage 1 conjunction failure)",
+    "file": "src/normative/normative.ts",
+    "find": "  return t.kind === \"JOINT\" ? weakest(parts) : strongest(parts);",
+    "replace": "  return t.kind === \"JOINT\" ? strongest(parts) : strongest(parts);"
+  },
+  {
+    "id": "N3",
+    "why": "any acceptance settles a condition, so the subject settles its own legal applicability (stage 1 probe P10)",
+    "file": "src/normative/normative.ts",
+    "find": "  const settledBy = sources.find((source) => condition.settlers.some((settler) => matchesSettler(settler, source)));",
+    "replace": "  const settledBy = sources[0];"
+  },
+  {
+    "id": "N4",
+    "why": "an acceptance from a source that is not a declared settler goes unreported",
+    "file": "src/normative/normative.ts",
+    "find": "  const undeclaredAcceptances = sources.filter((source) => !condition.settlers.some((settler) => matchesSettler(settler, source)));",
+    "replace": "  const undeclaredAcceptances: string[] = [];"
+  },
+  {
+    "id": "N5",
+    "why": "demonstrated evidence settles a condition whose settlers are declared, so evidence decides what a person with standing must",
+    "file": "src/normative/normative.ts",
+    "find": "  else if (grade.summary === \"DEMONSTRATED\" && condition.settlers.length === 0) state = \"SHOWN\";",
+    "replace": "  else if (grade.summary === \"DEMONSTRATED\") state = \"SHOWN\";"
+  },
+  {
+    "id": "N6",
+    "why": "a condition contradicted with nothing supporting it reads as contested, so 'does not apply' can never be said (stage 1, N09)",
+    "file": "src/normative/normative.ts",
+    "find": "state = supports ? \"CONTESTED\" : \"REFUTED\";",
+    "replace": "state = \"CONTESTED\";"
+  },
+  {
+    "id": "N7",
+    "why": "an unestablished exception reads as met outright, so the labelled default becomes an unqualified 'applies'",
+    "file": "src/normative/normative.ts",
+    "find": "    case \"UNKNOWN\":\n      return \"MET_BY_DEFAULT\";",
+    "replace": "    case \"UNKNOWN\":\n      return \"MET\";"
+  },
+  {
+    "id": "N8",
+    "why": "the labelled default no longer names the relation it closed (F4)",
+    "file": "src/normative/normative.ts",
+    "find": "`Applies unless ${condition.proposition}; nothing establishes it. Closure: the bearings on ${condition.proposition} and the acceptances by its declared settlers in this record, which are none; settled by ${settlerText}.`",
+    "replace": "`Applies unless ${condition.proposition}.`"
+  },
+  {
+    "id": "N9",
+    "why": "an expectation is read as applying outside its period of force (stage 1, N05)",
+    "file": "src/normative/normative.ts",
+    "find": "  const inForce = inForceAt(expectation.inForce, at);",
+    "replace": "  const inForce = true;"
+  },
+  {
+    "id": "N10",
+    "why": "an evaluation may name no condition, so a reading nobody can check says the expectation applies",
+    "file": "src/normative/normative.ts",
+    "find": "    if (!Array.isArray(request.conditions) || request.conditions.length === 0) {",
+    "replace": "    if (!Array.isArray(request.conditions)) {"
+  },
+  {
+    "id": "N11",
+    "why": "a DOMAIN proposition may be a leaf or a condition and a TARGET one an expectation, so knowledge becomes a fact about the target",
+    "file": "src/normative/normative.ts",
+    "find": "  const actual = reading.scopes.get(id);\n  if (actual !== scope) {",
+    "replace": "  const actual = reading.scopes.get(id);\n  if (false) {"
+  },
+  {
+    "id": "N12",
+    "why": "a population's reading is no longer capped by the standing of its completeness statement (F8)",
+    "file": "src/normative/normative.ts",
+    "find": "    const capped = weakest([...members.map((m) => m.standing), completenessCap, ...bound]);",
+    "replace": "    const capped = weakest([...members.map((m) => m.standing), ...bound]);"
+  },
+  {
+    "id": "N13",
+    "why": "an observation may cover an open-ended period, so a state reads as held because nothing recorded its end (F10)",
+    "file": "src/normative/normative.ts",
+    "find": "        if (observation.covers === undefined || observation.covers.end === undefined) {",
+    "replace": "        if (observation.covers === undefined) {"
+  },
+  {
+    "id": "N14",
+    "why": "uncovered parts of a window go unreported, so a window read throughout looks held throughout",
+    "file": "src/normative/normative.ts",
+    "find": "    const gaps = uncovered(t.window, whole.covered);",
+    "replace": "    const gaps: Period[] = [];"
+  },
+  {
+    "id": "N15",
+    "why": "an observation outside the window counts as covering it (stage 1, probe P03)",
+    "file": "src/normative/normative.ts",
+    "find": "      const inWindow = intersect(o.covers, t.window);",
+    "replace": "      const inWindow = o.covers;"
+  },
+  {
+    "id": "N16",
+    "why": "two applicable expectations on one matter with nothing ordering them are silently both applied (F28)",
+    "file": "src/normative/normative.ts",
+    "find": "      a.conflicts.add(b.id);",
+    "replace": "      void b;"
+  },
+  {
+    "id": "N17",
+    "why": "a priority relation is applied although its conditions are unsettled",
+    "file": "src/normative/normative.ts",
+    "find": "    if (pending.length > 0) {\n      reasons.push(",
+    "replace": "    if (pending.length > 99) {\n      reasons.push("
+  },
+  {
+    "id": "N18",
+    "why": "a condition read is left out of restsOn, so a runtime cannot find the evaluation when that condition changes (F16)",
+    "file": "src/normative/normative.ts",
+    "find": "    restsOn.add(condition.proposition);\n    for (const source of condition.undeclaredAcceptances) {",
+    "replace": "    for (const source of condition.undeclaredAcceptances) {"
+  },
+  {
+    "id": "N19",
+    "why": "a conflict reading does not rest on the other evaluation's conditions it depends on",
+    "file": "src/normative/normative.ts",
+    "find": "      for (const c of b.conditions) a.restsOn.add(c.proposition);",
+    "replace": ""
+  },
+  {
+    "id": "N20",
+    "why": "an unbound parameter no longer names the relation it closed (F4)",
+    "file": "src/normative/normative.ts",
+    "find": "is unbound. Closure: the SPECIFIES relations for ${name} in force at ${at} in this record, which are none.`",
+    "replace": "is unbound.`"
+  },
+  {
+    "id": "N21",
+    "why": "two bindings of one parameter in force read as bound, so the machinery silently chooses one",
+    "file": "src/normative/normative.ts",
+    "find": "    const state = candidates.length > 1 ? \"CONFLICT\" : candidates.length === 1 ? \"BOUND\"",
+    "replace": "    const state = candidates.length > 1 ? \"BOUND\" : candidates.length === 1 ? \"BOUND\""
+  },
+  {
+    "id": "N22",
+    "why": "a binding's standing does not join the requirement, so a requirement reads stronger than the binding it depends on",
+    "file": "src/normative/normative.ts",
+    "find": "    requirement = { standing: weakest([readTerm(model, request.requirement.term), ...bound]),",
+    "replace": "    requirement = { standing: weakest([readTerm(model, request.requirement.term)]),"
+  },
+  {
+    "id": "N23",
+    "why": "a binding out of force still binds",
+    "file": "src/normative/normative.ts",
+    "find": "r.parameter === name && inForceAt(r.inForce, at),",
+    "replace": "r.parameter === name,"
+  },
+  {
+    "id": "N24",
+    "why": "a priority or a binding may be sourced by no proposition, so it becomes a bare field with no standing",
+    "file": "src/normative/normative.ts",
+    "find": "    if (!reading.model.propositions.has(entry.proposition)) {\n      throw new Error(`Relation",
+    "replace": "    if (false) {\n      throw new Error(`Relation"
+  },
+  {
+    "id": "N25",
+    "why": "two expectations may read one provision at one edition, so expectation identity is no longer the provision",
+    "file": "src/normative/normative.ts",
+    "find": "    if (expectations.has(key)) throw new Error(",
+    "replace": "    if (false) throw new Error("
+  },
+  {
+    "id": "N26",
+    "why": "the inputs digest omits the propositions read, so a changed record can reproduce an old digest",
+    "file": "src/normative/normative.ts",
+    "find": "      propositions: restsOn.map(read).filter((x) => x !== undefined),",
+    "replace": "      propositions: [],"
+  },
+  {
+    "id": "N27",
+    "why": "a window no longer says it was computed outside the machinery under a named rule (F20)",
+    "file": "src/normative/normative.ts",
+    "find": "    qualifications.push(`The window ${formatPeriod(t.window)} was computed under rule ${t.rule} by ${t.computedBy}, outside this machinery.`);",
+    "replace": ""
+  },
+  {
+    "id": "N28",
+    "why": "a population's closure no longer names the enumeration and the completeness statement it rests on (F4, F8)",
+    "file": "src/normative/normative.ts",
+    "find": "Closure: that enumeration, whose completeness is ${p.completeness} at ${completeness.standing}, which caps the population's reading.`",
+    "replace": "`"
+  },
+  {
+    "id": "R1",
+    "why": "a joint's covered time is the union of its parts', so two leaves observed over two halves read as held throughout (review 2.1)",
+    "file": "src/normative/normative.ts",
+    "find": "  if (t.kind === \"JOINT\") return { covered: intersectAll(parts.map((p) => p.covered)), met:",
+    "replace": "  if (t.kind === \"JOINT\") return { covered: union(parts.flatMap((p) => p.covered)), met:"
+  },
+  {
+    "id": "R2",
+    "why": "a joint reads as observed within the window when one of its parts is (review 2.1)",
+    "file": "src/normative/normative.ts",
+    "find": "met: parts.every((p) => p.met) };",
+    "replace": "met: parts.some((p) => p.met) };"
+  },
+  {
+    "id": "R3",
+    "why": "a population's covered time is pooled across members, so one member observed covers twelve (review 2.1)",
+    "file": "src/normative/normative.ts",
+    "find": "        return { covered: intersectAll(perMember.map((c) => c.covered)), met: perMember.every((c) => c.met) };",
+    "replace": "        return { covered: union(perMember.flatMap((c) => c.covered)), met: perMember.some((c) => c.met) };"
+  },
+  {
+    "id": "R4",
+    "why": "the digest omits the request as built, so a joint and an alternative, or two coverage periods, share one digest (review 2.2)",
+    "file": "src/normative/normative.ts",
+    "find": "      asked: draft.asked,\n",
+    "replace": ""
+  },
+  {
+    "id": "R5",
+    "why": "the digest omits the evaluations read against, so a rival in force and one out of force share one digest (review 2.2)",
+    "file": "src/normative/normative.ts",
+    "find": "      readAgainst: byId(draft.readAgainst),\n",
+    "replace": ""
+  },
+  {
+    "id": "R6",
+    "why": "the PREVAILS relations applied are not digested, so an ordering one way and the other share one digest (review 2.2)",
+    "file": "src/normative/normative.ts",
+    "find": "        a.relationsRead.push(r);\n",
+    "replace": ""
+  },
+  {
+    "id": "R7",
+    "why": "a rival's conditions are read only while it applies, so a rival that later applies points at nothing (review 2.3, F16)",
+    "file": "src/normative/normative.ts",
+    "find": "      for (const c of b.conditions) a.restsOn.add(c.proposition);\n      if (!APPLYING.has(b.applicability)) continue;",
+    "replace": "      if (!APPLYING.has(b.applicability)) continue;\n      for (const c of b.conditions) a.restsOn.add(c.proposition);"
+  },
+  {
+    "id": "R8",
+    "why": "the priority reading no longer names the evaluations it was closed under (review 2.3, F4)",
+    "file": "src/normative/normative.ts",
+    "find": "      `Priority: read against the evaluation(s) on matter ${a.matter} for ${a.subject} as at ${a.at} in this call: ${rivals.length === 0 ? \"none\" : rivals.map((b) => b.id).sort().join(\", \")}.${elsewhere} Closure: an expectation on ${a.matter} not evaluated in this call as at ${a.at} was not read.`,",
+    "replace": "      `Priority.`,"
+  },
+  {
+    "id": "R9",
+    "why": "evidence alone refutes a condition whose settlers are declared, so the subject's own memo turns a law off (review 2.4)",
+    "file": "src/normative/normative.ts",
+    "find": "return reading.settlers.length > 0 ? \"FAILED_UNSETTLED\" : \"FAILED\";",
+    "replace": "return \"FAILED\";"
+  },
+  {
+    "id": "R10",
+    "why": "evidence alone refutes an exception whose settlers are declared, so the expectation reads as applying outright (review 2.4)",
+    "file": "src/normative/normative.ts",
+    "find": "return reading.settlers.length > 0 ? \"MET_UNSETTLED\" : \"MET\";",
+    "replace": "return \"MET\";"
+  },
+  {
+    "id": "R11",
+    "why": "an evaluation applying a reading of the provision that knowledge contradicts says nothing of it (review 2.5)",
+    "file": "src/normative/normative.ts",
+    "find": "  if (!normativeReading.accepted) {",
+    "replace": "  if (false) {"
+  },
+  {
+    "id": "R12",
+    "why": "a contradicted binding reads as bound, and its contradiction becomes the requirement's word (review 2.6, F12)",
+    "file": "src/normative/normative.ts",
+    "find": "    return { name, state, bindings: read };\n  });\n  const bound = parameters.flatMap((p) => (p.state === \"BOUND\" ? p.bindings.filter((b) => b.standing !== \"CONTRADICTED\").map((b) => b.standing) : []));",
+    "replace": "    return { name, state, bindings: read };\n  });\n  const bound = parameters.flatMap((p) => (p.state === \"BOUND\" ? p.bindings.map((b) => b.standing) : []));"
+  },
+  {
+    "id": "R13",
+    "why": "a contradicted completeness statement reads the population as contradicted, although no member is (review 2.6, F12)",
+    "file": "src/normative/normative.ts",
+    "find": "completeness.standing === \"CONTRADICTED\" ? \"UNSUPPORTED\" : completeness.standing;",
+    "replace": "completeness.standing;"
+  },
+  {
+    "id": "R14",
+    "why": "a leaf about one instance is read for another, so one clause stands for twelve arrangements (review 2.7, stage 1 P13)",
+    "file": "src/normative/normative.ts",
+    "find": "    if (!isAbout(proposition, about)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "R15",
+    "why": "the coverage closure no longer says that the periods are as the request's author listed them (review 2.7)",
+    "file": "src/normative/normative.ts",
+    "find": ", each over the period its author listed, which no record here checks.`",
+    "replace": ".`"
+  },
+  {
+    "id": "R16",
+    "why": "a PREVAILS sourced by an unsupported or claimed proposition displaces a regime (review 2.8, F28)",
+    "file": "src/normative/normative.ts",
+    "find": "    if (settledBy === undefined && !standsOnEvidence) {",
+    "replace": "    if (settledBy === undefined && !standsOnEvidence && source.summary === \"CONTRADICTED\") {"
+  },
+  {
+    "id": "S1",
+    "why": "a refuted condition beside a contested one reads as contested, so 'does not apply' is lost",
+    "file": "src/normative/normative.ts",
+    "find": "  if (outcomes.includes(\"FAILED\")) return \"DOES_NOT_APPLY\";\n  if (outcomes.includes(\"FAILED_UNSETTLED\")) return \"DOES_NOT_APPLY_UNSETTLED\";\n  if (outcomes.includes(\"CONTESTED\")) return \"CONTESTED\";",
+    "replace": "  if (outcomes.includes(\"CONTESTED\")) return \"CONTESTED\";\n  if (outcomes.includes(\"FAILED\")) return \"DOES_NOT_APPLY\";\n  if (outcomes.includes(\"FAILED_UNSETTLED\")) return \"DOES_NOT_APPLY_UNSETTLED\";"
+  },
+  {
+    "id": "S2",
+    "why": "a PREVAILS sourced by a contradicted proposition still orders",
+    "file": "src/normative/normative.ts",
+    "find": "    if (settledBy === undefined && !standsOnEvidence) {",
+    "replace": "    if (settledBy === undefined && !standsOnEvidence && source.summary !== \"CONTRADICTED\") {"
+  },
+  {
+    "id": "S3",
+    "why": "a PREVAILS out of force still orders",
+    "file": "src/normative/normative.ts",
+    "find": "r.kind === \"PREVAILS\" && inForceAt(r.inForce, a.at) &&",
+    "replace": "r.kind === \"PREVAILS\" &&"
+  },
+  {
+    "id": "S4",
+    "why": "an exception documented but not settled reads as the labelled default, so a claimed exemption is ignored",
+    "file": "src/normative/normative.ts",
+    "find": "    case \"UNSETTLED\":\n      return \"UNKNOWN\";",
+    "replace": "    case \"UNSETTLED\":\n      return \"MET_BY_DEFAULT\";"
+  },
+  {
+    "id": "S5",
+    "why": "two evaluations of one expectation for one subject are set in conflict with each other",
+    "file": "src/normative/normative.ts",
+    "find": " && b.expectation.key !== a.expectation.key);",
+    "replace": ");"
+  },
+  {
+    "id": "S6",
+    "why": "a window fully covered throughout reads as partly covered",
+    "file": "src/normative/normative.ts",
+    "find": "  return gaps.length === 0 ? \"COVERED\" :",
+    "replace": "  return gaps.length === 0 ? \"PARTLY_COVERED\" :"
+  },
+  {
+    "id": "S7",
+    "why": "the digest omits the evidence records read, so an enumeration at another revision reproduces an old digest",
+    "file": "src/normative/normative.ts",
+    "find": "      evidence: [...draft.evidenceRead].sort().map((id) => model.evidence.get(id)),",
+    "replace": "      evidence: [],"
+  },
+  {
+    "id": "S8",
+    "why": "the digest omits the bindings read, so two bound values share one digest",
+    "file": "src/normative/normative.ts",
+    "find": "      relations: byId(draft.relationsRead),",
+    "replace": "      relations: [],"
+  },
+  {
+    "id": "S9",
+    "why": "a population's enumeration evidence is left out of restsOn (F16)",
+    "file": "src/normative/normative.ts",
+    "find": "    restsOn.add(p.enumeratedBy);\n",
+    "replace": ""
+  },
+  {
+    "id": "S10",
+    "why": "a population member listed twice is counted twice",
+    "file": "src/normative/normative.ts",
+    "find": "          if (seen.has(entry.member)) throw",
+    "replace": "          if (false) throw"
+  },
+  {
+    "id": "S11",
+    "why": "two relations may share an id, so a restsOn entry names two records",
+    "file": "src/normative/normative.ts",
+    "find": "    if (relationIds.has(entry.id)) throw",
+    "replace": "    if (false) throw"
+  },
+  {
+    "id": "S12",
+    "why": "an evaluation may be about a concept the record does not hold",
+    "file": "src/normative/normative.ts",
+    "find": "    if (!reading.model.concepts.has(request.subject)) throw",
+    "replace": "    if (false) throw"
+  },
+  {
+    "id": "S13",
+    "why": "a contradiction outranks a declared settler's acceptance, so a settled condition reads refuted",
+    "file": "src/normative/normative.ts",
+    "find": "  if (settledBy !== undefined) state = \"SETTLED\";\n  else if (grade.summary === \"CONTRADICTED\") state = supports ? \"CONTESTED\" : \"REFUTED\";",
+    "replace": "  if (grade.summary === \"CONTRADICTED\") state = supports ? \"CONTESTED\" : \"REFUTED\";\n  else if (settledBy !== undefined) state = \"SETTLED\";"
+  },
+  {
+    "id": "S14",
+    "why": "a request may carry both or neither of a requirement and a population",
+    "file": "src/normative/normative.ts",
+    "find": "    if ((request.requirement === undefined) === (request.population === undefined)) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "S15",
+    "why": "a PREVAILS relation accepts an UNLESS condition",
+    "file": "src/normative/normative.ts",
+    "find": "buildCondition(reading, `Condition ${index + 1} of relation \"${entry.id}\"`, condition, false)",
+    "replace": "buildCondition(reading, `Condition ${index + 1} of relation \"${entry.id}\"`, condition, true)"
+  },
+  {
+    "id": "S16",
+    "why": "an observation's evidence may contradict the leaf it is said to cover",
+    "file": "src/normative/normative.ts",
+    "find": "b.evidence === observation.evidence && b.proposition === observation.proposition && b.stance === \"SUPPORTS\"",
+    "replace": "b.evidence === observation.evidence && b.proposition === observation.proposition"
+  },
+  {
+    "id": "S17",
+    "why": "a bound parameter's standing does not cap a population",
+    "file": "src/normative/normative.ts",
+    "find": "    const capped = weakest([...members.map((m) => m.standing), completenessCap, ...bound]);",
+    "replace": "    const capped = weakest([...members.map((m) => m.standing), completenessCap]);"
+  },
+  {
+    "id": "S18",
+    "why": "population members and their leaves are left out of restsOn (F16)",
+    "file": "src/normative/normative.ts",
+    "find": "      entry.leaves.forEach((leaf) => restsOn.add(leaf));\n      restsOn.add(entry.member);\n",
+    "replace": ""
+  },
+  {
+    "id": "B1",
+    "why": "covered time no longer carries the standing its evidence licenses, so a policy document covers a year as demonstrated (blind review B1, F10)",
+    "file": "src/normative/normative.ts",
+    "find": "  return LEVELS.find((level) => sameCoverage(read(level), whole)) ?? \"UNSUPPORTED\";",
+    "replace": "  return \"DEMONSTRATED\";"
+  },
+  {
+    "id": "B3",
+    "why": "one proposition may be the leaf of two members, so a statement about every member borne on once counts once per member (blind review B3, stage 1 P13)",
+    "file": "src/normative/normative.ts",
+    "find": "            if (other !== undefined) {\n              throw new Error(",
+    "replace": "            if (other !== undefined && other === \"\") {\n              throw new Error("
+  },
+  {
+    "id": "B2",
+    "why": "rivals are read across moments, so an evaluation conflicts with one as at another moment under an expectation not in force at its own (blind review B2)",
+    "file": "src/normative/normative.ts",
+    "find": "    const rivals = onMatter.filter((b) => b.at === a.at).sort(",
+    "replace": "    const rivals = onMatter.filter((b) => b.at === a.at || true).sort("
+  },
+  {
+    "id": "B4",
+    "why": "any acceptance makes a PREVAILS source accepted, so one acceptance settles nothing on a condition and orders as a relation source (blind review B4, Q58)",
+    "file": "src/normative/normative.ts",
+    "find": "    const settledBy = acceptedBy.find((s) => r.settlers.some((settler) => matchesSettler(settler, s)));",
+    "replace": "    const settledBy = acceptedBy[0];"
+  },
+  {
+    "id": "B5",
+    "why": "a contradicted leaf still covers time through its supporting observations (blind review B5)",
+    "file": "src/normative/normative.ts",
+    "find": "      if (grade.summary === \"CONTRADICTED\") continue;\n",
+    "replace": ""
+  },
+  {
+    "id": "B6",
+    "why": "an unaccepted PREVAILS relation removes the conflict reading, so adding a relation nobody supports makes a conflict disappear (blind review B6)",
+    "file": "src/normative/normative.ts",
+    "find": "      a.conflicts.add(b.id);\n      a.qualifications.push(\n        ordering.length > 0",
+    "replace": "      if (ordering.length === 0 && between.length > 0) continue;\n      a.conflicts.add(b.id);\n      a.qualifications.push(\n        ordering.length > 0"
+  },
+  {
+    "id": "B7",
+    "why": "an evaluation both displaced and prevailing on one matter no longer says the orderings may not compose (blind review B7)",
+    "file": "src/normative/normative.ts",
+    "find": "    if (a.displacedBy.size > 0 && a.prevailsOver.size > 0) {",
+    "replace": "    if (a.displacedBy.size > 0 && a.prevailsOver.size > 0 && a.prevailsOver.size < 0) {"
+  },
+  {
+    "id": "B8",
+    "why": "a displaced evaluation is silent about the standing of the reading that displaces it (blind review B8)",
+    "file": "src/normative/normative.ts",
+    "find": "          const rivalText = rivalReading.accepted\n            ? \"\"",
+    "replace": "          const rivalText = rivalReading.accepted || true\n            ? \"\""
+  },
+  {
+    "id": "B9",
+    "why": "a contested binding stays a candidate, so one contradicted binding beside an accepted one reads as a conflict (blind review B9)",
+    "file": "src/normative/normative.ts",
+    "find": "    const candidates = read.filter((b) => b.standing !== \"CONTRADICTED\");",
+    "replace": "    const candidates = read;"
+  },
+  {
+    "id": "B10",
+    "why": "a population whose completeness is contradicted reads its window as covered on the listed members alone (blind review B10)",
+    "file": "src/normative/normative.ts",
+    "find": "    const readCapped: CoverageReading = population?.completeness.standing === \"CONTRADICTED\" && read === \"COVERED\" ? \"PARTLY_COVERED\" : read;",
+    "replace": "    const readCapped: CoverageReading = read;"
+  },
+  {
+    "id": "B10s",
+    "why": "a population's coverage standing is not capped by its completeness, so a demonstrated member covers at DEMONSTRATED under an asserted enumeration (blind review B10)",
+    "file": "src/normative/normative.ts",
+    "find": "    const restsAt = completenessCap === undefined ? coverageStanding(wholeAt, whole) : weakest([coverageStanding(wholeAt, whole), completenessCap]);",
+    "replace": "    const restsAt = coverageStanding(wholeAt, whole);"
+  },
+  {
+    "id": "BR-N1",
+    "why": "displacedBy keeps one displacer, the last met in the order of the call, so the field and the summary follow request order under one digest (blind repeat N1)",
+    "file": "src/normative/normative.ts",
+    "find": "          a.displacedBy.add(b.id);",
+    "replace": "          a.displacedBy.clear();\n          a.displacedBy.add(b.id);"
+  },
+  {
+    "id": "BR-N2",
+    "why": "a contradicted requirement whose window another route covers no longer says that standing and coverage are two readings, so COVERED reads as the requirement holding (blind repeat N2, the owner's decision)",
+    "file": "src/normative/normative.ts",
+    "find": "    if (contradictedWord !== undefined && readCapped !== \"NOT_COVERED\") {",
+    "replace": "    if (contradictedWord !== undefined && readCapped !== \"NOT_COVERED\" && readCapped === \"NOT_COVERED\") {"
+  },
+  {
+    "id": "BR-N3",
+    "why": "a statement about several members may be read as one member's leaf, so one collective claim under its own id per member manufactures member-specific demonstrations (blind repeat N3, stage 1 P13)",
+    "file": "src/normative/normative.ts",
+    "find": "    if (shared.length > 0) {",
+    "replace": "    if (shared.length > 0 && shared.length < 0) {"
+  },
+  {
+    "id": "C1",
+    "why": "the request's lists are digested in the order given, so equivalent requests have different digests (blind review C1)",
+    "file": "src/normative/normative.ts",
+    "find": "  return [...items].sort((x, y) => {\n    const a = canonical(x);\n    const b = canonical(y);\n    return a < b ? -1 : a > b ? 1 : 0;\n  });",
+    "replace": "  return [...items];"
+  },
+  {
+    "id": "C2",
+    "why": "rivals are read in the order of the call, so the qualifications and the canonical output of one evaluation differ between two calls (blind review C2, review 2.19)",
+    "file": "src/normative/normative.ts",
+    "find": "    const rivals = onMatter.filter((b) => b.at === a.at).sort((x, y) => (x.id < y.id ? -1 : x.id > y.id ? 1 : 0));",
+    "replace": "    const rivals = onMatter.filter((b) => b.at === a.at).reverse();"
+  },
+  {
+    "id": "C3",
+    "why": "a wildcard settler matches by prefix without the slash, so counsel/Personnel/z settles for counsel/Person/* (blind review C3)",
+    "file": "src/normative/normative.ts",
+    "find": "if (settler.endsWith(\"/*\")) return source.startsWith(settler.slice(0, -1));",
+    "replace": "if (settler.endsWith(\"/*\")) return source.startsWith(settler.slice(0, -2));"
+  },
+  {
+    "id": "C4",
+    "why": "a declaration nothing reaches counts as support, so a refuted condition reads contested and does-not-apply is lost (blind review C4)",
+    "file": "src/normative/normative.ts",
+    "find": "const supports = Object.entries(grade.supports).some(([licence, ids]) => licence !== \"declares\" && ids.length > 0);",
+    "replace": "const supports = Object.entries(grade.supports).some(([, ids]) => ids.length > 0);"
+  },
+  {
+    "id": "C5",
+    "why": "adjacent periods are not merged, so a closed-open period no longer composes with its neighbour (F19; blind review C5)",
+    "file": "src/normative/period.ts",
+    "find": "    if (compareInstants(next.start, last.end) <= 0) {",
+    "replace": "    if (compareInstants(next.start, last.end) < 0) {"
+  },
+  {
+    "id": "C7",
+    "why": "a period contains its end instant, so an expectation is in force at the instant it lapses (F19; blind review C7)",
+    "file": "src/normative/period.ts",
+    "find": "(p.end === undefined || compareInstants(at, p.end) < 0)",
+    "replace": "(p.end === undefined || compareInstants(at, p.end) <= 0)"
+  },
+  {
+    "id": "C13",
+    "why": "the digest omits the moment, so two readings as at different moments share a digest (blind review C13)",
+    "file": "src/normative/normative.ts",
+    "find": "      request: { id: draft.id, subject: draft.subject, at: draft.at },",
+    "replace": "      request: { id: draft.id, subject: draft.subject },"
+  },
+  {
+    "id": "C14",
+    "why": "the digest omits the expectation record, so a changed period of force or matter reproduces an old digest (blind review C14)",
+    "file": "src/normative/normative.ts",
+    "find": "      expectation: draft.expectation,\n      request:",
+    "replace": "      request:"
+  },
+  {
+    "id": "C16",
+    "why": "an acceptance of a relation condition by a source its settlers do not name counts as meeting it (blind review C16, Q58)",
+    "file": "src/normative/normative.ts",
+    "find": "const pending = r.conditions.map((c) => readCondition(model, c)).filter((c) => outcome(c) !== \"MET\");",
+    "replace": "const pending = r.conditions.map((c) => readCondition(model, c)).filter((c) => outcome(c) !== \"MET\" && c.undeclaredAcceptances.length === 0);"
+  },
+  {
+    "id": "C17",
+    "why": "the displacement sentence names a standing the source does not have (blind review C17)",
+    "file": "src/normative/normative.ts",
+    "find": "sourced by ${relation.proposition} (${standing(model, relation.proposition).summary}), whose conditions are met.${rivalText}",
+    "replace": "sourced by ${relation.proposition} (DEMONSTRATED), whose conditions are met.${rivalText}"
+  },
+  {
+    "id": "N-BOUND-1",
+    "why": "restsOn and the digest are no longer scoped to what the evaluation read: every proposition in the model is listed, so an unrelated world fact changes the reading (tests/packs/boundaries.test.ts, first, second and fifth scenarios)",
+    "file": "src/normative/normative.ts",
+    "find": "  const restsOn = [...draft.restsOn].sort();",
+    "replace": "  const restsOn = [...draft.restsOn, ...model.propositions.keys()].sort();"
+  }
+]

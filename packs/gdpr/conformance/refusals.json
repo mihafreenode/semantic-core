@@ -1,0 +1,76 @@
+[
+  {
+    "id": "gdpr-refuses-knowledge-as-condition",
+    "title": "Article 33(1) with the breach condition bound to the pack's definition of a breach",
+    "shows": "knowledge never becomes a condition: a DOMAIN proposition is refused where a fact about the target is asked for",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "gdpr.G-4-12", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": { "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" }, "observations": [] }
+        }
+      }
+    ],
+    "refused": "scoped DOMAIN"
+  },
+  {
+    "id": "gdpr-refuses-window-missing",
+    "title": "Article 33(1) without a window",
+    "shows": "an expectation the pack reads WITHIN a window cannot be read without one; the case must supply the window, its computer and the rule is the pack's",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" }
+        }
+      }
+    ],
+    "refused": "binds no window"
+  },
+  {
+    "id": "gdpr-refuses-open-ended-notification",
+    "title": "Article 33(1) with the notification listed as covering an open-ended period",
+    "shows": "an observation covers a closed period; an open end would read the notification as continuing because nothing recorded its end",
+    "packs": ["gdpr"],
+    "system": "halden",
+    "at": "2026-09-25T12:00:00Z",
+    "world": {
+      "evidence": [
+        { "id": "E-SA-NOTICE", "kind": "OBSERVATION", "anchor": "authority/Portal/breach-notice-4471", "revision": "2026-08-16", "provenance": { "source": "reviewer/Person/reviewer", "method": "OBSERVED", "capturedAt": "2026-09-10T16:40:00Z" }, "excerpt": "Notification received 16 August 2026 15:10 UTC, reference BN-4471." }
+      ],
+      "bearings": [{ "evidence": "E-SA-NOTICE", "proposition": "T20", "stance": "SUPPORTS" }]
+    },
+    "requests": [
+      {
+        "id": "EV-G-33-1",
+        "pack": "gdpr",
+        "expectation": "33(1)/sent1",
+        "subject": "w.Occ0814",
+        "bind": {
+          "conditions": { "established-in-union": "T-HALDEN-ESTABLISHED", "personal-data-processing": "T-APP-PROCESSES-PD", "controller": "T-HALDEN-CONTROLLER", "breach": "T-OCC-BREACH", "unlikely-risk": "T-33-NO-RISK" },
+          "requirement": { "notified-supervisory-authority": "T20" },
+          "time": {
+            "window": { "period": { "start": "2026-08-14T07:40:00Z", "end": "2026-08-17T08:00:00Z" }, "computedBy": "halden/Person/dpo" },
+            "observations": [{ "leaf": "notified-supervisory-authority", "evidence": "E-SA-NOTICE", "covers": { "start": "2026-08-16T15:10:00Z" } }]
+          }
+        }
+      }
+    ],
+    "refused": "open-ended period"
+  }
+]

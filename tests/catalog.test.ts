@@ -1,0 +1,242 @@
+/**
+ * Invariants of the standards catalog.
+ *
+ * `npm run catalog` already refuses a malformed entry, an undefined condition
+ * token, a quotation past the limit or a stale generated page. These tests
+ * cover the properties that the validator cannot state as a per-file rule:
+ * that the router stays small, deterministic and non-conclusive, that the
+ * catalog never leaks into the precedent corpus, and that the separation
+ * between a source and our reading of it is carried by structure rather than
+ * by good intentions.
+ */
+
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+// The catalog tooling is plain ESM JavaScript, like the corpus tooling.
+// @ts-expect-error untyped local module
+import { ROUTER_LIMIT, derive, loadCatalog, parsePackMap, parseQueries, route } from "../tools/catalog.mjs";
+// @ts-expect-error untyped local module
+import { loadCorpus } from "../tools/corpus.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+const catalog = loadCatalog(ROOT);
+const derived = derive(catalog);
+
+describe("the catalog loads", () => {
+  it("has no validation problems", () => {
+    expect(catalog.problems).toEqual([]);
+  });
+
+  it("holds at least one entry", () => {
+    expect(catalog.entries.length).toBeGreaterThan(0);
+  });
+});
+
+describe("the router", () => {
+  const queries = parseQueries(ROOT);
+  const packMap = parsePackMap(ROOT);
+  const answers = queries.map((query: any) => ({
+    query,
+    result: route(catalog, query.tokens, { packMap }),
+  }));
+
+  it("has enough worked project descriptions to be demonstrated", () => {
+    expect(queries.length).toBeGreaterThanOrEqual(8);
+    for (const query of queries) {
+      expect(String(query.description ?? ""), query.question).not.toEqual("");
+      expect(String(query.note ?? ""), query.question).not.toEqual("");
+    }
+  });
+
+  it("returns a small candidate set for every worked query", () => {
+    for (const { query, result } of answers) {
+      // The limit plus the coverage additions, which are capped at four.
+      expect(result.candidates.length, query.question).toBeLessThanOrEqual(ROUTER_LIMIT + 4);
+    }
+  });
+
+  it("is deterministic and does not depend on the order conditions are given in", () => {
+    for (const { query } of answers) {
+      const first = route(catalog, query.tokens, { packMap }).candidates.map((c: any) => c.entry.id);
+      const second = route(catalog, [...query.tokens].reverse(), { packMap }).candidates.map(
+        (c: any) => c.entry.id,
+      );
+      expect(new Set(second)).toEqual(new Set(first));
+    }
+  });
+
+  it("explains every candidate it returns", () => {
+    for (const { query, result } of answers) {
+      for (const candidate of result.candidates) {
+        expect(candidate.matched.length, `${query.question}: ${candidate.entry.id}`).toBeGreaterThan(0);
+        for (const line of candidate.matched) {
+          expect(line.reason.length).toBeGreaterThan(20);
+          expect(line.hits.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("ends every non-empty route in a question for a person", () => {
+    for (const { query, result } of answers) {
+      if (result.candidates.length === 0) continue;
+      expect(result.specialistQuestion, query.question).not.toEqual("");
+    }
+  });
+
+  it("tells at least one worked query that a question needs a specialist", () => {
+    const withSpecialist = answers.filter(({ result }: any) => result.specialist.length > 0);
+    expect(withSpecialist.length).toBeGreaterThan(0);
+    for (const { result } of withSpecialist) {
+      for (const item of result.specialist) {
+        expect(item.line.verdict).toEqual("REQUIRES SPECIALIST DETERMINATION");
+      }
+    }
+  });
+
+  it("says what these facts do not appear to reach, with the fact that would reverse it", () => {
+    const withNegative = answers.filter(({ result }: any) => result.notApplicable.length > 0);
+    expect(withNegative.length).toBeGreaterThan(0);
+    for (const { result } of withNegative) {
+      for (const item of result.notApplicable) {
+        expect(item.line.verdict).toEqual("DOES NOT APPEAR RELEVANT");
+        expect(item.line.reason.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("never puts one source in both the investigate and the not-reached lists", () => {
+    for (const { query, result } of answers) {
+      const investigate = new Set(result.candidates.map((c: any) => c.entry.id));
+      for (const item of result.notApplicable) {
+        expect(investigate.has(item.entry.id), `${query.question}: ${item.entry.id}`).toBe(false);
+      }
+    }
+  });
+
+  it("names the packs worth reading, and how each was reached", () => {
+    for (const { result } of answers) {
+      for (const pack of result.packs) {
+        expect(pack.viaMap.length + pack.viaSources.length).toBeGreaterThan(0);
+      }
+    }
+  });
+
+  it("reports what it suppressed rather than silently truncating", () => {
+    const everyToken = [...derived.conditionIndex.keys()];
+    const result = route(catalog, everyToken, { packMap });
+    expect(result.candidates.length).toBeLessThanOrEqual(ROUTER_LIMIT + 4);
+    if (catalog.entries.length > ROUTER_LIMIT) {
+      expect(result.suppressed).toBeGreaterThan(0);
+    }
+  });
+
+  it("answers a condition no entry addresses by naming the gap", () => {
+    const unused = catalog.vocab.conditions.filter((token: string) => !derived.conditionIndex.has(token));
+    if (unused.length === 0) return;
+    const result = route(catalog, [unused[0]], { packMap });
+    expect(result.candidates.length).toEqual(0);
+    expect(result.uncovered).toContain(unused[0]);
+  });
+});
+
+describe("every entry", () => {
+  it("carries at least one applicability line and one specialist question", () => {
+    for (const entry of catalog.entries) {
+      expect(entry.applicability.length, entry.id).toBeGreaterThan(0);
+      expect(entry.counts.specialist, entry.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("names a source the packs can be traced to, or says no pack cites it", () => {
+    for (const entry of catalog.entries) {
+      const relationships = entry.sections.get("## Pack relationships") ?? "";
+      if (entry.packs.length === 0) {
+        expect(relationships.length, `${entry.id}: uncited entry must explain itself`).toBeGreaterThan(80);
+      }
+    }
+  });
+
+  it("keeps normative wording out of our own sections", () => {
+    for (const entry of catalog.entries) {
+      for (const heading of ["## Semantic reading", "## Assurance questions", "## Specialist questions"]) {
+        const text = entry.sections.get(heading) ?? "";
+        expect(/\bshall\b/i.test(text), `${entry.id} ${heading}`).toBe(false);
+      }
+    }
+  });
+
+  it("dates both the reading and the status check", () => {
+    for (const entry of catalog.entries) {
+      expect(entry.data.researched, entry.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(entry.data.status_checked, entry.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+});
+
+describe("the catalog does not leak into the corpus", () => {
+  const corpus = loadCorpus(ROOT);
+
+  it("has no precedent citing a catalog entry as a witness", () => {
+    const ids = new Set(catalog.entries.map((entry: any) => entry.id));
+    for (const precedent of corpus.precedents) {
+      for (const witness of precedent.witnesses ?? []) {
+        expect(ids.has(witness), `${precedent.id} cites ${witness}`).toBe(false);
+      }
+    }
+  });
+
+  it("keeps the two bodies of knowledge in separate directories", () => {
+    for (const entry of catalog.entries) {
+      expect(entry.file.startsWith("catalog/sources/")).toBe(true);
+    }
+  });
+});
+
+describe("applicability", () => {
+  it("never rests a positive verdict on who the reader is alone", () => {
+    const carrying = new Set(catalog.vocab.carrying);
+    for (const entry of catalog.entries) {
+      for (const line of entry.applicability) {
+        if (!["LIKELY RELEVANT", "MAY APPLY"].includes(line.verdict)) continue;
+        const carries = line.conditions.some((token: string) => carrying.has(token));
+        expect(carries, `${entry.id}: ${line.verdict} | ${line.conditions.join(", ")}`).toBe(true);
+      }
+    }
+  });
+
+  it("gives a reason long enough to name the source's own trigger", () => {
+    for (const entry of catalog.entries) {
+      for (const line of entry.applicability) {
+        expect(line.reason.length, `${entry.id}: ${line.conditions.join(", ")}`).toBeGreaterThan(30);
+      }
+    }
+  });
+
+  it("never states a conclusion about a reader", () => {
+    const forbidden = /\byou (?:must|are required|have to)\b|\bthis applies to you\b/i;
+    for (const entry of catalog.entries) {
+      for (const line of entry.applicability) {
+        expect(forbidden.test(line.reason), `${entry.id}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe("versioned evidence", () => {
+  it("keeps a superseded or withdrawn entry only with a reason to keep it", () => {
+    for (const entry of catalog.entries) {
+      if (!["superseded", "withdrawn"].includes(entry.data.status)) continue;
+      expect(String(entry.data.still_relevant_for ?? "").length, entry.id).toBeGreaterThan(10);
+    }
+  });
+
+  it("groups every entry under a lineage", () => {
+    for (const entry of catalog.entries) {
+      expect(String(entry.data.lineage ?? ""), entry.id).not.toEqual("");
+    }
+  });
+});

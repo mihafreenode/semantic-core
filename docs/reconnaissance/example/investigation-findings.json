@@ -1,0 +1,273 @@
+{
+  "$comment": "What a repository investigation directed by the investigation brief found, recorded in the same shape as the model so the same factory checks it. Merged into working-model.json by tools/recon.mjs. Simulated for the worked example.",
+  "concepts": [
+    {
+      "id": "PlanningDemand",
+      "name": "Planning demand",
+      "kind": "ENTITY",
+      "description": "Demand handed to production planning when an order is released."
+    },
+    {
+      "id": "ErpExport",
+      "name": "ERP export",
+      "kind": "ACTION"
+    },
+    {
+      "id": "Erp",
+      "name": "ERP",
+      "kind": "EXTERNAL",
+      "description": "Receives exported sales orders."
+    },
+    {
+      "id": "OutstandingOrdersReport",
+      "name": "Outstanding orders report",
+      "kind": "VIEW"
+    },
+    {
+      "id": "ApprovalPage",
+      "name": "Approval screen",
+      "kind": "VIEW"
+    }
+  ],
+  "propositions": [
+    {
+      "id": "P-RELEASE-2",
+      "kind": "RELATIONSHIP",
+      "from": "ProductionRelease",
+      "relation": "TRIGGERS",
+      "to": "PlanningDemand"
+    },
+    {
+      "id": "P-RELEASE-3",
+      "kind": "RELATIONSHIP",
+      "from": "ProductionRelease",
+      "relation": "TRIGGERS",
+      "to": "ErpExport"
+    },
+    {
+      "id": "P-ERP-1",
+      "kind": "RELATIONSHIP",
+      "from": "Erp",
+      "relation": "READS",
+      "to": "ErpExport"
+    },
+    {
+      "id": "P-REPORT-1",
+      "kind": "RELATIONSHIP",
+      "from": "OutstandingOrdersReport",
+      "relation": "READS",
+      "to": "Approved"
+    },
+    {
+      "id": "P-UI-1",
+      "kind": "RELATIONSHIP",
+      "from": "ApprovalPage",
+      "relation": "READS",
+      "to": "Approve"
+    },
+    {
+      "id": "P-RECORD-1",
+      "kind": "STATEMENT",
+      "statement": "An approval record stores exactly one approver.",
+      "about": [
+        "ApprovalRecord"
+      ]
+    },
+    {
+      "id": "P-ADMIN-1",
+      "kind": "STATEMENT",
+      "statement": "An administrator may modify an approved order.",
+      "about": [
+        "Approved",
+        "EditOrder"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E-RELEASE-HANDLER",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/ProductionReleaseHandler",
+      "revision": "a1b2c3d",
+      "excerpt": "Handles OrderApprovedEvent; creates a PlanningDemand; enqueues ErpExportJob.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:00:00Z"
+      }
+    },
+    {
+      "id": "E-ERP-JOB",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/ErpExportJob",
+      "revision": "a1b2c3d",
+      "excerpt": "Posts the sales order to the ERP after release.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:00:00Z"
+      }
+    },
+    {
+      "id": "E-ERP-CONTRACT",
+      "kind": "CONTRACT",
+      "anchor": "erp/Operation/PostSalesOrder",
+      "revision": "2024-11",
+      "excerpt": "Accepts a sales order with status; reversal semantics not documented.",
+      "provenance": {
+        "source": "erp/Document/integration-guide",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:10:00Z"
+      }
+    },
+    {
+      "id": "E-REPORT-QUERY",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/OutstandingOrdersQuery",
+      "revision": "a1b2c3d",
+      "excerpt": "WHERE state = 'Approved' AND released_at IS NULL",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:15:00Z"
+      }
+    },
+    {
+      "id": "E-NOTIFY-HANDLER",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/CustomerNotificationHandler",
+      "revision": "a1b2c3d",
+      "excerpt": "Handles OrderApprovedEvent; emails the customer.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:15:00Z"
+      }
+    },
+    {
+      "id": "E-APPROVAL-PAGE",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/ApprovalPage",
+      "revision": "a1b2c3d",
+      "excerpt": "Single Approve button; shows approver and time from the approval record.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:20:00Z"
+      }
+    },
+    {
+      "id": "E-APPROVER-COLUMN",
+      "kind": "SCHEMA",
+      "anchor": "orders/Column/approval_records.approver_id",
+      "revision": "a1b2c3d",
+      "excerpt": "NOT NULL, single column; no approval stage or sequence.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:20:00Z"
+      }
+    },
+    {
+      "id": "E-ADMIN-UPDATE",
+      "kind": "IMPLEMENTATION",
+      "anchor": "orders/Symbol/AdminOrderController.Update",
+      "revision": "a1b2c3d",
+      "excerpt": "Updates order fields without consulting OrderValidator.",
+      "provenance": {
+        "source": "orders/Repository/orders",
+        "method": "EXTRACTED",
+        "capturedAt": "2026-09-13T11:25:00Z"
+      },
+      "reached": {
+        "callers": [
+          "ui/Route/admin-orders-update"
+        ],
+        "enumeration": {
+          "set": "references to AdminOrderController.Update under orders/ and ui/",
+          "by": "REFERENCES"
+        }
+      }
+    }
+  ],
+  "bearings": [
+    {
+      "evidence": "E-RELEASE-HANDLER",
+      "proposition": "P-RELEASE-1",
+      "stance": "SUPPORTS",
+      "note": "The consumer of OrderApprovedEvent is the release handler."
+    },
+    {
+      "evidence": "E-RELEASE-HANDLER",
+      "proposition": "P-RELEASE-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-RELEASE-HANDLER",
+      "proposition": "P-RELEASE-3",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ERP-JOB",
+      "proposition": "P-RELEASE-3",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ERP-CONTRACT",
+      "proposition": "P-ERP-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-REPORT-QUERY",
+      "proposition": "P-REPORT-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-NOTIFY-HANDLER",
+      "proposition": "P-NOTIFY-1",
+      "stance": "SUPPORTS",
+      "note": "The handler the template name suggested; SUSPECTED becomes INFERRED."
+    },
+    {
+      "evidence": "E-APPROVAL-PAGE",
+      "proposition": "P-UI-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-APPROVER-COLUMN",
+      "proposition": "P-RECORD-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-APPROVER-COLUMN",
+      "proposition": "P-APPROVE-2",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ADMIN-UPDATE",
+      "proposition": "P-ADMIN-1",
+      "stance": "SUPPORTS"
+    },
+    {
+      "evidence": "E-ADMIN-UPDATE",
+      "proposition": "P-APPROVED-1",
+      "stance": "CONTRADICTS",
+      "note": "The endpoint bypasses the validator that enforces immutability."
+    },
+    {
+      "evidence": "E-ADMIN-UPDATE",
+      "proposition": "P-APPROVED-2",
+      "stance": "CONTRADICTS"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C-1",
+      "between": [
+        "P-APPROVED-1",
+        "P-ADMIN-1"
+      ],
+      "note": "Documentation and tests say approved orders are immutable; the administration endpoint appears able to modify one."
+    }
+  ]
+}
