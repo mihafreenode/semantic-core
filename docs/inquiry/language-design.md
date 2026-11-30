@@ -57,7 +57,11 @@ another proposition's qualification, and a speaker's actual commitment. A bare
 Storing an epistemic status would duplicate the standing the model already derives.
 
 Chosen: optional `qualification` on the answer claim names a *speech act*, not a
-standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE or INFERRED_FROM_SEARCH. The permitted act is
+standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE, INFERRED_FROM_SEARCH or
+INFERRED_FROM_EVIDENCE. Search-specific wording requires searched support without
+implements support; implementation/schema/contract or mixed support uses neutral
+evidence wording. See the [F1/F2 correction](evidence-cardinality-correction.md).
+The permitted act is
 checked against the proposition's derived grounding and standing, with unresolved
 conflict taking priority. With no `text`, the factory generates a complete
 canonical-language sentence enclosing the exact proposition. If `text` is given,
@@ -114,6 +118,11 @@ follow canonical language so relationship propositions also have a canonical
 sentence. Templates use quotation to avoid inflecting arbitrary concept names;
 relationship wording does not perform Slovenian grammatical inflection. Slovenian
 relationship endpoints are quoted labels separated from the relation verb.
+With an explicit policy, a relationship's cardinality is included verbatim with
+a canonical-language label identifying target instances per source instance.
+That annotation is required in supplied strict answer text. Legacy omitted-policy
+relationship summaries retain the historical omission; they have no strict
+canonical-completeness guarantee.
 Explicit-language Markdown renders authored text literally, so Markdown/HTML
 syntax in a proposition or evidence passage cannot hide a qualification.
 

@@ -39,3 +39,10 @@ correction. `review-before-tests.txt` preserves the initial failing adversarial
 tests. `review-regression.txt` and `review-mutations.txt` record the corrected
 complete checks. See [the critical review](../critical-review.md) for severities,
 the difference between inherited limits and regressions, and the acceptance scope.
+
+## Independent-review corrections F1/F2
+
+`followup-before-tests.txt` records the new tests failing on the merged base.
+`followup-regression.txt` and `followup-mutations.txt` record the corrected full
+regression and all inquiry mutations. The [correction record](../evidence-cardinality-correction.md)
+explains why the previous successful suite missed the two defects.

@@ -124,5 +124,26 @@
     "file": "src/inquiry/document.ts",
     "find": "          if (qualification !== undefined) children.unshift([text(t(\"Qualification: {0}\", qualification))]);",
     "replace": "          // qualification omitted from the answer"
+  },
+  {
+    "id": "I19",
+    "why": "implementation evidence is falsely qualified as a search",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    return ground.standing.supports.searched.length > 0 && ground.standing.supports.implements.length === 0",
+    "replace": "    return true"
+  },
+  {
+    "id": "I20",
+    "why": "bare canonical answers still invent a search despite a correct structural qualifier",
+    "file": "src/inquiry/document.ts",
+    "find": "  if (ground.standing.summary === \"INFERRED\") return qualificationLabel(inquiry.language.presentation, qualification);",
+    "replace": "  if (ground.standing.summary === \"INFERRED\") return qualificationLabel(inquiry.language.presentation, \"INFERRED_FROM_SEARCH\");"
+  },
+  {
+    "id": "I21",
+    "why": "strict canonical relationships silently omit their cardinality",
+    "file": "src/inquiry/language.ts",
+    "find": "  if (proposition.cardinality === undefined) return wording;",
+    "replace": "  return wording;"
   }
 ]
