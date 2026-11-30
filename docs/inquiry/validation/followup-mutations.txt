@@ -1,0 +1,55 @@
+Command: npm run mutate:inquiry
+Base: 5004c3031dd3fc337189f5b502fc2eb2c8377d35
+Node: v24.19.0; npm: 11.17.0
+Paths redacted; line endings normalized.
+
+
+> semantic-core@0.0.0 mutate:inquiry
+> node tools/mutate.mjs mutations/inquiry.json
+
+  dead      I1  knowledge may bear on a proposition about the target, so a source saying that organisations do X becomes evidence that this one does
+            killed by the examination witness, what is refused > refuses the source's expectation as evidence that the depot meets it
+  dead      I2  a procedure's purpose no longer constrains what it is for, so a query to test an interpretation may name a question and a translation may name a proposition
+            killed by the retrieval witness, what is refused > refuses a query whose purpose does not fit what it is for
+  dead      I3  a procedure may yield knowledge or the asker's word as if it had been retrieved from the target
+            killed by the retrieval witness, what is refused > refuses knowledge yielded as if it had been retrieved from the corpus
+  dead      I4  a question may be closed by a proposition nothing bears on, so an unknown is answered by fiat
+            killed by the examination witness, what is refused > refuses a question closed by a proposition nothing bears on
+  dead      I5  an answer claim on an inference or an unresolved proposition needs no qualifier, so an inference becomes a stated fact by being written in the answer
+            killed by answer assurance boundaries > acceptance does not erase qualification in strict mode: P-HRAMBA
+  dead      I6  a contradiction no longer makes a proposition unresolved, so a contradicted interpretation grounds as an inference or as target evidence
+            killed by answer assurance boundaries > acceptance does not erase qualification in strict mode: P-OHRANJENA
+  dead      I7  the asker's word outranks the target's evidence in grounding, so a fact the corpus establishes is reported as merely stated by the user
+            killed by the retrieval witness, end to end > grounds a proposition the asker and the target both support in the target, not in the asker
+  dead      I8  evidence from a role nobody placed is accepted, so the boundary between knowledge and the target cannot be kept for it
+            killed by parties and scopes > refuses evidence anchored under a role no party places
+  dead      I9  a claim resting only on a person's word or a name needs no qualifier, so what the asker said is reported back as established
+            killed by answer assurance boundaries > acceptance does not erase qualification in strict mode: P-IZJAVA
+  dead      I10  a test of an interpretation the evidence has contradicted is still listed as current, so a plan is re-run out of habit after the correction
+            killed by the document and the digest > renders the committed witnesses exactly
+  dead      I11  a proposition without a scope is accepted, so nothing says whether it is about the domain or about the target and the boundary has nothing to check
+            killed by parties and scopes > refuses a proposition without a scope, and a scope for nothing
+  dead      I12  one role may be placed with two parties, so the same evidence is knowledge for one check and target for another
+            killed by parties and scopes > refuses one role placed with two parties
+  dead      I13  a structural qualifier can carry arbitrary misleading text
+            killed by canonical language and qualification > cannot use a structural marker to launder contradictory prose
+  dead      I14  a disputed proposition can be presented as merely unsupported
+            killed by answer assurance boundaries > cannot present an inferred relationship as verified causation
+  dead      I15  strict supported answers can introduce unrelated or stronger prose
+            killed by answer assurance boundaries > strict answers cannot add or strengthen the proposition P-ZAPIS
+  dead      I16  human acceptance suppresses strict qualification without evidence
+            killed by answer assurance boundaries > acceptance does not erase qualification in strict mode: P-HRAMBA
+  dead      I17  authored Markdown can hide the qualification with a raw HTML comment
+            killed by answer assurance boundaries > renders authored Markdown and HTML syntax literally, including an attempted hidden qualifier
+  dead      I18  the answer drops its separately rendered qualification
+            killed by answer assurance boundaries > keeps canonical wording separate from qualification in the answer and trace
+  dead      I19  implementation evidence is falsely qualified as a search
+            killed by F1: qualification must not invent a search > preserves actual supporting licences in en
+  dead      I20  bare canonical answers still invent a search despite a correct structural qualifier
+            killed by F1: qualification must not invent a search > preserves actual supporting licences in en
+  dead      I21  strict canonical relationships silently omit their cardinality
+            killed by F2: cardinality belongs to the canonical relationship > preserves counts from en in a en presentation
+
+21 mutations, 0 survived, 0 no-ops.
+
+Exit: 0

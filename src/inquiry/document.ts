@@ -271,7 +271,7 @@ function answerQualification(inquiry: Inquiry, claim: Inquiry["answer"][number])
   const wording = inquiryPhrase(inquiry.model, inquiry.model.propositions.get(claim.proposition)!, inquiry.language.canonical);
   if (needsQualifier(ground, false) || claim.qualification !== undefined || claim.text === qualifiedClaimText(inquiry.language.canonical, qualification, wording)) return qualificationLabel(inquiry.language.presentation, qualification);
   if (ground.standing.summary === "ASSERTED") return qualificationLabel(inquiry.language.presentation, "REPORTED");
-  if (ground.standing.summary === "INFERRED") return message(inquiry.language.presentation, "Inferred from a bounded search, not independently verified.");
+  if (ground.standing.summary === "INFERRED") return qualificationLabel(inquiry.language.presentation, qualification);
   return undefined;
 }
 function localizedEvidenceItem(inquiry: Inquiry, artefact: Evidence) {

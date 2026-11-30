@@ -550,7 +550,12 @@ export function requiredQualification(ground: PropositionGrounding): Qualificati
   if (ground.grounding === "UNRESOLVED") return "DISPUTED";
   if (ground.grounding === "INFERENCE") return "NOT_ESTABLISHED";
   if (ground.standing.summary === "SUSPECTED") return "TENTATIVE";
-  if (ground.standing.summary === "INFERRED") return "INFERRED_FROM_SEARCH";
+  if (ground.standing.summary === "INFERRED") {
+    // INFERRED can arise from implementation/schema/contract as well as search.
+    // Only describe a search when it is the inferred basis, not merely the status.
+    return ground.standing.supports.searched.length > 0 && ground.standing.supports.implements.length === 0
+      ? "INFERRED_FROM_SEARCH" : "INFERRED_FROM_EVIDENCE";
+  }
   return "REPORTED";
 }
 

@@ -1,5 +1,11 @@
 # PR #1: critical review of answer assurance and Slovenian terminology
 
+**Correction after independent acceptance review:** the acceptance recommendation
+below was withdrawn. F1 exposed the false assumption that every INFERRED standing
+comes from search; F2 exposed omitted relationship cardinality. The follow-up
+[correction record](evidence-cardinality-correction.md) supersedes those claims
+and describes the bounded fixes. The earlier execution logs remain unchanged.
+
 Reviewed revision: `87fe25e9444a2e42fb8518416851c873a1a1ab32` against pre-PR baseline
 `e9f9881b75b4b66f02143c8c47d7c2001bc1322c`. This is a second adversarial pass by the
 implementation agent, not a blind or independent human evaluation. The user's
@@ -50,7 +56,8 @@ negated, translated or otherwise grammatically transformed.
 
 ASSERTED receives the presentation caveat "reported, not independently
 established". INFERRED receives "inferred from a bounded search, not independently
-verified" (the reconnaissance standing derives this from the searched licence).
+verified" (this was the incorrect search-only assumption exposed by F1; see the
+correction linked above).
 The optional speech act INFERRED_FROM_SEARCH distinguishes that inference from
 somebody's report. These presentation caveats do not change standing or evidence.
 
@@ -96,7 +103,7 @@ official Slovenian terminology standard or an independent translator's approval.
 | DEMONSTRATED | IZKAZANO | support by an observation; no universal truth verdict |
 | ASSERTED / asserts | NAVEDENO V VIRU / navaja | a documentary assertion, not independently verified fact |
 | CLAIMED / claims | ZATRJEVANO / zatrjuje | a person's testimony, distinct from documentary assertion |
-| INFERRED | IZPELJANO | standing from the bounded searched licence; displayed with its limit |
+| INFERRED | IZPELJANO | the original search-only reading was incorrect; implements and searched both yield this standing, as corrected in F1 |
 | SUSPECTED | NAKAZANO | naming suggests, not confirmation |
 | UNSUPPORTED | NEPODPRTO | no supporting evidence, not falsehood |
 | CONTRADICTED | Z NASPROTNIMI DOKAZI | contrary evidence, not disproof |

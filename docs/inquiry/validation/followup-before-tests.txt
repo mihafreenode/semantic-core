@@ -1,0 +1,258 @@
+Command: npx vitest run tests/inquiry/evidence-cardinality.test.ts --reporter=dot
+Base: 5004c3031dd3fc337189f5b502fc2eb2c8377d35
+Node: v24.19.0; npm: 11.17.0
+Paths redacted; line endings normalized.
+
+
+ RUN  v5.0.0 <checkout>
+
+xx··xxxx·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F1: qualification must not invent a search > preserves actual supporting licences in en
+AssertionError: expected '# Inquiry\n\n*What was understood, in…' to contain 'Inferred from the recorded evidence, …'
+
+- Expected
++ Received
+
+- Inferred from the recorded evidence, not independently verified.
++ # Inquiry
++
++ *What was understood, inferred, found and left open; then the answer with its grounding*
++
++ What does the record establish?
++
++ > Groundings: ASKER, only the asker's word bears on it; KNOWLEDGE, domain meaning from Semantic Core and nothing from the target; TARGET, evidence from the corpus or the supplied material; INFERENCE, nothing bears on it; UNRESOLVED, contradicted or one side of an open conflict. Standings are the reconnaissance machinery's: DEMONSTRATED, ASSERTED, INFERRED, CLAIMED, SUSPECTED, UNSUPPORTED, CONTRADICTED.
++
++ > Nothing here is a determination. Knowledge establishes what a term means or what a source expects, never what the target does; an absence of evidence is an open question, not a finding; conclusions that need professional judgement stay with the person the inquiry was prepared for.
++
++ ## What was understood
++
++ Every proposition the inquiry holds, with the standing the evidence gives it and where that evidence comes from. A standing is derived from bearings and never written; a grounding is derived from the standing and the parties of the evidence. DOMAIN is what a term means or a source expects; TARGET is what this corpus says or this organisation does.
++
++ | id | scope | proposition | standing | grounding | supported by |
++ | --- | --- | --- | --- | --- | --- |
++ | `P` | TARGET | The archive retains attachments. | INFERRED | TARGET | the target |
++
++ Concepts the propositions are about:
++
++ - Archive (Archive)
++ - Attachment (Attachment)
++
++ ## What remains uncertain
++
++ - No open question is recorded. Either everything material is established, or nothing was asked; the answer below says which.
++
++ ## What was done to find out
++
++ Each procedure (a retrieval query, a verification step) has a purpose and names what it is for. A procedure that found nothing yields a SEARCH record with what it searched. A procedure is superseded when the question it was for is answered or the interpretation it was to test is contradicted.
++
++ - No procedure is recorded: nothing has been retrieved or verified yet.
++
++ ## What was found
++
++ Evidence by party. What the asker supplied is a person's word; what knowledge supplies establishes domain meaning; only what the target supplied establishes a fact about the target.
++
++ ### From the asker
++
++ No system role is placed with the asker.
++
++ - Nothing from the asker is recorded.
++
++ ### From knowledge
++
++ No system role is placed with knowledge.
++
++ - Nothing from knowledge is recorded.
++
++ ### From the target
++
++ Roles: archive.
++
++ - `E0` IMPLEMENTATION archive/Record/0
++   - provenance: archive/Record/0; method OBSERVED; captured 2026-11-30T10:00:00.000Z
++
++ ## Where the evidence disagrees
++
++ - No disagreement is recorded.
++
++ ## The answer, grounded
++
++ Answers reproduce canonical propositions with separate derived qualifications. This checks reference and wording, not truth, entailment or causal validity.
++
++ - `P` Canonical proposition: The archive retains attachments.
++   - Qualification: Inferred from a bounded search, not independently verified.
++   - INFERRED; grounding TARGET: evidence from the target.
++   - implements: E0
++   - read at archive
++
++ ## Trace
++
++ Claim, the proposition it states, its grounding, the evidence that bears on it with whose it is and what it licenses, the procedure that yielded the evidence, and the question the procedure was for. Read backwards from any sentence of the answer.
++
++ | claim | qualification | proposition | grounding | evidence | via | for question |
++ | --- | --- | --- | --- | --- | --- | --- |
++ | Canonical proposition: The archive retains attachments. | Inferred from a bounded search, not independently verified. | `P` | TARGET | E0 (the target, IMPLEMENTATION, implements) |  |  |
++
++ ---
++
++ Generated from the inquiry record by semantic-core. Where this page and the record disagree, the record wins; regenerate the page rather than editing it.
++
++ Rendered from model `sha256:8b36205b20005bafde9ca562711cc091b0eeb4212fbbff6baaae3132c4dd0acb` by an unpinned semantic-core tree.
++
+
+ ❯ tests/inquiry/evidence-cardinality.test.ts:31:26
+     29|         for (const render of [deliverMarkdown, deliverHtml]) {
+     30|           const output = render(document);
+     31|           expect(output).toContain(language === 'en' ? 'Inferred from …
+       |                          ^
+     32|           expect(output).not.toMatch(/bounded search|omejenega pregled…
+     33|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F1: qualification must not invent a search > preserves actual supporting licences in sl
+AssertionError: expected '# Poizvedba\n\n*Kaj je bilo razumljen…' to contain 'Izpeljano iz zabeleženih dokazov, ne …'
+
+- Expected
++ Received
+
+- Izpeljano iz zabeleženih dokazov, ne neodvisno preverjeno.
++ # Poizvedba
++
++ *Kaj je bilo razumljeno, sklepano, ugotovljeno in puščeno odprto; nato odgovor z dokazno podlago*
++
++ What does the record establish?
++
++ > Podlage: SPRAŠEVALEC, zgolj navedba spraševalca; ZNANJE, pomen na področju iz Semantic Core brez dokazov predmeta obravnave; PREDMET, dokazi iz korpusa ali predloženega gradiva; SKLEPANJE, brez dokazne povezave; NERAZREŠENO, nasprotni dokazi ali stran odprtega nesoglasja. Dokazni statusi iz rekonstrukcije so: IZKAZANO, NAVEDENO V VIRU, IZPELJANO, ZATRJEVANO, NAKAZANO, NEPODPRTO, Z NASPROTNIMI DOKAZI.
++
++ > Ta dokument ne podaja dokončne presoje. Znanje ugotavlja pomen izraza ali pričakovanje vira, nikoli ravnanja predmeta obravnave; odsotnost dokazov je odprto vprašanje, ne ugotovitev; sklepi, ki zahtevajo strokovno presojo, ostajajo v pristojnosti osebe, za katero je bila poizvedba pripravljena.
++
++ ## Kaj je bilo razumljeno
++
++ Vse trditve poizvedbe z dokaznim statusom in izvorom dokazov. Dokazni status se izpelje iz dokaznih povezav in se ne vpisuje; podlaga se izpelje iz statusa in pripadnosti dokazov. PODROČJE pomeni pomen izraza ali pričakovanje vira; PREDMET pomeni vsebino tega korpusa ali delovanje obravnavane organizacije.
++
++ | oznaka | obseg | trditev | dokazni status | podlaga | podpirajo |
++ | --- | --- | --- | --- | --- | --- |
++ | `P` | PREDMET | The archive retains attachments. | IZPELJANO | PREDMET | PREDMET |
++
++ Pojmi, na katere se nanašajo trditve:
++
++ - Archive (Archive)
++ - Attachment (Attachment)
++
++ ## Kaj ostaja negotovo
++
++ - Nobeno odprto vprašanje ni zabeleženo. Bodisi je vse bistveno ugotovljeno bodisi ni bilo nič vprašano; spodnji odgovor pokaže, kaj velja.
++
++ ## Kako smo iskali odgovore
++
++ Vsak postopek (iskanje ali preverjanje) ima namen in navedbo, čemu služi. Postopek, ki ni našel ničesar, vrne zapis ISKANJE z opredelitvijo pregledanega nabora. Postopek ni več aktualen, ko je njegovo vprašanje odgovorjeno ali ko dokazi nasprotujejo preverjani razlagi.
++
++ - Noben postopek ni zabeležen: nič še ni bilo pridobljeno ali preverjeno.
++
++ ## Kaj je bilo ugotovljeno
++
++ Dokazi po pripadnosti. Gradivo spraševalca je njegova navedba; znanje določa pomen na področju; le gradivo predmeta obravnave lahko ugotavlja dejstva o njem.
++
++ ### Izvor: SPRAŠEVALEC
++
++ Nobena sistemska vloga ni pripisana: SPRAŠEVALEC.
++
++ - Nič ni zabeleženo za: SPRAŠEVALEC.
++
++ ### Izvor: ZNANJE
++
++ Nobena sistemska vloga ni pripisana: ZNANJE.
++
++ - Nič ni zabeleženo za: ZNANJE.
++
++ ### Izvor: PREDMET
++
++ Vloge: archive.
++
++ - `E0` IZVEDBA archive/Record/0
++   - izvor: archive/Record/0; način OPAŽENO; zajeto 2026-11-30T10:00:00.000Z
++
++ ## Kje si dokazi nasprotujejo
++
++ - Nobeno nesoglasje ni zabeleženo.
++
++ ## Odgovor z dokazno podlago
++
++ Odgovori ponovijo kanonične trditve, njihove izpeljane opredelitve pa so prikazane ločeno. Preverjena sta sklic in besedilo, ne resničnost, pomensko sledenje ali veljavnost vzročne razlage.
++
++ - `P` Kanonična trditev: The archive retains attachments.
++   - Opredelitev: Izpeljano iz omejenega pregleda, ne neodvisno preverjeno.
++   - IZPELJANO; podlaga PREDMET: dokazi predmeta obravnave.
++   - izvaja: E0
++   - prebrano pri archive
++
++ ## Sledljivost
++
++ Izjava v odgovoru, trditev, ki jo izraža, njena podlaga, pripadajoči dokazi z izvorom in dovoljenim sklepom, postopek pridobitve dokazov ter vprašanje, ki mu je postopek služil. Sled je mogoče brati nazaj od vsakega stavka odgovora.
++
++ | izjava | opredelitev | trditev | podlaga | dokazi | prek | za vprašanje |
++ | --- | --- | --- | --- | --- | --- | --- |
++ | Kanonična trditev: The archive retains attachments. | Izpeljano iz omejenega pregleda, ne neodvisno preverjeno. | `P` | PREDMET | E0 (PREDMET, IZVEDBA, izvaja) |  |  |
++
++ ---
++
++ Ustvarjeno iz zapisa poizvedbe z orodjem semantic-core. Če se ta stran in zapis razlikujeta, velja zapis; stran je treba znova ustvariti.
++
++ Ustvarjeno iz modela `sha256:c53a1844e0c32a437abd4b9e8e9c7b03dd222cedc82fead9f9f5fec4c48c16be` z orodjem nepripeto drevo semantic-core.
++
+
+ ❯ tests/inquiry/evidence-cardinality.test.ts:31:26
+     29|         for (const render of [deliverMarkdown, deliverHtml]) {
+     30|           const output = render(document);
+     31|           expect(output).toContain(language === 'en' ? 'Inferred from …
+       |                          ^
+     32|           expect(output).not.toMatch(/bounded search|omejenega pregled…
+     33|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F2: cardinality belongs to the canonical relationship > preserves counts from en in a en presentation
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F2: cardinality belongs to the canonical relationship > preserves counts from en in a sl presentation
+AssertionError: expected 'Archive has Attachment' to contain '[target instances per source instance…'
+
+Expected: "[target instances per source instance: 1]"
+Received: "Archive has Attachment"
+
+ ❯ tests/inquiry/evidence-cardinality.test.ts:54:23
+     52|       const p = built.model.propositions.get('P')!;
+     53|       const wording = inquiryPhrase(built.model, p, canonical as 'en' …
+     54|       expect(wording).toContain(canonical === 'en' ? `[target instance…
+       |                       ^
+     55|       const document = inquiryDocument(built);
+     56|       for (const id of ['understanding', 'answer', 'trace']) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F2: cardinality belongs to the canonical relationship > preserves counts from sl in a en presentation
+ FAIL  tests/inquiry/evidence-cardinality.test.ts > F2: cardinality belongs to the canonical relationship > preserves counts from sl in a sl presentation
+AssertionError: expected '»Archive« — ima — »Attachment«' to contain '[število ciljnih primerkov na izvorni…'
+
+Expected: "[število ciljnih primerkov na izvorni primerek: 1]"
+Received: "»Archive« — ima — »Attachment«"
+
+ ❯ tests/inquiry/evidence-cardinality.test.ts:54:23
+     52|       const p = built.model.propositions.get('P')!;
+     53|       const wording = inquiryPhrase(built.model, p, canonical as 'en' …
+     54|       expect(wording).toContain(canonical === 'en' ? `[target instance…
+       |                       ^
+     55|       const document = inquiryDocument(built);
+     56|       for (const id of ['understanding', 'answer', 'trace']) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 3 passed (9)
+   Start at  13:46:49
+   Duration  903ms (transform 71%, import 16%, tests 11%, worker 3%)
+
+
+Exit: 1
