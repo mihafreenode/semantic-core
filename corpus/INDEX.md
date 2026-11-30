@@ -155,4 +155,4 @@ How many precedents each executable scenario witnesses. A scenario carrying many
 
 Registered in a source corpus, cited by no precedent. Either the scenario teaches nothing reusable yet, or the corpus has not caught up with it.
 
-- none
+- inquiry-language-and-standing/conferred-record

@@ -114,6 +114,14 @@ Medicine (INN, ATC, NDC), publishing (DOI, ISBN, PMID), persons (national id, pa
 
 **Who could settle it.** A corpus in a regulated or adjudicated domain; before that, a lawyer or auditor could say what conferred authority licenses in a specific case, and that answer would be evidence for one scenario, not a rule.
 
+**Witness added, 2026-11-30; still open.** The neutral assembly-record scenario
+(`sources/inquiry-language-and-standing.md`, `conferred-record`) separates observed
+content, an assertion within it and a procedurally authoritative decision.
+`tests/inquiry/conferred-standing.test.ts` demonstrates both the separate referents
+and the current inability to check a conferral or an acceptor's standing.
+`docs/inquiry/conferred-standing.md` assesses the semantic loss and proposes
+boundaries for owner review; no new evidence kind or conferral rule is adopted.
+
 ## Q17. What is the time model beyond instants?
 
 **What is unresolved.** `Instant` is the only time type. A civil date (a date of birth, a publication date, a term date) must be forced into an instant with a timezone or refused. An approximate or unknown occurrence ("sometime in March", "on or about") cannot be said. `days(30)` is elapsed milliseconds, so a payment term from a local 09:00 lands at 10:00 local across a clock change. `occurredAt <= capturedAt` assumes one clock, so a source stamp one second ahead of ours is refused rather than recorded as two stamps.
