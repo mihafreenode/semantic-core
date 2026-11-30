@@ -1,0 +1,15 @@
+Slovenian wording, legacy input: REFUSED: Answer claim "Da arhiv hrani priloge, ni ugotovljeno." states "P" as a fact, and its grounding is an inference nothing bears on. Say so in the sentence (one of: not established, unconfirmed, claimed, suspected, unsupported, nothing bears, a person's word, only a name, not settled, undecided, unresolved, disputed, contradicted, evidence disagrees, diverges), or leave the claim out. An inference does not become a stated fact by being written in the answer.
+English workaround, legacy input: ACCEPTED
+Slovenian configured qualification: REFUSED: Answer claim "Za trditev »Arhiv hrani priloge.« ni ugotovljeno, da drži." states "P" as a fact, and its grounding is an inference nothing bears on. Say so in the sentence (one of: not established, unconfirmed, claimed, suspected, unsupported, nothing bears, a person's word, only a name, not settled, undecided, unresolved, disputed, contradicted, evidence disagrees, diverges), or leave the claim out. An inference does not become a stated fact by being written in the answer.
+Negated English qualifier, legacy input: ACCEPTED
+# Inquiry
+## What was understood
+## What remains uncertain
+## What was done to find out
+## What was found
+### From the asker
+### From knowledge
+### From the target
+## Where the evidence disagrees
+## The answer, grounded
+## Trace

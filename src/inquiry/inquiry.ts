@@ -61,8 +61,8 @@
  *     asker's word, knowledge, target evidence, an inference nothing bears
  *     on, or unresolved) and never written; a claim whose grounding is an
  *     inference or unresolved, or whose standing is only a person's word or
- *     a name, must carry a qualifier in its own sentence, the same rule the
- *     draft check enforces over a functional draft (`QUALIFIERS`).
+ *     a name, must qualify its sentence. Explicit language policies use controlled
+ *     speech acts; omitted policies retain the legacy English draft vocabulary.
  *
  * Classification: MACHINERY over the reconnaissance model, plus the stance
  * that an inquiry has two worlds and a boundary between them. Single
@@ -75,6 +75,10 @@
  */
 
 import { formatSubjectRef } from "../kernel/refs.js";
+import { message } from "./messages.js";
+import type { LanguageCode } from "./language.js";
+import { inquiryPhrase, inquiryLanguage, qualifiedClaimText } from "./language.js";
+import type { InquiryLanguage, Qualification } from "./language.js";
 import { QUALIFIERS } from "../reconnaissance/draft.js";
 import { canonical, sha256Hex } from "../reconnaissance/digest.js";
 import type { Evidence, Standing, StandingSummary, WorkingModel, WorkingModelInput } from "../reconnaissance/model.js";
@@ -199,13 +203,16 @@ export interface YieldInput {
 
 /** One sentence of the answer, citing the proposition it states. */
 export interface Claim {
+  readonly qualification?: Qualification;
   readonly proposition: string;
   readonly text: string;
 }
 
 export interface ClaimInput {
   readonly proposition: string;
-  readonly text: string;
+  /** Omit text with a qualification to derive the canonical sentence. */
+  readonly text?: string;
+  readonly qualification?: Qualification;
 }
 
 /**
@@ -236,6 +243,8 @@ export const ATTRIBUTIONS: readonly string[] = ["you said", "you stated", "you t
 // -- the inquiry ------------------------------------------------------------------
 
 export interface InquiryInput {
+  /** Explicit policy uses controlled qualification; omission preserves legacy English. */
+  readonly language?: { readonly canonical: string; readonly presentation: string };
   /** The question or the scope of the review, verbatim. */
   readonly question: string;
   readonly parties: Readonly<Partial<Record<Party, readonly string[]>>>;
@@ -250,6 +259,7 @@ export interface InquiryInput {
 }
 
 export interface Inquiry {
+  readonly language?: InquiryLanguage;
   readonly question: string;
   readonly parties: Parties;
   readonly model: WorkingModel;
@@ -298,6 +308,7 @@ function raise(message: string): never {
  * that order, each against what the model derives.
  */
 export function buildInquiry(input: InquiryInput): Inquiry {
+  const language = inquiryLanguage(input.language);
   const question = requireSentence("An inquiry's question", input.question);
 
   if (input.parties === undefined || typeof input.parties !== "object") {
@@ -450,22 +461,34 @@ export function buildInquiry(input: InquiryInput): Inquiry {
     yields.push({ procedure: entry.procedure, evidence: entry.evidence });
   }
 
-  const built: Inquiry = { question, parties, model, scopes, questions, procedures, yields, answer: [] };
+  const built: Inquiry = { ...(language === undefined ? {} : { language }), question, parties, model, scopes, questions, procedures, yields, answer: [] };
 
   const answer: Claim[] = [];
   for (const entry of input.answer ?? []) {
     if (!model.propositions.has(entry.proposition)) {
       throw new Error(`Answer claim cites unknown proposition "${entry.proposition}". Every sentence of the answer states a proposition the working model holds.`);
     }
-    requireSentence(`Answer claim on "${entry.proposition}"`, entry.text);
     const ground = groundingOf(built, entry.proposition);
-    if (needsQualifier(ground) && !hasQualifier(entry.text, ground.grounding)) {
+    const proposition = model.propositions.get(entry.proposition)!;
+    const wording = inquiryPhrase(model, proposition, language?.canonical);
+    const required = requiredQualification(ground);
+    const supplied = entry.qualification;
+    if (supplied !== undefined && supplied !== required) {
+      throw new Error(`Answer qualification on "${entry.proposition}" must be ${required}; it cannot change the derived grounding`);
+    }
+    const controlled = qualifiedClaimText(language?.canonical ?? "en", required, wording);
+    const claimText = entry.text ?? (supplied === undefined ? "" : controlled);
+    requireSentence(`Answer claim on "${entry.proposition}"`, claimText);
+    if (supplied !== undefined && claimText !== controlled) {
+      throw new Error(`Qualified answer on "${entry.proposition}" must use the complete canonical sentence: ${controlled}`);
+    }
+    if (needsQualifier(ground) && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {
       throw new Error(
-        `Answer claim "${entry.text}" states "${entry.proposition}" as a fact, and its grounding is ${describeGrounding(ground)}. ` +
-          `Say so in the sentence (one of: ${[...QUALIFIERS, ...(ground.grounding === "ASKER" ? ATTRIBUTIONS : [])].join(", ")}), or leave the claim out. An inference does not become a stated fact by being written in the answer.`,
+        `Answer claim "${claimText}" states "${entry.proposition}" as a fact, and its grounding is ${describeGrounding(ground)}. ` +
+        `Use qualification ${required} with no text, or the complete canonical sentence: ${controlled}`,
       );
     }
-    answer.push({ proposition: entry.proposition, text: entry.text });
+    answer.push({ proposition: entry.proposition, text: claimText, ...(supplied === undefined ? {} : { qualification: supplied }) });
   }
 
   return { ...built, answer };
@@ -519,25 +542,36 @@ export function needsQualifier(ground: PropositionGrounding): boolean {
   return ground.grounding === "INFERENCE" || ground.grounding === "UNRESOLVED" || WEAK.has(ground.standing.summary);
 }
 
+export function requiredQualification(ground: PropositionGrounding): Qualification {
+  if (ground.grounding === "UNRESOLVED") return "DISPUTED";
+  if (ground.grounding === "INFERENCE") return "NOT_ESTABLISHED";
+  if (ground.standing.summary === "SUSPECTED") return "TENTATIVE";
+  return "REPORTED";
+}
+
 function hasQualifier(text: string, grounding: Grounding): boolean {
   const lower = text.toLowerCase();
+  // Compatibility check, not a proof of meaning. Explicit policies use exact templates.
+  if (/\b(?:not|never|isn't|isn’t|no longer)\s+(?:disputed|unresolved|unsupported|unconfirmed|claimed|suspected|contradicted|undecided)\b/u.test(lower)
+    || /\b(?:not|never)\s+(?:true|correct)\s+that\b/u.test(lower)
+    || /["“”].*(?:not established|disputed|unresolved).*?["“”]/u.test(lower)) return false;
   if (QUALIFIERS.some((word) => lower.includes(word))) return true;
   return grounding === "ASKER" && ATTRIBUTIONS.some((word) => lower.includes(word));
 }
 
 /** The grounding in words, for messages and for the rendered answer. */
-export function describeGrounding(ground: PropositionGrounding): string {
+export function describeGrounding(ground: PropositionGrounding, language: LanguageCode = "en"): string {
   switch (ground.grounding) {
     case "ASKER":
-      return "the asker's word and nothing else";
+      return message(language, "the asker's word and nothing else");
     case "KNOWLEDGE":
-      return "knowledge about the domain, nothing from the target";
+      return message(language, "knowledge about the domain, nothing from the target");
     case "TARGET":
-      return WEAK.has(ground.standing.summary) ? `target evidence that only ${ground.standing.summary === "CLAIMED" ? "claims (a person's word)" : "suggests (a name)"}` : "evidence from the target";
+      return message(language, WEAK.has(ground.standing.summary) ? (ground.standing.summary === "CLAIMED" ? "target evidence that only claims (a person's word)" : "target evidence that only suggests (a name)") : "evidence from the target");
     case "INFERENCE":
-      return "an inference nothing bears on";
+      return message(language, "an inference nothing bears on");
     case "UNRESOLVED":
-      return ground.inOpenConflict ? "one side of an open conflict" : "contradicted by citable evidence";
+      return message(language, ground.inOpenConflict ? "one side of an open conflict" : "contradicted by citable evidence");
   }
 }
 
@@ -600,15 +634,15 @@ export function openQuestions(inquiry: Inquiry): readonly Question[] {
  * a plan is invalidated by what the model now holds, and the machinery
  * says which entries, so nothing is re-run out of habit.
  */
-export function supersededProcedures(inquiry: Inquiry): readonly { readonly procedure: Procedure; readonly because: string }[] {
+export function supersededProcedures(inquiry: Inquiry, language: LanguageCode = "en"): readonly { readonly procedure: Procedure; readonly because: string }[] {
   const out: { procedure: Procedure; because: string }[] = [];
   for (const procedure of inquiry.procedures) {
     if (procedure.referent === "question") {
       const question = inquiry.questions.find((entry) => entry.id === procedure.for);
-      if (question?.answeredBy !== undefined) out.push({ procedure, because: `question ${question.id} is answered by ${question.answeredBy}` });
+      if (question?.answeredBy !== undefined) out.push({ procedure, because: message(language, "question {0} is answered by {1}", question.id, question.answeredBy) });
     } else if (procedure.purpose === "TEST") {
       const grade = standing(inquiry.model, procedure.for);
-      if (grade.summary === "CONTRADICTED") out.push({ procedure, because: `${procedure.for} is contradicted by ${grade.contradicts.join(", ")}` });
+      if (grade.summary === "CONTRADICTED") out.push({ procedure, because: message(language, "{0} is contradicted by {1}", procedure.for, grade.contradicts.join(", ")) });
     }
   }
   return out;
@@ -618,6 +652,7 @@ export function supersededProcedures(inquiry: Inquiry): readonly { readonly proc
 export function inquiryDigest(inquiry: Inquiry): string {
   return `sha256:${sha256Hex(
     canonical({
+      ...(inquiry.language === undefined ? {} : { language: inquiry.language }),
       question: inquiry.question,
       parties: inquiry.parties,
       concepts: inquiry.model.concepts,

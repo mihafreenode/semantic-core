@@ -11,7 +11,7 @@ Established: 2026-09-12, by the repository's directing instruction ("the current
 ## Consequences for the machinery
 
 - Identifiers in code are English, camelCase or PascalCase as TypeScript convention requires; vocabularies are UPPER_SNAKE_CASE.
-- The generated site renders in English; there are no translations and therefore no translation gaps to record.
+- The generated site renders in English. The inquiry perspective additionally has complete English and Slovenian configurations, independently selected from the canonical language; see `docs/inquiry/language-design.md`. The Slovenian reference inquiry deliberately establishes Slovenian canonical and presentation languages for its synthetic world.
 - Evidence from the source corpora that was bilingual (the Situation Room design record mentions *zadeva*/case, *rokovnik*/waiting register, *dopolnitev*/completeness amendment) is recorded here in its English canonical form, which the source itself chose early to avoid a later rename.
 
 ## What this policy does not decide

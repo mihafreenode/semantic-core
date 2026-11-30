@@ -31,7 +31,7 @@
     "id": "I5",
     "why": "an answer claim on an inference or an unresolved proposition needs no qualifier, so an inference becomes a stated fact by being written in the answer",
     "file": "src/inquiry/inquiry.ts",
-    "find": "    if (needsQualifier(ground) && !hasQualifier(entry.text, ground.grounding)) {",
+    "find": "    if (needsQualifier(ground) && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {",
     "replace": "    if (false) {"
   },
   {
@@ -82,5 +82,19 @@
     "file": "src/inquiry/inquiry.ts",
     "find": "        if (twin !== undefined) {",
     "replace": "        if (false) {"
+  },
+  {
+    "id": "I13",
+    "why": "a structural qualifier can carry arbitrary misleading text",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (supplied !== undefined && claimText !== controlled) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I14",
+    "why": "a disputed proposition can be presented as merely unsupported",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (supplied !== undefined && supplied !== required) {",
+    "replace": "    if (false) {"
   }
 ]

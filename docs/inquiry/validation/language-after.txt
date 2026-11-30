@@ -1,0 +1,23 @@
+Command: node tools/reproduce-inquiry-language.mjs
+Node: v24.19.0
+npm: 11.17.0
+Baseline: e9f9881b75b4b66f02143c8c47d7c2001bc1322c
+Environment: Windows; frozen generated fixtures restored to Git LF bytes.
+
+Slovenian wording, legacy input: REFUSED: Answer claim "Da arhiv hrani priloge, ni ugotovljeno." states "P" as a fact, and its grounding is an inference nothing bears on. Use qualification NOT_ESTABLISHED with no text, or the complete canonical sentence: It is not established that the proposition “Arhiv hrani priloge.” holds.
+English workaround, legacy input: ACCEPTED
+Slovenian configured qualification: ACCEPTED
+Negated English qualifier, legacy input: REFUSED: Answer claim "It is not disputed that the archive retains attachments." states "P" as a fact, and its grounding is an inference nothing bears on. Use qualification NOT_ESTABLISHED with no text, or the complete canonical sentence: It is not established that the proposition “Arhiv hrani priloge.” holds.
+# Inquiry
+## What was understood
+## What remains uncertain
+## What was done to find out
+## What was found
+### From the asker
+### From knowledge
+### From the target
+## Where the evidence disagrees
+## The answer, grounded
+## Trace
+
+Exit: 0

@@ -1,0 +1,35 @@
+Command: npm run mutate:inquiry
+Initial run: I13 survived because the weak-claim guard also refused the tested text. Added the independent supported-proposition case to test the structural speech-act guard.
+
+> semantic-core@0.0.0 mutate:inquiry
+> node tools/mutate.mjs mutations/inquiry.json
+
+  dead      I1  knowledge may bear on a proposition about the target, so a source saying that organisations do X becomes evidence that this one does
+            killed by the examination witness, what is refused > refuses the source's expectation as evidence that the depot meets it
+  dead      I2  a procedure's purpose no longer constrains what it is for, so a query to test an interpretation may name a question and a translation may name a proposition
+            killed by the retrieval witness, what is refused > refuses a query whose purpose does not fit what it is for
+  dead      I3  a procedure may yield knowledge or the asker's word as if it had been retrieved from the target
+            killed by the retrieval witness, what is refused > refuses knowledge yielded as if it had been retrieved from the corpus
+  dead      I4  a question may be closed by a proposition nothing bears on, so an unknown is answered by fiat
+            killed by the examination witness, what is refused > refuses a question closed by a proposition nothing bears on
+  dead      I5  an answer claim on an inference or an unresolved proposition needs no qualifier, so an inference becomes a stated fact by being written in the answer
+            killed by the examination witness, what is refused > refuses absence of evidence stated as conformity, and stated as nonconformity
+  dead      I6  a contradiction no longer makes a proposition unresolved, so a contradicted interpretation grounds as an inference or as target evidence
+            killed by the examination witness, end to end > grounds absence of evidence as an inference, a partial sample as unresolved, and the reviewed party's word as claimed
+  dead      I7  the asker's word outranks the target's evidence in grounding, so a fact the corpus establishes is reported as merely stated by the user
+            killed by the retrieval witness, end to end > grounds a proposition the asker and the target both support in the target, not in the asker
+  dead      I8  evidence from a role nobody placed is accepted, so the boundary between knowledge and the target cannot be kept for it
+            killed by parties and scopes > refuses evidence anchored under a role no party places
+  dead      I9  a claim resting only on a person's word or a name needs no qualifier, so what the asker said is reported back as established
+            killed by the examination witness, what is refused > refuses the manager's word reported as established, and accepts it said as claimed
+  dead      I10  a test of an interpretation the evidence has contradicted is still listed as current, so a plan is re-run out of habit after the correction
+            killed by the document and the digest > renders the committed witnesses exactly
+  dead      I11  a proposition without a scope is accepted, so nothing says whether it is about the domain or about the target and the boundary has nothing to check
+            killed by parties and scopes > refuses a proposition without a scope, and a scope for nothing
+  dead      I12  one role may be placed with two parties, so the same evidence is knowledge for one check and target for another
+            killed by parties and scopes > refuses one role placed with two parties
+  SURVIVED  I13  a structural qualifier can carry arbitrary misleading text
+  dead      I14  a disputed proposition can be presented as merely unsupported
+            killed by canonical language and qualification > cannot downgrade a dispute to mere lack of evidence or author a new standing
+
+14 mutations, 1 survived, 0 no-ops.

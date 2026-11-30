@@ -105,9 +105,10 @@ try {
     case "example": {
       const write = args.includes("--write");
       const outputs = new Map();
-      for (const name of ["rag", "audit"]) {
+      for (const name of ["rag", "audit", "slovenian"]) {
         const built = inquiry.buildInquiry(readJson(path.join(EXAMPLE, `${name}.json`)));
         outputs.set(`${name}.md`, presentation.deliverMarkdown(inquiry.inquiryDocument(built)));
+        if (name === "slovenian") outputs.set(`${name}.html`, presentation.deliverHtml(inquiry.inquiryDocument(built)));
       }
       let stale = 0;
       for (const [file, content] of outputs) {
@@ -121,7 +122,7 @@ try {
         }
       }
       if (stale > 0) process.exit(1);
-      console.log("inquiry: both witnesses current.");
+      console.log("inquiry: all witnesses current.");
       break;
     }
     default:

@@ -67,7 +67,7 @@ function isLine(entry: Block): boolean {
   );
 }
 
-function block(entry: Block): string[] {
+function block(entry: Block, language: "en" | "sl" = "en"): string[] {
   switch (entry.kind) {
     case "paragraph":
       return [inline(entry.content)];
@@ -110,21 +110,21 @@ function block(entry: Block): string[] {
       if (entry.items.length === 0) return ["- none cited"];
       return entry.items.map((evidence) => {
         const revision = evidence.revision === undefined ? "" : ` @ ${evidence.revision}`;
-        const searched = evidence.searched === undefined ? "" : ` [searched: ${evidence.searched}]`;
+        const searched = evidence.searched === undefined ? "" : ` [${language === "sl" ? "pregledano" : "searched"}: ${evidence.searched}]`;
         const reached = evidence.reached === undefined ? "" : ` [${evidence.reached}]`;
         const excerpt = evidence.excerpt === undefined ? "" : ` -- ${evidence.excerpt}`;
-        return `- \`${evidence.id}\` ${evidence.category} ${evidence.anchor}${revision}${searched}${reached}${excerpt}`;
+        return `- \`${evidence.id}\` ${evidence.category} ${evidence.anchor}${revision}${searched}${reached}${excerpt}${(evidence.details ?? []).map(detail => `\n  - ${detail}`).join("")}`;
       });
   }
 }
 
 /** Blocks in order, each run of line-shaped blocks closed by one blank line, every other block followed by one. */
-function blocks(entries: readonly Block[]): string[] {
+function blocks(entries: readonly Block[], language: "en" | "sl" = "en"): string[] {
   const lines: string[] = [];
   let inRun = false;
   for (const entry of entries) {
     if (inRun && !isLine(entry)) lines.push("");
-    lines.push(...block(entry));
+    lines.push(...block(entry, language));
     if (isLine(entry)) inRun = true;
     else {
       lines.push("");
@@ -135,20 +135,21 @@ function blocks(entries: readonly Block[]): string[] {
   return lines;
 }
 
-function section(entry: Section, depth: number): string[] {
+function section(entry: Section, depth: number, language: "en" | "sl" = "en"): string[] {
   const lines: string[] = [`${"#".repeat(Math.min(2 + depth, 6))} ${entry.heading}`, ""];
-  lines.push(...blocks(entry.blocks));
-  for (const child of entry.sections) lines.push(...section(child, depth + 1));
+  lines.push(...blocks(entry.blocks, language));
+  for (const child of entry.sections) lines.push(...section(child, depth + 1, language));
   return lines;
 }
 
 export function deliverMarkdown(document: Document): string {
+  const language = document.language ?? "en";
   const lines: string[] = [`# ${document.title}`, ""];
   if (document.kicker !== undefined) lines.push(`*${document.kicker}*`, "");
-  lines.push(...blocks(document.front));
-  for (const entry of document.sections) lines.push(...section(entry, 0));
+  lines.push(...blocks(document.front, language));
+  for (const entry of document.sections) lines.push(...section(entry, 0, language));
   if (document.colophon !== undefined || document.provenance !== undefined) lines.push("---", "");
   if (document.colophon !== undefined) lines.push(document.colophon, "");
-  if (document.provenance !== undefined) lines.push(provenanceSentence(document.provenance, (digest) => `\`${digest}\``), "");
+  if (document.provenance !== undefined) lines.push(provenanceSentence(document.provenance, (digest) => `\`${digest}\``, language), "");
   return lines.join("\n");
 }

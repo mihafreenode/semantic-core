@@ -1,0 +1,57 @@
+import { phrase } from "../reconnaissance/model.js";
+import type { Proposition, Relation, WorkingModel } from "../reconnaissance/model.js";
+/** Language is policy, not evidence. These closed configurations cannot grant standing. */
+export const LANGUAGE_CODES = ["en", "sl"] as const;
+export type LanguageCode = (typeof LANGUAGE_CODES)[number];
+export interface InquiryLanguage {
+  readonly canonical: LanguageCode;
+  readonly presentation: LanguageCode;
+}
+export const QUALIFICATIONS = ["NOT_ESTABLISHED", "DISPUTED", "REPORTED", "TENTATIVE"] as const;
+export type Qualification = (typeof QUALIFICATIONS)[number];
+
+// A qualification is an answer speech act, never an authored standing.
+// The complete sentence encloses the exact proposition; neither a substring
+// nor an arbitrary user-supplied dictionary can make a sentence qualify.
+const EN = Object.freeze({
+  NOT_ESTABLISHED: (p: string) => `It is not established that the proposition “${p}” holds.`,
+  DISPUTED: (p: string) => `The proposition “${p}” is disputed; the evidence does not settle it.`,
+  REPORTED: (p: string) => `The proposition “${p}” is reported, not independently established.`,
+  TENTATIVE: (p: string) => `The proposition “${p}” is only suggested, not established.`,
+});
+const SL: typeof EN = Object.freeze({
+  NOT_ESTABLISHED: (p: string) => `Za trditev »${p}« ni ugotovljeno, da drži.`,
+  DISPUTED: (p: string) => `Trditev »${p}« je sporna; dokazi je ne razrešijo.`,
+  REPORTED: (p: string) => `Trditev »${p}« je navedena, ni pa neodvisno ugotovljena.`,
+  TENTATIVE: (p: string) => `Trditev »${p}« je zgolj nakazana, ni pa ugotovljena.`,
+});
+const CONFIGURATIONS = Object.freeze({ en: EN, sl: SL });
+
+export function languageCode(value: unknown): LanguageCode {
+  if (value === "en" || value === "sl") return value;
+  throw new Error(`Unsupported inquiry language "${String(value)}"; supported: ${LANGUAGE_CODES.join(", ")}. No language fallback is performed.`);
+}
+
+export function inquiryLanguage(value: unknown): InquiryLanguage | undefined {
+  if (value === undefined) return undefined; // historical English contract
+  if (value === null || typeof value !== "object" || Array.isArray(value)) throw new Error("Inquiry language must name canonical and presentation languages");
+  if (Object.keys(value).some(key => key !== "canonical" && key !== "presentation")) throw new Error("Inquiry language accepts only canonical and presentation codes; custom qualifier words are not supported");
+  if (!("canonical" in value) || !("presentation" in value)) throw new Error("Inquiry language must name both canonical and presentation languages");
+  return Object.freeze({ canonical: languageCode(value.canonical), presentation: languageCode(value.presentation) });
+}
+
+export function qualifiedClaimText(language: LanguageCode, qualification: Qualification, proposition: string): string {
+  const configuration = CONFIGURATIONS[languageCode(language)];
+  if (!QUALIFICATIONS.includes(qualification)) throw new Error(`Unknown answer qualification "${String(qualification)}"`);
+  return configuration[qualification](proposition);
+}
+
+const SLOVENIAN_RELATIONS: Readonly<Record<Relation, string>> = Object.freeze({
+  ENABLES: "omogoča", TRIGGERS: "sproži", REQUIRES: "zahteva", GOVERNS: "ureja",
+  RECORDS_IN: "se zabeleži v", READS: "bere", TRANSITIONS_TO: "lahko preide v", FORBIDS: "prepoveduje", HAS: "ima",
+});
+/** Canonical relation verbs follow canonical language; authored statements are untouched. */
+export function inquiryPhrase(model: WorkingModel, proposition: Proposition, language: LanguageCode = "en"): string {
+  if (language === "en" || proposition.kind === "STATEMENT") return phrase(model, proposition);
+  return `${model.concepts.get(proposition.from)?.name ?? proposition.from} ${SLOVENIAN_RELATIONS[proposition.relation]} ${model.concepts.get(proposition.to)?.name ?? proposition.to}`;
+}
