@@ -85,6 +85,8 @@ export interface ListItem {
 }
 
 export interface EvidenceItem {
+  /** Presentation-ready provenance lines; deliverers never interpret the source model. */
+  readonly details?: readonly string[];
   readonly id: string;
   readonly category: string;
   readonly anchor: string;
@@ -169,6 +171,8 @@ export interface Provenance {
 }
 
 export interface Document {
+  /** Delivery language; omitted for historical English documents. */
+  readonly language?: "en" | "sl";
   readonly title: string;
   /** One line above the title saying what kind of document this is. */
   readonly kicker?: string;
@@ -244,7 +248,11 @@ export function withMachinery(document: Document, machinery: string | undefined)
  * semantic-core tree." One wording across formats, so that the same reader
  * finds it in each and one regular expression reads it back.
  */
-export function provenanceSentence(provenance: Provenance, code: (digest: string) => string): string {
+export function provenanceSentence(provenance: Provenance, code: (digest: string) => string, language: "en" | "sl" = "en"): string {
+  if (language === "sl") {
+    const by = provenance.machinery === undefined ? "nepripeto drevo semantic-core" : `semantic-core ${code(provenance.machinery)}`;
+    return `Ustvarjeno iz modela ${code(provenance.model)} z orodjem ${by}.`;
+  }
   const by = provenance.machinery === undefined ? "an unpinned semantic-core tree" : `semantic-core ${code(provenance.machinery)}`;
   return `Rendered from model ${code(provenance.model)} by ${by}.`;
 }
@@ -253,7 +261,7 @@ const PROVENANCE_LINE = /Rendered from model (?:`|<code>)(sha256:[0-9a-f]{64})(?
 
 /** The provenance a delivered document carries, read back from its text in either format; undefined when it carries none. */
 export function readProvenance(delivered: string): Provenance | undefined {
-  const match = PROVENANCE_LINE.exec(delivered);
+  const match = PROVENANCE_LINE.exec(delivered) ?? /Ustvarjeno iz modela (?:`|<code>)(sha256:[0-9a-f]{64})(?:`|<\/code>) z orodjem (?:semantic-core (?:`|<code>)(sha256:[0-9a-f]{64})(?:`|<\/code>)|nepripeto drevo semantic-core)\./.exec(delivered);
   if (match === null || match[1] === undefined) return undefined;
   return match[2] === undefined ? { model: match[1] } : { model: match[1], machinery: match[2] };
 }
@@ -334,7 +342,7 @@ export function texts(document: Document): readonly string[] {
         break;
       case "evidence":
         for (const evidence of entry.items) {
-          out.push(evidence.id, evidence.category, evidence.anchor);
+          out.push(evidence.id, evidence.category, evidence.anchor, ...(evidence.details ?? []));
           if (evidence.revision !== undefined) out.push(evidence.revision);
           if (evidence.excerpt !== undefined) out.push(evidence.excerpt);
           if (evidence.reached !== undefined) out.push(evidence.reached);

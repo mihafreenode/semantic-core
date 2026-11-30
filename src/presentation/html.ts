@@ -57,7 +57,7 @@ function inline(content: readonly Inline[]): string {
     .join("");
 }
 
-function block(entry: Block): string[] {
+function block(entry: Block, language: "en" | "sl" = "en"): string[] {
   switch (entry.kind) {
     case "paragraph":
       return [`<p${entry.role === "meta" ? ' class="meta"' : ""}>${inline(entry.content)}</p>`];
@@ -133,26 +133,26 @@ function block(entry: Block): string[] {
           ? [`<li>none cited</li>`]
           : entry.items.map((evidence) => {
               const revision = evidence.revision === undefined ? "" : ` @ ${evidence.revision}`;
-              const searched = evidence.searched === undefined ? "" : ` [searched: ${evidence.searched}]`;
+              const searched = evidence.searched === undefined ? "" : ` [${language === "sl" ? "pregledano" : "searched"}: ${evidence.searched}]`;
               const reached = evidence.reached === undefined ? "" : ` [${evidence.reached}]`;
               const excerpt = evidence.excerpt === undefined ? "" : ` -- ${evidence.excerpt}`;
-              return `<li><code>${escape(evidence.id)}</code> ${escape(evidence.category)} ${escape(evidence.anchor)}${escape(revision)}${escape(searched)}${escape(reached)}${escape(excerpt)}</li>`;
+              return `<li><code>${escape(evidence.id)}</code> ${escape(evidence.category)} ${escape(evidence.anchor)}${escape(revision)}${escape(searched)}${escape(reached)}${escape(excerpt)}${evidence.details === undefined ? "" : `<ul>${evidence.details.map(detail => `<li>${escape(detail)}</li>`).join("")}</ul>`}</li>`;
             })),
         `</ul>`,
       ];
   }
 }
 
-function section(entry: Section, depth: number): string[] {
+function section(entry: Section, depth: number, language: "en" | "sl" = "en"): string[] {
   const level = Math.min(2 + depth, 6);
   const lines: string[] = [];
   lines.push(`<!-- section ${escape(entry.id)} -->`);
   lines.push(`<section${entry.role === undefined ? "" : ` class="${entry.role}"`} id="${escape(entry.id)}">`);
   lines.push(`<h${level}>${escape(entry.heading)}</h${level}>`);
-  for (const child of entry.blocks) lines.push(...block(child));
+  for (const child of entry.blocks) lines.push(...block(child, language));
   // Layout is HTML's decision: a screen's regions sit in a grid, two abreast then full width.
   if (entry.role === "screen" && entry.sections.length > 0) lines.push(`<div class="frame">`);
-  for (const child of entry.sections) lines.push(...section(child, depth + 1));
+  for (const child of entry.sections) lines.push(...section(child, depth + 1, language));
   if (entry.role === "screen" && entry.sections.length > 0) lines.push(`</div>`);
   lines.push(`</section>`);
   lines.push(`<!-- /section ${escape(entry.id)} -->`);
@@ -160,8 +160,10 @@ function section(entry: Section, depth: number): string[] {
 }
 
 export function deliverHtml(document: Document): string {
+  const language = document.language ?? "en";
   const lines: string[] = [];
   lines.push(`<!doctype html>`);
+  if (document.language !== undefined) lines.push(`<html lang="${document.language}">`);
   lines.push(`<meta charset="utf-8">`);
   lines.push(`<meta name="viewport" content="width=device-width, initial-scale=1">`);
   lines.push(`<title>${escape(document.title)}</title>`);
@@ -169,21 +171,22 @@ export function deliverHtml(document: Document): string {
   lines.push(`<header>`);
   if (document.kicker !== undefined) lines.push(`<div class="kicker">${escape(document.kicker)}</div>`);
   lines.push(`<h1>${escape(document.title)}</h1>`);
-  for (const entry of document.front) lines.push(...block(entry));
+  for (const entry of document.front) lines.push(...block(entry, language));
   lines.push(`</header>`);
   // In-page navigation over the top-level sections is the format's decision, not the perspective's.
   if (document.sections.length > 1) {
     lines.push(`<nav class="contents">${document.sections.map((entry) => `<a href="#${escape(entry.id)}">${escape(entry.heading)}</a>`).join(" ")}</nav>`);
   }
   lines.push(`<main>`);
-  for (const entry of document.sections) lines.push(...section(entry, 0));
+  for (const entry of document.sections) lines.push(...section(entry, 0, language));
   lines.push(`</main>`);
   if (document.colophon !== undefined || document.provenance !== undefined) {
     const closing: string[] = [];
     if (document.colophon !== undefined) closing.push(escape(document.colophon));
-    if (document.provenance !== undefined) closing.push(`<span class="provenance">${provenanceSentence(document.provenance, (digest) => `<code>${escape(digest)}</code>`)}</span>`);
+    if (document.provenance !== undefined) closing.push(`<span class="provenance">${provenanceSentence(document.provenance, (digest) => `<code>${escape(digest)}</code>`, language)}</span>`);
     lines.push(`<footer>${closing.join(" ")}</footer>`);
   }
+  if (document.language !== undefined) lines.push(`</html>`);
   lines.push("");
   return lines.join("\n");
 }

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="sl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poizvedba</title>
+<style>
+:root{--ink:#1a1a1a;--dim:#6b6b6b;--paper:#fdfcf7;--bg:#f2efe6;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.5}
+body>header,main,footer,.contents{max-width:1100px;margin:0 auto;padding:0 20px}
+body>header{padding-top:22px}
+footer{padding:20px;color:var(--dim);font-size:12px;border-top:1px dashed #0004;margin-top:30px}
+h1{font-size:26px;margin:4px 0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+h4{font-size:15px;margin:10px 0 4px}
+.kicker{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.sub{color:var(--dim);max-width:90ch;font-size:13px}
+.callout{border:1px solid #0003;border-radius:6px;padding:6px 10px;font-size:13px}
+.contents{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:10px}
+.contents a{color:inherit}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#0000000d;padding:1px 4px;border-radius:3px}
+ul{list-style:none;margin:0;padding:0}
+.items>li{padding:3px 0}
+.items ul{margin:2px 0 0 18px;font-size:13px}
+.items ul>li{padding:1px 0}
+section{margin:18px 0}
+.navigation .items li{display:inline-block;margin:0 8px 6px 0}
+.screen{background:var(--paper);border:2px solid var(--ink);border-radius:12px 22px 12px 22px;padding:16px 18px;margin:18px 0;box-shadow:2px 3px 0 #0001}
+.screen>h2{margin-bottom:4px}
+.meta{color:var(--dim);font-size:12px;margin:0}
+.frame{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.frame>section{margin:0}
+.region{border:1px solid #0003;border-radius:6px;padding:10px 12px;background:#fff;min-width:0}
+.frame>section:nth-child(n+3){grid-column:1 / -1}
+.consequences{border-top:1px dashed #0004;padding-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;background:var(--paper)}
+th,td{border:1px solid #0003;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0000000d}
+.field,.action,.rule,.clause,.value,.availability{padding:6px 0;border-bottom:1px dotted #0003}
+.field:last-child,.action:last-child,.rule:last-child,.clause:last-child,.value:last-child,.availability:last-child{border-bottom:none}
+.availability.missing{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0}
+.availability.not-yet,.availability.withheld{color:var(--dim)}
+.rule small{color:var(--dim)}
+.fieldname{display:inline-block;min-width:12ch;border-bottom:1px solid var(--ink);padding:0 2px}
+.kind{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-left:4px}
+.parts{margin:4px 0 0 18px}
+.part{font-size:13px;padding:2px 0}
+.button{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:3px 10px;text-decoration:none;color:inherit;background:var(--paper)}
+.conditions{margin:4px 0 0 12px;font-size:13px}
+.standing{font-size:11px;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.says,.layers{color:var(--dim);font-size:11px;overflow-wrap:anywhere}
+.gap{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+.evidence li{font-size:13px;padding:3px 0;overflow-wrap:anywhere}
+@media (max-width:700px){.frame{grid-template-columns:1fr}.fieldname{min-width:0}.standing{white-space:normal}}
+</style>
+<header>
+<div class="kicker">Kaj je bilo razumljeno, sklepano, ugotovljeno in puščeno odprto; nato odgovor z dokazno podlago</div>
+<h1>Poizvedba</h1>
+<p>Kaj gradivo pove o prilogah in njihovi hrambi?</p>
+<p class="sub">Podlage: SPRAŠEVALEC, zgolj navedba spraševalca; ZNANJE, pomen na področju iz Semantic Core brez dokazov predmeta obravnave; PREDMET, dokazi iz korpusa ali predloženega gradiva; SKLEPANJE, brez dokazne povezave; NERAZREŠENO, nasprotni dokazi ali stran odprtega nesoglasja. Dokazni statusi iz rekonstrukcije so: IZKAZANO, NAVEDENO V VIRU, IZPELJANO, ZATRJEVANO, NAKAZANO, NEPODPRTO, Z NASPROTNIMI DOKAZI.</p>
+<p class="sub">Ta dokument ne podaja dokončne presoje. Znanje ugotavlja pomen izraza ali pričakovanje vira, nikoli ravnanja predmeta obravnave; odsotnost dokazov je odprto vprašanje, ne ugotovitev; sklepi, ki zahtevajo strokovno presojo, ostajajo v pristojnosti osebe, za katero je bila poizvedba pripravljena.</p>
+</header>
+<nav class="contents"><a href="#understanding">Kaj je bilo razumljeno</a> <a href="#questions">Kaj ostaja negotovo</a> <a href="#plan">Kako smo iskali odgovore</a> <a href="#evidence">Kaj je bilo ugotovljeno</a> <a href="#disagreements">Kje si dokazi nasprotujejo</a> <a href="#answer">Odgovor z dokazno podlago</a> <a href="#trace">Sledljivost</a></nav>
+<main>
+<!-- section understanding -->
+<section id="understanding">
+<h2>Kaj je bilo razumljeno</h2>
+<p>Vse trditve poizvedbe z dokaznim statusom in izvorom dokazov. Dokazni status se izpelje iz dokaznih povezav in se ne vpisuje; podlaga se izpelje iz statusa in pripadnosti dokazov. PODROČJE pomeni pomen izraza ali pričakovanje vira; PREDMET pomeni vsebino tega korpusa ali delovanje obravnavane organizacije.</p>
+<table>
+<thead><tr><th>oznaka</th><th>obseg</th><th>trditev</th><th>dokazni status</th><th>podlaga</th><th>podpirajo</th></tr></thead>
+<tbody>
+<tr><td><code>P-HRAMBA</code></td><td>PREDMET</td><td>Arhiv hrani vse priloge.</td><td>NEPODPRTO</td><td>SKLEPANJE</td><td>nihče</td></tr>
+<tr><td><code>P-IME</code></td><td>PREDMET</td><td>Arhiv ima samodejno podaljševanje hrambe.</td><td>NAKAZANO</td><td>PREDMET</td><td>PREDMET</td></tr>
+<tr><td><code>P-IZBRIS</code></td><td>PREDMET</td><td>Priloga A je bila izbrisana.</td><td>Z NASPROTNIMI DOKAZI</td><td>NERAZREŠENO</td><td>PREDMET</td></tr>
+<tr><td><code>P-IZJAVA</code></td><td>PREDMET</td><td>Skrbnik pregleduje vsako prilogo.</td><td>ZATRJEVANO</td><td>PREDMET</td><td>PREDMET</td></tr>
+<tr><td><code>P-OHRANJENA</code></td><td>PREDMET</td><td>Priloga A je ohranjena.</td><td>IZKAZANO</td><td>NERAZREŠENO</td><td>PREDMET</td></tr>
+<tr><td><code>P-POJEM</code></td><td>PODROČJE</td><td>Priloga je gradivo, povezano z zapisom.</td><td>NAVEDENO V VIRU</td><td>ZNANJE</td><td>ZNANJE</td></tr>
+<tr><td><code>P-ROK</code></td><td>PREDMET</td><td>Rok hrambe prilog je določen.</td><td>NEPODPRTO</td><td>SKLEPANJE</td><td>nihče</td></tr>
+<tr><td><code>P-ZAHTEVA</code></td><td>PREDMET</td><td>Spraševalec potrebuje dostop do prilog.</td><td>ZATRJEVANO</td><td>SPRAŠEVALEC</td><td>SPRAŠEVALEC</td></tr>
+<tr><td><code>P-ZAPIS</code></td><td>PREDMET</td><td>Pregledani zapis vsebuje prilogo A.</td><td>IZKAZANO</td><td>PREDMET</td><td>PREDMET</td></tr>
+</tbody>
+</table>
+<p>Pojmi, na katere se nanašajo trditve:</p>
+<ul class="items">
+<li>Arhiv <span class="kind">ENTITETA</span> (Arhiv): Izmišljeni arhiv za prikaz metode.</li>
+<li>Hramba <span class="kind">DEJANJE</span> (Hramba)</li>
+<li>Priloga <span class="kind">ZAPIS</span> (Priloga)</li>
+</ul>
+</section>
+<!-- /section understanding -->
+<!-- section questions -->
+<section id="questions">
+<h2>Kaj ostaja negotovo</h2>
+<ul class="items">
+<li><code>Q-HRAMBA</code> Ali so ohranjene vse priloge?<ul><li>o: P-HRAMBA</li><li>kdo ali kaj lahko razreši vprašanje: skrbnik arhiva s popolnim popisom in pregledom prilog</li><li>razkrito z: E-ZAPIS</li></ul></li>
+<li><code>Q-ROK</code> Kateri rok hrambe velja?<ul><li>o: P-ROK</li><li>kdo ali kaj lahko razreši vprašanje: skrbnik pravil hrambe z veljavnim pravilom</li><li>razkrito z: E-ISKANJE</li></ul></li>
+<li><code>Q-SPOR</code> Katero obvestilo velja za isti posnetek priloge A?<ul><li>o: C-PRILOGA</li><li>kdo ali kaj lahko razreši vprašanje: skrbnik zapisov s časovno opredeljeno popravo</li><li>razkrito z: E-IZBRIS, E-OHRANJENA</li></ul></li>
+</ul>
+<p>Odgovorjena vprašanja s trditvijo, katere dokazi dajejo odgovor:</p>
+<ul class="items">
+<li><code>Q-ZAPIS</code> Ali pregledani zapis vsebuje prilogo? <code>P-ZAPIS</code></li>
+</ul>
+</section>
+<!-- /section questions -->
+<!-- section plan -->
+<section id="plan">
+<h2>Kako smo iskali odgovore</h2>
+<p>Vsak postopek (iskanje ali preverjanje) ima namen in navedbo, čemu služi. Postopek, ki ni našel ničesar, vrne zapis ISKANJE z opredelitvijo pregledanega nabora. Postopek ni več aktualen, ko je njegovo vprašanje odgovorjeno ali ko dokazi nasprotujejo preverjani razlagi.</p>
+<table>
+<thead><tr><th>oznaka</th><th>namen</th><th>za</th><th>postopek</th><th>pridobljeno</th><th>stanje</th></tr></thead>
+<tbody>
+<tr><td><code>PR-NAJDI</code></td><td>POIŠČI</td><td>vprašanje Q-ZAPIS</td><td>Preberi zapis in njegovo prilogo.</td><td>E-ZAPIS</td><td>ni več aktualno: vprašanje Q-ZAPIS je odgovorjeno s trditvijo P-ZAPIS</td></tr>
+<tr><td><code>PR-IZRAZ</code></td><td>POVEŽI IZRAZE</td><td>pojem Priloga</td><td>Preveri izraz za povezano gradivo v zapisu.</td><td>E-ZAPIS</td><td>aktualno</td></tr>
+<tr><td><code>PR-TEST</code></td><td>PREIZKUS</td><td>trditev P-IZBRIS</td><td>Preveri prisotnost priloge A v istem posnetku.</td><td>E-OHRANJENA</td><td>ni več aktualno: trditvi P-IZBRIS nasprotujejo dokazi E-OHRANJENA</td></tr>
+<tr><td><code>PR-HRAMBA</code></td><td>PRIDOBI DOKAZE</td><td>trditev P-HRAMBA</td><td>Pridobi popoln popis prilog; postopek še ni izveden.</td><td>nič zabeleženega</td><td>aktualno</td></tr>
+<tr><td><code>PR-ROK</code></td><td>RAZREŠI</td><td>vprašanje Q-ROK</td><td>Poišči rok v kazalu hrambe.</td><td>E-ISKANJE</td><td>aktualno</td></tr>
+<tr><td><code>PR-SPOR</code></td><td>RAZJASNI</td><td>nesoglasje C-PRILOGA</td><td>Pridobi pojasnilo neskladja; postopek še ni izveden.</td><td>nič zabeleženega</td><td>aktualno</td></tr>
+</tbody>
+</table>
+</section>
+<!-- /section plan -->
+<!-- section evidence -->
+<section id="evidence">
+<h2>Kaj je bilo ugotovljeno</h2>
+<p>Dokazi po pripadnosti. Gradivo spraševalca je njegova navedba; znanje določa pomen na področju; le gradivo predmeta obravnave lahko ugotavlja dejstva o njem.</p>
+<!-- section evidence-asker -->
+<section id="evidence-asker">
+<h3>Izvor: SPRAŠEVALEC</h3>
+<p>Vloge: sprasevalec.</p>
+<ul class="evidence">
+<li><code>E-VPRASANJE</code> PRIČEVANJE sprasevalec/Izjava/1 @ sinteticni-primer-1 -- Potrebujem dostop do prilog.<ul><li>izvor: sprasevalec/Izjava/1; način PREDLOŽENO; zajeto 2026-11-30T09:00:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+</ul>
+</section>
+<!-- /section evidence-asker -->
+<!-- section evidence-knowledge -->
+<section id="evidence-knowledge">
+<h3>Izvor: ZNANJE</h3>
+<p>Vloge: slovar.</p>
+<ul class="evidence">
+<li><code>E-POJEM</code> DOKUMENTACIJA slovar/Geslo/priloga @ sinteticni-primer-1 -- Priloga je gradivo, povezano z zapisom.<ul><li>izvor: slovar/Geslo/priloga; način OPAŽENO; zajeto 2026-11-30T09:01:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+</ul>
+</section>
+<!-- /section evidence-knowledge -->
+<!-- section evidence-target -->
+<section id="evidence-target">
+<h3>Izvor: PREDMET</h3>
+<p>Vloge: arhiv.</p>
+<ul class="evidence">
+<li><code>E-IME</code> POIMENOVANJE arhiv/Ime/samodejna-hramba @ sinteticni-primer-1 -- Samodejna hramba<ul><li>izvor: arhiv/Ime/samodejna-hramba; način OPAŽENO; zajeto 2026-11-30T09:06:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+<li><code>E-ISKANJE</code> ISKANJE arhiv/Iskanje/rok @ sinteticni-primer-1 [pregledano: kazalo hrambe v sintetičnem arhivu, po načinu BESEDILO] -- V pregledanem kazalu ni roka hrambe.<ul><li>izvor: arhiv/Iskanje/rok; način OPAŽENO; zajeto 2026-11-30T09:05:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+<li><code>E-IZBRIS</code> DOKUMENTACIJA arhiv/Obvestilo/izbris @ sinteticni-primer-1 -- Priloga A je bila izbrisana.<ul><li>izvor: arhiv/Obvestilo/izbris; način OPAŽENO; zajeto 2026-11-30T09:03:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+<li><code>E-IZJAVA</code> PRIČEVANJE arhiv/Izjava/skrbnik @ sinteticni-primer-1 -- Pregledam vsako prilogo.<ul><li>izvor: arhiv/Izjava/skrbnik; način PREDLOŽENO; zajeto 2026-11-30T09:07:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+<li><code>E-OHRANJENA</code> OPAZOVANJE arhiv/Posnetek/priloga-a @ sinteticni-primer-1 -- Priloga A je prisotna in berljiva.<ul><li>izvor: arhiv/Posnetek/priloga-a; način OPAŽENO; zajeto 2026-11-30T09:04:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+<li><code>E-ZAPIS</code> OPAZOVANJE arhiv/Zapis/1 @ sinteticni-primer-1 -- Pregledani zapis vsebuje prilogo A.<ul><li>izvor: arhiv/Zapis/1; način OPAŽENO; zajeto 2026-11-30T09:02:00.000Z</li><li>opomba: Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer.</li></ul></li>
+</ul>
+</section>
+<!-- /section evidence-target -->
+</section>
+<!-- /section evidence -->
+<!-- section disagreements -->
+<section id="disagreements">
+<h2>Kje si dokazi nasprotujejo</h2>
+<ul class="items">
+<li><code>C-PRILOGA</code> P-IZBRIS nasproti P-OHRANJENA: Za isti posnetek izbris in ohranjenost ne moreta veljati hkrati.</li>
+</ul>
+</section>
+<!-- /section disagreements -->
+<!-- section answer -->
+<section id="answer">
+<h2>Odgovor z dokazno podlago</h2>
+<p>Odgovori ponovijo kanonične trditve, njihove izpeljane opredelitve pa so prikazane ločeno. Preverjena sta sklic in besedilo, ne resničnost, pomensko sledenje ali veljavnost vzročne razlage.</p>
+<ul class="items">
+<li><code>P-ZAHTEVA</code> Kanonična trditev: Spraševalec potrebuje dostop do prilog.<ul><li>Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.</li><li>ZATRJEVANO; podlaga SPRAŠEVALEC: zgolj navedba spraševalca.</li><li>zatrjuje: E-VPRASANJE</li><li>prebrano pri sprasevalec</li></ul></li>
+<li><code>P-POJEM</code> Kanonična trditev: Priloga je gradivo, povezano z zapisom.<ul><li>Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.</li><li>NAVEDENO V VIRU; podlaga ZNANJE: znanje o področju, brez dokazov predmeta obravnave.</li><li>navaja: E-POJEM</li><li>prebrano pri slovar</li></ul></li>
+<li><code>P-ZAPIS</code> Kanonična trditev: Pregledani zapis vsebuje prilogo A.<ul><li>IZKAZANO; podlaga PREDMET: dokazi predmeta obravnave.</li><li>izkazuje: E-ZAPIS</li><li>prebrano pri arhiv</li></ul></li>
+<li><code>P-HRAMBA</code> Kanonična trditev: Arhiv hrani vse priloge.<ul><li>Opredelitev: Ni ugotovljeno, da trditev drži.</li><li>NEPODPRTO; podlaga SKLEPANJE: sklep brez dokazne povezave.</li><li>brez dokazne povezave</li></ul></li>
+<li><code>P-ROK</code> Kanonična trditev: Rok hrambe prilog je določen.<ul><li>Opredelitev: Ni ugotovljeno, da trditev drži.</li><li>NEPODPRTO; podlaga SKLEPANJE: sklep brez dokazne povezave.</li><li>brez dokazne povezave</li></ul></li>
+<li><code>P-IZBRIS</code> Kanonična trditev: Priloga A je bila izbrisana.<ul><li>Opredelitev: Trditev je sporna; dokazi je ne razrešijo.</li><li>Z NASPROTNIMI DOKAZI; podlaga NERAZREŠENO: ena stran odprtega nesoglasja.</li><li>navaja: E-IZBRIS; nasprotujejo: E-OHRANJENA</li><li>prebrano pri arhiv</li></ul></li>
+<li><code>P-OHRANJENA</code> Kanonična trditev: Priloga A je ohranjena.<ul><li>Opredelitev: Trditev je sporna; dokazi je ne razrešijo.</li><li>IZKAZANO; podlaga NERAZREŠENO: ena stran odprtega nesoglasja.</li><li>izkazuje: E-OHRANJENA</li><li>prebrano pri arhiv</li></ul></li>
+<li><code>P-IME</code> Kanonična trditev: Arhiv ima samodejno podaljševanje hrambe.<ul><li>Opredelitev: Trditev je zgolj nakazana, ni pa ugotovljena.</li><li>NAKAZANO; podlaga PREDMET: gradivo predmeta obravnave, ki le nakazuje (poimenovanje).</li><li>nakazuje: E-IME</li><li>prebrano pri arhiv</li></ul></li>
+<li><code>P-IZJAVA</code> Kanonična trditev: Skrbnik pregleduje vsako prilogo.<ul><li>Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.</li><li>ZATRJEVANO; podlaga PREDMET: gradivo predmeta obravnave, ki le zatrjuje (izjava osebe).</li><li>zatrjuje: E-IZJAVA</li><li>prebrano pri arhiv</li></ul></li>
+</ul>
+<p>Ni ugotovljeno in je tako tudi navedeno:</p>
+<ul class="items">
+<li>Ali so ohranjene vse priloge? (skrbnik arhiva s popolnim popisom in pregledom prilog)</li>
+<li>Kateri rok hrambe velja? (skrbnik pravil hrambe z veljavnim pravilom)</li>
+<li>Katero obvestilo velja za isti posnetek priloge A? (skrbnik zapisov s časovno opredeljeno popravo)</li>
+</ul>
+</section>
+<!-- /section answer -->
+<!-- section trace -->
+<section id="trace">
+<h2>Sledljivost</h2>
+<p>Izjava v odgovoru, trditev, ki jo izraža, njena podlaga, pripadajoči dokazi z izvorom in dovoljenim sklepom, postopek pridobitve dokazov ter vprašanje, ki mu je postopek služil. Sled je mogoče brati nazaj od vsakega stavka odgovora.</p>
+<table>
+<thead><tr><th>izjava</th><th>opredelitev</th><th>trditev</th><th>podlaga</th><th>dokazi</th><th>prek</th><th>za vprašanje</th></tr></thead>
+<tbody>
+<tr><td>Kanonična trditev: Spraševalec potrebuje dostop do prilog.</td><td>Trditev je navedena, ni pa neodvisno ugotovljena.</td><td><code>P-ZAHTEVA</code></td><td>SPRAŠEVALEC</td><td>E-VPRASANJE (SPRAŠEVALEC, PRIČEVANJE, zatrjuje)</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Priloga je gradivo, povezano z zapisom.</td><td>Trditev je navedena, ni pa neodvisno ugotovljena.</td><td><code>P-POJEM</code></td><td>ZNANJE</td><td>E-POJEM (ZNANJE, DOKUMENTACIJA, navaja)</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Pregledani zapis vsebuje prilogo A.</td><td></td><td><code>P-ZAPIS</code></td><td>PREDMET</td><td>E-ZAPIS (PREDMET, OPAZOVANJE, izkazuje)</td><td>PR-NAJDI POIŠČI, PR-IZRAZ POVEŽI IZRAZE</td><td>Q-ZAPIS</td></tr>
+<tr><td>Kanonična trditev: Arhiv hrani vse priloge.</td><td>Ni ugotovljeno, da trditev drži.</td><td><code>P-HRAMBA</code></td><td>SKLEPANJE</td><td>brez dokazne povezave</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Rok hrambe prilog je določen.</td><td>Ni ugotovljeno, da trditev drži.</td><td><code>P-ROK</code></td><td>SKLEPANJE</td><td>brez dokazne povezave</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Priloga A je bila izbrisana.</td><td>Trditev je sporna; dokazi je ne razrešijo.</td><td><code>P-IZBRIS</code></td><td>NERAZREŠENO</td><td>E-IZBRIS (PREDMET, DOKUMENTACIJA, navaja)</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Priloga A je bila izbrisana.</td><td>Trditev je sporna; dokazi je ne razrešijo.</td><td><code>P-IZBRIS</code></td><td>NERAZREŠENO</td><td>E-OHRANJENA (PREDMET, OPAZOVANJE, nasprotuje)</td><td>PR-TEST PREIZKUS</td><td></td></tr>
+<tr><td>Kanonična trditev: Priloga A je ohranjena.</td><td>Trditev je sporna; dokazi je ne razrešijo.</td><td><code>P-OHRANJENA</code></td><td>NERAZREŠENO</td><td>E-OHRANJENA (PREDMET, OPAZOVANJE, izkazuje)</td><td>PR-TEST PREIZKUS</td><td></td></tr>
+<tr><td>Kanonična trditev: Arhiv ima samodejno podaljševanje hrambe.</td><td>Trditev je zgolj nakazana, ni pa ugotovljena.</td><td><code>P-IME</code></td><td>PREDMET</td><td>E-IME (PREDMET, POIMENOVANJE, nakazuje)</td><td></td><td></td></tr>
+<tr><td>Kanonična trditev: Skrbnik pregleduje vsako prilogo.</td><td>Trditev je navedena, ni pa neodvisno ugotovljena.</td><td><code>P-IZJAVA</code></td><td>PREDMET</td><td>E-IZJAVA (PREDMET, PRIČEVANJE, zatrjuje)</td><td></td><td></td></tr>
+</tbody>
+</table>
+</section>
+<!-- /section trace -->
+</main>
+<footer>Ustvarjeno iz zapisa poizvedbe z orodjem semantic-core. Če se ta stran in zapis razlikujeta, velja zapis; stran je treba znova ustvariti. <span class="provenance">Ustvarjeno iz modela <code>sha256:4ce9b19d9ecc6eb625311064a10a743eb0b7c8d18ad082d3bf00ec1150ad63eb</code> z orodjem nepripeto drevo semantic-core.</span></footer>
+</html>

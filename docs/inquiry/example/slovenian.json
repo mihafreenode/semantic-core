@@ -1,0 +1,436 @@
+{
+  "language": {
+    "canonical": "sl",
+    "presentation": "sl"
+  },
+  "question": "Kaj gradivo pove o prilogah in njihovi hrambi?",
+  "parties": {
+    "ASKER": [
+      "sprasevalec"
+    ],
+    "KNOWLEDGE": [
+      "slovar"
+    ],
+    "TARGET": [
+      "arhiv"
+    ]
+  },
+  "model": {
+    "concepts": [
+      {
+        "id": "Arhiv",
+        "name": "Arhiv",
+        "kind": "ENTITY",
+        "description": "Izmišljeni arhiv za prikaz metode."
+      },
+      {
+        "id": "Priloga",
+        "name": "Priloga",
+        "kind": "RECORD"
+      },
+      {
+        "id": "Hramba",
+        "name": "Hramba",
+        "kind": "ACTION"
+      }
+    ],
+    "propositions": [
+      {
+        "id": "P-POJEM",
+        "kind": "STATEMENT",
+        "statement": "Priloga je gradivo, povezano z zapisom.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-ZAHTEVA",
+        "kind": "STATEMENT",
+        "statement": "Spraševalec potrebuje dostop do prilog.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-ZAPIS",
+        "kind": "STATEMENT",
+        "statement": "Pregledani zapis vsebuje prilogo A.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-HRAMBA",
+        "kind": "STATEMENT",
+        "statement": "Arhiv hrani vse priloge.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-ROK",
+        "kind": "STATEMENT",
+        "statement": "Rok hrambe prilog je določen.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-IZBRIS",
+        "kind": "STATEMENT",
+        "statement": "Priloga A je bila izbrisana.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-OHRANJENA",
+        "kind": "STATEMENT",
+        "statement": "Priloga A je ohranjena.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-IME",
+        "kind": "STATEMENT",
+        "statement": "Arhiv ima samodejno podaljševanje hrambe.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      },
+      {
+        "id": "P-IZJAVA",
+        "kind": "STATEMENT",
+        "statement": "Skrbnik pregleduje vsako prilogo.",
+        "about": [
+          "Arhiv",
+          "Priloga"
+        ]
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-VPRASANJE",
+        "kind": "TESTIMONY",
+        "anchor": "sprasevalec/Izjava/1",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "sprasevalec/Izjava/1",
+          "method": "SUPPLIED",
+          "capturedAt": "2026-11-30T09:00:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Potrebujem dostop do prilog."
+      },
+      {
+        "id": "E-POJEM",
+        "kind": "DOCUMENTATION",
+        "anchor": "slovar/Geslo/priloga",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "slovar/Geslo/priloga",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:01:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Priloga je gradivo, povezano z zapisom."
+      },
+      {
+        "id": "E-ZAPIS",
+        "kind": "OBSERVATION",
+        "anchor": "arhiv/Zapis/1",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Zapis/1",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:02:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Pregledani zapis vsebuje prilogo A."
+      },
+      {
+        "id": "E-IZBRIS",
+        "kind": "DOCUMENTATION",
+        "anchor": "arhiv/Obvestilo/izbris",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Obvestilo/izbris",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:03:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Priloga A je bila izbrisana."
+      },
+      {
+        "id": "E-OHRANJENA",
+        "kind": "OBSERVATION",
+        "anchor": "arhiv/Posnetek/priloga-a",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Posnetek/priloga-a",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:04:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Priloga A je prisotna in berljiva."
+      },
+      {
+        "id": "E-ISKANJE",
+        "kind": "SEARCH",
+        "anchor": "arhiv/Iskanje/rok",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Iskanje/rok",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:05:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "V pregledanem kazalu ni roka hrambe.",
+        "enumeration": {
+          "set": "kazalo hrambe v sintetičnem arhivu",
+          "by": "TEXT"
+        }
+      },
+      {
+        "id": "E-IME",
+        "kind": "NAMING",
+        "anchor": "arhiv/Ime/samodejna-hramba",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Ime/samodejna-hramba",
+          "method": "OBSERVED",
+          "capturedAt": "2026-11-30T09:06:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Samodejna hramba"
+      },
+      {
+        "id": "E-IZJAVA",
+        "kind": "TESTIMONY",
+        "anchor": "arhiv/Izjava/skrbnik",
+        "revision": "sinteticni-primer-1",
+        "provenance": {
+          "source": "arhiv/Izjava/skrbnik",
+          "method": "SUPPLIED",
+          "capturedAt": "2026-11-30T09:07:00Z",
+          "note": "Sintetično gradivo, ustvarjeno izključno za ta ponovljivi primer."
+        },
+        "excerpt": "Pregledam vsako prilogo."
+      }
+    ],
+    "bearings": [
+      {
+        "evidence": "E-VPRASANJE",
+        "proposition": "P-ZAHTEVA",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-POJEM",
+        "proposition": "P-POJEM",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-ZAPIS",
+        "proposition": "P-ZAPIS",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-IZBRIS",
+        "proposition": "P-IZBRIS",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-OHRANJENA",
+        "proposition": "P-IZBRIS",
+        "stance": "CONTRADICTS"
+      },
+      {
+        "evidence": "E-OHRANJENA",
+        "proposition": "P-OHRANJENA",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-IME",
+        "proposition": "P-IME",
+        "stance": "SUPPORTS"
+      },
+      {
+        "evidence": "E-IZJAVA",
+        "proposition": "P-IZJAVA",
+        "stance": "SUPPORTS"
+      }
+    ],
+    "conflicts": [
+      {
+        "id": "C-PRILOGA",
+        "between": [
+          "P-IZBRIS",
+          "P-OHRANJENA"
+        ],
+        "note": "Za isti posnetek izbris in ohranjenost ne moreta veljati hkrati."
+      }
+    ]
+  },
+  "scopes": {
+    "P-POJEM": "DOMAIN",
+    "P-ZAHTEVA": "TARGET",
+    "P-ZAPIS": "TARGET",
+    "P-HRAMBA": "TARGET",
+    "P-ROK": "TARGET",
+    "P-IZBRIS": "TARGET",
+    "P-OHRANJENA": "TARGET",
+    "P-IME": "TARGET",
+    "P-IZJAVA": "TARGET"
+  },
+  "questions": [
+    {
+      "id": "Q-ZAPIS",
+      "text": "Ali pregledani zapis vsebuje prilogo?",
+      "about": [
+        "P-ZAPIS"
+      ],
+      "settledBy": "pregled zapisa",
+      "exposedBy": [
+        "E-VPRASANJE"
+      ],
+      "answeredBy": "P-ZAPIS"
+    },
+    {
+      "id": "Q-HRAMBA",
+      "text": "Ali so ohranjene vse priloge?",
+      "about": [
+        "P-HRAMBA"
+      ],
+      "settledBy": "skrbnik arhiva s popolnim popisom in pregledom prilog",
+      "exposedBy": [
+        "E-ZAPIS"
+      ]
+    },
+    {
+      "id": "Q-ROK",
+      "text": "Kateri rok hrambe velja?",
+      "about": [
+        "P-ROK"
+      ],
+      "settledBy": "skrbnik pravil hrambe z veljavnim pravilom",
+      "exposedBy": [
+        "E-ISKANJE"
+      ]
+    },
+    {
+      "id": "Q-SPOR",
+      "text": "Katero obvestilo velja za isti posnetek priloge A?",
+      "about": [
+        "C-PRILOGA"
+      ],
+      "settledBy": "skrbnik zapisov s časovno opredeljeno popravo",
+      "exposedBy": [
+        "E-IZBRIS",
+        "E-OHRANJENA"
+      ]
+    }
+  ],
+  "procedures": [
+    {
+      "id": "PR-NAJDI",
+      "purpose": "LOCATE",
+      "for": "Q-ZAPIS",
+      "text": "Preberi zapis in njegovo prilogo."
+    },
+    {
+      "id": "PR-IZRAZ",
+      "purpose": "TRANSLATE",
+      "for": "Priloga",
+      "text": "Preveri izraz za povezano gradivo v zapisu."
+    },
+    {
+      "id": "PR-TEST",
+      "purpose": "TEST",
+      "for": "P-IZBRIS",
+      "text": "Preveri prisotnost priloge A v istem posnetku."
+    },
+    {
+      "id": "PR-HRAMBA",
+      "purpose": "EVIDENCE",
+      "for": "P-HRAMBA",
+      "text": "Pridobi popoln popis prilog; postopek še ni izveden."
+    },
+    {
+      "id": "PR-ROK",
+      "purpose": "SETTLE",
+      "for": "Q-ROK",
+      "text": "Poišči rok v kazalu hrambe."
+    },
+    {
+      "id": "PR-SPOR",
+      "purpose": "DISAMBIGUATE",
+      "for": "C-PRILOGA",
+      "text": "Pridobi pojasnilo neskladja; postopek še ni izveden."
+    }
+  ],
+  "yields": [
+    {
+      "procedure": "PR-NAJDI",
+      "evidence": "E-ZAPIS"
+    },
+    {
+      "procedure": "PR-IZRAZ",
+      "evidence": "E-ZAPIS"
+    },
+    {
+      "procedure": "PR-TEST",
+      "evidence": "E-OHRANJENA"
+    },
+    {
+      "procedure": "PR-ROK",
+      "evidence": "E-ISKANJE"
+    }
+  ],
+  "answer": [
+    {
+      "proposition": "P-ZAHTEVA",
+      "qualification": "REPORTED"
+    },
+    {
+      "proposition": "P-POJEM",
+      "text": "Priloga je gradivo, povezano z zapisom."
+    },
+    {
+      "proposition": "P-ZAPIS",
+      "text": "Pregledani zapis vsebuje prilogo A."
+    },
+    {
+      "proposition": "P-HRAMBA",
+      "qualification": "NOT_ESTABLISHED"
+    },
+    {
+      "proposition": "P-ROK",
+      "text": "Za trditev »Rok hrambe prilog je določen.« ni ugotovljeno, da drži."
+    },
+    {
+      "proposition": "P-IZBRIS",
+      "qualification": "DISPUTED"
+    },
+    {
+      "proposition": "P-OHRANJENA",
+      "qualification": "DISPUTED"
+    },
+    {
+      "proposition": "P-IME",
+      "qualification": "TENTATIVE"
+    },
+    {
+      "proposition": "P-IZJAVA",
+      "qualification": "REPORTED"
+    }
+  ]
+}

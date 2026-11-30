@@ -57,3 +57,6 @@ export {
 } from "./inquiry.js";
 
 export { inquiryDocument } from "./document.js";
+
+export { LANGUAGE_CODES, QUALIFICATIONS, qualifiedClaimText } from "./language.js";
+export type { InquiryLanguage, LanguageCode, Qualification } from "./language.js";
