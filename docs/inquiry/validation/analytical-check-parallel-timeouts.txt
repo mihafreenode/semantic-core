@@ -1,0 +1,59 @@
+
+> semantic-core@0.0.0 check
+> npm run typecheck && npm test && npm run corpus && npm run catalog && npm run recon && npm run scenario && npm run inquiry
+
+
+> semantic-core@0.0.0 typecheck
+> tsc --noEmit
+
+
+> semantic-core@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 [checkout]
+
+ ❯ tests/tools/check-pin.test.ts (2 tests | 1 failed) 9412ms
+   ❯ check-pin (2)
+     × passes against a record that carries the tree's hash, and fails against one that does not 6779ms
+ ❯ tests/inquiry/inquiry.test.ts (12 tests | 1 failed) 7901ms
+   ❯ the command (2)
+     × validates both witnesses and summarises what each holds 5391ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/inquiry/inquiry.test.ts > the command > validates both witnesses and summarises what each holds
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/inquiry/inquiry.test.ts:117:3
+    115|
+    116| describe("the command", () => {
+    117|   it("validates both witnesses and summarises what each holds", () => {
+       |   ^
+    118|     const rag = run(["validate", path.relative(ROOT, path.join(EXAMPLE…
+    119|     expect(rag.code, rag.out).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/tools/check-pin.test.ts > check-pin > passes against a record that carries the tree's hash, and fails against one that does not
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/tools/check-pin.test.ts:35:3
+     33|   });
+     34|
+     35|   it("passes against a record that carries the tree's hash, and fails …
+       |   ^
+     36|     const hash = run(["--print"]).out.trim();
+     37|     const dir = mkdtempSync(path.join(tmpdir(), "pin-"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 60 passed (62)
+      Tests  2 failed | 867 passed (869)
+   Start at  16:12:43
+   Duration  15.79s (transform 53%, tests 24%, import 23%)
+
+  Transform  transforming modules took 92.33s · 53% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

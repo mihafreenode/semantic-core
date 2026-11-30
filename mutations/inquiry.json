@@ -145,5 +145,68 @@
     "file": "src/inquiry/language.ts",
     "find": "  if (proposition.cardinality === undefined) return wording;",
     "replace": "  return wording;"
+  },
+  {
+    "id": "I22",
+    "why": "declared analyst conclusion can masquerade as directly observed",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (model.bearings.some(bearing => bearing.proposition === entry.proposition && bearing.stance === \"SUPPORTS\"))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I23",
+    "why": "domain premise launders knowledge into a target comparison",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (scopes.get(id) !== scopes.get(entry.proposition))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I24",
+    "why": "a chained analysis is admitted without a propagation contract",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (entry.premises.some(id => conclusions.has(id)))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I25",
+    "why": "a contradicted analytical conclusion closes a question",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (questions.some(question => question.answeredBy === entry.proposition))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I26",
+    "why": "missing and disputed premises are treated as a supported analytical basis",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "basisSupported: premises.every(premise => premise.grounding !== \"UNRESOLVED\" && [\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)),",
+    "replace": "basisSupported: true,"
+  },
+  {
+    "id": "I27",
+    "why": "analytical rationale is omitted from the digest",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "...(inquiry.analyses === undefined ? {} : { analyses: inquiry.analyses }),",
+    "replace": "...(inquiry.analyses === undefined ? {} : { analyses: inquiry.analyses.map(({ rationale, ...entry }) => entry) }),"
+  },
+  {
+    "id": "I28",
+    "why": "answer drops analyst attribution and rationale",
+    "file": "src/inquiry/document.ts",
+    "find": "          children.push(...analysisLines(inquiry, claim.proposition).map(line => [text(line)]));",
+    "replace": "          // analytical attribution omitted"
+  },
+  {
+    "id": "I29",
+    "why": "trace loses premise evidence paths",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "...(premises === undefined ? {} : { premises })",
+    "replace": "...{}"
+  },
+  {
+    "id": "I30",
+    "why": "an inference label hides missing premise support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"INFERRED_FROM_EVIDENCE\" : \"NOT_ESTABLISHED\";",
+    "replace": "if (ground.analysis !== undefined) return \"INFERRED_FROM_EVIDENCE\";"
   }
 ]

@@ -1,0 +1,3 @@
+Direct observation bearings on comparison (unenforced semantic misuse): DEMONSTRATED
+Qualifier override: REFUSED: Answer qualification on "SHORTER" must be REPORTED; it cannot change the derived grounding
+Recorded analysis: REFUSED: Answer qualification on "SHORTER" must be NOT_ESTABLISHED; it cannot change the derived grounding

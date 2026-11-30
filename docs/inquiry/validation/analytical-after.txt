@@ -1,0 +1,7 @@
+Direct observation bearings on comparison (unenforced semantic misuse): DEMONSTRATED
+Qualifier override: REFUSED: Answer qualification on "SHORTER" must be REPORTED; it cannot change the derived grounding
+Recorded analysis: ACCEPTED
+Conclusion standing: UNSUPPORTED
+Premise standings: DEMONSTRATED, DEMONSTRATED
+Answer: The proposition “The specified retention period is shorter in the new schedule.” is inferred from the recorded evidence, not independently verified.
+Analyst attribution rendered: true

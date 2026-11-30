@@ -51,6 +51,36 @@ The two purposes were first drafted with vocabularies of their own. Each maps on
 
 The one distinction the model could not make, and now does, is the scope: a reconnaissance describes one system, and an inquiry keeps two worlds apart. That is recorded as a gap and a question (`docs/inquiry-slice-2026-09-19.md`; `corpus/open-questions.md`, Q47), not as a vocabulary.
 
+## Institutional records: content, assertions and acts
+
+When a record reports a decision and also quotes reasons, testimony or predictions,
+write separate propositions for what was inspected, what somebody asserted, and
+what institutional act has effect. An OBSERVATION of the inspected revision can
+demonstrate that it contains the words "motion adopted". It does not, by that
+bearing alone, demonstrate that the authorised body adopted a valid or effective
+decision, or that a participant's prediction will come true. A DOCUMENTATION
+bearing on the prediction records the assertion. The shared document does not
+transfer authority between these propositions.
+
+For the institutional proposition, record the question that would establish the
+applicable conferring rule, authorised role, subject-matter scope, relevant time,
+conditions and authenticated record. Name the competent settler and the evidence
+they would need. Until those matters are evidenced, retain the uncertainty; do
+not infer either validity or invalidity from an official-looking document or a
+missing procedural record. Adoption and present effect may need separate
+propositions, since publication, suspension or reversal can change the latter.
+A disputed procedure may leave an act effective pending review.
+
+This is a bearing-review discipline, not an enforced conferral mechanism. The
+current factory will accept an observation borne on the institutional act and
+grade it DEMONSTRATED; it does not check that the observation licenses that
+proposition. An `Acceptance` records an affirmation and can mark a proposition
+settled, but does not verify the affirmer's authority or change its evidence
+standing. Neither operation supplies the missing conferral. Explicit-language
+answers preserve the required qualification for an unsupported or contradicted
+proposition even after acceptance. See `docs/inquiry/conferred-standing.md` and
+its executable counterexamples; Q16 and Q58 remain open.
+
 ## Knowledge: what Semantic Core actually offers, and how it enters
 
 Before retrieving or examining anything, ask whether knowledge materially improves the interpretation of the request: a term the asker used that the domain defines differently, a distinction the request runs together, an applicability condition the request assumes, a relationship the sources state, an unknown the request does not know it has. Where it does, record it: one DOMAIN proposition per thing knowledge says, borne on by a knowledge evidence record whose anchor names the entry, pack section or glossary line, with the retrieval date and an excerpt.
@@ -85,6 +115,29 @@ Record a `Question` when something materially relevant is not established: what 
 Whether to ask the asker before proceeding is `core.md`, 3 and `.agents/skills/semantic-modeling/examples/deciding-when-to-ask.md`: ask when the answer would materially change the plan or the answer and only the asker can give it; otherwise record the question and continue under a stated assumption. Do not manufacture a fact to make retrieval easier.
 
 ## The answer
+
+### Analyst comparisons over recorded premises
+
+When the sources supply premises but the comparison is yours, keep the source
+propositions separate from the conclusion. With an explicit language policy, an
+optional `analyses` entry names the conclusion, its premise proposition ids and
+the authored rationale (including the comparison rule and assumptions). Bear the
+source evidence on the premises. Direct SUPPORTS bearings on a declared analytical
+conclusion are refused. This records reasoning, not new evidence or an executed rule.
+
+The conclusion's standing does not inherit its premises' standings. When every
+premise has support and none is disputed or merely claimed/suggested, its answer
+uses INFERRED_FROM_EVIDENCE; otherwise it uses NOT_ESTABLISHED. A contradiction
+of the conclusion itself still requires DISPUTED. The document shows the rationale
+as unverified and traces each premise with its own standing, evidence and party.
+An analytical conclusion cannot close a question. Acceptance cannot remove these
+qualifications or supply a missing premise. Self-reference, chained analyses and
+mixed DOMAIN/TARGET premises are refused in this bounded first slice.
+
+This is not an entailment check: false reasoning and misclassified evidence can
+still be recorded. Assumptions that require evidence belong among the premises,
+not only in the rationale. See `docs/inquiry/analytical-conclusions.md` and the
+neutral retention-schedule fixture for the precise limits and migration shape.
 
 The answer is a list of claims, each a sentence citing one proposition. The machinery derives the grounding of each from the standing and the parties of the evidence:
 

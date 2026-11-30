@@ -128,6 +128,13 @@ syntax in a proposition or evidence passage cannot hide a qualification.
 
 ## English compatibility boundary
 
+The original English-only hedge and generated-heading limitation is resolved
+for explicit English and Slovenian policies. It is not resolved by extending
+the old substring list, and callers cannot supply their own hedge dictionary.
+Other languages still require a reviewed configuration and complete generated
+messages. Authored source passages and statements remain in their recorded
+language; selecting a presentation language is not a translation request.
+
 Omitting `language` preserves the historical English lexical qualification path,
 the existing inquiry digest and rendered bytes. Direct negated and quoted marker
 attacks now fail. This compatibility path remains a heuristic: it cannot prove
