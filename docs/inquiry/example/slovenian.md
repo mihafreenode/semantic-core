@@ -4,7 +4,7 @@
 
 Kaj gradivo pove o prilogah in njihovi hrambi?
 
-> Podlage: SPRAŠEVALEC, zgolj navedba spraševalca; ZNANJE, pomen na področju iz Semantic Core brez dokazov predmeta obravnave; PREDMET, dokazi iz korpusa ali predloženega gradiva; SKLEPANJE, brez dokazne povezave; NERAZREŠENO, nasprotni dokazi ali stran odprtega nesoglasja. Dokazni statusi iz rekonstrukcije so: IZKAZANO, ZAPISANO, IZPELJANO, ZATRJEVANO, NAKAZANO, NEPODPRTO, OVRŽENO.
+> Podlage: SPRAŠEVALEC, zgolj navedba spraševalca; ZNANJE, pomen na področju iz Semantic Core brez dokazov predmeta obravnave; PREDMET, dokazi iz korpusa ali predloženega gradiva; SKLEPANJE, brez dokazne povezave; NERAZREŠENO, nasprotni dokazi ali stran odprtega nesoglasja. Dokazni statusi iz rekonstrukcije so: IZKAZANO, NAVEDENO V VIRU, IZPELJANO, ZATRJEVANO, NAKAZANO, NEPODPRTO, Z NASPROTNIMI DOKAZI.
 
 > Ta dokument ne podaja dokončne presoje. Znanje ugotavlja pomen izraza ali pričakovanje vira, nikoli ravnanja predmeta obravnave; odsotnost dokazov je odprto vprašanje, ne ugotovitev; sklepi, ki zahtevajo strokovno presojo, ostajajo v pristojnosti osebe, za katero je bila poizvedba pripravljena.
 
@@ -16,10 +16,10 @@ Vse trditve poizvedbe z dokaznim statusom in izvorom dokazov. Dokazni status se 
 | --- | --- | --- | --- | --- | --- |
 | `P-HRAMBA` | PREDMET | Arhiv hrani vse priloge. | NEPODPRTO | SKLEPANJE | nihče |
 | `P-IME` | PREDMET | Arhiv ima samodejno podaljševanje hrambe. | NAKAZANO | PREDMET | PREDMET |
-| `P-IZBRIS` | PREDMET | Priloga A je bila izbrisana. | OVRŽENO | NERAZREŠENO | PREDMET |
+| `P-IZBRIS` | PREDMET | Priloga A je bila izbrisana. | Z NASPROTNIMI DOKAZI | NERAZREŠENO | PREDMET |
 | `P-IZJAVA` | PREDMET | Skrbnik pregleduje vsako prilogo. | ZATRJEVANO | PREDMET | PREDMET |
 | `P-OHRANJENA` | PREDMET | Priloga A je ohranjena. | IZKAZANO | NERAZREŠENO | PREDMET |
-| `P-POJEM` | PODROČJE | Priloga je gradivo, povezano z zapisom. | ZAPISANO | ZNANJE | ZNANJE |
+| `P-POJEM` | PODROČJE | Priloga je gradivo, povezano z zapisom. | NAVEDENO V VIRU | ZNANJE | ZNANJE |
 | `P-ROK` | PREDMET | Rok hrambe prilog je določen. | NEPODPRTO | SKLEPANJE | nihče |
 | `P-ZAHTEVA` | PREDMET | Spraševalec potrebuje dostop do prilog. | ZATRJEVANO | SPRAŠEVALEC | SPRAŠEVALEC |
 | `P-ZAPIS` | PREDMET | Pregledani zapis vsebuje prilogo A. | IZKAZANO | PREDMET | PREDMET |
@@ -34,15 +34,15 @@ Pojmi, na katere se nanašajo trditve:
 
 - `Q-HRAMBA` Ali so ohranjene vse priloge?
   - o: P-HRAMBA
-  - kdo ali kaj lahko razreši: skrbnik arhiva s popolnim popisom in pregledom prilog
+  - kdo ali kaj lahko razreši vprašanje: skrbnik arhiva s popolnim popisom in pregledom prilog
   - razkrito z: E-ZAPIS
 - `Q-ROK` Kateri rok hrambe velja?
   - o: P-ROK
-  - kdo ali kaj lahko razreši: skrbnik pravil hrambe z veljavnim pravilom
+  - kdo ali kaj lahko razreši vprašanje: skrbnik pravil hrambe z veljavnim pravilom
   - razkrito z: E-ISKANJE
 - `Q-SPOR` Katero obvestilo velja za isti posnetek priloge A?
   - o: C-PRILOGA
-  - kdo ali kaj lahko razreši: skrbnik zapisov s časovno opredeljeno popravo
+  - kdo ali kaj lahko razreši vprašanje: skrbnik zapisov s časovno opredeljeno popravo
   - razkrito z: E-IZBRIS, E-OHRANJENA
 
 Odgovorjena vprašanja s trditvijo, katere dokazi dajejo odgovor:
@@ -111,39 +111,47 @@ Vloge: arhiv.
 
 ## Odgovor z dokazno podlago
 
-Vsak stavek izraža eno trditev; pod njim so njen dokazni status, podlaga, dokazi glede na to, kaj dovoljujejo sklepati, in vloge, pri katerih so bili prebrani. Pravila rekonstrukcije o prenosu sprejetega pomena se tu ne uporabljajo: poizvedba ničesar ne prenaša.
+Odgovori ponovijo kanonične trditve, njihove izpeljane opredelitve pa so prikazane ločeno. Preverjena sta sklic in besedilo, ne resničnost, pomensko sledenje ali veljavnost vzročne razlage.
 
-- `P-ZAHTEVA` Trditev »Spraševalec potrebuje dostop do prilog.« je navedena, ni pa neodvisno ugotovljena.
+- `P-ZAHTEVA` Kanonična trditev: Spraševalec potrebuje dostop do prilog.
+  - Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.
   - ZATRJEVANO; podlaga SPRAŠEVALEC: zgolj navedba spraševalca.
   - zatrjuje: E-VPRASANJE
   - prebrano pri sprasevalec
-- `P-POJEM` Priloga je gradivo, povezano z zapisom.
-  - ZAPISANO; podlaga ZNANJE: znanje o področju, brez dokazov predmeta obravnave.
-  - zapisuje: E-POJEM
+- `P-POJEM` Kanonična trditev: Priloga je gradivo, povezano z zapisom.
+  - Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.
+  - NAVEDENO V VIRU; podlaga ZNANJE: znanje o področju, brez dokazov predmeta obravnave.
+  - navaja: E-POJEM
   - prebrano pri slovar
-- `P-ZAPIS` Pregledani zapis vsebuje prilogo A.
+- `P-ZAPIS` Kanonična trditev: Pregledani zapis vsebuje prilogo A.
   - IZKAZANO; podlaga PREDMET: dokazi predmeta obravnave.
   - izkazuje: E-ZAPIS
   - prebrano pri arhiv
-- `P-HRAMBA` Za trditev »Arhiv hrani vse priloge.« ni ugotovljeno, da drži.
+- `P-HRAMBA` Kanonična trditev: Arhiv hrani vse priloge.
+  - Opredelitev: Ni ugotovljeno, da trditev drži.
   - NEPODPRTO; podlaga SKLEPANJE: sklep brez dokazne povezave.
   - brez dokazne povezave
-- `P-ROK` Za trditev »Rok hrambe prilog je določen.« ni ugotovljeno, da drži.
+- `P-ROK` Kanonična trditev: Rok hrambe prilog je določen.
+  - Opredelitev: Ni ugotovljeno, da trditev drži.
   - NEPODPRTO; podlaga SKLEPANJE: sklep brez dokazne povezave.
   - brez dokazne povezave
-- `P-IZBRIS` Trditev »Priloga A je bila izbrisana.« je sporna; dokazi je ne razrešijo.
-  - OVRŽENO; podlaga NERAZREŠENO: ena stran odprtega nesoglasja.
-  - zapisuje: E-IZBRIS; nasprotujejo: E-OHRANJENA
+- `P-IZBRIS` Kanonična trditev: Priloga A je bila izbrisana.
+  - Opredelitev: Trditev je sporna; dokazi je ne razrešijo.
+  - Z NASPROTNIMI DOKAZI; podlaga NERAZREŠENO: ena stran odprtega nesoglasja.
+  - navaja: E-IZBRIS; nasprotujejo: E-OHRANJENA
   - prebrano pri arhiv
-- `P-OHRANJENA` Trditev »Priloga A je ohranjena.« je sporna; dokazi je ne razrešijo.
+- `P-OHRANJENA` Kanonična trditev: Priloga A je ohranjena.
+  - Opredelitev: Trditev je sporna; dokazi je ne razrešijo.
   - IZKAZANO; podlaga NERAZREŠENO: ena stran odprtega nesoglasja.
   - izkazuje: E-OHRANJENA
   - prebrano pri arhiv
-- `P-IME` Trditev »Arhiv ima samodejno podaljševanje hrambe.« je zgolj nakazana, ni pa ugotovljena.
+- `P-IME` Kanonična trditev: Arhiv ima samodejno podaljševanje hrambe.
+  - Opredelitev: Trditev je zgolj nakazana, ni pa ugotovljena.
   - NAKAZANO; podlaga PREDMET: gradivo predmeta obravnave, ki le nakazuje (poimenovanje).
   - nakazuje: E-IME
   - prebrano pri arhiv
-- `P-IZJAVA` Trditev »Skrbnik pregleduje vsako prilogo.« je navedena, ni pa neodvisno ugotovljena.
+- `P-IZJAVA` Kanonična trditev: Skrbnik pregleduje vsako prilogo.
+  - Opredelitev: Trditev je navedena, ni pa neodvisno ugotovljena.
   - ZATRJEVANO; podlaga PREDMET: gradivo predmeta obravnave, ki le zatrjuje (izjava osebe).
   - zatrjuje: E-IZJAVA
   - prebrano pri arhiv
@@ -158,18 +166,18 @@ Ni ugotovljeno in je tako tudi navedeno:
 
 Izjava v odgovoru, trditev, ki jo izraža, njena podlaga, pripadajoči dokazi z izvorom in dovoljenim sklepom, postopek pridobitve dokazov ter vprašanje, ki mu je postopek služil. Sled je mogoče brati nazaj od vsakega stavka odgovora.
 
-| izjava | trditev | podlaga | dokazi | prek | za vprašanje |
-| --- | --- | --- | --- | --- | --- |
-| Trditev »Spraševalec potrebuje dostop do prilog.« je navedena, ni pa neodvisno ugotovljena. | `P-ZAHTEVA` | SPRAŠEVALEC | E-VPRASANJE (SPRAŠEVALEC, PRIČEVANJE, zatrjuje) |  |  |
-| Priloga je gradivo, povezano z zapisom. | `P-POJEM` | ZNANJE | E-POJEM (ZNANJE, DOKUMENTACIJA, zapisuje) |  |  |
-| Pregledani zapis vsebuje prilogo A. | `P-ZAPIS` | PREDMET | E-ZAPIS (PREDMET, OPAZOVANJE, izkazuje) | PR-NAJDI POIŠČI, PR-IZRAZ POVEŽI IZRAZE | Q-ZAPIS |
-| Za trditev »Arhiv hrani vse priloge.« ni ugotovljeno, da drži. | `P-HRAMBA` | SKLEPANJE | brez dokazne povezave |  |  |
-| Za trditev »Rok hrambe prilog je določen.« ni ugotovljeno, da drži. | `P-ROK` | SKLEPANJE | brez dokazne povezave |  |  |
-| Trditev »Priloga A je bila izbrisana.« je sporna; dokazi je ne razrešijo. | `P-IZBRIS` | NERAZREŠENO | E-IZBRIS (PREDMET, DOKUMENTACIJA, zapisuje) |  |  |
-| Trditev »Priloga A je bila izbrisana.« je sporna; dokazi je ne razrešijo. | `P-IZBRIS` | NERAZREŠENO | E-OHRANJENA (PREDMET, OPAZOVANJE, nasprotuje) | PR-TEST PREIZKUS |  |
-| Trditev »Priloga A je ohranjena.« je sporna; dokazi je ne razrešijo. | `P-OHRANJENA` | NERAZREŠENO | E-OHRANJENA (PREDMET, OPAZOVANJE, izkazuje) | PR-TEST PREIZKUS |  |
-| Trditev »Arhiv ima samodejno podaljševanje hrambe.« je zgolj nakazana, ni pa ugotovljena. | `P-IME` | PREDMET | E-IME (PREDMET, POIMENOVANJE, nakazuje) |  |  |
-| Trditev »Skrbnik pregleduje vsako prilogo.« je navedena, ni pa neodvisno ugotovljena. | `P-IZJAVA` | PREDMET | E-IZJAVA (PREDMET, PRIČEVANJE, zatrjuje) |  |  |
+| izjava | opredelitev | trditev | podlaga | dokazi | prek | za vprašanje |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kanonična trditev: Spraševalec potrebuje dostop do prilog. | Trditev je navedena, ni pa neodvisno ugotovljena. | `P-ZAHTEVA` | SPRAŠEVALEC | E-VPRASANJE (SPRAŠEVALEC, PRIČEVANJE, zatrjuje) |  |  |
+| Kanonična trditev: Priloga je gradivo, povezano z zapisom. | Trditev je navedena, ni pa neodvisno ugotovljena. | `P-POJEM` | ZNANJE | E-POJEM (ZNANJE, DOKUMENTACIJA, navaja) |  |  |
+| Kanonična trditev: Pregledani zapis vsebuje prilogo A. |  | `P-ZAPIS` | PREDMET | E-ZAPIS (PREDMET, OPAZOVANJE, izkazuje) | PR-NAJDI POIŠČI, PR-IZRAZ POVEŽI IZRAZE | Q-ZAPIS |
+| Kanonična trditev: Arhiv hrani vse priloge. | Ni ugotovljeno, da trditev drži. | `P-HRAMBA` | SKLEPANJE | brez dokazne povezave |  |  |
+| Kanonična trditev: Rok hrambe prilog je določen. | Ni ugotovljeno, da trditev drži. | `P-ROK` | SKLEPANJE | brez dokazne povezave |  |  |
+| Kanonična trditev: Priloga A je bila izbrisana. | Trditev je sporna; dokazi je ne razrešijo. | `P-IZBRIS` | NERAZREŠENO | E-IZBRIS (PREDMET, DOKUMENTACIJA, navaja) |  |  |
+| Kanonična trditev: Priloga A je bila izbrisana. | Trditev je sporna; dokazi je ne razrešijo. | `P-IZBRIS` | NERAZREŠENO | E-OHRANJENA (PREDMET, OPAZOVANJE, nasprotuje) | PR-TEST PREIZKUS |  |
+| Kanonična trditev: Priloga A je ohranjena. | Trditev je sporna; dokazi je ne razrešijo. | `P-OHRANJENA` | NERAZREŠENO | E-OHRANJENA (PREDMET, OPAZOVANJE, izkazuje) | PR-TEST PREIZKUS |  |
+| Kanonična trditev: Arhiv ima samodejno podaljševanje hrambe. | Trditev je zgolj nakazana, ni pa ugotovljena. | `P-IME` | PREDMET | E-IME (PREDMET, POIMENOVANJE, nakazuje) |  |  |
+| Kanonična trditev: Skrbnik pregleduje vsako prilogo. | Trditev je navedena, ni pa neodvisno ugotovljena. | `P-IZJAVA` | PREDMET | E-IZJAVA (PREDMET, PRIČEVANJE, zatrjuje) |  |  |
 
 ---
 

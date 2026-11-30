@@ -201,7 +201,7 @@ export interface YieldInput {
 
 // -- the answer -------------------------------------------------------------------
 
-/** One sentence of the answer, citing the proposition it states. */
+/** An answer entry citing its canonical proposition; no semantic entailment is inferred. */
 export interface Claim {
   readonly qualification?: Qualification;
   readonly proposition: string;
@@ -210,7 +210,7 @@ export interface Claim {
 
 export interface ClaimInput {
   readonly proposition: string;
-  /** Omit text with a qualification to derive the canonical sentence. */
+  /** Explicit policy: exact canonical text or controlled qualification only. Omit with a qualification, or for a supported canonical answer, to generate text. */
   readonly text?: string;
   readonly qualification?: Qualification;
 }
@@ -477,16 +477,20 @@ export function buildInquiry(input: InquiryInput): Inquiry {
       throw new Error(`Answer qualification on "${entry.proposition}" must be ${required}; it cannot change the derived grounding`);
     }
     const controlled = qualifiedClaimText(language?.canonical ?? "en", required, wording);
-    const claimText = entry.text ?? (supplied === undefined ? "" : controlled);
+    const qualificationRequired = needsQualifier(ground, language === undefined);
+    const claimText = entry.text ?? (supplied !== undefined ? controlled : language !== undefined && !qualificationRequired ? wording : "");
     requireSentence(`Answer claim on "${entry.proposition}"`, claimText);
     if (supplied !== undefined && claimText !== controlled) {
       throw new Error(`Qualified answer on "${entry.proposition}" must use the complete canonical sentence: ${controlled}`);
     }
-    if (needsQualifier(ground) && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {
+    if (qualificationRequired && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {
       throw new Error(
         `Answer claim "${claimText}" states "${entry.proposition}" as a fact, and its grounding is ${describeGrounding(ground)}. ` +
         `Use qualification ${required} with no text, or the complete canonical sentence: ${controlled}`,
       );
+    }
+    if (language !== undefined && claimText !== controlled && claimText !== wording) {
+      throw new Error(`Answer on "${entry.proposition}" must use its exact canonical proposition or controlled qualification. Free prose is not checked for entailment; record additional propositions separately.`);
     }
     answer.push({ proposition: entry.proposition, text: claimText, ...(supplied === undefined ? {} : { qualification: supplied }) });
   }
@@ -537,8 +541,8 @@ export function groundingOf(inquiry: Inquiry, propositionId: string): Propositio
 const WEAK: ReadonlySet<StandingSummary> = new Set(["CLAIMED", "SUSPECTED"]);
 
 /** Whether a claim on this proposition must carry a qualifier or an attribution in its own sentence. */
-export function needsQualifier(ground: PropositionGrounding): boolean {
-  if (ground.standing.settled) return false;
+export function needsQualifier(ground: PropositionGrounding, allowAcceptanceExemption = true): boolean {
+  if (allowAcceptanceExemption && ground.standing.settled) return false;
   return ground.grounding === "INFERENCE" || ground.grounding === "UNRESOLVED" || WEAK.has(ground.standing.summary);
 }
 
@@ -546,6 +550,7 @@ export function requiredQualification(ground: PropositionGrounding): Qualificati
   if (ground.grounding === "UNRESOLVED") return "DISPUTED";
   if (ground.grounding === "INFERENCE") return "NOT_ESTABLISHED";
   if (ground.standing.summary === "SUSPECTED") return "TENTATIVE";
+  if (ground.standing.summary === "INFERRED") return "INFERRED_FROM_SEARCH";
   return "REPORTED";
 }
 

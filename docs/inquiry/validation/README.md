@@ -29,3 +29,13 @@ This does not replace native-speaker review of the terminology before release.
 For the contract, reproduction commands and limitations, see
 [language-design.md](../language-design.md). Conferred standing is separately
 assessed in [conferred-standing.md](../conferred-standing.md); Q16 remains open.
+
+## Critical review follow-up
+
+The original logs above remain the record for initial PR revision `87fe25e`.
+`answer-baseline.txt`, `answer-initial-pr.txt` and `answer-corrected.txt` rerun
+`tools/reproduce-answer-assurance.mjs` across the pre-PR baseline, initial PR and
+correction. `review-before-tests.txt` preserves the initial failing adversarial
+tests. `review-regression.txt` and `review-mutations.txt` record the corrected
+complete checks. See [the critical review](../critical-review.md) for severities,
+the difference between inherited limits and regressions, and the acceptance scope.

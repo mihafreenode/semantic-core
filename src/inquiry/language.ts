@@ -7,25 +7,38 @@ export interface InquiryLanguage {
   readonly canonical: LanguageCode;
   readonly presentation: LanguageCode;
 }
-export const QUALIFICATIONS = ["NOT_ESTABLISHED", "DISPUTED", "REPORTED", "TENTATIVE"] as const;
+export const QUALIFICATIONS = ["NOT_ESTABLISHED", "DISPUTED", "REPORTED", "TENTATIVE", "INFERRED_FROM_SEARCH"] as const;
 export type Qualification = (typeof QUALIFICATIONS)[number];
 
 // A qualification is an answer speech act, never an authored standing.
 // The complete sentence encloses the exact proposition; neither a substring
 // nor an arbitrary user-supplied dictionary can make a sentence qualify.
 const EN = Object.freeze({
+  INFERRED_FROM_SEARCH: (p: string) => `The proposition “${p}” is inferred from a bounded search, not independently verified.`,
   NOT_ESTABLISHED: (p: string) => `It is not established that the proposition “${p}” holds.`,
   DISPUTED: (p: string) => `The proposition “${p}” is disputed; the evidence does not settle it.`,
   REPORTED: (p: string) => `The proposition “${p}” is reported, not independently established.`,
   TENTATIVE: (p: string) => `The proposition “${p}” is only suggested, not established.`,
 });
 const SL: typeof EN = Object.freeze({
+  INFERRED_FROM_SEARCH: (p: string) => `Trditev »${p}« je izpeljana iz omejenega pregleda, ne neodvisno preverjena.`,
   NOT_ESTABLISHED: (p: string) => `Za trditev »${p}« ni ugotovljeno, da drži.`,
   DISPUTED: (p: string) => `Trditev »${p}« je sporna; dokazi je ne razrešijo.`,
   REPORTED: (p: string) => `Trditev »${p}« je navedena, ni pa neodvisno ugotovljena.`,
   TENTATIVE: (p: string) => `Trditev »${p}« je zgolj nakazana, ni pa ugotovljena.`,
 });
 const CONFIGURATIONS = Object.freeze({ en: EN, sl: SL });
+
+/** Separate presentation: the proposition is never grammatically rewritten. */
+export function qualificationLabel(language: LanguageCode, qualification: Qualification): string {
+  if (!QUALIFICATIONS.includes(qualification)) throw new Error(`Unknown answer qualification "${String(qualification)}"`);
+  const labels = {
+    en: { NOT_ESTABLISHED: "It is not established that the proposition holds.", DISPUTED: "The proposition is disputed; the evidence does not settle it.", REPORTED: "The proposition is reported, not independently established.", TENTATIVE: "The proposition is only suggested, not established." },
+    sl: { NOT_ESTABLISHED: "Ni ugotovljeno, da trditev drži.", DISPUTED: "Trditev je sporna; dokazi je ne razrešijo.", REPORTED: "Trditev je navedena, ni pa neodvisno ugotovljena.", TENTATIVE: "Trditev je zgolj nakazana, ni pa ugotovljena." },
+  };
+  if (qualification === "INFERRED_FROM_SEARCH") return languageCode(language) === "sl" ? "Izpeljano iz omejenega pregleda, ne neodvisno preverjeno." : "Inferred from a bounded search, not independently verified.";
+  return labels[languageCode(language)][qualification];
+}
 
 export function languageCode(value: unknown): LanguageCode {
   if (value === "en" || value === "sl") return value;
@@ -53,5 +66,5 @@ const SLOVENIAN_RELATIONS: Readonly<Record<Relation, string>> = Object.freeze({
 /** Canonical relation verbs follow canonical language; authored statements are untouched. */
 export function inquiryPhrase(model: WorkingModel, proposition: Proposition, language: LanguageCode = "en"): string {
   if (language === "en" || proposition.kind === "STATEMENT") return phrase(model, proposition);
-  return `${model.concepts.get(proposition.from)?.name ?? proposition.from} ${SLOVENIAN_RELATIONS[proposition.relation]} ${model.concepts.get(proposition.to)?.name ?? proposition.to}`;
+  return `»${model.concepts.get(proposition.from)?.name ?? proposition.from}« — ${SLOVENIAN_RELATIONS[proposition.relation]} — »${model.concepts.get(proposition.to)?.name ?? proposition.to}«`;
 }

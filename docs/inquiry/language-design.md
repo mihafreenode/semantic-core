@@ -6,6 +6,11 @@ render every inquiry section. This is machinery over the existing model. It does
 not add a standing, evidence kind, legal rule, translation service or certification.
 The separate [conferred-standing assessment](conferred-standing.md) leaves Q16 open.
 
+The [critical PR review](critical-review.md) corrects the initial assurance scope:
+explicit-language answers now bind all answer wording to the canonical proposition,
+including supported propositions. Acceptance cannot remove a required strict
+qualification. The original proposition and its qualification render separately.
+
 ## Evidence and governing requirements
 
 Baseline: upstream `e9f9881b75b4b66f02143c8c47d7c2001bc1322c`.
@@ -52,20 +57,25 @@ another proposition's qualification, and a speaker's actual commitment. A bare
 Storing an epistemic status would duplicate the standing the model already derives.
 
 Chosen: optional `qualification` on the answer claim names a *speech act*, not a
-standing: NOT_ESTABLISHED, DISPUTED, REPORTED or TENTATIVE. The permitted act is
+standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE or INFERRED_FROM_SEARCH. The permitted act is
 checked against the proposition's derived grounding and standing, with unresolved
 conflict taking priority. With no `text`, the factory generates a complete
 canonical-language sentence enclosing the exact proposition. If `text` is given,
 it must equal that whole sentence. The exact sentence without a marker is also
 accepted. Appended assertions, negated markers, a qualified different proposition
-and quoted keyword tricks are refused. The renderer regenerates this qualification
-in the presentation language, preserving the canonical proposition verbatim.
+and quoted keyword tricks are refused. The renderer displays the canonical
+proposition verbatim and its qualification separately in the presentation language.
+Supported answers also require exact canonical text or a controlled qualification;
+omitting their text generates the canonical proposition. Free paraphrases must
+be reviewed and migrated, not silently treated as equivalent.
 
 No bearing, acceptance or standing is created by qualification. Unsupported stays
 UNSUPPORTED; a demonstrated proposition in an open conflict remains UNRESOLVED.
-Existing human acceptance semantics are unchanged, including their documented
-inability to verify the acceptor's standing (Q58). These are not repaired by a
-language feature. Qualification metadata cannot bypass the exact text check even
+The underlying model's human acceptance semantics are unchanged, including their
+documented inability to verify the acceptor's standing (Q58). Strict answers keep
+required qualifications even when acceptance marks the proposition settled; the
+legacy exemption remains only in omitted-language mode. This does not repair or
+verify authority. Qualification metadata cannot bypass the exact text check even
 on a proposition for which a hedge would otherwise be optional.
 
 ## Configuration and use
@@ -102,7 +112,10 @@ are never machine-translated. Thus English canonical prose remains English insid
 a Slovenian presentation; generated language is Slovenian. Relationship verbs
 follow canonical language so relationship propositions also have a canonical
 sentence. Templates use quotation to avoid inflecting arbitrary concept names;
-relationship wording does not perform Slovenian grammatical inflection.
+relationship wording does not perform Slovenian grammatical inflection. Slovenian
+relationship endpoints are quoted labels separated from the relation verb.
+Explicit-language Markdown renders authored text literally, so Markdown/HTML
+syntax in a proposition or evidence passage cannot hide a qualification.
 
 ## English compatibility boundary
 

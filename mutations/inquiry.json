@@ -31,7 +31,7 @@
     "id": "I5",
     "why": "an answer claim on an inference or an unresolved proposition needs no qualifier, so an inference becomes a stated fact by being written in the answer",
     "file": "src/inquiry/inquiry.ts",
-    "find": "    if (needsQualifier(ground) && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {",
+    "find": "    if (qualificationRequired && !(claimText === controlled || (language === undefined && hasQualifier(claimText, ground.grounding)))) {",
     "replace": "    if (false) {"
   },
   {
@@ -96,5 +96,33 @@
     "file": "src/inquiry/inquiry.ts",
     "find": "    if (supplied !== undefined && supplied !== required) {",
     "replace": "    if (false) {"
+  },
+  {
+    "id": "I15",
+    "why": "strict supported answers can introduce unrelated or stronger prose",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    if (language !== undefined && claimText !== controlled && claimText !== wording) {",
+    "replace": "    if (false) {"
+  },
+  {
+    "id": "I16",
+    "why": "human acceptance suppresses strict qualification without evidence",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "    const qualificationRequired = needsQualifier(ground, language === undefined);",
+    "replace": "    const qualificationRequired = needsQualifier(ground);"
+  },
+  {
+    "id": "I17",
+    "why": "authored Markdown can hide the qualification with a raw HTML comment",
+    "file": "src/presentation/markdown.ts",
+    "find": "  if (document.language !== undefined) document = literalDocument(document);",
+    "replace": "  // literal rendering disabled"
+  },
+  {
+    "id": "I18",
+    "why": "the answer drops its separately rendered qualification",
+    "file": "src/inquiry/document.ts",
+    "find": "          if (qualification !== undefined) children.unshift([text(t(\"Qualification: {0}\", qualification))]);",
+    "replace": "          // qualification omitted from the answer"
   }
 ]

@@ -1,0 +1,15 @@
+legacy: established plus extra assertion: ACCEPTED
+legacy: qualified plus unqualified: ACCEPTED
+legacy: assertion promoted to fact: ACCEPTED
+legacy: search promoted to causal verification: ACCEPTED
+legacy: conjunction: ACCEPTED
+legacy: negated qualification: ACCEPTED
+legacy: unsupported with acceptance: ACCEPTED
+explicit: established plus extra assertion: ACCEPTED
+explicit: qualified plus unqualified: ACCEPTED
+explicit: assertion promoted to fact: ACCEPTED
+explicit: search promoted to causal verification: ACCEPTED
+explicit: conjunction: ACCEPTED
+explicit: negated qualification: ACCEPTED
+explicit: unsupported with acceptance: ACCEPTED
+explicit: Markdown contains active HTML comment opener: true

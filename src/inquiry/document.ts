@@ -18,8 +18,8 @@
 
 import { formatSubjectRef } from "../kernel/refs.js";
 import { message, word, partyWord } from "./messages.js";
-import { inquiryPhrase, qualifiedClaimText } from "./language.js";
-import { requiredQualification } from "./inquiry.js";
+import { inquiryPhrase, qualifiedClaimText, qualificationLabel } from "./language.js";
+import { requiredQualification, needsQualifier } from "./inquiry.js";
 import type { Block, Document, Inline, Section } from "../presentation/document.js";
 import { gap, item, list, paragraph, section, table, term, text } from "../presentation/document.js";
 import { layersOf } from "../reconnaissance/document.js";
@@ -171,6 +171,7 @@ function answer(inquiry: Inquiry): Section {
   const blocks: Block[] = [
     paragraph(t("Each sentence states one proposition; beneath it, the standing the evidence gives that proposition, its grounding, what bears on it by licence, and the roles it was read at. The reconnaissance stance on which standings propagate as accepted meaning is not used here: an inquiry propagates nothing.")),
   ];
+  if (inquiry.language !== undefined) blocks[0] = paragraph(t("Answers reproduce canonical propositions with separate derived qualifications. This checks reference and wording, not truth, entailment or causal validity."));
   if (inquiry.answer.length === 0) blocks.push(gap(t("No answer is recorded yet.")));
   else {
     blocks.push(
@@ -186,6 +187,8 @@ function answer(inquiry: Inquiry): Section {
           ];
           const layers = [...layersOf(inquiry.model, claim.proposition).keys()];
           const children: (readonly Inline[])[] = [[text(t("{0}; grounding {1}: {2}.", w(standing.summary) + (standing.settled ? t(", settled") : ""), w(ground.grounding), describeGrounding(ground, language)))]];
+          const qualification = answerQualification(inquiry, claim);
+          if (qualification !== undefined) children.unshift([text(t("Qualification: {0}", qualification))]);
           children.push([text(bearing.length === 0 ? t("nothing bears on it") : bearing.join("; "))]);
           if (layers.length > 0) children.push([text(t("read at {0}", layers.join(", ")))]);
           return item([{ kind: "code", text: claim.proposition }, text(` ${answerText(inquiry, claim)}`)], children);
@@ -207,13 +210,14 @@ function trace(inquiry: Inquiry): Section {
   const rows: (readonly (readonly Inline[])[])[] = [];
   for (const claim of inquiry.answer) {
     const chain = traceOf(inquiry, claim);
+    const prefix = [cell(answerText(inquiry, claim)), ...(inquiry.language === undefined ? [] : [cell(answerQualification(inquiry, claim) ?? "")])];
     if (chain.steps.length === 0) {
-      rows.push([cell(answerText(inquiry, claim)), [{ kind: "code", text: claim.proposition }], cell(w(chain.grounding.grounding)), cell(t("nothing bears")), cell(""), cell(chain.questions.map((question) => question.id).join(", "))]);
+      rows.push([...prefix, [{ kind: "code", text: claim.proposition }], cell(w(chain.grounding.grounding)), cell(t("nothing bears")), cell(""), cell(chain.questions.map((question) => question.id).join(", "))]);
       continue;
     }
     for (const step of chain.steps) {
       rows.push([
-        cell(answerText(inquiry, claim)),
+        ...prefix,
         [{ kind: "code", text: claim.proposition }],
         cell(w(chain.grounding.grounding)),
         cell(`${step.evidence.id} (${partyWord(language, step.party)}, ${w(step.evidence.kind)}, ${w(step.licence)})`),
@@ -224,7 +228,7 @@ function trace(inquiry: Inquiry): Section {
   }
   return section("trace", t("Trace"), [
     paragraph(t("Claim, the proposition it states, its grounding, the evidence that bears on it with whose it is and what it licenses, the procedure that yielded the evidence, and the question the procedure was for. Read backwards from any sentence of the answer.")),
-    rows.length === 0 ? gap(t("No claim to trace.")) : table([t("claim"), t("proposition"), t("grounding"), t("evidence"), t("via"), t("for question")], rows),
+    rows.length === 0 ? gap(t("No claim to trace.")) : table([t("claim"), ...(inquiry.language === undefined ? [] : [t("qualification")]), t("proposition"), t("grounding"), t("evidence"), t("via"), t("for question")], rows),
   ]);
 }
 
@@ -258,9 +262,17 @@ export function inquiryDocument(inquiry: Inquiry): Document {
 function answerText(inquiry: Inquiry, claim: Inquiry["answer"][number]): string {
   if (inquiry.language === undefined) return claim.text;
   const proposition = inquiry.model.propositions.get(claim.proposition)!;
-  const qualification = requiredQualification(groundingOf(inquiry, claim.proposition));
-  if (claim.qualification === undefined && claim.text !== qualifiedClaimText(inquiry.language.canonical, qualification, inquiryPhrase(inquiry.model, proposition, inquiry.language?.canonical))) return claim.text;
-  return qualifiedClaimText(inquiry.language.presentation, qualification, inquiryPhrase(inquiry.model, proposition, inquiry.language?.canonical));
+  return message(inquiry.language.presentation, "Canonical proposition: {0}", inquiryPhrase(inquiry.model, proposition, inquiry.language.canonical));
+}
+function answerQualification(inquiry: Inquiry, claim: Inquiry["answer"][number]): string | undefined {
+  if (inquiry.language === undefined) return undefined;
+  const ground = groundingOf(inquiry, claim.proposition);
+  const qualification = requiredQualification(ground);
+  const wording = inquiryPhrase(inquiry.model, inquiry.model.propositions.get(claim.proposition)!, inquiry.language.canonical);
+  if (needsQualifier(ground, false) || claim.qualification !== undefined || claim.text === qualifiedClaimText(inquiry.language.canonical, qualification, wording)) return qualificationLabel(inquiry.language.presentation, qualification);
+  if (ground.standing.summary === "ASSERTED") return qualificationLabel(inquiry.language.presentation, "REPORTED");
+  if (ground.standing.summary === "INFERRED") return message(inquiry.language.presentation, "Inferred from a bounded search, not independently verified.");
+  return undefined;
 }
 function localizedEvidenceItem(inquiry: Inquiry, artefact: Evidence) {
   const language = inquiry.language?.presentation ?? "en";

@@ -45,6 +45,7 @@ describe("canonical language and qualification", () => {
     // Even when support makes a qualification optional, a supplied speech act
     // cannot disagree with its text; rendering must not silently replace it.
     expect(() => buildInquiry(claim({ proposition: "P-ZAPIS", qualification: "REPORTED", text: "Pregledani zapis zagotovo ne vsebuje priloge." }))).toThrow(/complete canonical sentence/);
+    expect(() => buildInquiry(claim({ proposition: "P-ZAPIS", qualification: "REPORTED", text: "Pregledani zapis vsebuje prilogo A." }))).toThrow(/complete canonical sentence/);
   });
   it("cannot downgrade a dispute to mere lack of evidence or author a new standing", () => {
     expect(() => buildInquiry(claim({ proposition: "P-IZBRIS", qualification: "NOT_ESTABLISHED" }))).toThrow(/must be DISPUTED/);
@@ -72,7 +73,7 @@ describe("canonical language and qualification", () => {
   it("uses canonical Slovenian verbs for relationship propositions", () => {
     const input = sl();
     const built = buildInquiry({ ...input, model: { ...input.model, propositions: [...(input.model.propositions ?? []), { id: "P-REL", kind: "RELATIONSHIP", from: "Arhiv", relation: "HAS", to: "Priloga" }] }, scopes: { ...input.scopes, "P-REL": "TARGET" }, answer: [{ proposition: "P-REL", qualification: "NOT_ESTABLISHED" }] });
-    expect(built.answer[0]?.text).toContain("Arhiv ima Priloga");
+    expect(built.answer[0]?.text).toContain("»Arhiv« — ima — »Priloga«");
     expect(inquiryPhrase(built.model, built.model.propositions.get("P-REL")!, "en")).toBe("Arhiv has Priloga");
   });
 });
@@ -98,7 +99,7 @@ describe("complete, independent presentation", () => {
     const document = inquiryDocument(built);
     expect(document.language).toBe(presentation);
     expect(deliverMarkdown(document)).toContain(presentation === "sl" ? "# Poizvedba" : "# Inquiry");
-    expect(deliverMarkdown(document)).toContain(presentation === "sl" ? "ni ugotovljeno, da drži" : "It is not established that");
+    expect(deliverMarkdown(document)).toContain(presentation === "sl" ? "Ni ugotovljeno, da trditev drži" : "It is not established that");
     expect([...built.model.evidence.values()].map(e => e.excerpt)).toEqual((input.model.evidence ?? []).map(e => e.excerpt));
     expect(document.sections.map(s => s.id)).toEqual(["understanding", "questions", "plan", "evidence", "disagreements", "answer", "trace"]);
   });
@@ -107,7 +108,7 @@ describe("complete, independent presentation", () => {
     const built = buildInquiry({ ...input, language: { canonical: "en", presentation: "sl" }, answer: [{ proposition: "P-INVOICED", qualification: "REPORTED" }] });
     const output = deliverMarkdown(inquiryDocument(built));
     expect(output).toContain("# Poizvedba");
-    expect(output).toContain("Trditev »The rental in question has already been invoiced.« je navedena");
+    expect(output).toContain("Kanonična trditev: The rental in question has already been invoiced.");
   });
   it("includes policy in the digest, with deterministic bytes and complete Slovenian output", () => {
     const input = sl();
