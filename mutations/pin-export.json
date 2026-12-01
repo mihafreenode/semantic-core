@@ -1,0 +1,30 @@
+[
+  {
+    "id": "P1",
+    "why": "A self-consistent fingerprint hides changed or converted file bytes",
+    "file": "tools/export-pin.mjs",
+    "find": "if (!readFileSync(file).equals(entry.bytes))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "P2",
+    "why": "A directory missing a tracked file is certified",
+    "file": "tools/export-pin.mjs",
+    "find": "for (const entry of entries) if (!seen.has(entry.name))",
+    "replace": "for (const entry of []) if (!seen.has(entry.name))"
+  },
+  {
+    "id": "P3",
+    "why": "Unexpected files are silently accepted as part of the selected commit",
+    "file": "tools/export-pin.mjs",
+    "find": "if (!entry) throw new Error(`Unexpected pin file: ${JSON.stringify(member)}`);",
+    "replace": "if (!entry) continue;"
+  },
+  {
+    "id": "P4",
+    "why": "A local replacement changes the exported tree while reporting the original commit",
+    "file": "tools/export-pin.mjs",
+    "find": "[\"--no-replace-objects\", \"-C\", repo, ...args]",
+    "replace": "[\"-C\", repo, ...args]"
+  }
+]

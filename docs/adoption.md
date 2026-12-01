@@ -118,9 +118,84 @@ It sits outside the pinned directory to buy one invariant, which is worth more t
 
 That invariant pays for itself four times. Verification is a claim anyone can check with no caveat to remember, rather than "identical except one file". Replacement is deletion and re-export, with nothing to rescue and restore. A linked or read-only pin can hold the record at all, which it could not if the record had to live inside. And the exception, once made, is the crack the project's second file goes through: the first exception is always reasonable.
 
-**The guards are the arrangement, not advice.** Guidance did not stop an agent, mid-investigation, from writing probe scripts into a pinned tree; its own discipline undid it, and only a hash could say the tree was whole again. So a pin has two guards and a maintained project applies both on the day it pins: the directory is made read-only by filesystem permission or by a read-only checkout, and the tree's hash is recorded in the pin record and checked by the project's own check, `node semantic-core/tools/check-pin.mjs`, which lives in the pin and compares the tree it sits in with the record beside it. The check catches a stale record as readily as a written-into tree; both are answered by replacing the tree from the tag or recording a new tag deliberately, never by patching either to agree. The permission guard is lifted for an upgrade and restored after it ("Updating the pin" says where); a permission failure on the day of an upgrade is the guard doing its job, not a reason to remove it.
+**The guards are the arrangement, not advice.** Guidance did not stop an agent,
+mid-investigation, from writing probe scripts into a pinned tree. A maintained
+project applies filesystem protection and records a byte fingerprint checked by
+`node semantic-core/tools/check-pin.mjs`. That check detects drift from the record;
+it does not independently prove that either the record or directory matches the
+named upstream commit. Establish that correspondence at import time as below.
+
+Filesystem protection must cover directory entries as well as file contents.
+Windows `attrib +R` on files can refuse an overwrite while still allowing a new
+file in the directory; a directory's read-only attribute is not a write-denying
+ACL. Similarly, read-only file modes alone do not protect a writable parent
+directory. Use permissions appropriate to the actual agent account or a read-only
+mount/checkout, and account for replacement through the parent directory. An
+account that can change the protection can undo it: this is an operational guard,
+not a security boundary against that account.
+
+Git does not preserve Windows read-only attributes or directory ACLs. Each fresh
+clone/worktree therefore needs the project's guard bootstrap, not just its pin
+record. Rehearse the permission recipe on a disposable directory and check that
+overwriting, adding and removing/replacing files are refused; verify the installed
+permissions under the actual writing account. Record any weaker protection
+honestly and retain the independent hash check. Lift protection only for a
+deliberate replacement and restore it afterwards; do not make an ordinary
+permission failure a reason to remove it.
 
 Pin metadata is project-owned; the tree below it is upstream's. The two facts are in two places because they have two owners.
+
+### Export bytes from the commit, then check local integrity
+
+The pin fingerprint covers relative file paths and their exact stored bytes,
+including line endings. Do not normalize text before hashing. Intentional CRLF
+and binary data are just as much part of a commit as LF text.
+
+A real adoption exposed a converted snapshot whose newly recorded hash passed
+`check-pin`. Even `git archive` can apply line-ending conversion under local Git
+settings; archive attributes can omit files or substitute their contents.
+Disabling `core.autocrlf` alone is not a general proof of byte identity.
+The existing `--print` command prints the directory it sees, including an
+incorrectly exported one.
+
+Use the reviewed upstream tool against a local clone with the selected objects:
+
+```sh
+node upstream/tools/export-pin.mjs --repo upstream --ref <tag-or-full-commit> --out semantic-core.next
+node upstream/tools/export-pin.mjs --repo upstream --ref <full-commit> --verify semantic-core.next
+```
+
+`--out` requires a nonexistent destination outside the source clone, with an
+existing parent. It reads a resolved commit's complete file list and raw blobs
+using [git ls-tree](https://git-scm.com/docs/git-ls-tree) and
+[git cat-file](https://git-scm.com/docs/git-cat-file), without checkout filters,
+archive substitutions or replacement objects. It checks each blob's object ID,
+writes with exclusive creation, and verifies the result before printing JSON:
+`commit`, Git `tree` ID, file count, `treeHash` and `verifiedAgainstCommit`.
+The SHA-256 `treeHash` is the pin-record fingerprint; the Git tree ID is a
+different identifier. No record is written into the exported tree.
+
+`--verify` independently compares an existing directory's paths and bytes with
+that commit. It refuses missing, changed and unexpected files, even if a local
+pin record was rewritten to agree with them. After installing the snapshot,
+repeat this check at its final location, record the returned fingerprint, and
+run the pin's ordinary `check-pin`. The latter stays dependency-free and does
+not require Git during routine project checks.
+
+Limits are deliberate: this tool reads local Git objects and does not fetch,
+authenticate a publisher, verify tag signatures, choose a release, replace an
+existing directory, delete files or install permissions. It buffers Git output
+with a 256 MiB limit per command and refuses larger exports. Source entries must
+be regular files with portable UTF-8 paths: links, submodules, Windows-reserved
+names and case/Unicode-colliding paths are refused before creating the destination.
+Permissions, ownership and timestamps are not part of byte verification.
+Verification ignores `.git`, `node_modules` and `site` components, as
+`check-pin` does; tracked entries using those names are refused. Empty
+directories are not Git content. A failed write may leave a partial new directory;
+inspect it and use a fresh destination, rather than asking the tool to overwrite it.
+Run with no concurrent writers; verification does not lock the filesystem.
+The [verification record](pin-export-verification.md) gives the tested environment,
+real export reproduction, adversarial fixtures and mutation results.
 
 ### The authority boundary
 
@@ -153,10 +228,10 @@ Where the project deliberately differs from the pin — keeping something upstre
 
 An update is an engineering change, not a background sync:
 
-1. select a newer released tag;
+1. select a newer released tag, export it into a new staging directory with `tools/export-pin.mjs`, and retain the resolved commit and verified fingerprint;
 2. lift the read-only guard on `semantic-core/`; the guard is the arrangement, and an upgrade is the one moment it is meant to be off;
-3. replace `semantic-core/` with that tag's tree, whole;
-4. update `semantic-core.pin.md` with the new tag, SHA and date, and record the new tree hash from `node semantic-core/tools/check-pin.mjs --print`; the pin's own check fails until the row is current, which is the check working;
+3. replace `semantic-core/` with the verified staged tree, whole; run the export tool's `--verify` against the same full commit at the installed path;
+4. update `semantic-core.pin.md` with the new tag, SHA and date, and record the independently verified `treeHash`; run `node semantic-core/tools/check-pin.mjs` to confirm local integrity rather than minting a new fingerprint from unchecked bytes;
 5. restore the guard;
 6. read the semantic delta: what changed in `src/kernel/`, `src/library/`, `corpus/precedents/`, `corpus/open-questions.md` and `.agents/skills/`, and which of those the project actually relies on;
 7. run the project's own tests and whatever executable evidence it keeps;
