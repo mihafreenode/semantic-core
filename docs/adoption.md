@@ -165,8 +165,11 @@ node upstream/tools/export-pin.mjs --repo upstream --ref <tag-or-full-commit> --
 node upstream/tools/export-pin.mjs --repo upstream --ref <full-commit> --verify semantic-core.next
 ```
 
-`--out` requires a nonexistent destination outside the source clone, with an
-existing parent. It reads a resolved commit's complete file list and raw blobs
+`--out` requires a nonexistent destination outside every registered source
+worktree and the source's private/shared Git directories, with an existing parent.
+A missing registered worktree causes refusal; repair or prune that registration
+deliberately before retrying. The exporter never changes worktree registrations.
+It reads a resolved commit's complete file list and raw blobs
 using [git ls-tree](https://git-scm.com/docs/git-ls-tree) and
 [git cat-file](https://git-scm.com/docs/git-cat-file), without checkout filters,
 archive substitutions or replacement objects. It checks each blob's object ID,
@@ -175,6 +178,12 @@ writes with exclusive creation, and verifies the result before printing JSON:
 The SHA-256 `treeHash` is the pin-record fingerprint; the Git tree ID is a
 different identifier. No record is written into the exported tree.
 
+Prefer a full commit ID or a fully qualified ref such as `refs/tags/v1.0`.
+Short names follow Git's ref-resolution rules: a tag and branch with the same
+name can resolve to the tag without the tool displaying Git's ambiguity warning.
+Check the returned commit against the intended coordinate and use that full ID
+for subsequent verification.
+
 `--verify` independently compares an existing directory's paths and bytes with
 that commit. It refuses missing, changed and unexpected files, even if a local
 pin record was rewritten to agree with them. After installing the snapshot,
@@ -182,15 +191,23 @@ repeat this check at its final location, record the returned fingerprint, and
 run the pin's ordinary `check-pin`. The latter stays dependency-free and does
 not require Git during routine project checks.
 
+For a linked pin, `--verify` refuses the link itself. Verify its resolved target
+directory instead, and separately check that the project's link points there.
+Run `check-pin --record <project-pin-record>` against that target, so the record
+is the owning project's record rather than a path inferred beside the target.
+
 Limits are deliberate: this tool reads local Git objects and does not fetch,
 authenticate a publisher, verify tag signatures, choose a release, replace an
 existing directory, delete files or install permissions. It buffers Git output
 with a 256 MiB limit per command and refuses larger exports. Source entries must
 be regular files with portable UTF-8 paths: links, submodules, Windows-reserved
 names and case/Unicode-colliding paths are refused before creating the destination.
-Permissions, ownership and timestamps are not part of byte verification.
-Verification ignores `.git`, `node_modules` and `site` components, as
-`check-pin` does; tracked entries using those names are refused. Empty
+Permissions, ownership, timestamps, NTFS alternate data streams and hard-link
+identity are not part of byte verification. Verification ignores `.git`,
+`node_modules` and `site` components at any depth, as `check-pin` does; tracked
+entries using those names are refused. These excluded directories can contain
+importable or executable code: a successful check is not an attestation of the
+execution environment. Empty
 directories are not Git content. A failed write may leave a partial new directory;
 inspect it and use a fresh destination, rather than asking the tool to overwrite it.
 Run with no concurrent writers; verification does not lock the filesystem.

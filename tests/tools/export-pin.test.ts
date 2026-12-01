@@ -1,9 +1,10 @@
 /** A self-consistent fingerprint must not certify bytes different from the chosen commit. */
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { deflateSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -11,6 +12,8 @@ const TOOL = path.join(ROOT, "tools/export-pin.mjs");
 const temporary = realpathSync(tmpdir());
 const scratch = mkdtempSync(path.join(temporary, "pin-export-"));
 const repo = path.join(scratch, "source");
+const linked = path.join(scratch, "linked");
+const sibling = path.join(scratch, "sibling");
 const files: Record<string, Buffer> = {
   ".gitattributes": Buffer.from("keep-crlf.txt -text\nbinary.bin -text\nforced.txt text eol=crlf\nignored.txt export-ignore\nsubst.txt export-subst\nfiltered.txt filter=explode\n"),
   "ordinary.txt": Buffer.from("alpha\nbeta\n"),
@@ -30,14 +33,16 @@ const destination = () => path.join(scratch, "output-" + sequence++);
 function git(args: string[], input?: string): string {
   return execFileSync("git", ["-c", "filter.explode.required=false", "-c", "core.protectNTFS=false", "-C", repo, ...args], { encoding: "utf8", input, stdio: ["pipe", "pipe", "pipe"] }).trim();
 }
-function run(args: string[]) {
+function invoke(source: string, selected: string, args: string[], env = process.env) {
   try {
-    return { code: 0, out: execFileSync(process.execPath, [TOOL, "--repo", repo, "--ref", commit, ...args], { encoding: "utf8", stdio: "pipe" }) };
+    return { code: 0, out: execFileSync(process.execPath, [TOOL, "--repo", source, "--ref", selected, ...args], { encoding: "utf8", stdio: "pipe", env, timeout: 20_000 }) };
   } catch (error) {
     const failure = error as { status?: number; stdout?: string; stderr?: string };
-    return { code: failure.status ?? 1, out: String(failure.stdout ?? "") + String(failure.stderr ?? "") };
+    if (typeof failure.status !== "number") throw error; // A killed/timed-out process is not a refusal.
+    return { code: failure.status, out: String(failure.stdout ?? "") + String(failure.stderr ?? "") };
   }
 }
+const run = (args: string[]) => invoke(repo, commit, args);
 function exported() {
   const out = destination();
   const result = run(["--out", out]);
@@ -50,6 +55,11 @@ function commitWithEntry(mode: string, name: string) {
     git(["update-index", "--add", "--cacheinfo", mode + "," + oid + "," + name]);
     return git(["commit-tree", git(["write-tree"]), "-p", commit, "-m", "unsupported entry"]);
   } finally { git(["read-tree", commit]); }
+}
+function commitWithPaths(names: string[]) {
+  const oid = git(["hash-object", "-w", "--stdin"], "portable path witness\n");
+  const tree = git(["mktree", "-z"], names.map(name => "100644 blob " + oid + "\t" + name + "\0").join(""));
+  return git(["commit-tree", tree, "-m", "paths without filesystem conversion"]);
 }
 
 beforeAll(() => {
@@ -69,14 +79,18 @@ beforeAll(() => {
   git(["tag", "pin-fixture"]);
   git(["config", "filter.explode.smudge", "missing-pin-test-command"]);
   git(["config", "filter.explode.required", "true"]);
-});
+  git(["worktree", "add", "--detach", linked, commit]);
+  git(["worktree", "add", "--detach", sibling, commit]);
+}, 30_000);
 afterAll(() => {
   // Only remove the fresh fixture directory owned by this test, never a derived repo path.
   if (path.dirname(scratch) !== temporary || !path.basename(scratch).startsWith("pin-export-")) throw new Error("Unexpected cleanup path");
   rmSync(scratch, { recursive: true, force: true });
-});
+}, 30_000);
 
-describe("commit-verified pin exports", () => {
+// These tests launch several Git/Node processes. The default 5 s was timing-marginal
+// under full-suite disk contention; keep the allowance local to the subprocess suites.
+describe("commit-verified pin exports", { timeout: 30_000 }, () => {
   it("exports the same raw bytes under autocrlf=true/false, preserving intentional CRLF, binary and archive attributes", () => {
     const hashes = [];
     for (const setting of ["true", "false"]) {
@@ -153,6 +167,73 @@ describe("commit-verified pin exports", () => {
     // --repo may name a subdirectory; its parent worktree is still the source.
     expect(() => execFileSync(process.execPath, [TOOL, "--repo", path.join(repo, "nested"), "--ref", commit, "--out", inside], { stdio: "pipe" })).toThrow();
     expect(existsSync(inside)).toBe(false);
+  });
+  it("refuses an existing empty destination without populating it", () => {
+    const out = destination();
+    mkdirSync(out);
+    expect(run(["--out", out]).code).toBe(1);
+    expect(existsSync(path.join(out, "ordinary.txt"))).toBe(false);
+  });
+  it.each([
+    ["main to linked", repo, linked],
+    ["linked to main", linked, repo],
+    ["linked to sibling", linked, sibling],
+    ["sibling to linked", sibling, linked],
+    ["linked to common metadata", linked, path.join(repo, ".git", "objects")],
+  ])("refuses output across registered worktrees: %s", (_label, source, target) => {
+    const out = path.join(target!, `pin-output-${sequence++}`);
+    const result = invoke(source!, commit, ["--out", out]);
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toContain("outside the source repository");
+    expect(existsSync(out)).toBe(false);
+  });
+  it("keeps a bare clone's Git directory outside the allowed destination", () => {
+    const bare = path.join(scratch, "bare.git");
+    execFileSync("git", ["clone", "--bare", "--no-hardlinks", repo, bare], { stdio: "pipe" });
+    const inside = path.join(bare, "pin-output");
+    expect(invoke(bare, commit, ["--out", inside]).code).toBe(1);
+    expect(existsSync(inside)).toBe(false);
+    expect(invoke(bare, commit, ["--out", destination()]).code).toBe(0);
+  });
+  it("ignores inherited GIT_DIR rather than selecting a different repository", () => {
+    const foreign = path.join(scratch, "foreign.git");
+    execFileSync("git", ["init", "--bare", foreign], { stdio: "pipe" });
+    const result = invoke(repo, commit, ["--out", destination()], { ...process.env, GIT_DIR: foreign });
+    expect(result.code, result.out).toBe(0);
+    expect(JSON.parse(result.out).commit).toBe(commit);
+  });
+  it("rehashes blob bytes even when Git reads a loose object stored under the wrong id", () => {
+    const oid = git(["rev-parse", commit + ":ordinary.txt"]);
+    const object = path.join(repo, ".git", "objects", oid.slice(0, 2), oid.slice(2));
+    const original = readFileSync(object);
+    const mode = statSync(object).mode;
+    const wrong = Buffer.from("ALPHA\nbeta\n");
+    const out = destination();
+    try {
+      chmodSync(object, 0o600); // Git makes loose fixture objects read-only on Windows.
+      writeFileSync(object, deflateSync(Buffer.concat([Buffer.from("blob " + wrong.length + "\0"), wrong])));
+      const result = run(["--out", out]);
+      expect(result.code, result.out).toBe(1);
+      expect(result.out).toContain("Git blob content mismatch");
+      expect(existsSync(out)).toBe(false);
+    } finally {
+      writeFileSync(object, original);
+      chmodSync(object, mode);
+    }
+  });
+  it.each(["trailing.", "trailing ", "colon:name", "question?mark"])("refuses nonportable path %s before output exists", name => {
+    const out = destination();
+    const result = invoke(repo, commitWithPaths([name]), ["--out", out]);
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toContain("Unsupported pin path");
+    expect(existsSync(out)).toBe(false);
+  });
+  it("refuses Unicode-normalisation collisions before output exists", () => {
+    const out = destination();
+    const result = invoke(repo, commitWithPaths(["caf\u00e9.txt", "cafe\u0301.txt"]), ["--out", out]);
+    expect(result.code, result.out).toBe(1);
+    expect(result.out).toContain("Case/Unicode-colliding");
+    expect(existsSync(out)).toBe(false);
   });
   it.each([["120000", "link"], ["100644", "node_modules/tracked.txt"], ["100644", "CON.txt"], ["100644", "NESTED/other.txt"]])("refuses unsupported source entry %s %s before creating output", (mode, name) => {
     const other = commitWithEntry(mode!, name!);

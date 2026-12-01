@@ -123,9 +123,12 @@ try {
     // Resolve the existing parent before creating anything; never export into the source clone.
     const destination = path.join(realpathSync(path.dirname(root)), path.basename(root));
     const gitDir = realpathSync(git(repo, ["rev-parse", "--absolute-git-dir"]).toString("utf8").trim());
-    const bare = git(repo, ["rev-parse", "--is-bare-repository"]).toString("ascii").trim() === "true";
-    const source = bare ? gitDir : realpathSync(git(repo, ["rev-parse", "--show-toplevel"]).toString("utf8").trim());
-    for (const boundary of [source, gitDir]) {
+    const commonDir = realpathSync(git(repo, ["rev-parse", "--path-format=absolute", "--git-common-dir"]).toString("utf8").trim());
+    // NUL framing preserves spaces and newlines in registered worktree paths.
+    // Fail closed on missing registrations: the owner must repair/prune them.
+    const worktrees = decoder.decode(git(repo, ["worktree", "list", "--porcelain", "-z"])).split("\0")
+      .filter(field => field.startsWith("worktree ")).map(field => realpathSync(field.slice(9)));
+    for (const boundary of [gitDir, commonDir, ...worktrees]) {
       const relative = path.relative(boundary, destination);
       if (relative === "" || (!relative.startsWith(".." + path.sep) && relative !== ".." && !path.isAbsolute(relative))) throw new Error("Export destination must be outside the source repository");
     }

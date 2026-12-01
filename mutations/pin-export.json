@@ -26,5 +26,61 @@
     "file": "tools/export-pin.mjs",
     "find": "[\"--no-replace-objects\", \"-C\", repo, ...args]",
     "replace": "[\"-C\", repo, ...args]"
+  },
+  {
+    "id": "P5",
+    "why": "Corrupt loose blob bytes are trusted because Git returned the requested id",
+    "file": "tools/export-pin.mjs",
+    "find": "if (actual !== entry.oid)",
+    "replace": "if (false)"
+  },
+  {
+    "id": "P6",
+    "why": "An existing empty output directory is reused",
+    "file": "tools/export-pin.mjs",
+    "find": "mkdirSync(root);",
+    "replace": "mkdirSync(root, { recursive: true });"
+  },
+  {
+    "id": "P7",
+    "why": "An inherited GIT_DIR selects a different object store",
+    "file": "tools/export-pin.mjs",
+    "find": "[\"GIT_DIR\", \"GIT_WORK_TREE\",",
+    "replace": "[\"GIT_WORK_TREE\","
+  },
+  {
+    "id": "P8",
+    "why": "Trailing dot or space paths are accepted before filesystem conversion",
+    "file": "tools/export-pin.mjs",
+    "find": "/[. ]$/u.test(part)",
+    "replace": "false"
+  },
+  {
+    "id": "P9",
+    "why": "Windows-reserved path characters are accepted",
+    "file": "tools/export-pin.mjs",
+    "find": "/[<>:\"\\\\|?*\\x00-\\x1f]/u.test(part)",
+    "replace": "false"
+  },
+  {
+    "id": "P10",
+    "why": "Unicode-equivalent names are exported as distinct paths",
+    "file": "tools/export-pin.mjs",
+    "find": "prefix.normalize(\"NFC\").toLowerCase()",
+    "replace": "prefix.toLowerCase()"
+  },
+  {
+    "id": "P11",
+    "why": "Output can be written inside another registered worktree",
+    "file": "tools/export-pin.mjs",
+    "find": "[gitDir, commonDir, ...worktrees]",
+    "replace": "[gitDir, commonDir]"
+  },
+  {
+    "id": "P12",
+    "why": "A bare repository's object store is treated as an allowed output location",
+    "file": "tools/export-pin.mjs",
+    "find": "for (const boundary of [gitDir, commonDir, ...worktrees])",
+    "replace": "for (const boundary of (git(repo, [\"rev-parse\", \"--is-bare-repository\"]).toString(\"ascii\").trim() === \"true\" ? [] : [gitDir, commonDir, ...worktrees]))"
   }
 ]
