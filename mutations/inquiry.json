@@ -264,5 +264,54 @@
     "file": "src/inquiry/inquiry.ts",
     "find": "  if (ground.analysis !== undefined) return true;",
     "replace": ""
+  },
+  {
+    "id": "I39",
+    "why": "Slovenian analytical sentence loses the unverified-reasoning caveat",
+    "file": "src/inquiry/language.ts",
+    "find": "  ANALYST_INFERENCE: (p: string) => `Analitik iz zabeleženih premis sklepa, da trditev »${p}« drži; sklepanje ni strojno preverjeno.`,",
+    "replace": "  ANALYST_INFERENCE: (p: string) => `Analitik iz zabeleženih premis sklepa, da trditev »${p}« drži.`, "
+  },
+  {
+    "id": "I40",
+    "why": "Slovenian standalone label loses the unverified-reasoning caveat",
+    "file": "src/inquiry/language.ts",
+    "find": "\"Analitični sklep iz zabeleženih premis; sklepanje ni strojno preverjeno.\"",
+    "replace": "\"Analitični sklep iz zabeleženih premis.\""
+  },
+  {
+    "id": "I41",
+    "why": "Contrary-evidence trace row omits its evidence party",
+    "file": "src/inquiry/document.ts",
+    "find": "chain.steps.map(step => [\n      cell(chain.claim.proposition),\n      cell(`${step.evidence.id} (${partyWord(language, step.party)}, ${w(step.evidence.kind)}, ${w(step.licence)})`),",
+    "replace": "chain.steps.map(step => [\n      cell(chain.claim.proposition),\n      cell(`${step.evidence.id} (${w(step.evidence.kind)}, ${w(step.licence)})`),"
+  },
+  {
+    "id": "I42",
+    "why": "Contrary-evidence trace row loses procedure and question links",
+    "file": "src/inquiry/document.ts",
+    "find": "      cell(step.procedures.map(procedure => `${procedure.id} ${w(procedure.purpose)}`).join(\", \")),\n      cell([...new Set([...step.procedures.filter(procedure => procedure.referent === \"question\").map(procedure => procedure.for), ...chain.questions.map(question => question.id)])].join(\", \")),",
+    "replace": "      cell(\"\"),\n      cell(\"\"),"
+  },
+  {
+    "id": "I43",
+    "why": "Acceptance lets a contradicted analytical conclusion close a question",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (questions.some(question => question.answeredBy === entry.proposition))",
+    "replace": "if (questions.some(question => question.answeredBy === entry.proposition) && !standing(model, entry.proposition).settled)"
+  },
+  {
+    "id": "I44",
+    "why": "Analytical standing line loses its conclusion identifier",
+    "file": "src/inquiry/document.ts",
+    "find": "analytical.push(paragraph(`${analysis.proposition}: ${t(",
+    "replace": "analytical.push(paragraph(`${t("
+  },
+  {
+    "id": "I45",
+    "why": "Analytical standing line hides open conflict identifiers",
+    "file": "src/inquiry/document.ts",
+    "find": "${conflicts.length === 0 ? \"\" :",
+    "replace": "${true ? \"\" :"
   }
 ]

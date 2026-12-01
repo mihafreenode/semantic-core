@@ -54,3 +54,46 @@ The existing rag, audit and Slovenian inputs and generated outputs retain their
 Git bytes. The analytical fixture intentionally changes qualification and output.
 The new candidate is implementer-verified; independent re-review remains separate.
 No pin, downstream inquiry, merge or dependency-security assessment was performed.
+
+## Second independent review and bounded follow-up
+
+The second independent review accepted `4fb81ba9b8b62524b68b18058baac6c0f7b27491`
+without a blocking finding. It independently reproduced the default 883-test
+check, all 38 tracked mutations and the committed probe summary. Its 20
+first-round mutations were all detected; five of its 12 new mutations survived.
+These are the reviewer's reported results, distinct from the follow-up runs below.
+The supplied second review is preserved privately, SHA-256
+`8b33c0bb0503bd2740639190ea7ce6462dd31f4f95318ed1b1ad41e3801b4108`.
+The original review's recorded SHA-256 was also rechecked against the preserved
+attachment and matches; it remains private, so independent verification of that
+hash requires access to the supplied attachment.
+
+The remaining findings were test gaps and one presentation issue, not incorrect
+qualification or closure behavior. This follow-up addresses them:
+
+- The English and Slovenian standalone sentences and labels each assert the
+  unverified-reasoning caveat directly. I39/I40 remove the Slovenian caveat.
+- The contrary-evidence row is checked in isolation for its party, procedure and
+  question cells, including Markdown and HTML delivery. I41/I42 remove those
+  cells' information without removing the evidence id or licence.
+- A valid accepted, contradicted conclusion is checked as settled before testing
+  the analytical question-closure refusal. I43 exempts settled conclusions.
+- Each analytical standing paragraph names its conclusion and its own open
+  conflict ids. English and Slovenian tests with two analyses isolate each
+  paragraph to prevent another block from satisfying the assertion. I44/I45
+  remove the identifier or conflict references. The analytical examples change
+  only by adding the conclusion identifier to that paragraph.
+
+The current follow-up checks are [full regression](validation/review4-regression.txt),
+[all inquiry mutations](validation/review4-mutations.txt) and
+[focused checks and compatibility hashes](validation/review4-probes.json).
+Regenerate the latter after the mutation run with
+`node docs/inquiry/validation/review3-probes.mjs review4`.
+The default full check passed 886 tests in 63 files. All 45 mutations were
+detected with zero survivors or no-ops; the unmutated and restored inquiry suites
+each passed 136 tests. The focused summary records 19 passing assertions and
+seven unchanged legacy fixture files.
+The review3 execution records remain unchanged and apply to `4fb81ba`; use that
+revision to reproduce them. Independent acceptance of `4fb81ba` does not certify
+this later presentation and test delta. Entailment, authority and relevance
+limits remain unchanged; no downstream adoption or merge is part of this follow-up.

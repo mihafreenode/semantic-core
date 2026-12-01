@@ -112,6 +112,7 @@ standing or a verdict on the reasoning. `traceOf` adds separate premise traces;
 its direct evidence steps remain empty unless evidence contradicts the conclusion.
 The analytical trace discloses the conclusion's own grounding and direct evidence
 even when that conclusion is absent from the answer, separately from premise support.
+Its standing paragraph names the conclusion and any open conflicts involving it.
 The inquiry still propagates no standing. Answer wording, analytical attribution,
 premise standings and rationale survive both Markdown and HTML in English and Slovenian.
 
@@ -210,3 +211,8 @@ of the correction candidate. They do not constitute independent reacceptance of
 the new revision or authorize downstream adoption. The
 [validation index](validation/README.md) distinguishes those runs from the
 immutable initial records.
+
+The second independent review accepted `4fb81ba`. Its remaining nonblocking
+test gaps and standing-paragraph presentation issue are addressed in the
+[bounded follow-up](review3-corrections.md#second-independent-review-and-bounded-follow-up),
+with separate review4 validation records. The review3 records remain historical.

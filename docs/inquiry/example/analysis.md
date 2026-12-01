@@ -100,7 +100,7 @@ Premise NEW: The new schedule specifies eight calendar months.; DEMONSTRATED; ev
 
 Analytical premises are not direct evidence for the conclusion.
 
-UNSUPPORTED; grounding INFERENCE: an analyst conclusion; premises are traced separately and confer no standing.
+SHORTER: UNSUPPORTED; grounding INFERENCE: an analyst conclusion; premises are traced separately and confer no standing.
 
 | id | proposition | standing | grounding | evidence | via | for question |
 | --- | --- | --- | --- | --- | --- | --- |

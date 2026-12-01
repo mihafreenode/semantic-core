@@ -31,10 +31,13 @@ describe("review 3: attribution survives consumers of the answer alone", () => {
     const direct = buildInquiry(directInput);
     expect(analytical.answer[0]?.text).not.toBe(direct.answer[0]?.text);
     expect(analytical.answer[0]?.text).toContain(canonical === "en" ? "analyst" : "Analitik");
+    const caveat = canonical === "en" ? "the reasoning is not mechanically verified" : "sklepanje ni strojno preverjeno";
+    expect(analytical.answer[0]?.text).toContain(caveat);
     const analyticalLabel = qualificationLabel(canonical, requiredQualification(groundingOf(analytical, "SHORTER")));
     const directLabel = qualificationLabel(canonical, requiredQualification(groundingOf(direct, "SHORTER")));
     expect(analyticalLabel).not.toBe(directLabel);
     expect(analyticalLabel).toContain(canonical === "en" ? "Analyst inference" : "Analitični sklep");
+    expect(analyticalLabel).toContain(caveat);
     expect(groundingOf(analytical, "SHORTER").standing.summary).toBe("UNSUPPORTED");
     expect(groundingOf(direct, "SHORTER").standing.summary).toBe("INFERRED");
     expect(() => buildInquiry({ ...directInput, answer: [{ proposition: "SHORTER", qualification: "ANALYST_INFERENCE" }] })).toThrow(/must be INFERRED_FROM_EVIDENCE/);
@@ -50,16 +53,69 @@ describe("review 3: attribution survives consumers of the answer alone", () => {
 describe("review 3: every analytical block discloses the conclusion's own evidence", () => {
   it.each(["en", "sl"] as const)("shows a contradicted conclusion outside the answer in %s trace", presentation => {
     const input = fixture();
-    const built = buildInquiry({ ...input, language: { canonical: "en", presentation }, answer: [], model: { ...input.model,
+    const built = buildInquiry({ ...input, language: { canonical: "en", presentation }, answer: [],
+      questions: [{ id: "Q-COUNTER", text: "Does the contrary record overturn the comparison?", about: ["SHORTER"], settledBy: "A schedule reviewer" }],
+      procedures: [{ id: "V-COUNTER", purpose: "SETTLE", for: "Q-COUNTER", text: "Read the contrary schedule record." }],
+      yields: [{ procedure: "V-COUNTER", evidence: "E-COUNTER" }],
+      model: { ...input.model,
       evidence: [...input.model.evidence!, { id: "E-COUNTER", kind: "OBSERVATION", anchor: "archive/Record/counter", provenance: { source: "archive/Record/counter", method: "OBSERVED", capturedAt: "2026-12-01T09:00:00Z" } }],
       bearings: [...input.model.bearings!, { evidence: "E-COUNTER", proposition: "SHORTER", stance: "CONTRADICTS" }],
     } });
+    const trace = section(built, "trace");
+    // Isolate the actual contrary-evidence row: prose and premise rows cannot mask cell loss.
+    const tables = trace.sections.flatMap(section => section.blocks).filter(block => block.kind === "table");
+    const counterTable = tables.find(table => JSON.stringify(table.rows).includes("E-COUNTER"))!;
+    expect(counterTable).toBeDefined();
+    const row = counterTable.rows.find(row => JSON.stringify(row).includes("E-COUNTER"))!;
+    expect(row[0]).toEqual([{ kind: "text", text: "SHORTER" }]);
+    expect(JSON.stringify(row[1])).toContain(presentation === "en" ? "the target" : "PREDMET");
+    expect(JSON.stringify(row[2])).toContain("V-COUNTER");
+    expect(JSON.stringify(row[3])).toContain("Q-COUNTER");
     for (const render of [deliverMarkdown, deliverHtml]) {
-      const output = render(section(built, "trace"));
+      const output = render(trace);
       expect(output).toContain("E-COUNTER");
       expect(output).toContain(presentation === "en" ? "CONTRADICTED" : "Z NASPROTNIMI DOKAZI");
       expect(output).toContain(presentation === "en" ? "contradicts" : "nasprotuje");
       expect(output).toContain("SHORTER");
+      expect(output).toContain("V-COUNTER");
+      expect(output).toContain("Q-COUNTER");
+      const rowOutput = render({ ...trace, sections: trace.sections.map(section => ({ ...section, blocks: [{ ...counterTable, rows: [row] }] })) });
+      expect(rowOutput).toContain(presentation === "en" ? "the target" : "PREDMET");
+      expect(rowOutput).toContain("V-COUNTER");
+      expect(rowOutput).toContain("Q-COUNTER");
+    }
+  });
+  it("refuses question closure by an accepted, contradicted analytical conclusion", () => {
+    const input = fixture();
+    const candidate: InquiryInput = { ...input, answer: [], model: { ...input.model,
+      bearings: [...input.model.bearings!, { evidence: "E-OLD", proposition: "SHORTER", stance: "CONTRADICTS" }],
+      acceptances: [{ proposition: "SHORTER", provenance: { source: "archive/Reviewer/1", method: "CONFIRMED", capturedAt: "2026-12-01T09:00:00Z" } }],
+    } };
+    const ground = groundingOf(buildInquiry(candidate), "SHORTER");
+    expect(ground.standing.summary).toBe("CONTRADICTED");
+    expect(ground.standing.settled).toBe(true);
+    expect(() => buildInquiry({ ...candidate, questions: [{ id: "Q", text: "Does the comparison hold?", about: ["SHORTER"], settledBy: "A reviewer", answeredBy: "SHORTER" }] })).toThrow(/An analytical conclusion cannot close a question/);
+  });
+  it.each(["en", "sl"] as const)("identifies each standing line and its own open conflicts in %s", presentation => {
+    const input = fixture();
+    const built = buildInquiry({ ...input, language: { canonical: "en", presentation }, answer: [],
+      scopes: { ...input.scopes, SECOND: "TARGET" },
+      analyses: [...input.analyses!, { proposition: "SECOND", premises: ["OLD", "NEW"], rationale: "A separately authored reading of the same schedules." }],
+      model: { ...input.model,
+        propositions: [...input.model.propositions!, { id: "SECOND", kind: "STATEMENT", statement: "The schedules have different durations.", about: ["Schedule"] }],
+        conflicts: [{ id: "C-COMPARISON", between: ["SHORTER", "NEW"], note: "The recorded interpretation is disputed." }],
+      },
+    });
+    const trace = section(built, "trace");
+    for (const render of [deliverMarkdown, deliverHtml]) {
+      const blocks = trace.sections.flatMap(section => section.blocks);
+      const lines = blocks.filter(block => block.kind === "paragraph").map(block => render({ ...trace, sections: trace.sections.map(section => ({ ...section, blocks: [block] })) }));
+      const shorter = lines.find(line => line.includes(presentation === "en" ? "SHORTER: UNSUPPORTED; grounding" : "SHORTER: NEPODPRTO; podlaga"));
+      const second = lines.find(line => line.includes(presentation === "en" ? "SECOND: UNSUPPORTED; grounding" : "SECOND: NEPODPRTO; podlaga"));
+      expect(shorter).toBeDefined();
+      expect(second).toBeDefined();
+      expect(shorter).toContain("C-COMPARISON");
+      expect(second).not.toContain("C-COMPARISON");
     }
   });
 });

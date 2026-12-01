@@ -89,3 +89,20 @@ Read each result against its recorded revision and settings. The analytical
 Markdown and HTML fixtures are now included in `npm run inquiry`; their absence
 from the initial generated-example check is not retroactively corrected by these
 later runs.
+
+## Second independent review follow-up
+
+The second review accepted `4fb81ba` and independently reproduced the review3
+records above. They remain unchanged and should be rerun at that revision.
+The subsequent test and presentation follow-up is described in the
+[correction record](../review3-corrections.md#second-independent-review-and-bounded-follow-up).
+
+- `review4-regression.txt`: the default full check on the follow-up candidate.
+- `review4-mutations.txt`: all tracked inquiry mutations, one uninterrupted run
+  of the bounded runner, including the second review's missing assertions.
+- `review4-probes.json`: focused results, legacy compatibility and deterministic
+  analytical fixture hashes. Generate with
+  `node docs/inquiry/validation/review3-probes.mjs review4` after the mutation run.
+
+These are implementer verification of the follow-up, not a new independent
+acceptance. The original review3 logs and probe JSON are historical records.
