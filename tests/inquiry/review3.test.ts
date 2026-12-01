@@ -99,11 +99,20 @@ describe("review 3: every analytical block discloses the conclusion's own eviden
   it.each(["en", "sl"] as const)("identifies each standing line and its own open conflicts in %s", presentation => {
     const input = fixture();
     const built = buildInquiry({ ...input, language: { canonical: "en", presentation }, answer: [],
-      scopes: { ...input.scopes, SECOND: "TARGET" },
+      scopes: { ...input.scopes, SECOND: "TARGET", REFINED: "TARGET" },
       analyses: [...input.analyses!, { proposition: "SECOND", premises: ["OLD", "NEW"], rationale: "A separately authored reading of the same schedules." }],
       model: { ...input.model,
-        propositions: [...input.model.propositions!, { id: "SECOND", kind: "STATEMENT", statement: "The schedules have different durations.", about: ["Schedule"] }],
-        conflicts: [{ id: "C-COMPARISON", between: ["SHORTER", "NEW"], note: "The recorded interpretation is disputed." }],
+        propositions: [...input.model.propositions!,
+          { id: "SECOND", kind: "STATEMENT", statement: "The schedules have different durations.", about: ["Schedule"] },
+          { id: "REFINED", kind: "STATEMENT", statement: "The two readings concern different record classes.", about: ["Schedule"] },
+        ],
+        conflicts: [
+          { id: "C-COMPARISON", between: ["SHORTER", "NEW"], note: "The recorded interpretation is disputed." },
+          { id: "C-EVENT", between: ["SHORTER", "OLD"], note: "The starting event is disputed." },
+          { id: "C-CLOSED", between: ["SHORTER", "SECOND"], note: "The readings initially appeared incompatible." },
+          { id: "C-PREMISE", between: ["OLD", "NEW"], note: "A separate disagreement concerns only the premises." },
+        ],
+        resolutions: [{ conflict: "C-CLOSED", refined: "REFINED", note: "Distinguish the record classes." }],
       },
     });
     const trace = section(built, "trace");
@@ -114,8 +123,10 @@ describe("review 3: every analytical block discloses the conclusion's own eviden
       const second = lines.find(line => line.includes(presentation === "en" ? "SECOND: UNSUPPORTED; grounding" : "SECOND: NEPODPRTO; podlaga"));
       expect(shorter).toBeDefined();
       expect(second).toBeDefined();
-      expect(shorter).toContain("C-COMPARISON");
-      expect(second).not.toContain("C-COMPARISON");
+      expect(shorter).toContain(presentation === "en" ? "Open conflicts: C-COMPARISON, C-EVENT." : "Odprta nesoglasja: C-COMPARISON, C-EVENT.");
+      expect(shorter).not.toContain("C-CLOSED");
+      expect(shorter).not.toContain("C-PREMISE");
+      for (const id of ["C-COMPARISON", "C-EVENT", "C-CLOSED", "C-PREMISE"]) expect(second).not.toContain(id);
     }
   });
 });

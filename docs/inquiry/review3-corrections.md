@@ -97,3 +97,30 @@ The review3 execution records remain unchanged and apply to `4fb81ba`; use that
 revision to reproduce them. Independent acceptance of `4fb81ba` does not certify
 this later presentation and test delta. Entailment, authority and relevance
 limits remain unchanged; no downstream adoption or merge is part of this follow-up.
+
+## Third independent review: accepted runtime, final test coverage
+
+The supplied delta review accepted `005b036c2617bb3b6f2ef5e8c22337b1e46295cc`
+without an actionable defect. It reported reproducing the default 886-test check,
+all 45 mutations, and the byte-identical review4 probe summary. Its independent
+fixture verified multiple open conflicts, exclusion of resolved conflicts, and
+separation of premise conflicts from conclusion conflicts. Two mutations still
+survived because the committed test used only one open conflict.
+
+The final follow-up changes tests and verification records only. The existing
+English/Slovenian, Markdown/HTML test now includes two open conclusion conflicts,
+a resolved conflict and a premise-only conflict. It requires the complete open
+list on the right conclusion and excludes the resolved and premise-only ids.
+I46 substitutes all conflicts for open conflicts; I47 truncates the list to its
+first member. Neither change is made to runtime code.
+
+[Final verification](validation/review5-verification.txt) records the source,
+tooling, dependency and example diff against the accepted revision, the default
+full check, and one complete bounded mutation run. The review3 and review4 logs
+record their own revisions. The final default check passed 886 tests in 63 files;
+all 47 mutations were detected, with zero survivors or no-ops, and the unmutated
+and restored inquiry suites each passed 136 tests. The historical logs
+and probe JSON remain unchanged; reproduce review4 at `005b036`, rather than
+running its historical summary against the expanded manifest. This test-only
+follow-up does not alter the accepted behavior or resolve the documented
+entailment, relevance and authority limits. No merge or downstream retry was done.

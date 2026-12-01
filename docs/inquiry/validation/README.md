@@ -106,3 +106,12 @@ The subsequent test and presentation follow-up is described in the
 
 These are implementer verification of the follow-up, not a new independent
 acceptance. The original review3 logs and probe JSON are historical records.
+
+## Final test-only follow-up
+
+The third independent review accepted `005b036`; reproduce the review4 records
+at that revision. `review5-verification.txt` records the final coverage follow-up:
+an unchanged runtime/tooling/dependency/example diff, the default full check and
+all tracked inquiry mutations. The [correction record](../review3-corrections.md#third-independent-review-accepted-runtime-final-test-coverage)
+explains the resolved-conflict and multiple-conflict assertions. No historical
+execution log or probe JSON is overwritten.

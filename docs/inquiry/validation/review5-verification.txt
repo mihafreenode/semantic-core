@@ -1,0 +1,110 @@
+Test-only follow-up to 005b036c2617bb3b6f2ef5e8c22337b1e46295cc; see containing commit.
+
+Command: git diff --exit-code 005b036 -- src tools package.json package-lock.json docs/inquiry/example
+
+Exit code: 0
+
+Command: npm run check (defaults)
+
+> semantic-core@0.0.0 check
+> npm run typecheck && npm test && npm run corpus && npm run catalog && npm run recon && npm run scenario && npm run inquiry
+
+
+> semantic-core@0.0.0 typecheck
+> tsc --noEmit
+
+
+> semantic-core@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 [checkout]
+
+
+ Test Files  63 passed (63)
+      Tests  886 passed (886)
+   Start at  10:15:34
+   Duration  10.71s (transform 46%, tests 31%, import 22%, worker 1%)
+
+  Transform  transforming modules took 35.71s · 46% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+> semantic-core@0.0.0 corpus
+> node tools/validate-corpus.mjs
+
+corpus: 32 precedents over 4 source corpora; 1 single-witness, 1 single-family, 15 single-corpus, 3 unclear, 3 scenario(s) witnessing nothing; 128 citations over 18 families, 47% from designed scenarios.
+
+> semantic-core@0.0.0 catalog
+> node tools/validate-catalog.mjs
+
+catalog: 203 entries over 201 lineages, 9 types, 80 condition tokens in use; 70 whose normative text we could not read, 49 not current, 51 ambiguous in type, 83 cited by no pack; 16 pack(s) rest on catalogued sources.
+
+> semantic-core@0.0.0 recon
+> node tools/recon.mjs example
+
+recon: example analysis reaches 10 concepts from 3 seeds (5 before the investigation); 19 threads; 8 work items, 7-15 engineering-days mechanical, confidence low; 2 scenario(s).
+
+> semantic-core@0.0.0 scenario
+> node tools/scenario.mjs example
+
+scenario: 2 run(s), 9 moments, 11 events; 5 gap(s): 1 modelling, 4 fixture.
+
+> semantic-core@0.0.0 inquiry
+> node tools/inquiry.mjs example
+
+inquiry: all witnesses current.
+Exit code: 0
+
+Command: node docs/inquiry/validation/run-mutations.mjs (all mutations, one invocation)
+{"phase":"unmutated","selected":["I1","I2","I3","I4","I5","I6","I7","I8","I9","I10","I11","I12","I13","I14","I15","I16","I17","I18","I19","I20","I21","I22","I23","I24","I25","I26","I27","I28","I29","I30","I31","I32","I33","I34","I35","I36","I37","I38","I39","I40","I41","I42","I43","I44","I45","I46","I47"],"passed":136,"failures":0}
+{"id":"I1","detected":true,"failedTests":3,"firstFailure":"analytical conclusions are separate from evidence cannot launder domain knowledge through a premise into a target fact","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I2","detected":true,"failedTests":1,"firstFailure":"the retrieval witness, what is refused refuses a query whose purpose does not fit what it is for","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I3","detected":true,"failedTests":1,"firstFailure":"the retrieval witness, what is refused refuses knowledge yielded as if it had been retrieved from the corpus","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I4","detected":true,"failedTests":1,"firstFailure":"the examination witness, what is refused refuses a question closed by a proposition nothing bears on","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I5","detected":true,"failedTests":22,"firstFailure":"analytical conclusions are separate from evidence requires the qualification even after acceptance, and rejects flat or unrelated prose","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I6","detected":true,"failedTests":16,"firstFailure":"analytical conclusions are separate from evidence does not hide a open conflict premise","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I7","detected":true,"failedTests":1,"firstFailure":"the retrieval witness, end to end grounds a proposition the asker and the target both support in the target, not in the asker","message":"AssertionError: expected { proposition: 'P-ALLOWED', …(5) } to match object { grounding: 'TARGET', …(1) }"}
+{"id":"I8","detected":true,"failedTests":1,"firstFailure":"parties and scopes refuses evidence anchored under a role no party places","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I9","detected":true,"failedTests":3,"firstFailure":"answer assurance boundaries acceptance does not erase qualification in strict mode: P-IZJAVA","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I10","detected":true,"failedTests":5,"firstFailure":"the document and the digest renders the committed witnesses exactly","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to be '# Inquiry\\n\\n*What was understood, in…' // Object.is equality"}
+{"id":"I11","detected":true,"failedTests":1,"firstFailure":"parties and scopes refuses a proposition without a scope, and a scope for nothing","message":"AssertionError: expected [Function] to throw error matching /Proposition \"P-TERM\" has no scope/ but got 'Unknown proposition \"P-TERM\"'"}
+{"id":"I12","detected":true,"failedTests":1,"firstFailure":"parties and scopes refuses one role placed with two parties","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I13","detected":true,"failedTests":1,"firstFailure":"canonical language and qualification cannot use a structural marker to launder contradictory prose","message":"AssertionError: expected [Function] to throw error matching /complete canonical sentence/ but got 'Answer on \"P-ZAPIS\" must use its exac…'"}
+{"id":"I14","detected":true,"failedTests":15,"firstFailure":"analytical conclusions are separate from evidence requires the qualification even after acceptance, and rejects flat or unrelated prose","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I15","detected":true,"failedTests":7,"firstFailure":"answer assurance boundaries strict answers cannot add or strengthen the proposition P-ZAPIS","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I16","detected":true,"failedTests":5,"firstFailure":"answer assurance boundaries acceptance does not erase qualification in strict mode: P-HRAMBA","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I17","detected":true,"failedTests":5,"firstFailure":"answer assurance boundaries renders authored Markdown and HTML syntax literally, including an attempted hidden qualifier","message":"AssertionError: expected '# Poizvedba\\n\\n*Kaj je bilo razumljen…' not to contain '<!--'"}
+{"id":"I18","detected":true,"failedTests":4,"firstFailure":"answer assurance boundaries keeps canonical wording separate from qualification in the answer and trace","message":"AssertionError: expected '# Poizvedba\\n\\n*Kaj je bilo razumljen…' to contain 'Opredelitev: Ni ugotovljeno, da trdit…'"}
+{"id":"I19","detected":true,"failedTests":4,"firstFailure":"F1: qualification must not invent a search preserves actual supporting licences in en","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'Inferred from the recorded evidence, …'"}
+{"id":"I20","detected":true,"failedTests":2,"firstFailure":"F1: qualification must not invent a search preserves actual supporting licences in en","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'Inferred from the recorded evidence, …'"}
+{"id":"I21","detected":true,"failedTests":4,"firstFailure":"F2: cardinality belongs to the canonical relationship preserves counts from en in a en presentation","message":"AssertionError: expected 'Archive has Attachment' to contain '[target instances per source instance…'"}
+{"id":"I22","detected":true,"failedTests":1,"firstFailure":"analytical conclusions are separate from evidence refuses an observation borne directly on the analyst conclusion (SUPPORTS)","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I23","detected":true,"failedTests":1,"firstFailure":"analytical conclusions are separate from evidence cannot launder domain knowledge through a premise into a target fact","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I24","detected":true,"failedTests":2,"firstFailure":"analytical conclusions are separate from evidence refuses malformed analytical records [ [Object] ]","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I25","detected":true,"failedTests":2,"firstFailure":"analytical conclusions are separate from evidence keeps a contradiction of the conclusion distinct from a disputed premise","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I26","detected":true,"failedTests":6,"firstFailure":"analytical conclusions are separate from evidence does not hide a missing premise","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I27","detected":true,"failedTests":2,"firstFailure":"analytical conclusions are separate from evidence binds rationale, premise membership and source revision into the digest","message":"AssertionError: expected 'sha256:143bda977a05762ca0906ac95212cf…' not to be 'sha256:143bda977a05762ca0906ac95212cf…' // Object.is equality"}
+{"id":"I28","detected":true,"failedTests":7,"firstFailure":"analytical conclusions are separate from evidence preserves analytical attribution in en presentation in both formats","message":"AssertionError: expected '{\"id\":\"answer\",\"heading\":\"The answer,…' to contain 'Analyst conclusion SHORTER'"}
+{"id":"I29","detected":true,"failedTests":4,"firstFailure":"analytical conclusions are separate from evidence traces premises through their evidence and procedures without inventing direct support","message":"AssertionError: expected undefined to deeply equal [ 'OLD', 'NEW' ]"}
+{"id":"I30","detected":true,"failedTests":6,"firstFailure":"analytical conclusions are separate from evidence does not hide a missing premise","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I31","detected":true,"failedTests":19,"firstFailure":"analytical conclusions are separate from evidence qualifies the comparison without propagating premise standing or closing a question","message":"Error: Answer qualification on \"SHORTER\" must be INFERRED_FROM_EVIDENCE; it cannot change the derived grounding"}
+{"id":"I32","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in en trace","message":"AssertionError: expected undefined to be defined"}
+{"id":"I33","detected":true,"failedTests":5,"firstFailure":"review 3: attribution survives consumers of the answer alone keeps both generated analytical fixture formats byte-pinned","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to be '# Inquiry\\n\\n*What was understood, in…' // Object.is equality"}
+{"id":"I34","detected":true,"failedTests":4,"firstFailure":"review 3: attribution survives consumers of the answer alone keeps both generated analytical fixture formats byte-pinned","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to be '# Inquiry\\n\\n*What was understood, in…' // Object.is equality"}
+{"id":"I35","detected":true,"failedTests":4,"firstFailure":"review 3: attribution survives consumers of the answer alone keeps both generated analytical fixture formats byte-pinned","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to be '# Inquiry\\n\\n*What was understood, in…' // Object.is equality"}
+{"id":"I36","detected":true,"failedTests":2,"firstFailure":"review 3: premise grades and parties survive prose rendering retains a IMPLEMENTATION premise's grade and source party in each analytical section","message":"Error: Answer qualification on \"SHORTER\" must be NOT_ESTABLISHED; it cannot change the derived grounding"}
+{"id":"I37","detected":true,"failedTests":2,"firstFailure":"review 3: premise grades and parties survive prose rendering keeps different parties and grades attached to the right premise","message":"Error: Answer qualification on \"SHORTER\" must be NOT_ESTABLISHED; it cannot change the derived grounding"}
+{"id":"I38","detected":true,"failedTests":1,"firstFailure":"review 3: attribution survives consumers of the answer alone keeps the exported qualifier predicate strict even if a consumer requests acceptance exemption","message":"AssertionError: expected false to be true // Object.is equality"}
+{"id":"I39","detected":true,"failedTests":1,"firstFailure":"review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in sl text and label","message":"AssertionError: expected 'Analitik iz zabeleženih premis sklepa…' to contain 'sklepanje ni strojno preverjeno'"}
+{"id":"I40","detected":true,"failedTests":1,"firstFailure":"review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in sl text and label","message":"AssertionError: expected 'Analitični sklep iz zabeleženih premi…' to contain 'sklepanje ni strojno preverjeno'"}
+{"id":"I41","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in en trace","message":"AssertionError: expected '[{\"kind\":\"text\",\"text\":\"E-COUNTER (OB…' to contain 'the target'"}
+{"id":"I42","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in en trace","message":"AssertionError: expected '[{\"kind\":\"text\",\"text\":\"\"}]' to contain 'V-COUNTER'"}
+{"id":"I43","detected":true,"failedTests":1,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence refuses question closure by an accepted, contradicted analytical conclusion","message":"AssertionError: expected [Function] to throw an error"}
+{"id":"I44","detected":true,"failedTests":3,"firstFailure":"review 3: attribution survives consumers of the answer alone keeps both generated analytical fixture formats byte-pinned","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to be '# Inquiry\\n\\n*What was understood, in…' // Object.is equality"}
+{"id":"I45","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence identifies each standing line and its own open conflicts in en","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'Open conflicts: C-COMPARISON, C-EVENT.'"}
+{"id":"I46","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence identifies each standing line and its own open conflicts in en","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'Open conflicts: C-COMPARISON, C-EVENT.'"}
+{"id":"I47","detected":true,"failedTests":2,"firstFailure":"review 3: every analytical block discloses the conclusion's own evidence identifies each standing line and its own open conflicts in en","message":"AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'Open conflicts: C-COMPARISON, C-EVENT.'"}
+{"phase":"restored","passed":136,"detected":47,"survived":0,"noops":0}
+Exit code: 0

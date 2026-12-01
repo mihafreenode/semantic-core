@@ -313,5 +313,19 @@
     "file": "src/inquiry/document.ts",
     "find": "${conflicts.length === 0 ? \"\" :",
     "replace": "${true ? \"\" :"
+  },
+  {
+    "id": "I46",
+    "why": "Resolved conflicts are listed as open in the analytical standing line",
+    "file": "src/inquiry/document.ts",
+    "find": "const conflicts = openConflicts(inquiry.model).filter",
+    "replace": "const conflicts = inquiry.model.conflicts.filter"
+  },
+  {
+    "id": "I47",
+    "why": "Only the first open conflict is listed in the analytical standing line",
+    "file": "src/inquiry/document.ts",
+    "find": "conflicts.join(\", \")",
+    "replace": "conflicts.slice(0, 1).join(\", \")"
   }
 ]
