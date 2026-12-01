@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry</title>
+<style>
+:root{--ink:#1a1a1a;--dim:#6b6b6b;--paper:#fdfcf7;--bg:#f2efe6;--warn:#8a5a00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.5}
+body>header,main,footer,.contents{max-width:1100px;margin:0 auto;padding:0 20px}
+body>header{padding-top:22px}
+footer{padding:20px;color:var(--dim);font-size:12px;border-top:1px dashed #0004;margin-top:30px}
+h1{font-size:26px;margin:4px 0}
+h2{font-size:20px;margin:0 0 4px}
+h3{font-size:12px;margin:0 0 8px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim)}
+h4{font-size:15px;margin:10px 0 4px}
+.kicker{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.12em}
+.sub{color:var(--dim);max-width:90ch;font-size:13px}
+.callout{border:1px solid #0003;border-radius:6px;padding:6px 10px;font-size:13px}
+.contents{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;margin-top:10px}
+.contents a{color:inherit}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#0000000d;padding:1px 4px;border-radius:3px}
+ul{list-style:none;margin:0;padding:0}
+.items>li{padding:3px 0}
+.items ul{margin:2px 0 0 18px;font-size:13px}
+.items ul>li{padding:1px 0}
+section{margin:18px 0}
+.navigation .items li{display:inline-block;margin:0 8px 6px 0}
+.screen{background:var(--paper);border:2px solid var(--ink);border-radius:12px 22px 12px 22px;padding:16px 18px;margin:18px 0;box-shadow:2px 3px 0 #0001}
+.screen>h2{margin-bottom:4px}
+.meta{color:var(--dim);font-size:12px;margin:0}
+.frame{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.frame>section{margin:0}
+.region{border:1px solid #0003;border-radius:6px;padding:10px 12px;background:#fff;min-width:0}
+.frame>section:nth-child(n+3){grid-column:1 / -1}
+.consequences{border-top:1px dashed #0004;padding-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:6px 0;background:var(--paper)}
+th,td{border:1px solid #0003;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#0000000d}
+.field,.action,.rule,.clause,.value,.availability{padding:6px 0;border-bottom:1px dotted #0003}
+.field:last-child,.action:last-child,.rule:last-child,.clause:last-child,.value:last-child,.availability:last-child{border-bottom:none}
+.availability.missing{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0}
+.availability.not-yet,.availability.withheld{color:var(--dim)}
+.rule small{color:var(--dim)}
+.fieldname{display:inline-block;min-width:12ch;border-bottom:1px solid var(--ink);padding:0 2px}
+.kind{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-left:4px}
+.parts{margin:4px 0 0 18px}
+.part{font-size:13px;padding:2px 0}
+.button{display:inline-block;border:2px solid var(--ink);border-radius:6px;padding:3px 10px;text-decoration:none;color:inherit;background:var(--paper)}
+.conditions{margin:4px 0 0 12px;font-size:13px}
+.standing{font-size:11px;font-family:ui-monospace,Consolas,monospace;white-space:nowrap}
+.says,.layers{color:var(--dim);font-size:11px;overflow-wrap:anywhere}
+.gap{border:2px dashed var(--warn);color:var(--warn);border-radius:6px;padding:6px 10px;margin:6px 0;font-size:13px}
+.evidence li{font-size:13px;padding:3px 0;overflow-wrap:anywhere}
+@media (max-width:700px){.frame{grid-template-columns:1fr}.fieldname{min-width:0}.standing{white-space:normal}}
+</style>
+<header>
+<div class="kicker">What was understood, inferred, found and left open; then the answer with its grounding</div>
+<h1>Inquiry</h1>
+<p>What changed between the two retention schedules?</p>
+<p class="sub">Groundings: ASKER, only the asker's word bears on it; KNOWLEDGE, domain meaning from Semantic Core and nothing from the target; TARGET, evidence from the corpus or the supplied material; INFERENCE, nothing bears on it; UNRESOLVED, contradicted or one side of an open conflict. Standings are the reconnaissance machinery's: DEMONSTRATED, ASSERTED, INFERRED, CLAIMED, SUSPECTED, UNSUPPORTED, CONTRADICTED.</p>
+<p class="sub">Nothing here is a determination. Knowledge establishes what a term means or what a source expects, never what the target does; an absence of evidence is an open question, not a finding; conclusions that need professional judgement stay with the person the inquiry was prepared for.</p>
+</header>
+<nav class="contents"><a href="#understanding">What was understood</a> <a href="#questions">What remains uncertain</a> <a href="#plan">What was done to find out</a> <a href="#evidence">What was found</a> <a href="#disagreements">Where the evidence disagrees</a> <a href="#answer">The answer, grounded</a> <a href="#trace">Trace</a></nav>
+<main>
+<!-- section understanding -->
+<section id="understanding">
+<h2>What was understood</h2>
+<p>Every proposition the inquiry holds, with the standing the evidence gives it and where that evidence comes from. A standing is derived from bearings and never written; a grounding is derived from the standing and the parties of the evidence. DOMAIN is what a term means or a source expects; TARGET is what this corpus says or this organisation does.</p>
+<table>
+<thead><tr><th>id</th><th>scope</th><th>proposition</th><th>standing</th><th>grounding</th><th>supported by</th></tr></thead>
+<tbody>
+<tr><td><code>NEW</code></td><td>TARGET</td><td>The new schedule specifies eight calendar months.</td><td>DEMONSTRATED</td><td>TARGET</td><td>the target</td></tr>
+<tr><td><code>OLD</code></td><td>TARGET</td><td>The old schedule specifies twelve calendar months.</td><td>DEMONSTRATED</td><td>TARGET</td><td>the target</td></tr>
+<tr><td><code>SHORTER</code></td><td>TARGET</td><td>The specified retention period is shorter in the new schedule.</td><td>UNSUPPORTED</td><td>INFERENCE</td><td>nobody</td></tr>
+</tbody>
+</table>
+<p>Concepts the propositions are about:</p>
+<ul class="items">
+<li>Retention schedule <span class="kind">RECORD</span> (Schedule)</li>
+</ul>
+<p>Analyst conclusion SHORTER. Rationale (authored, not verified): Compare the stated durations: eight is less than twelve. This assumes the schedules concern the same record class and starting event; it does not establish their legal force or actual retention practice.</p>
+<p>The recorded premises have support; the reasoning is not mechanically verified.</p>
+<p>Premise OLD: The old schedule specifies twelve calendar months.; DEMONSTRATED; evidence from the target</p>
+<p>Premise NEW: The new schedule specifies eight calendar months.; DEMONSTRATED; evidence from the target</p>
+</section>
+<!-- /section understanding -->
+<!-- section questions -->
+<section id="questions">
+<h2>What remains uncertain</h2>
+<div class="gap">No open question is recorded. Either everything material is established, or nothing was asked; the answer below says which.</div>
+</section>
+<!-- /section questions -->
+<!-- section plan -->
+<section id="plan">
+<h2>What was done to find out</h2>
+<p>Each procedure (a retrieval query, a verification step) has a purpose and names what it is for. A procedure that found nothing yields a SEARCH record with what it searched. A procedure is superseded when the question it was for is answered or the interpretation it was to test is contradicted.</p>
+<div class="gap">No procedure is recorded: nothing has been retrieved or verified yet.</div>
+</section>
+<!-- /section plan -->
+<!-- section evidence -->
+<section id="evidence">
+<h2>What was found</h2>
+<p>Evidence by party. What the asker supplied is a person's word; what knowledge supplies establishes domain meaning; only what the target supplied establishes a fact about the target.</p>
+<!-- section evidence-asker -->
+<section id="evidence-asker">
+<h3>From the asker</h3>
+<p>No system role is placed with the asker.</p>
+<div class="gap">Nothing from the asker is recorded.</div>
+</section>
+<!-- /section evidence-asker -->
+<!-- section evidence-knowledge -->
+<section id="evidence-knowledge">
+<h3>From knowledge</h3>
+<p>No system role is placed with knowledge.</p>
+<div class="gap">Nothing from knowledge is recorded.</div>
+</section>
+<!-- /section evidence-knowledge -->
+<!-- section evidence-target -->
+<section id="evidence-target">
+<h3>From the target</h3>
+<p>Roles: archive.</p>
+<ul class="evidence">
+<li><code>E-NEW</code> OBSERVATION archive/Schedule/new @ 2 -- Retain for eight calendar months.<ul><li>provenance: archive/Record/new; method OBSERVED; captured 2026-11-30T09:00:00.000Z</li></ul></li>
+<li><code>E-OLD</code> OBSERVATION archive/Schedule/old @ 1 -- Retain for twelve calendar months.<ul><li>provenance: archive/Record/old; method OBSERVED; captured 2026-11-30T09:00:00.000Z</li></ul></li>
+</ul>
+</section>
+<!-- /section evidence-target -->
+</section>
+<!-- /section evidence -->
+<!-- section disagreements -->
+<section id="disagreements">
+<h2>Where the evidence disagrees</h2>
+<div class="gap">No disagreement is recorded.</div>
+</section>
+<!-- /section disagreements -->
+<!-- section answer -->
+<section id="answer">
+<h2>The answer, grounded</h2>
+<p>Answers reproduce canonical propositions with separate derived qualifications. This checks reference and wording, not truth, entailment or causal validity.</p>
+<ul class="items">
+<li><code>SHORTER</code> Canonical proposition: The specified retention period is shorter in the new schedule.<ul><li>Qualification: Analyst inference from recorded premises; the reasoning is not mechanically verified.</li><li>UNSUPPORTED; grounding INFERENCE: an analyst conclusion; premises are traced separately and confer no standing.</li><li>nothing bears on it</li><li>Analyst conclusion SHORTER. Rationale (authored, not verified): Compare the stated durations: eight is less than twelve. This assumes the schedules concern the same record class and starting event; it does not establish their legal force or actual retention practice.</li><li>The recorded premises have support; the reasoning is not mechanically verified.</li><li>Premise OLD: The old schedule specifies twelve calendar months.; DEMONSTRATED; evidence from the target</li><li>Premise NEW: The new schedule specifies eight calendar months.; DEMONSTRATED; evidence from the target</li></ul></li>
+</ul>
+</section>
+<!-- /section answer -->
+<!-- section trace -->
+<section id="trace">
+<h2>Trace</h2>
+<p>Claim, the proposition it states, its grounding, the evidence that bears on it with whose it is and what it licenses, the procedure that yielded the evidence, and the question the procedure was for. Read backwards from any sentence of the answer.</p>
+<table>
+<thead><tr><th>claim</th><th>qualification</th><th>proposition</th><th>grounding</th><th>evidence</th><th>via</th><th>for question</th></tr></thead>
+<tbody>
+<tr><td>Canonical proposition: The specified retention period is shorter in the new schedule.</td><td>Analyst inference from recorded premises; the reasoning is not mechanically verified.</td><td><code>SHORTER</code></td><td>INFERENCE</td><td>nothing bears</td><td></td><td></td></tr>
+</tbody>
+</table>
+<p>Analyst conclusion SHORTER. Rationale (authored, not verified): Compare the stated durations: eight is less than twelve. This assumes the schedules concern the same record class and starting event; it does not establish their legal force or actual retention practice.</p>
+<p>The recorded premises have support; the reasoning is not mechanically verified.</p>
+<p>Premise OLD: The old schedule specifies twelve calendar months.; DEMONSTRATED; evidence from the target</p>
+<p>Premise NEW: The new schedule specifies eight calendar months.; DEMONSTRATED; evidence from the target</p>
+<p>Analytical premises are not direct evidence for the conclusion.</p>
+<p>SHORTER: UNSUPPORTED; grounding INFERENCE: an analyst conclusion; premises are traced separately and confer no standing.</p>
+<table>
+<thead><tr><th>id</th><th>proposition</th><th>standing</th><th>grounding</th><th>evidence</th><th>via</th><th>for question</th></tr></thead>
+<tbody>
+<tr><td>OLD</td><td>The old schedule specifies twelve calendar months.</td><td>DEMONSTRATED</td><td>TARGET</td><td>E-OLD (the target, OBSERVATION, demonstrates)</td><td></td><td></td></tr>
+<tr><td>NEW</td><td>The new schedule specifies eight calendar months.</td><td>DEMONSTRATED</td><td>TARGET</td><td>E-NEW (the target, OBSERVATION, demonstrates)</td><td></td><td></td></tr>
+</tbody>
+</table>
+</section>
+<!-- /section trace -->
+</main>
+<footer>Generated from the inquiry record by semantic-core. Where this page and the record disagree, the record wins; regenerate the page rather than editing it. <span class="provenance">Rendered from model <code>sha256:8403a816ccc2868d6449ee5107627852523089c6ccbc432e1d4c6182c25f0359</code> by an unpinned semantic-core tree.</span></footer>
+</html>

@@ -1,0 +1,6 @@
+  dead      I6  a contradiction no longer makes a proposition unresolved, so a contradicted interpretation grounds as an inference or as target evidence
+            killed by analytical conclusions are separate from evidence > does not hide a open conflict premise
+  dead      I7  the asker's word outranks the target's evidence in grounding, so a fact the corpus establishes is reported as merely stated by the user
+            killed by the command > validates both witnesses and summarises what each holds
+
+2 mutations, 0 survived, 0 no-ops.

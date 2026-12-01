@@ -1,0 +1,64 @@
+{
+  "baseline": "7b8b3fe32c0873d894887b82f3eb363dc9f16d9c",
+  "node": "v24.19.0",
+  "typescript": "7.0.2",
+  "vitest": "5.0.0",
+  "regression": {
+    "testFiles": 62,
+    "tests": 869,
+    "maxWorkers": 2,
+    "testTimeoutMs": 30000,
+    "checkStagesComplete": true
+  },
+  "mutationVerification": {
+    "expected": 30,
+    "detected": [
+      "I1",
+      "I2",
+      "I3",
+      "I4",
+      "I5",
+      "I6",
+      "I7",
+      "I8",
+      "I9",
+      "I10",
+      "I11",
+      "I12",
+      "I13",
+      "I14",
+      "I15",
+      "I16",
+      "I17",
+      "I18",
+      "I19",
+      "I20",
+      "I21",
+      "I22",
+      "I23",
+      "I24",
+      "I25",
+      "I26",
+      "I27",
+      "I28",
+      "I29",
+      "I30"
+    ],
+    "survived": 0,
+    "noops": 0,
+    "restoredInquiryTests": 119,
+    "assertionMessagesRecorded": true,
+    "resumedAfterRunnerRejectedQuotedSnapshotText": true
+  },
+  "reproduction": {
+    "deterministic": true,
+    "outputSha256": "ccc3e25a150b1d7035df5700e27fd62859028dfca62ed1aab11daf72318991f7",
+    "fixtureSha256": "4e3b5cbfed166179df63955e63f60c81624f59dae0ad77850320f70e35ba033e"
+  },
+  "limits": [
+    "No entailment proof",
+    "No institutional authority verification",
+    "No independent acceptance review yet",
+    "No downstream pin or case-study migration"
+  ]
+}

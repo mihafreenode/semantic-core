@@ -1,0 +1,24 @@
+{
+  "language": { "canonical": "en", "presentation": "en" },
+  "question": "What changed between the two retention schedules?",
+  "parties": { "TARGET": ["archive"] },
+  "model": {
+    "concepts": [{ "id": "Schedule", "name": "Retention schedule", "kind": "RECORD" }],
+    "propositions": [
+      { "id": "OLD", "kind": "STATEMENT", "statement": "The old schedule specifies twelve calendar months.", "about": ["Schedule"] },
+      { "id": "NEW", "kind": "STATEMENT", "statement": "The new schedule specifies eight calendar months.", "about": ["Schedule"] },
+      { "id": "SHORTER", "kind": "STATEMENT", "statement": "The specified retention period is shorter in the new schedule.", "about": ["Schedule"] }
+    ],
+    "evidence": [
+      { "id": "E-OLD", "kind": "OBSERVATION", "anchor": "archive/Schedule/old", "revision": "1", "provenance": { "source": "archive/Record/old", "method": "OBSERVED", "capturedAt": "2026-11-30T09:00:00Z" }, "excerpt": "Retain for twelve calendar months." },
+      { "id": "E-NEW", "kind": "OBSERVATION", "anchor": "archive/Schedule/new", "revision": "2", "provenance": { "source": "archive/Record/new", "method": "OBSERVED", "capturedAt": "2026-11-30T09:00:00Z" }, "excerpt": "Retain for eight calendar months." }
+    ],
+    "bearings": [
+      { "evidence": "E-OLD", "proposition": "OLD", "stance": "SUPPORTS" },
+      { "evidence": "E-NEW", "proposition": "NEW", "stance": "SUPPORTS" }
+    ]
+  },
+  "scopes": { "OLD": "TARGET", "NEW": "TARGET", "SHORTER": "TARGET" },
+  "analyses": [{ "proposition": "SHORTER", "premises": ["OLD", "NEW"], "rationale": "Compare the stated durations: eight is less than twelve. This assumes the schedules concern the same record class and starting event; it does not establish their legal force or actual retention practice." }],
+  "answer": [{ "proposition": "SHORTER", "qualification": "ANALYST_INFERENCE" }]
+}

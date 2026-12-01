@@ -1,0 +1,47 @@
+Check stages; test runtime overrides: --maxWorkers=2 --testTimeout=30000
+
+> semantic-core@0.0.0 typecheck
+> tsc --noEmit
+
+
+> semantic-core@0.0.0 test
+> vitest run --maxWorkers=2 --testTimeout=30000
+
+
+ RUN  v5.0.0 [checkout]
+
+
+ Test Files  62 passed (62)
+      Tests  869 passed (869)
+   Start at  16:19:20
+   Duration  77.07s (import 36%, tests 34%, transform 29%, worker 1%)
+
+  Transform  transforming modules took 26.31s · 29% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+
+
+> semantic-core@0.0.0 corpus
+> node tools/validate-corpus.mjs
+
+corpus: 32 precedents over 4 source corpora; 1 single-witness, 1 single-family, 15 single-corpus, 3 unclear, 3 scenario(s) witnessing nothing; 128 citations over 18 families, 47% from designed scenarios.
+
+> semantic-core@0.0.0 catalog
+> node tools/validate-catalog.mjs
+
+catalog: 203 entries over 201 lineages, 9 types, 80 condition tokens in use; 70 whose normative text we could not read, 49 not current, 51 ambiguous in type, 83 cited by no pack; 16 pack(s) rest on catalogued sources.
+
+> semantic-core@0.0.0 recon
+> node tools/recon.mjs example
+
+recon: example analysis reaches 10 concepts from 3 seeds (5 before the investigation); 19 threads; 8 work items, 7-15 engineering-days mechanical, confidence low; 2 scenario(s).
+
+> semantic-core@0.0.0 scenario
+> node tools/scenario.mjs example
+
+scenario: 2 run(s), 9 moments, 11 events; 5 gap(s): 1 modelling, 4 fixture.
+
+> semantic-core@0.0.0 inquiry
+> node tools/inquiry.mjs example
+
+inquiry: all witnesses current.

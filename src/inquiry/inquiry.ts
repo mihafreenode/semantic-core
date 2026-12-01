@@ -215,6 +215,15 @@ export interface ClaimInput {
   readonly qualification?: Qualification;
 }
 
+/** Authored reasoning about separately evidenced premises, never an evidence record.
+ * This first slice is one-level: an analysis cannot be another analysis's premise.
+ */
+export interface Analysis {
+  readonly proposition: string;
+  readonly premises: readonly string[];
+  readonly rationale: string;
+}
+
 /**
  * Where a claim's support comes from, derived from the standing of its
  * proposition and the parties of the evidence that bears on it. Never
@@ -256,6 +265,7 @@ export interface InquiryInput {
   readonly procedures?: readonly ProcedureInput[] | undefined;
   readonly yields?: readonly YieldInput[] | undefined;
   readonly answer?: readonly ClaimInput[] | undefined;
+  readonly analyses?: readonly Analysis[];
 }
 
 export interface Inquiry {
@@ -268,6 +278,7 @@ export interface Inquiry {
   readonly procedures: readonly Procedure[];
   readonly yields: readonly Yield[];
   readonly answer: readonly Claim[];
+  readonly analyses?: readonly Analysis[];
 }
 
 const ID = /^[\p{L}\p{N}][\p{L}\p{N}_.:+@-]*$/u;
@@ -461,7 +472,29 @@ export function buildInquiry(input: InquiryInput): Inquiry {
     yields.push({ procedure: entry.procedure, evidence: entry.evidence });
   }
 
-  const built: Inquiry = { ...(language === undefined ? {} : { language }), question, parties, model, scopes, questions, procedures, yields, answer: [] };
+  const analyses: Analysis[] = [];
+  if (input.analyses !== undefined && !Array.isArray(input.analyses)) throw new Error("Analyses must be a list");
+  const conclusions = new Set<string>();
+  for (const entry of input.analyses ?? []) {
+    if (language === undefined) throw new Error("Analyses require an explicit inquiry language policy");
+    if (entry === null || typeof entry !== "object" || Object.keys(entry).some(key => !["proposition", "premises", "rationale"].includes(key))) throw new Error("An analysis names only its proposition, premises and rationale; it cannot author standing");
+    if (!model.propositions.has(entry.proposition)) throw new Error(`Analysis names unknown proposition "${entry.proposition}"`);
+    if (conclusions.has(entry.proposition)) throw new Error(`Duplicate analysis for "${entry.proposition}"`);
+    conclusions.add(entry.proposition);
+    requireSentence(`Analysis rationale for "${entry.proposition}"`, entry.rationale);
+    if (!Array.isArray(entry.premises) || entry.premises.length === 0 || new Set(entry.premises).size !== entry.premises.length) throw new Error("An analysis requires a nonempty list of distinct premises");
+    for (const id of entry.premises) {
+      if (!model.propositions.has(id)) throw new Error(`Analysis names unknown premise "${id}"`);
+      if (scopes.get(id) !== scopes.get(entry.proposition)) throw new Error("Analysis premises and conclusion must have the same scope; domain knowledge cannot establish a target conclusion");
+    }
+    if (model.bearings.some(bearing => bearing.proposition === entry.proposition && bearing.stance === "SUPPORTS")) throw new Error(`Analyst conclusion "${entry.proposition}" cannot have direct SUPPORTS bearings; bear the evidence on its premises instead`);
+    analyses.push({ proposition: entry.proposition, premises: [...entry.premises], rationale: entry.rationale });
+  }
+  for (const entry of analyses) {
+    if (entry.premises.some(id => conclusions.has(id))) throw new Error("An analysis cannot use itself or another analytical conclusion as a premise; chained analyses are not supported");
+    if (questions.some(question => question.answeredBy === entry.proposition)) throw new Error("An analytical conclusion cannot close a question, including when contradicted or accepted");
+  }
+  const built: Inquiry = { ...(language === undefined ? {} : { language }), question, parties, model, scopes, questions, procedures, yields, answer: [], ...(analyses.length === 0 ? {} : { analyses }) };
 
   const answer: Claim[] = [];
   for (const entry of input.answer ?? []) {
@@ -509,6 +542,12 @@ export interface PropositionGrounding {
   readonly supportedBy: readonly Party[];
   /** Whether the proposition is one side of an open conflict. */
   readonly inOpenConflict: boolean;
+  /** Premise readings are disclosed, never promoted into this proposition's standing. */
+  readonly analysis?: {
+    readonly rationale: string;
+    readonly premises: readonly PropositionGrounding[];
+    readonly basisSupported: boolean;
+  };
 }
 
 /**
@@ -534,7 +573,14 @@ export function groundingOf(inquiry: Inquiry, propositionId: string): Propositio
   else if (supportedBy.includes("TARGET")) grounding = "TARGET";
   else if (supportedBy.includes("KNOWLEDGE")) grounding = "KNOWLEDGE";
   else grounding = "ASKER";
-  return { proposition: propositionId, scope, grounding, standing: grade, supportedBy, inOpenConflict };
+  const authored = inquiry.analyses?.find(entry => entry.proposition === propositionId);
+  const premises = authored?.premises.map(id => groundingOf(inquiry, id));
+  const analysis = authored === undefined || premises === undefined ? undefined : {
+    rationale: authored.rationale,
+    premises,
+    basisSupported: premises.every(premise => premise.grounding !== "UNRESOLVED" && ["DEMONSTRATED", "ASSERTED", "INFERRED"].includes(premise.standing.summary)),
+  };
+  return { proposition: propositionId, scope, grounding, standing: grade, supportedBy, inOpenConflict, ...(analysis === undefined ? {} : { analysis }) };
 }
 
 /** Standings that are somebody's word or a name, and so must be said aloud in a claim even when the grounding is a party. */
@@ -542,12 +588,14 @@ const WEAK: ReadonlySet<StandingSummary> = new Set(["CLAIMED", "SUSPECTED"]);
 
 /** Whether a claim on this proposition must carry a qualifier or an attribution in its own sentence. */
 export function needsQualifier(ground: PropositionGrounding, allowAcceptanceExemption = true): boolean {
+  if (ground.analysis !== undefined) return true;
   if (allowAcceptanceExemption && ground.standing.settled) return false;
   return ground.grounding === "INFERENCE" || ground.grounding === "UNRESOLVED" || WEAK.has(ground.standing.summary);
 }
 
 export function requiredQualification(ground: PropositionGrounding): Qualification {
   if (ground.grounding === "UNRESOLVED") return "DISPUTED";
+  if (ground.analysis !== undefined) return ground.analysis.basisSupported ? "ANALYST_INFERENCE" : "NOT_ESTABLISHED";
   if (ground.grounding === "INFERENCE") return "NOT_ESTABLISHED";
   if (ground.standing.summary === "SUSPECTED") return "TENTATIVE";
   if (ground.standing.summary === "INFERRED") {
@@ -579,6 +627,7 @@ export function describeGrounding(ground: PropositionGrounding, language: Langua
     case "TARGET":
       return message(language, WEAK.has(ground.standing.summary) ? (ground.standing.summary === "CLAIMED" ? "target evidence that only claims (a person's word)" : "target evidence that only suggests (a name)") : "evidence from the target");
     case "INFERENCE":
+      if (ground.analysis !== undefined) return message(language, "an analyst conclusion; premises are traced separately and confer no standing");
       return message(language, "an inference nothing bears on");
     case "UNRESOLVED":
       return message(language, ground.inOpenConflict ? "one side of an open conflict" : "contradicted by citable evidence");
@@ -600,6 +649,7 @@ export interface Trace {
   readonly steps: readonly TraceStep[];
   /** Questions the yielding procedures were for, or that the proposition answers. */
   readonly questions: readonly Question[];
+  readonly premises?: readonly Trace[];
 }
 
 /**
@@ -630,7 +680,9 @@ export function traceOf(inquiry: Inquiry, claim: Claim): Trace {
   }
   for (const question of inquiry.questions) if (question.answeredBy === claim.proposition) questionIds.add(question.id);
   const questions = inquiry.questions.filter((question) => questionIds.has(question.id));
-  return { claim, grounding, steps, questions };
+  const analysis = inquiry.analyses?.find(entry => entry.proposition === claim.proposition);
+  const premises = analysis?.premises.map(id => traceOf(inquiry, { proposition: id, text: inquiryPhrase(inquiry.model, inquiry.model.propositions.get(id)!, inquiry.language?.canonical) }));
+  return { claim, grounding, steps, questions, ...(premises === undefined ? {} : { premises }) };
 }
 
 /** Questions no proposition answers yet. Derived, never stored. */
@@ -677,6 +729,7 @@ export function inquiryDigest(inquiry: Inquiry): string {
       procedures: inquiry.procedures,
       yields: inquiry.yields,
       answer: inquiry.answer,
+      ...(inquiry.analyses === undefined ? {} : { analyses: inquiry.analyses }),
     }),
   )}`;
 }

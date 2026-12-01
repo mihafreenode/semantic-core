@@ -1,0 +1,187 @@
+{
+  "baseline": "5b72964083f525493ca28d9d36ca48675c6f6d4f",
+  "candidate": "Containing commit; implementer verification, not independent acceptance",
+  "command": "node docs/inquiry/validation/review3-probes.mjs",
+  "node": "v24.19.0",
+  "typescript": "7.0.2",
+  "vitest": "5.0.0",
+  "regression": {
+    "testFiles": 63,
+    "tests": 883,
+    "defaults": true
+  },
+  "mutationVerification": {
+    "before": {
+      "phase": "unmutated",
+      "selected": [
+        "I1",
+        "I2",
+        "I3",
+        "I4",
+        "I5",
+        "I6",
+        "I7",
+        "I8",
+        "I9",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19",
+        "I20",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I25",
+        "I26",
+        "I27",
+        "I28",
+        "I29",
+        "I30",
+        "I31",
+        "I32",
+        "I33",
+        "I34",
+        "I35",
+        "I36",
+        "I37",
+        "I38"
+      ],
+      "passed": 133,
+      "failures": 0
+    },
+    "after": {
+      "phase": "restored",
+      "passed": 133,
+      "detected": 38,
+      "survived": 0,
+      "noops": 0
+    },
+    "allDetectedByAssertions": true
+  },
+  "focusedAssertions": [
+    {
+      "name": "Q16 witness: content, assertion and conferred decision LIMITATION: bearing the observation one referent too far promotes the decision",
+      "status": "passed"
+    },
+    {
+      "name": "Q16 witness: content, assertion and conferred decision LIMITATION: an acceptance records an affirmer, but cannot verify their institutional standing",
+      "status": "passed"
+    },
+    {
+      "name": "Q16 witness: content, assertion and conferred decision LIMITATION: omitted language permits a flat unsupported act after an unverified acceptance",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: attribution survives consumers of the answer alone keeps both generated analytical fixture formats byte-pinned",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in en text and label",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in sl text and label",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: attribution survives consumers of the answer alone keeps the exported qualifier predicate strict even if a consumer requests acceptance exemption",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in en trace",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in sl trace",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering keeps different parties and grades attached to the right premise",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering LIMITATION: an unrelated supported premise does not verify the authored reasoning",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering retains a DOCUMENTATION premise's grade and source party in each analytical section",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering retains a IMPLEMENTATION premise's grade and source party in each analytical section",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering retains a SEARCH premise's grade and source party in each analytical section",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering LIMITATION: a resolution does not erase the original premise's direct support",
+      "status": "passed"
+    },
+    {
+      "name": "review 3: premise grades and parties survive prose rendering LIMITATION: about and answeredBy are references, not an entailment check",
+      "status": "passed"
+    }
+  ],
+  "legacy": [
+    {
+      "file": "docs/inquiry/example/rag.json",
+      "sha256": "cd7739dd6a516e95bbb67df1ee888297ce8cd6f491190d31d3b7883997d928e0",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/rag.md",
+      "sha256": "a9a5e0541bc80ea9753054d838c75e249ed0d92c5a8a499a6a4259b9c0ba3ce4",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/audit.json",
+      "sha256": "15514654f86426aaf6c1a5bb3574afbec849f22d817aaf572b4d5d2e5d9afac1",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/audit.md",
+      "sha256": "3ccbffacc6d4f7c6610a7bfb3cf0678aa1abd7e744ef135ac3f6d06da2891656",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/slovenian.json",
+      "sha256": "75b7f9a42f505576409fd5e8938eca2c670e9114483608aa2c49c5dfb518bf7f",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/slovenian.md",
+      "sha256": "8c79e4ad55c5f838841b69e8c3d987beebfac12e5a15194c0276daced9fdaf58",
+      "unchangedGitBytes": true
+    },
+    {
+      "file": "docs/inquiry/example/slovenian.html",
+      "sha256": "d6a812080ffbcb13b37e0b0f3f28b56433b42d0b800efb15b2b38a2118a4ae83",
+      "unchangedGitBytes": true
+    }
+  ],
+  "emptyAnalysisPreservesLegacyDigests": true,
+  "generated": {
+    "md": {
+      "deterministic": true,
+      "sha256": "0f535f0d41929c560bc776edefe76bc037d5f9f5e480726f1808f567b55a4de3"
+    },
+    "html": {
+      "deterministic": true,
+      "sha256": "87eb1f1b0d33b734190171e3bf25760c7c9143600b735f17c14a2ad9b4ce7cf3"
+    }
+  },
+  "limits": [
+    "No entailment or authority verification",
+    "No question-answer relevance check",
+    "No downstream migration or independent reacceptance"
+  ]
+}

@@ -1,6 +1,7 @@
-# Multilingual inquiry validation
+# Inquiry validation records
 
-These are execution records, not evidence about a real institution. Baseline:
+These are execution records, not evidence about a real institution. The original
+multilingual implementation below uses baseline:
 `e9f9881b75b4b66f02143c8c47d7c2001bc1322c`. The candidate is the commit containing
 this record. Commands and tool versions are in the logs; dependencies are locked
 by the unchanged package lock. Paths are redacted and line endings normalized.
@@ -46,3 +47,71 @@ the difference between inherited limits and regressions, and the acceptance scop
 `followup-regression.txt` and `followup-mutations.txt` record the corrected full
 regression and all inquiry mutations. The [correction record](../evidence-cardinality-correction.md)
 explains why the previous successful suite missed the two defects.
+
+## Analytical conclusions: initial implementation
+
+These records concern the analytical feature's initial candidate `5b72964`, based
+on `7b8b3fe32c0873d894887b82f3eb363dc9f16d9c`. They remain historical records after
+the independent-review corrections below; do not read them as results for the
+current implementation. The [analytical contract](../analytical-conclusions.md)
+explains the scope and execution limits.
+
+| file | what was recorded |
+| --- | --- |
+| `analytical-before.txt`, `analytical-after.txt` | the same neutral reproduction against the baseline and initial candidate |
+| `analytical-check.txt` | completed typecheck, regression, corpus/catalog and generated-example checks, with the recorded test CLI overrides |
+| `analytical-check-parallel-timeouts.txt`, `analytical-check-capped-timeout.txt` | incomplete runs with subprocess timeouts, retained as failures rather than counted as passing checks |
+| `analytical-mutations.txt`, `analytical-mutations-repeat.txt` | the initial mutation run and the targeted rerun of patterns skipped because of checkout line endings |
+| `analytical-mutations-final.txt` | bounded assertion-based mutation checks, assembled from runs before and after the runner's error-classifier correction; the first block lacks the later `selected` field |
+| `analytical-verification.json` | summary and reproducibility hashes derived from those initial records |
+| `run-mutations.mjs` | executable bounded mutation runner; requires passing unmutated and restored suites and distinguishes assertion failures from timeouts and process errors |
+
+The mixed-run `analytical-mutations-final.txt` is not a single execution of the
+committed runner. It is retained unchanged for provenance and superseded as the
+current full mutation verification by `review3-mutations.txt`.
+
+## Corrections after independent review of PR 3
+
+The independent review assessed `5b72964`. The following records exercise the
+correction candidate; they are implementer verification, not independent
+reacceptance of that candidate. The [correction record](../review3-corrections.md)
+maps the findings to changes and remaining limitations.
+
+| file | what it checks |
+| --- | --- |
+| `review3-before.json` | four reproduced output failures on the old candidate, from the first ten focused tests |
+| `review3-regression.txt` | regression and generated-example checks for the correction candidate; command settings and outcomes are recorded in the log |
+| `review3-mutations.txt` | a complete bounded mutation run with the committed runner, without resuming a log from another runner revision |
+| `review3-probes.json` | focused checks of the review's counterexamples and corrected behavior |
+| `review3-probes.mjs` | regenerates the focused summary and compatibility hashes after the completed mutation run |
+
+Read each result against its recorded revision and settings. The analytical
+Markdown and HTML fixtures are now included in `npm run inquiry`; their absence
+from the initial generated-example check is not retroactively corrected by these
+later runs.
+
+## Second independent review follow-up
+
+The second review accepted `4fb81ba` and independently reproduced the review3
+records above. They remain unchanged and should be rerun at that revision.
+The subsequent test and presentation follow-up is described in the
+[correction record](../review3-corrections.md#second-independent-review-and-bounded-follow-up).
+
+- `review4-regression.txt`: the default full check on the follow-up candidate.
+- `review4-mutations.txt`: all tracked inquiry mutations, one uninterrupted run
+  of the bounded runner, including the second review's missing assertions.
+- `review4-probes.json`: focused results, legacy compatibility and deterministic
+  analytical fixture hashes. Generate with
+  `node docs/inquiry/validation/review3-probes.mjs review4` after the mutation run.
+
+These are implementer verification of the follow-up, not a new independent
+acceptance. The original review3 logs and probe JSON are historical records.
+
+## Final test-only follow-up
+
+The third independent review accepted `005b036`; reproduce the review4 records
+at that revision. `review5-verification.txt` records the final coverage follow-up:
+an unchanged runtime/tooling/dependency/example diff, the default full check and
+all tracked inquiry mutations. The [correction record](../review3-corrections.md#third-independent-review-accepted-runtime-final-test-coverage)
+explains the resolved-conflict and multiple-conflict assertions. No historical
+execution log or probe JSON is overwritten.

@@ -1,0 +1,25 @@
+{
+  "revision": "5b72964083f525493ca28d9d36ca48675c6f6d4f",
+  "command": "npx vitest run tests/inquiry/review3.test.ts",
+  "tests": 10,
+  "passed": 6,
+  "failed": 4,
+  "failures": [
+    {
+      "name": "review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in en text and label",
+      "message": "AssertionError: expected 'The proposition “The specified retent…' not to be 'The proposition “The specified retent…' // Object.is equality"
+    },
+    {
+      "name": "review 3: attribution survives consumers of the answer alone distinguishes analyst and implementation inference in sl text and label",
+      "message": "AssertionError: expected 'Trditev »The specified retention peri…' not to be 'Trditev »The specified retention peri…' // Object.is equality"
+    },
+    {
+      "name": "review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in en trace",
+      "message": "AssertionError: expected '# Inquiry\\n\\n*What was understood, in…' to contain 'E-COUNTER'"
+    },
+    {
+      "name": "review 3: every analytical block discloses the conclusion's own evidence shows a contradicted conclusion outside the answer in sl trace",
+      "message": "AssertionError: expected '# Poizvedba\\n\\n*Kaj je bilo razumljen…' to contain 'E-COUNTER'"
+    }
+  ]
+}

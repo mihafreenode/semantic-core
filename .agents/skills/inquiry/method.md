@@ -51,6 +51,41 @@ The two purposes were first drafted with vocabularies of their own. Each maps on
 
 The one distinction the model could not make, and now does, is the scope: a reconnaissance describes one system, and an inquiry keeps two worlds apart. That is recorded as a gap and a question (`docs/inquiry-slice-2026-09-19.md`; `corpus/open-questions.md`, Q47), not as a vocabulary.
 
+## Institutional records: content, assertions and acts
+
+When a record reports a decision and also quotes reasons, testimony or predictions,
+write separate propositions for what was inspected, what somebody asserted, and
+what institutional act has effect. An OBSERVATION of the inspected revision can
+demonstrate that it contains the words "motion adopted". It does not, by that
+bearing alone, demonstrate that the authorised body adopted a valid or effective
+decision, or that a participant's prediction will come true. A DOCUMENTATION
+bearing on the prediction records the assertion. The shared document does not
+transfer authority between these propositions.
+
+For the institutional proposition, record the question that would establish the
+applicable conferring rule, authorised role, subject-matter scope, relevant time,
+conditions and authenticated record. Name the competent settler and the evidence
+they would need. Until those matters are evidenced, retain the uncertainty; do
+not infer either validity or invalidity from an official-looking document or a
+missing procedural record. Adoption and present effect may need separate
+propositions, since publication, suspension or reversal can change the latter.
+A disputed procedure may leave an act effective pending review.
+
+This is a bearing-review discipline, not an enforced conferral mechanism. The
+current factory will accept an observation borne on the institutional act and
+grade it DEMONSTRATED; it does not check that the observation licenses that
+proposition. An `Acceptance` records an affirmation and can mark a proposition
+settled, but does not verify the affirmer's authority or change its evidence
+standing. Neither operation supplies the missing conferral. Explicit-language
+answers preserve the required qualification for an unsupported or contradicted
+proposition even after acceptance. The legacy path without a `language` policy
+does not: an acceptance by an arbitrary affirmer can let an unsupported
+institutional proposition be stated flat. Its unchanged raw standing does not
+protect the legacy answer wording. Use an explicit policy for this qualification
+protection; that still does not verify authority. See
+`docs/inquiry/conferred-standing.md` and its executable counterexamples; Q16 and
+Q58 remain open.
+
 ## Knowledge: what Semantic Core actually offers, and how it enters
 
 Before retrieving or examining anything, ask whether knowledge materially improves the interpretation of the request: a term the asker used that the domain defines differently, a distinction the request runs together, an applicability condition the request assumes, a relationship the sources state, an unknown the request does not know it has. Where it does, record it: one DOMAIN proposition per thing knowledge says, borne on by a knowledge evidence record whose anchor names the entry, pack section or glossary line, with the retrieval date and an excerpt.
@@ -80,11 +115,47 @@ What a procedure finds is recorded as evidence from the target and linked to the
 
 ## Questions: preserve the uncertainty
 
-Record a `Question` when something materially relevant is not established: what is unknown, what it is about, which evidence exposed it, and who or what could settle it. A question is closed by naming the proposition whose evidence answers it, and the machinery refuses a proposition nothing bears on: an unknown is settled by evidence, never by fiat.
+Record a `Question` when something materially relevant is not established: what is unknown, what it is about, which evidence exposed it, and who or what could settle it. Name `answeredBy` only when that proposition's evidence answers the question. The factory refuses an UNSUPPORTED proposition and any declared analytical conclusion as `answeredBy`. It checks references and those standing constraints, not whether the answer is relevant to `about` or settles the question. An unrelated evidenced premise can still be accepted as `answeredBy`, including for a question about an analytical conclusion. A contradicted non-analytical proposition also passes the existing closure check. Review the relevance and remaining uncertainty before closing; a structurally closed question is not a verified settlement.
 
 Whether to ask the asker before proceeding is `core.md`, 3 and `.agents/skills/semantic-modeling/examples/deciding-when-to-ask.md`: ask when the answer would materially change the plan or the answer and only the asker can give it; otherwise record the question and continue under a stated assumption. Do not manufacture a fact to make retrieval easier.
 
 ## The answer
+
+### Analyst comparisons over recorded premises
+
+When the sources supply premises but the comparison is yours, keep the source
+propositions separate from the conclusion. With an explicit language policy, an
+optional `analyses` entry names the conclusion, its premise proposition ids and
+the authored rationale (including the comparison rule and assumptions). Bear the
+source evidence on the premises. Direct SUPPORTS bearings on a declared analytical
+conclusion are refused. This records reasoning, not new evidence or an executed rule.
+
+The conclusion's standing does not inherit its premises' standings. When every
+premise is DEMONSTRATED, ASSERTED or INFERRED and none is in open conflict, its answer
+uses ANALYST_INFERENCE; otherwise it uses NOT_ESTABLISHED. The sentence and its
+separate label explicitly attribute the inference to the analyst; they do not
+certify the reasoning. A contradiction
+of the conclusion itself still requires DISPUTED. The document shows the rationale
+as unverified and traces each premise with its own standing, evidence and party.
+A declared analytical conclusion cannot be named as `answeredBy`; the relevance
+of other propositions used to close a question is not checked. Acceptance cannot
+remove these qualifications or supply a missing premise. Self-reference, chained
+analyses and mixed DOMAIN/TARGET premises are refused in this bounded first slice;
+their deferred semantics are recorded as Q62 in `corpus/open-questions.md`.
+
+This support test is deliberately narrow. ASSERTED documentation supplied by the
+ASKER can qualify a TARGET premise, and INFERRED support can qualify without an
+observation. Each keeps its own standing and party. Resolving a conflict removes
+the open-conflict restriction on its participants; it does not withdraw either
+participant's support. A former participant can therefore qualify as a premise
+unless contrary evidence or another open conflict still restricts it. Review
+these readings; the boolean does not mean independently verified, prevailing or
+accepted as true.
+
+This is not an entailment check: false reasoning and misclassified evidence can
+still be recorded. Assumptions that require evidence belong among the premises,
+not only in the rationale. See `docs/inquiry/analytical-conclusions.md` and the
+neutral retention-schedule fixture for the precise limits and migration shape.
 
 The answer is a list of claims, each a sentence citing one proposition. The machinery derives the grounding of each from the standing and the parties of the evidence:
 
@@ -117,7 +188,7 @@ Nothing is deleted. The contradicted interpretation stays in the record with its
 | deterministic, done for you | interpretive, yours |
 | --- | --- |
 | every reconnaissance refusal over the model; the parties placed and disjoint; every proposition scoped; the boundary between knowledge and the target | deciding what the asker's turn states, what you infer from it, and which knowledge bears |
-| a procedure's purpose fits its referent; a yield is target evidence; a question is about something and is settled by evidence | writing the queries and the verification steps; choosing what to search and how to delimit it |
+| a procedure's purpose fits its referent; a yield is target evidence; a question's references and the standing restrictions on `answeredBy` are checked | writing the queries and verification steps; choosing what to search and how to delimit it; checking whether the proposed answer actually settles the question |
 | standing, grounding, open questions, superseded procedures, the trace from claim to question | the sentences of the answer; what to hedge; what to leave out |
 | the document, byte-identical across runs, with the digest of the record | handing the right part to the right reader |
 

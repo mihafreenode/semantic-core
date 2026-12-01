@@ -15,7 +15,7 @@ it assumes no particular parliament's rules.
 | --- | --- | --- |
 | The inspected record exists and contains those words. | OBSERVATION bearing on record content | DEMONSTRATED content at the inspected revision; not authenticity, procedural validity or the truth of every sentence inside |
 | The predicted effect will occur. | DOCUMENTATION bearing on the asserted proposition, with the passage anchored separately | ASSERTED; the record's authority over a decision does not establish a forecast |
-| The institution adopted the motion by its authorised procedure. | Separate proposition, question about applicable authority and conditions | UNSUPPORTED until there is a justified bearing or human acceptance; the model cannot derive procedural conferral |
+| The institution adopted the motion by its authorised procedure. | Separate proposition, question about applicable authority and conditions | UNSUPPORTED without a supporting bearing; acceptance can mark it settled but leaves that evidence standing unchanged; the model cannot derive procedural conferral |
 
 These referents can be stored separately without conflating their sentences. But
 the *reason* the decision has institutional force cannot be expressed as an
@@ -32,6 +32,44 @@ between the procedure establishing the institutional fact and a person affirming
 our model. Adding more notes preserves an explanation for a reviewer, not a
 machine-checkable conferral relation. There is semantic loss for automated
 consumers, although a careful human-readable model can preserve the distinction.
+
+## Operational improvement: preserve the distinction in the inquiry
+
+The inquiry method now makes this separation explicit before retrieval:
+`.agents/skills/inquiry/method.md`, "Institutional records: content, assertions
+and acts". The audit entry point also distinguishes its requirement to obtain
+acceptance from someone with standing from the factory's inability to verify
+that standing. These are changes to how an inquiry is prepared and reviewed;
+no new evidence kind, conferral engine or authority check is implemented.
+
+The fixture exercises both the existing limitation and the protection available
+after a careful author keeps the referents apart. In explicit English and
+Slovenian inquiries, an unsupported decision remains qualified after a visitor's
+acceptance; its question remains open and the qualification survives Markdown
+and HTML. A contradicted decision still requires DISPUTED after acceptance.
+These checks protect the qualification of recorded uncertainty. They do not
+detect a false bearing that has already promoted an institutional claim to
+DEMONSTRATED, and they do not validate an affirmer's credentials.
+
+The legacy path without a `language` policy has a weaker contract: an acceptance
+by an arbitrary affirmer can exempt an unsupported institutional proposition from
+qualification and allow a flat answer. The evidence standing remains UNSUPPORTED,
+but that does not prevent the answer from overstating it. This behavior predates
+the institutional-record guidance and remains a compatibility limitation. Use
+an explicit English or Slovenian policy to preserve required qualifications;
+neither policy verifies institutional authority.
+
+The fixture's open authority question remains open because no `answeredBy` is
+recorded. This is not a relevance guarantee: the existing factory can accept an
+unrelated evidenced proposition as its answer. The reviewer must check whether
+the named proposition actually settles the authority question.
+
+An observed record of adoption also leaves a separate proposition about present
+effect unsupported. The fixture does not infer that the act is ineffective:
+it records the missing evidence of commencement, suspension or reversal as a
+question. A disputed procedure and an effective act are not necessarily
+contradictory; the applicable rules and their competent interpreters settle
+that relationship, not a generic evidence grade.
 
 ## Proposal for owner review only — no model extension implemented
 

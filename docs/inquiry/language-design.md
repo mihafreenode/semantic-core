@@ -57,10 +57,17 @@ another proposition's qualification, and a speaker's actual commitment. A bare
 Storing an epistemic status would duplicate the standing the model already derives.
 
 Chosen: optional `qualification` on the answer claim names a *speech act*, not a
-standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE, INFERRED_FROM_SEARCH or
-INFERRED_FROM_EVIDENCE. Search-specific wording requires searched support without
+standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE, INFERRED_FROM_SEARCH,
+INFERRED_FROM_EVIDENCE or ANALYST_INFERENCE. Search-specific wording requires searched support without
 implements support; implementation/schema/contract or mixed support uses neutral
 evidence wording. See the [F1/F2 correction](evidence-cardinality-correction.md).
+ANALYST_INFERENCE is reserved for a declared analytical conclusion with supported
+premises. Both its sentence and standalone label attribute the inference to the
+analyst and say that the reasoning is not mechanically verified. It does not
+replace direct evidence inference. Initial analytical inputs using
+INFERRED_FROM_EVIDENCE must migrate to ANALYST_INFERENCE; missing or disputed
+bases retain NOT_ESTABLISHED, and a disputed conclusion still requires DISPUTED.
+See the [analytical contract](analytical-conclusions.md).
 The permitted act is
 checked against the proposition's derived grounding and standing, with unresolved
 conflict taking priority. With no `text`, the factory generates a complete
@@ -127,6 +134,13 @@ Explicit-language Markdown renders authored text literally, so Markdown/HTML
 syntax in a proposition or evidence passage cannot hide a qualification.
 
 ## English compatibility boundary
+
+The original English-only hedge and generated-heading limitation is resolved
+for explicit English and Slovenian policies. It is not resolved by extending
+the old substring list, and callers cannot supply their own hedge dictionary.
+Other languages still require a reviewed configuration and complete generated
+messages. Authored source passages and statements remain in their recorded
+language; selecting a presentation language is not a translation request.
 
 Omitting `language` preserves the historical English lexical qualification path,
 the existing inquiry digest and rendered bytes. Direct negated and quoted marker

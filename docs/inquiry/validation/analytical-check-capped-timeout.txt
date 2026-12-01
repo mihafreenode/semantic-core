@@ -1,0 +1,44 @@
+VITEST_MAX_WORKERS=2
+
+> semantic-core@0.0.0 check
+> npm run typecheck && npm test && npm run corpus && npm run catalog && npm run recon && npm run scenario && npm run inquiry
+
+
+> semantic-core@0.0.0 typecheck
+> tsc --noEmit
+
+
+> semantic-core@0.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 [checkout]
+
+ ❯ tests/tools/check-pin.test.ts (2 tests | 1 failed) 8202ms
+   ❯ check-pin (2)
+     × passes against a record that carries the tree's hash, and fails against one that does not 5452ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/tools/check-pin.test.ts > check-pin > passes against a record that carries the tree's hash, and fails against one that does not
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/tools/check-pin.test.ts:35:3
+     33|   });
+     34|
+     35|   it("passes against a record that carries the tree's hash, and fails …
+       |   ^
+     36|     const hash = run(["--print"]).out.trim();
+     37|     const dir = mkdtempSync(path.join(tmpdir(), "pin-"));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 61 passed (62)
+      Tests  1 failed | 868 passed (869)
+   Start at  16:15:48
+   Duration  72.49s (tests 41%, transform 35%, import 22%, worker 1%)
+
+  Transform  transforming modules took 26.77s · 35% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns

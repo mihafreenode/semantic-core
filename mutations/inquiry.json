@@ -145,5 +145,187 @@
     "file": "src/inquiry/language.ts",
     "find": "  if (proposition.cardinality === undefined) return wording;",
     "replace": "  return wording;"
+  },
+  {
+    "id": "I22",
+    "why": "declared analyst conclusion can masquerade as directly observed",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (model.bearings.some(bearing => bearing.proposition === entry.proposition && bearing.stance === \"SUPPORTS\"))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I23",
+    "why": "domain premise launders knowledge into a target comparison",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (scopes.get(id) !== scopes.get(entry.proposition))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I24",
+    "why": "a chained analysis is admitted without a propagation contract",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (entry.premises.some(id => conclusions.has(id)))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I25",
+    "why": "a contradicted analytical conclusion closes a question",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (questions.some(question => question.answeredBy === entry.proposition))",
+    "replace": "if (false)"
+  },
+  {
+    "id": "I26",
+    "why": "missing and disputed premises are treated as a supported analytical basis",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "basisSupported: premises.every(premise => premise.grounding !== \"UNRESOLVED\" && [\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)),",
+    "replace": "basisSupported: true,"
+  },
+  {
+    "id": "I27",
+    "why": "analytical rationale is omitted from the digest",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "...(inquiry.analyses === undefined ? {} : { analyses: inquiry.analyses }),",
+    "replace": "...(inquiry.analyses === undefined ? {} : { analyses: inquiry.analyses.map(({ rationale, ...entry }) => entry) }),"
+  },
+  {
+    "id": "I28",
+    "why": "answer drops analyst attribution and rationale",
+    "file": "src/inquiry/document.ts",
+    "find": "          children.push(...analysisLines(inquiry, claim.proposition).map(line => [text(line)]));",
+    "replace": "          // analytical attribution omitted"
+  },
+  {
+    "id": "I29",
+    "why": "trace loses premise evidence paths",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "...(premises === undefined ? {} : { premises })",
+    "replace": "...{}"
+  },
+  {
+    "id": "I30",
+    "why": "an inference label hides missing premise support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"ANALYST_INFERENCE\" : \"NOT_ESTABLISHED\";",
+    "replace": "if (ground.analysis !== undefined) return \"ANALYST_INFERENCE\";"
+  },
+  {
+    "id": "I31",
+    "why": "analytical answers reuse the implementation-inference speech act",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"ANALYST_INFERENCE\" : \"NOT_ESTABLISHED\";",
+    "replace": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"INFERRED_FROM_EVIDENCE\" : \"NOT_ESTABLISHED\";"
+  },
+  {
+    "id": "I32",
+    "why": "trace omits direct contrary evidence for a conclusion outside the answer",
+    "file": "src/inquiry/document.ts",
+    "find": "if (chain.steps.length > 0) analytical.push(table(",
+    "replace": "if (false) analytical.push(table("
+  },
+  {
+    "id": "I33",
+    "why": "premise prose loses its own grade and party",
+    "file": "src/inquiry/document.ts",
+    "find": "...ground.analysis.premises.map(premise => t(\"Premise",
+    "replace": "...ground.analysis.premises.slice(0, 0).map(premise => t(\"Premise"
+  },
+  {
+    "id": "I34",
+    "why": "grounding description loses the analyst origin and no-standing boundary",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "      if (ground.analysis !== undefined) return message(language, \"an analyst conclusion; premises are traced separately and confer no standing\");",
+    "replace": ""
+  },
+  {
+    "id": "I35",
+    "why": "trace loses the distinction between premises and direct evidence",
+    "file": "src/inquiry/document.ts",
+    "find": ", paragraph(t(\"Analytical premises are not direct evidence for the conclusion.\"))",
+    "replace": ""
+  },
+  {
+    "id": "I36",
+    "why": "INFERRED premises are silently rejected as analytical support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "[\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)",
+    "replace": "[\"DEMONSTRATED\", \"ASSERTED\"].includes(premise.standing.summary)"
+  },
+  {
+    "id": "I37",
+    "why": "ASSERTED premises are silently rejected as analytical support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "[\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)",
+    "replace": "[\"DEMONSTRATED\", \"INFERRED\"].includes(premise.standing.summary)"
+  },
+  {
+    "id": "I38",
+    "why": "exported qualifier predicate exempts an accepted analyst conclusion",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "  if (ground.analysis !== undefined) return true;",
+    "replace": ""
+  },
+  {
+    "id": "I39",
+    "why": "Slovenian analytical sentence loses the unverified-reasoning caveat",
+    "file": "src/inquiry/language.ts",
+    "find": "  ANALYST_INFERENCE: (p: string) => `Analitik iz zabeleženih premis sklepa, da trditev »${p}« drži; sklepanje ni strojno preverjeno.`,",
+    "replace": "  ANALYST_INFERENCE: (p: string) => `Analitik iz zabeleženih premis sklepa, da trditev »${p}« drži.`, "
+  },
+  {
+    "id": "I40",
+    "why": "Slovenian standalone label loses the unverified-reasoning caveat",
+    "file": "src/inquiry/language.ts",
+    "find": "\"Analitični sklep iz zabeleženih premis; sklepanje ni strojno preverjeno.\"",
+    "replace": "\"Analitični sklep iz zabeleženih premis.\""
+  },
+  {
+    "id": "I41",
+    "why": "Contrary-evidence trace row omits its evidence party",
+    "file": "src/inquiry/document.ts",
+    "find": "chain.steps.map(step => [\n      cell(chain.claim.proposition),\n      cell(`${step.evidence.id} (${partyWord(language, step.party)}, ${w(step.evidence.kind)}, ${w(step.licence)})`),",
+    "replace": "chain.steps.map(step => [\n      cell(chain.claim.proposition),\n      cell(`${step.evidence.id} (${w(step.evidence.kind)}, ${w(step.licence)})`),"
+  },
+  {
+    "id": "I42",
+    "why": "Contrary-evidence trace row loses procedure and question links",
+    "file": "src/inquiry/document.ts",
+    "find": "      cell(step.procedures.map(procedure => `${procedure.id} ${w(procedure.purpose)}`).join(\", \")),\n      cell([...new Set([...step.procedures.filter(procedure => procedure.referent === \"question\").map(procedure => procedure.for), ...chain.questions.map(question => question.id)])].join(\", \")),",
+    "replace": "      cell(\"\"),\n      cell(\"\"),"
+  },
+  {
+    "id": "I43",
+    "why": "Acceptance lets a contradicted analytical conclusion close a question",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (questions.some(question => question.answeredBy === entry.proposition))",
+    "replace": "if (questions.some(question => question.answeredBy === entry.proposition) && !standing(model, entry.proposition).settled)"
+  },
+  {
+    "id": "I44",
+    "why": "Analytical standing line loses its conclusion identifier",
+    "file": "src/inquiry/document.ts",
+    "find": "analytical.push(paragraph(`${analysis.proposition}: ${t(",
+    "replace": "analytical.push(paragraph(`${t("
+  },
+  {
+    "id": "I45",
+    "why": "Analytical standing line hides open conflict identifiers",
+    "file": "src/inquiry/document.ts",
+    "find": "${conflicts.length === 0 ? \"\" :",
+    "replace": "${true ? \"\" :"
+  },
+  {
+    "id": "I46",
+    "why": "Resolved conflicts are listed as open in the analytical standing line",
+    "file": "src/inquiry/document.ts",
+    "find": "const conflicts = openConflicts(inquiry.model).filter",
+    "replace": "const conflicts = inquiry.model.conflicts.filter"
+  },
+  {
+    "id": "I47",
+    "why": "Only the first open conflict is listed in the analytical standing line",
+    "file": "src/inquiry/document.ts",
+    "find": "conflicts.join(\", \")",
+    "replace": "conflicts.slice(0, 1).join(\", \")"
   }
 ]

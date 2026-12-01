@@ -7,13 +7,14 @@ export interface InquiryLanguage {
   readonly canonical: LanguageCode;
   readonly presentation: LanguageCode;
 }
-export const QUALIFICATIONS = ["NOT_ESTABLISHED", "DISPUTED", "REPORTED", "TENTATIVE", "INFERRED_FROM_SEARCH", "INFERRED_FROM_EVIDENCE"] as const;
+export const QUALIFICATIONS = ["NOT_ESTABLISHED", "DISPUTED", "REPORTED", "TENTATIVE", "INFERRED_FROM_SEARCH", "INFERRED_FROM_EVIDENCE", "ANALYST_INFERENCE"] as const;
 export type Qualification = (typeof QUALIFICATIONS)[number];
 
 // A qualification is an answer speech act, never an authored standing.
 // The complete sentence encloses the exact proposition; neither a substring
 // nor an arbitrary user-supplied dictionary can make a sentence qualify.
 const EN = Object.freeze({
+  ANALYST_INFERENCE: (p: string) => `The analyst infers the proposition “${p}” from the recorded premises; the reasoning is not mechanically verified.`,
   INFERRED_FROM_EVIDENCE: (p: string) => `The proposition “${p}” is inferred from the recorded evidence, not independently verified.`,
   INFERRED_FROM_SEARCH: (p: string) => `The proposition “${p}” is inferred from a bounded search, not independently verified.`,
   NOT_ESTABLISHED: (p: string) => `It is not established that the proposition “${p}” holds.`,
@@ -22,6 +23,7 @@ const EN = Object.freeze({
   TENTATIVE: (p: string) => `The proposition “${p}” is only suggested, not established.`,
 });
 const SL: typeof EN = Object.freeze({
+  ANALYST_INFERENCE: (p: string) => `Analitik iz zabeleženih premis sklepa, da trditev »${p}« drži; sklepanje ni strojno preverjeno.`,
   INFERRED_FROM_EVIDENCE: (p: string) => `Trditev »${p}« je izpeljana iz zabeleženih dokazov, ne neodvisno preverjena.`,
   INFERRED_FROM_SEARCH: (p: string) => `Trditev »${p}« je izpeljana iz omejenega pregleda, ne neodvisno preverjena.`,
   NOT_ESTABLISHED: (p: string) => `Za trditev »${p}« ni ugotovljeno, da drži.`,
@@ -38,6 +40,7 @@ export function qualificationLabel(language: LanguageCode, qualification: Qualif
     en: { NOT_ESTABLISHED: "It is not established that the proposition holds.", DISPUTED: "The proposition is disputed; the evidence does not settle it.", REPORTED: "The proposition is reported, not independently established.", TENTATIVE: "The proposition is only suggested, not established." },
     sl: { NOT_ESTABLISHED: "Ni ugotovljeno, da trditev drži.", DISPUTED: "Trditev je sporna; dokazi je ne razrešijo.", REPORTED: "Trditev je navedena, ni pa neodvisno ugotovljena.", TENTATIVE: "Trditev je zgolj nakazana, ni pa ugotovljena." },
   };
+  if (qualification === "ANALYST_INFERENCE") return languageCode(language) === "sl" ? "Analitični sklep iz zabeleženih premis; sklepanje ni strojno preverjeno." : "Analyst inference from recorded premises; the reasoning is not mechanically verified.";
   if (qualification === "INFERRED_FROM_SEARCH") return languageCode(language) === "sl" ? "Izpeljano iz omejenega pregleda, ne neodvisno preverjeno." : "Inferred from a bounded search, not independently verified.";
   if (qualification === "INFERRED_FROM_EVIDENCE") return languageCode(language) === "sl" ? "Izpeljano iz zabeleženih dokazov, ne neodvisno preverjeno." : "Inferred from the recorded evidence, not independently verified.";
   return labels[languageCode(language)][qualification];
