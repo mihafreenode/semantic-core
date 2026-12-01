@@ -13,7 +13,7 @@
  * epistemically invalid state the module knows, and prints what it holds;
  * `render` delivers the inquiry document in the format asked for.
  *
- * `example` regenerates the two committed witnesses under
+ * `example` regenerates the committed witnesses under
  * docs/inquiry/example and, without `--write`, fails if they are stale, the
  * way `npm run recon` does. It never stamps a tree hash, for the same
  * reason.
@@ -105,10 +105,10 @@ try {
     case "example": {
       const write = args.includes("--write");
       const outputs = new Map();
-      for (const name of ["rag", "audit", "slovenian"]) {
+      for (const name of ["rag", "audit", "slovenian", "analysis"]) {
         const built = inquiry.buildInquiry(readJson(path.join(EXAMPLE, `${name}.json`)));
         outputs.set(`${name}.md`, presentation.deliverMarkdown(inquiry.inquiryDocument(built)));
-        if (name === "slovenian") outputs.set(`${name}.html`, presentation.deliverHtml(inquiry.inquiryDocument(built)));
+        if (name === "slovenian" || name === "analysis") outputs.set(`${name}.html`, presentation.deliverHtml(inquiry.inquiryDocument(built)));
       }
       let stale = 0;
       for (const [file, content] of outputs) {

@@ -55,6 +55,12 @@ describe("Q16 witness: content, assertion and conferred decision", () => {
     expect(groundingOf(inquiry, "P-DECISION").standing.summary).toBe("UNSUPPORTED");
     expect(groundingOf(inquiry, "P-DECISION").standing.settled).toBe(true);
   });
+  it("LIMITATION: omitted language permits a flat unsupported act after an unverified acceptance", () => {
+    const input = record();
+    const legacy = buildInquiry({ ...input, model: { ...input.model, acceptances: [{ proposition: "P-DECISION", provenance: { source: "assembly/Visitor/1", method: "CONFIRMED", capturedAt: "2026-11-30T09:01:00Z" } }] }, answer: [{ proposition: "P-DECISION", text: "The assembly adopted the motion through its authorised procedure." }] });
+    expect(groundingOf(legacy, "P-DECISION").standing.summary).toBe("UNSUPPORTED");
+    expect(legacy.answer[0]?.text).toBe("The assembly adopted the motion through its authorised procedure.");
+  });
   it.each(["en", "sl"] as const)("preserves the unsupported decision and open authority question after acceptance in %s", (language) => {
     const input = record();
     const accepted: InquiryInput = {

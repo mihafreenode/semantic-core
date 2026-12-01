@@ -18,7 +18,7 @@ describe("analytical conclusions are separate from evidence", () => {
     expect(ground.supportedBy).toEqual([]);
     expect(ground.analysis?.basisSupported).toBe(true);
     expect(ground.analysis?.premises.map(p => p.standing.summary)).toEqual(["DEMONSTRATED", "DEMONSTRATED"]);
-    expect(built.answer[0]?.text).toContain("inferred from the recorded evidence");
+    expect(built.answer[0]?.text).toContain("analyst infers");
     expect(() => buildInquiry({ ...fixture(), questions: [{ id: "Q", text: "Is the period shorter?", about: ["SHORTER"], settledBy: "an independent reviewer", answeredBy: "SHORTER" }] })).toThrow();
   });
   it("traces premises through their evidence and procedures without inventing direct support", () => {
@@ -40,7 +40,7 @@ describe("analytical conclusions are separate from evidence", () => {
       expect(() => buildInquiry({ ...input, model, answer: [{ proposition: "SHORTER", text }] })).toThrow(/as a fact/);
     }
     expect(() => buildInquiry({ ...input, model })).not.toThrow();
-    expect(() => buildInquiry({ ...input, answer: [{ proposition: "SHORTER", qualification: "REPORTED" }] })).toThrow(/must be INFERRED_FROM_EVIDENCE/);
+    expect(() => buildInquiry({ ...input, answer: [{ proposition: "SHORTER", qualification: "REPORTED" }] })).toThrow(/must be ANALYST_INFERENCE/);
   });
   it.each(["missing", "contradicted", "claimed", "named", "open conflict"])("does not hide a %s premise", condition => {
     const input = fixture();

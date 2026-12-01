@@ -22,7 +22,7 @@ is evidence of a defect, not a requirement to preserve its misattribution.
 | Preserve missing and disputed premises | Derived premise readings; insufficient basis requires NOT_ESTABLISHED | A disputed premise is not automatically a contradiction of the conclusion |
 | Preserve direct contradiction | UNRESOLVED/DISPUTED takes priority over analysis | No conflict is adjudicated |
 | Qualification survives delivery | Explicit language required; answer, understanding and trace show analytical origin and rationale | Authored prose is not translated or checked for entailment |
-| No silent transitive propagation | Self-reference and any analytical premise refused | Chained analysis requires a separately justified design |
+| No silent transitive propagation | Self-reference and any analytical premise refused | Chained and mixed-scope analysis remain open in Q62; no general inference mechanism is implied |
 | Reproducibility and compatibility | Digest includes analysis; empty/omitted analysis preserves prior shape; existing examples tested | Ordering remains input ordering, as elsewhere in inquiry |
 
 No institutional conferral, authority verification, arithmetic engine, language registry,
@@ -72,19 +72,46 @@ establishes the conclusion, record that separately rather than silently changing
 origin. Direct contradicting bearings on the conclusion are allowed.
 
 With all premises DEMONSTRATED, ASSERTED or INFERRED and outside open conflict, the
-answer requires INFERRED_FROM_EVIDENCE. This says only that the reasoning has recorded
+answer requires ANALYST_INFERENCE. Its standalone sentence and qualification label
+identify the analyst's inference, distinct from the existing INFERRED_FROM_EVIDENCE
+wording for direct implementation-based inference. This says only that the reasoning has recorded
 evidenced premises, not that they are true or entail the conclusion. The premises'
 individual standings and parties remain visible. Missing, merely claimed, suggested
 or disputed premises instead require NOT_ESTABLISHED. A contradiction of the conclusion
 itself requires DISPUTED. `Acceptance` does not waive these qualifications or repair
-a premise. A conclusion's analytical basis does not close a question: the existing
-evidence-based question rule is unchanged.
+a premise. A declared analytical conclusion cannot be named as a question's
+`answeredBy`, regardless of standing. This is a narrow structural refusal, not
+assurance that the question remains open until answered meaningfully: an unrelated
+evidenced premise can still be used to close a question about the conclusion. The
+existing question check does not establish relevance between `about` and
+`answeredBy`; it also permits a contradicted non-analytical proposition. The
+reviewer must check what the proposed answer actually settles.
+
+The premise-support boundary has three less obvious consequences:
+
+- ASSERTED documentation can qualify even when the evidence belongs only to the
+  ASKER and the premise is scoped TARGET. This is still the asker's evidence, not
+  independent target verification; the premise reading retains that party.
+- INFERRED premises qualify, including implementation-based or bounded-search
+  readings. Their inference is not converted into observation or demonstration.
+- A participant in a resolved conflict can qualify again if its own standing
+  meets the support check and no other open conflict restricts it. A resolution
+  names a refinement; it does not erase the participants or withdraw their
+  bearings, and there is no machine-designated "losing side". A direct
+  CONTRADICTS bearing continues to prevent the premise from qualifying.
+
+These are checks of recorded support, not truth, relevance or which interpretation
+should prevail. Attaching an unrelated supported premise and a rationale such as
+"Because" still passes; the analyst attribution is mandatory, but entailment is
+not checked.
 
 `groundingOf` continues to report INFERENCE for a conclusion without direct evidence,
 and adds an `analysis` reading containing rationale, premise readings and
 `basisSupported`. That boolean is a narrow check over premise support, not a stored
 standing or a verdict on the reasoning. `traceOf` adds separate premise traces;
 its direct evidence steps remain empty unless evidence contradicts the conclusion.
+The analytical trace discloses the conclusion's own grounding and direct evidence
+even when that conclusion is absent from the answer, separately from premise support.
 The inquiry still propagates no standing. Answer wording, analytical attribution,
 premise standings and rationale survive both Markdown and HTML in English and Slovenian.
 
@@ -95,6 +122,9 @@ inference calculus. Incorrect mathematics, false assumptions, wrong evidence exc
 and fabricated reasoning can pass the structure checks. The tests deliberately retain
 a false comparison as an unverified analyst claim. An author can also omit `analyses`
 and misclassify a bearing; this patch cannot detect meaning from natural-language text.
+The unimplemented semantics of chained and mixed DOMAIN/TARGET reasoning are
+tracked in `corpus/open-questions.md`, Q62. The current refusals remain in force;
+the question does not authorize either feature or a general inference mechanism.
 
 No automatic arithmetic, temporal applicability, institutional authority or independent
 verification is claimed. The reviewer should attack those boundaries as well as malformed
@@ -103,7 +133,11 @@ and conclusion contradictions, acceptance, digest changes, and rendering in both
 The test and mutation results describe only what ran; independent acceptance review is
 still required before downstream adoption.
 
-## Verification record
+## Verification record for the initial candidate
+
+The records below describe initial candidate `5b72964`, before the independent
+review corrections. They are retained unchanged; later validation does not
+retroactively extend their coverage or change their recorded outputs.
 
 Environment: Node.js 24.19.0, npm 11.17.0, Git 2.55.0.windows.3; locked TypeScript
 7.0.2 and Vitest 5.0.0. Dependencies were installed with `npm ci`; the lockfile
@@ -126,8 +160,11 @@ was not changed. Dependency security was not assessed by this inquiry change.
   [this executable record](validation/run-mutations.mjs) and the same tracked
   manifest against `tests/inquiry`. It requires passing unmutated and restored
   suites, records actual assertion failures, and refuses timeout and common process-error
-  headers as mutation detections. This closes the uncertainty in the initial
-  harness, which counts any failing test process as a kill.
+  headers as mutation detections. The independent review identified that this log
+  combines executions from before and after the runner's error-classifier change:
+  its first block lacks the later `selected` field. It is not a single replay of
+  the committed runner. The corrected candidate's full run below supersedes it
+  as current mutation verification; the mixed-run record stays available.
 - [Verification summary](validation/analytical-verification.json) derives the
   test totals, unique detected mutation ids and reproducibility hashes from those
   runs. The bounded runner was resumed at I6 after its initial error classifier
@@ -155,4 +192,21 @@ analytical conclusion could otherwise close a question. Analytical conclusions
 are now excluded from `answeredBy` regardless of standing. The review also caught
 malformed test inputs that exercised an earlier refusal instead of the intended
 guard; those tests now use valid conflict records and specific refusal assertions.
-This internal feedback is not the requested independent acceptance review.
+This internal feedback preceded the independent acceptance review and did not
+replace it.
+
+## Corrections following independent review
+
+The independent review of `5b72964` accepted the bounded feature with limitations
+and identified additional delivery, guidance and test gaps. The
+[correction record](review3-corrections.md) maps those findings to the new
+ANALYST_INFERENCE qualification, complete analytical trace, strengthened tests,
+explicit limits and generated fixtures. The raw evidence standing is unchanged.
+
+[Correction regression](validation/review3-regression.txt),
+[the complete bounded mutation run](validation/review3-mutations.txt) and
+[focused probes](validation/review3-probes.json) record implementer verification
+of the correction candidate. They do not constitute independent reacceptance of
+the new revision or authorize downstream adoption. The
+[validation index](validation/README.md) distinguishes those runs from the
+immutable initial records.

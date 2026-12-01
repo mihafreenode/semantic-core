@@ -20,5 +20,5 @@
   },
   "scopes": { "OLD": "TARGET", "NEW": "TARGET", "SHORTER": "TARGET" },
   "analyses": [{ "proposition": "SHORTER", "premises": ["OLD", "NEW"], "rationale": "Compare the stated durations: eight is less than twelve. This assumes the schedules concern the same record class and starting event; it does not establish their legal force or actual retention practice." }],
-  "answer": [{ "proposition": "SHORTER", "qualification": "INFERRED_FROM_EVIDENCE" }]
+  "answer": [{ "proposition": "SHORTER", "qualification": "ANALYST_INFERENCE" }]
 }

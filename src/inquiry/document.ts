@@ -232,6 +232,13 @@ function trace(inquiry: Inquiry): Section {
   for (const analysis of inquiry.analyses ?? []) {
     analytical.push(...analysisLines(inquiry, analysis.proposition).map(line => paragraph(line)), paragraph(t("Analytical premises are not direct evidence for the conclusion.")));
     const chain = traceOf(inquiry, { proposition: analysis.proposition, text: inquiryPhrase(inquiry.model, inquiry.model.propositions.get(analysis.proposition)!, inquiry.language?.canonical) });
+    analytical.push(paragraph(t("{0}; grounding {1}: {2}.", w(chain.grounding.standing.summary), w(chain.grounding.grounding), describeGrounding(chain.grounding, language))));
+    if (chain.steps.length > 0) analytical.push(table([t("proposition"), t("evidence"), t("via"), t("for question")], chain.steps.map(step => [
+      cell(chain.claim.proposition),
+      cell(`${step.evidence.id} (${partyWord(language, step.party)}, ${w(step.evidence.kind)}, ${w(step.licence)})`),
+      cell(step.procedures.map(procedure => `${procedure.id} ${w(procedure.purpose)}`).join(", ")),
+      cell([...new Set([...step.procedures.filter(procedure => procedure.referent === "question").map(procedure => procedure.for), ...chain.questions.map(question => question.id)])].join(", ")),
+    ])));
     const premiseRows: (readonly (readonly Inline[])[])[] = [];
     for (const premise of chain.premises ?? []) {
       const prefix = [cell(premise.claim.proposition), cell(premise.claim.text), cell(w(premise.grounding.standing.summary)), cell(w(premise.grounding.grounding))];

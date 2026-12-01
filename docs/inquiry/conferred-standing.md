@@ -51,6 +51,19 @@ These checks protect the qualification of recorded uncertainty. They do not
 detect a false bearing that has already promoted an institutional claim to
 DEMONSTRATED, and they do not validate an affirmer's credentials.
 
+The legacy path without a `language` policy has a weaker contract: an acceptance
+by an arbitrary affirmer can exempt an unsupported institutional proposition from
+qualification and allow a flat answer. The evidence standing remains UNSUPPORTED,
+but that does not prevent the answer from overstating it. This behavior predates
+the institutional-record guidance and remains a compatibility limitation. Use
+an explicit English or Slovenian policy to preserve required qualifications;
+neither policy verifies institutional authority.
+
+The fixture's open authority question remains open because no `answeredBy` is
+recorded. This is not a relevance guarantee: the existing factory can accept an
+unrelated evidenced proposition as its answer. The reviewer must check whether
+the named proposition actually settles the authority question.
+
 An observed record of adoption also leaves a separate proposition about present
 effect unsupported. The fixture does not infer that the act is ineffective:
 it records the missing evidence of commencement, suspension or reversal as a

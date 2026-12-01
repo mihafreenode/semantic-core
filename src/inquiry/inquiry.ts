@@ -595,7 +595,7 @@ export function needsQualifier(ground: PropositionGrounding, allowAcceptanceExem
 
 export function requiredQualification(ground: PropositionGrounding): Qualification {
   if (ground.grounding === "UNRESOLVED") return "DISPUTED";
-  if (ground.analysis !== undefined) return ground.analysis.basisSupported ? "INFERRED_FROM_EVIDENCE" : "NOT_ESTABLISHED";
+  if (ground.analysis !== undefined) return ground.analysis.basisSupported ? "ANALYST_INFERENCE" : "NOT_ESTABLISHED";
   if (ground.grounding === "INFERENCE") return "NOT_ESTABLISHED";
   if (ground.standing.summary === "SUSPECTED") return "TENTATIVE";
   if (ground.standing.summary === "INFERRED") {

@@ -57,10 +57,17 @@ another proposition's qualification, and a speaker's actual commitment. A bare
 Storing an epistemic status would duplicate the standing the model already derives.
 
 Chosen: optional `qualification` on the answer claim names a *speech act*, not a
-standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE, INFERRED_FROM_SEARCH or
-INFERRED_FROM_EVIDENCE. Search-specific wording requires searched support without
+standing: NOT_ESTABLISHED, DISPUTED, REPORTED, TENTATIVE, INFERRED_FROM_SEARCH,
+INFERRED_FROM_EVIDENCE or ANALYST_INFERENCE. Search-specific wording requires searched support without
 implements support; implementation/schema/contract or mixed support uses neutral
 evidence wording. See the [F1/F2 correction](evidence-cardinality-correction.md).
+ANALYST_INFERENCE is reserved for a declared analytical conclusion with supported
+premises. Both its sentence and standalone label attribute the inference to the
+analyst and say that the reasoning is not mechanically verified. It does not
+replace direct evidence inference. Initial analytical inputs using
+INFERRED_FROM_EVIDENCE must migrate to ANALYST_INFERENCE; missing or disputed
+bases retain NOT_ESTABLISHED, and a disputed conclusion still requires DISPUTED.
+See the [analytical contract](analytical-conclusions.md).
 The permitted act is
 checked against the proposition's derived grounding and standing, with unresolved
 conflict taking priority. With no `text`, the factory generates a complete

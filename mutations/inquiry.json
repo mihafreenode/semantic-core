@@ -206,7 +206,63 @@
     "id": "I30",
     "why": "an inference label hides missing premise support",
     "file": "src/inquiry/inquiry.ts",
-    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"INFERRED_FROM_EVIDENCE\" : \"NOT_ESTABLISHED\";",
-    "replace": "if (ground.analysis !== undefined) return \"INFERRED_FROM_EVIDENCE\";"
+    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"ANALYST_INFERENCE\" : \"NOT_ESTABLISHED\";",
+    "replace": "if (ground.analysis !== undefined) return \"ANALYST_INFERENCE\";"
+  },
+  {
+    "id": "I31",
+    "why": "analytical answers reuse the implementation-inference speech act",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"ANALYST_INFERENCE\" : \"NOT_ESTABLISHED\";",
+    "replace": "if (ground.analysis !== undefined) return ground.analysis.basisSupported ? \"INFERRED_FROM_EVIDENCE\" : \"NOT_ESTABLISHED\";"
+  },
+  {
+    "id": "I32",
+    "why": "trace omits direct contrary evidence for a conclusion outside the answer",
+    "file": "src/inquiry/document.ts",
+    "find": "if (chain.steps.length > 0) analytical.push(table(",
+    "replace": "if (false) analytical.push(table("
+  },
+  {
+    "id": "I33",
+    "why": "premise prose loses its own grade and party",
+    "file": "src/inquiry/document.ts",
+    "find": "...ground.analysis.premises.map(premise => t(\"Premise",
+    "replace": "...ground.analysis.premises.slice(0, 0).map(premise => t(\"Premise"
+  },
+  {
+    "id": "I34",
+    "why": "grounding description loses the analyst origin and no-standing boundary",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "      if (ground.analysis !== undefined) return message(language, \"an analyst conclusion; premises are traced separately and confer no standing\");",
+    "replace": ""
+  },
+  {
+    "id": "I35",
+    "why": "trace loses the distinction between premises and direct evidence",
+    "file": "src/inquiry/document.ts",
+    "find": ", paragraph(t(\"Analytical premises are not direct evidence for the conclusion.\"))",
+    "replace": ""
+  },
+  {
+    "id": "I36",
+    "why": "INFERRED premises are silently rejected as analytical support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "[\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)",
+    "replace": "[\"DEMONSTRATED\", \"ASSERTED\"].includes(premise.standing.summary)"
+  },
+  {
+    "id": "I37",
+    "why": "ASSERTED premises are silently rejected as analytical support",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "[\"DEMONSTRATED\", \"ASSERTED\", \"INFERRED\"].includes(premise.standing.summary)",
+    "replace": "[\"DEMONSTRATED\", \"INFERRED\"].includes(premise.standing.summary)"
+  },
+  {
+    "id": "I38",
+    "why": "exported qualifier predicate exempts an accepted analyst conclusion",
+    "file": "src/inquiry/inquiry.ts",
+    "find": "  if (ground.analysis !== undefined) return true;",
+    "replace": ""
   }
 ]

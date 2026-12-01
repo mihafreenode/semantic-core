@@ -78,8 +78,13 @@ proposition. An `Acceptance` records an affirmation and can mark a proposition
 settled, but does not verify the affirmer's authority or change its evidence
 standing. Neither operation supplies the missing conferral. Explicit-language
 answers preserve the required qualification for an unsupported or contradicted
-proposition even after acceptance. See `docs/inquiry/conferred-standing.md` and
-its executable counterexamples; Q16 and Q58 remain open.
+proposition even after acceptance. The legacy path without a `language` policy
+does not: an acceptance by an arbitrary affirmer can let an unsupported
+institutional proposition be stated flat. Its unchanged raw standing does not
+protect the legacy answer wording. Use an explicit policy for this qualification
+protection; that still does not verify authority. See
+`docs/inquiry/conferred-standing.md` and its executable counterexamples; Q16 and
+Q58 remain open.
 
 ## Knowledge: what Semantic Core actually offers, and how it enters
 
@@ -110,7 +115,7 @@ What a procedure finds is recorded as evidence from the target and linked to the
 
 ## Questions: preserve the uncertainty
 
-Record a `Question` when something materially relevant is not established: what is unknown, what it is about, which evidence exposed it, and who or what could settle it. A question is closed by naming the proposition whose evidence answers it, and the machinery refuses a proposition nothing bears on: an unknown is settled by evidence, never by fiat.
+Record a `Question` when something materially relevant is not established: what is unknown, what it is about, which evidence exposed it, and who or what could settle it. Name `answeredBy` only when that proposition's evidence answers the question. The factory refuses an UNSUPPORTED proposition and any declared analytical conclusion as `answeredBy`. It checks references and those standing constraints, not whether the answer is relevant to `about` or settles the question. An unrelated evidenced premise can still be accepted as `answeredBy`, including for a question about an analytical conclusion. A contradicted non-analytical proposition also passes the existing closure check. Review the relevance and remaining uncertainty before closing; a structurally closed question is not a verified settlement.
 
 Whether to ask the asker before proceeding is `core.md`, 3 and `.agents/skills/semantic-modeling/examples/deciding-when-to-ask.md`: ask when the answer would materially change the plan or the answer and only the asker can give it; otherwise record the question and continue under a stated assumption. Do not manufacture a fact to make retrieval easier.
 
@@ -126,13 +131,26 @@ source evidence on the premises. Direct SUPPORTS bearings on a declared analytic
 conclusion are refused. This records reasoning, not new evidence or an executed rule.
 
 The conclusion's standing does not inherit its premises' standings. When every
-premise has support and none is disputed or merely claimed/suggested, its answer
-uses INFERRED_FROM_EVIDENCE; otherwise it uses NOT_ESTABLISHED. A contradiction
+premise is DEMONSTRATED, ASSERTED or INFERRED and none is in open conflict, its answer
+uses ANALYST_INFERENCE; otherwise it uses NOT_ESTABLISHED. The sentence and its
+separate label explicitly attribute the inference to the analyst; they do not
+certify the reasoning. A contradiction
 of the conclusion itself still requires DISPUTED. The document shows the rationale
 as unverified and traces each premise with its own standing, evidence and party.
-An analytical conclusion cannot close a question. Acceptance cannot remove these
-qualifications or supply a missing premise. Self-reference, chained analyses and
-mixed DOMAIN/TARGET premises are refused in this bounded first slice.
+A declared analytical conclusion cannot be named as `answeredBy`; the relevance
+of other propositions used to close a question is not checked. Acceptance cannot
+remove these qualifications or supply a missing premise. Self-reference, chained
+analyses and mixed DOMAIN/TARGET premises are refused in this bounded first slice;
+their deferred semantics are recorded as Q62 in `corpus/open-questions.md`.
+
+This support test is deliberately narrow. ASSERTED documentation supplied by the
+ASKER can qualify a TARGET premise, and INFERRED support can qualify without an
+observation. Each keeps its own standing and party. Resolving a conflict removes
+the open-conflict restriction on its participants; it does not withdraw either
+participant's support. A former participant can therefore qualify as a premise
+unless contrary evidence or another open conflict still restricts it. Review
+these readings; the boolean does not mean independently verified, prevailing or
+accepted as true.
 
 This is not an entailment check: false reasoning and misclassified evidence can
 still be recorded. Assumptions that require evidence belong among the premises,
@@ -170,7 +188,7 @@ Nothing is deleted. The contradicted interpretation stays in the record with its
 | deterministic, done for you | interpretive, yours |
 | --- | --- |
 | every reconnaissance refusal over the model; the parties placed and disjoint; every proposition scoped; the boundary between knowledge and the target | deciding what the asker's turn states, what you infer from it, and which knowledge bears |
-| a procedure's purpose fits its referent; a yield is target evidence; a question is about something and is settled by evidence | writing the queries and the verification steps; choosing what to search and how to delimit it |
+| a procedure's purpose fits its referent; a yield is target evidence; a question's references and the standing restrictions on `answeredBy` are checked | writing the queries and verification steps; choosing what to search and how to delimit it; checking whether the proposed answer actually settles the question |
 | standing, grounding, open questions, superseded procedures, the trace from claim to question | the sentences of the answer; what to hedge; what to leave out |
 | the document, byte-identical across runs, with the digest of the record | handing the right part to the right reader |
 

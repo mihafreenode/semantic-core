@@ -734,6 +734,46 @@ Opened 2026-09-27 by `docs/accessibility-conformance-effectiveness-2026-09-27.md
 
 **Status.** Open. Two designed scenarios in one family; the accessibility research as the discovery source; no primitive.
 
+## Q62. What, if anything, should carry chained or mixed-scope analytical reasoning?
+
+Opened 2026-12-01 while correcting the independent review of the bounded inquiry
+analysis feature (`docs/inquiry/analytical-conclusions.md`,
+`docs/inquiry/example/analysis.json`, `tests/inquiry/analysis.test.ts`).
+
+**What is unresolved.** Whether an analyst conclusion should ever be a premise
+of another analysis, or DOMAIN and TARGET premises should participate in one
+analysis, and what would preserve their different provenance and uncertainty
+without allowing knowledge or an earlier inference to establish a target fact.
+The present one-level, same-scope record deliberately refuses both shapes.
+
+**The scenario and its limit.** The neutral retention-schedule fixture needs only
+a comparison of two TARGET propositions. The tests refuse chains, cycles and
+mixed scope; they demonstrate the boundary, not a need to cross it. Reusing the
+comparison to explain an operational effect, or combining a DOMAIN counting rule
+with TARGET dates, are possible extensions to investigate, not witnessed
+requirements or permission to build a generic inference mechanism.
+
+**Depends on it.** Any future analysis that cannot state its material reasoning
+in the existing one-level record. Neither the schedule comparison nor its
+analyst-attribution fix depends on resolving this question.
+
+**Blocks useful work?** No for the current witness. Keep source propositions and
+analyst conclusions separate, preserve assumptions and open questions, and do
+not fabricate a direct evidence bearing to bypass either refusal.
+
+**Who could settle it.** An independent witness that needs one of these shapes
+and exposes what a reader loses under the current restriction, followed by the
+method owner reviewing the provenance boundary and counterexamples. A synthetic
+extension of the present fixture alone is not independent evidence of generality.
+
+**What the answer changes.** Possibly a separately bounded record and its trace
+and qualification rules, or continued refusal with documented manual reasoning.
+No standing propagation, proof calculus or automatic question settlement is
+implied by recording the question.
+
+**Status.** Open. One designed witness family supports only the implemented
+one-level comparison; chained and mixed-scope semantics remain unimplemented.
+
 ## How to add a question
 
 State what is unknown or conflicting, which evidence exposed it, which parts of the model depend on it, whether it blocks useful work, and who or what has the authority or expertise to resolve it. Do not resolve it by plausible inference; work out what needs to be asked, why it matters, and what the answer would change.
