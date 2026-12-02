@@ -172,8 +172,19 @@ node upstream/tools/export-pin.mjs --repo upstream --ref <full-commit> --verify 
 every registered worktree and the source's private/shared Git directories, with
 an existing parent. The current checkout is checked separately because Git's
 listing can omit it for separate Git directories, `core.worktree` and submodules.
+`--repo` may also name a bare or non-bare Git directory. The tool asks whether
+it is inside a worktree before requesting that checkout, and reads any configured
+main checkout separately. It also checks Git common directories through `.git`
+links in all destination ancestors, including beyond a nested repository. This
+catches a separate-Git-dir main checkout omitted from the source's
+listing when exporting from a linked worktree. Other projects' checkouts remain
+valid destinations. A main checkout whose Git link has been removed or replaced
+cannot be recovered from a separate Git directory that stores no path back to it;
+keep that link intact, and do not treat this guard as a filesystem sandbox.
 A missing registered worktree causes refusal; repair or prune that registration
 deliberately before retrying. The exporter never changes worktree registrations.
+This checks path resolution, not registration identity: an existing unrelated
+directory or file at a registered path is not certified as the original worktree.
 It reads a resolved commit's complete file list and raw blobs
 using [git ls-tree](https://git-scm.com/docs/git-ls-tree) and
 [git cat-file](https://git-scm.com/docs/git-cat-file), without checkout filters,
@@ -207,6 +218,14 @@ existing directory, delete files or install permissions. It buffers Git output
 with a 256 MiB limit per command and refuses larger exports. Source entries must
 be regular files with portable UTF-8 paths: links, submodules, Windows-reserved
 names and case/Unicode-colliding paths are refused before creating the destination.
+Boundary paths use native realpath resolution, including Windows 8.3 short names.
+Windows UNC and device-prefixed paths are refused rather than equated to local
+drive paths. Other aliases not resolved by native realpath or Git discovery
+(including platform-specific mount/drive mappings) are not certified equivalent;
+use ordinary local paths. The guard does not lock paths against concurrent changes.
+Deliberate refusals are labelled `export-pin: Refusal:`; unexpected failures retain
+their error name and optional OS code. Both exit nonzero and neither certifies an
+export; only success prints the JSON verification result.
 Permissions, ownership, timestamps, NTFS alternate data streams and hard-link
 identity are not part of byte verification. Verification ignores `.git`,
 `node_modules` and `site` components at any depth, as `check-pin` does; tracked

@@ -1,5 +1,5 @@
 /** A self-consistent fingerprint must not certify bytes different from the chosen commit. */
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { chmodSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -54,6 +54,9 @@ function invoke(source: string, selected: string, args: string[], env = process.
   } catch (error) {
     const failure = error as { status?: number; stdout?: string; stderr?: string };
     if (typeof failure.status !== "number") throw error; // A killed/timed-out process is not a refusal.
+    if (failure.status !== 1 || !String(failure.stderr).startsWith("export-pin: Refusal:")) {
+      throw new Error(`Exporter execution failure: ${failure.stderr ?? failure.stdout ?? failure.status}`);
+    }
     return { code: failure.status, out: String(failure.stdout ?? "") + String(failure.stderr ?? "") };
   }
 }
@@ -233,11 +236,78 @@ describe("commit-verified pin exports", { timeout: 30_000 }, () => {
       gitAt(parent, ["-c", "protocol.file.allow=always", "submodule", "add", repo, "module"]);
     }
     expect(realpathSync(gitAt(source, ["rev-parse", "--show-toplevel"]))).toBe(realpathSync(checkout));
+    const nested = path.join(checkout, "nested-repository");
+    mkdirSync(nested);
+    gitAt(nested, ["init"]);
+    refusesInside(source, nested);
     refusesInside(source, checkout);
     const metadata = gitAt(source, ["rev-parse", "--absolute-git-dir"]);
     refusesInside(source, metadata);
     const outside = invoke(source, commit, ["--out", destination()]);
     expect(outside.code, outside.out).toBe(0);
+    const fromMetadata = invoke(metadata, commit, ["--out", destination()]);
+    expect(fromMetadata.code, fromMetadata.out).toBe(0);
+    if (layout !== "core.worktree") {
+      const other = path.join(scratch, `external-linked-${layout}`);
+      gitAt(source, ["worktree", "add", "--detach", "--no-checkout", other, commit]);
+      refusesInside(other, nested);
+      refusesInside(other, checkout);
+      expect(invoke(other, commit, ["--out", destination()]).code).toBe(0);
+    }
+  });
+  it("exports from a normal non-bare Git directory", () => {
+    const result = invoke(path.join(repo, ".git"), commit, ["--out", destination()]);
+    expect(result.code, result.out).toBe(0);
+    refusesInside(path.join(repo, ".git"), repo);
+  });
+  it("permits export into an unrelated project's checkout", () => {
+    const other = path.join(scratch, "consumer-project");
+    mkdirSync(other);
+    gitAt(other, ["init"]);
+    expect(run(["--out", path.join(other, "semantic-core")]).code).toBe(0);
+  });
+  it("resolves Windows short names before checking boundaries", ({ skip }) => {
+    if (process.platform !== "win32") skip("Requires Windows 8.3 aliases");
+    const source = path.join(scratch, "short-name-source");
+    const checkout = path.join(scratch, "short-name-worktree");
+    git(["clone", "--no-hardlinks", "--no-checkout", repo, source]);
+    mkdirSync(checkout);
+    gitAt(source, ["config", "core.worktree", checkout]);
+    const long = path.join(checkout, "a long directory name");
+    mkdirSync(long);
+    gitAt(long, ["init"]); // The lexical source boundary must survive nested Git discovery.
+    const shortResult = spawnSync("cmd.exe", ["/d", "/c", 'for %I in ("%PIN_TEST_PATH%") do @echo %~sI'], { encoding: "utf8", windowsVerbatimArguments: true, env: { ...process.env, PIN_TEST_PATH: long } });
+    if (shortResult.error) throw shortResult.error;
+    expect(shortResult.status, shortResult.stderr).toBe(0);
+    const short = shortResult.stdout.trim();
+    if (short.toLowerCase() === long.toLowerCase()) skip("This volume does not generate 8.3 aliases");
+    expect(realpathSync.native(short)).toBe(realpathSync.native(long));
+    refusesInside(source, short);
+  });
+  it("resolves configured checkout junctions even around a nested repository", () => {
+    const source = path.join(scratch, "configured-alias-source");
+    const actual = path.join(scratch, "configured-actual");
+    const alias = path.join(scratch, "configured-alias");
+    git(["clone", "--no-hardlinks", "--no-checkout", repo, source]);
+    mkdirSync(actual);
+    symlinkSync(actual, alias, "junction");
+    gitAt(source, ["config", "core.worktree", alias]);
+    gitAt(actual, ["init"]);
+    refusesInside(source, actual);
+  });
+  it("explains a missing configured checkout", () => {
+    const source = path.join(scratch, "missing-configured-source");
+    git(["clone", "--no-hardlinks", "--no-checkout", repo, source]);
+    gitAt(source, ["config", "core.worktree", path.join(scratch, "missing-configured-worktree")]);
+    const result = invoke(path.join(source, ".git"), commit, ["--out", destination()]);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain("Cannot resolve configured worktree");
+    expect(result.out).toContain("ENOENT");
+  });
+  it.skipIf(process.platform !== "win32")("refuses UNC destinations before filesystem access", () => {
+    const result = run(["--out", "\\\\unsupported.invalid\\share\\pin"]);
+    expect(result.code).toBe(1);
+    expect(result.out).toContain("UNC/device paths are not supported");
   });
   it("refuses a missing registered worktree with repair guidance before writing", () => {
     const registered = path.join(scratch, "missing-registered");
@@ -249,6 +319,7 @@ describe("commit-verified pin exports", { timeout: 30_000 }, () => {
       const result = run(["--out", out]);
       expect(result.code, result.out).toBe(1);
       expect(result.out).toContain("registered worktree");
+      expect(result.out).toContain("ENOENT");
       expect(result.out).toContain("git worktree prune");
       expect(existsSync(out)).toBe(false);
     } finally { moveFixture(moved, registered); }
@@ -256,7 +327,10 @@ describe("commit-verified pin exports", { timeout: 30_000 }, () => {
   });
   it("resolves a junction in the destination parent before checking boundaries", () => {
     const alias = path.join(scratch, "destination-alias");
-    symlinkSync(repo, alias, "junction");
+    const nested = path.join(repo, "nested-destination-repository");
+    mkdirSync(nested);
+    gitAt(nested, ["init"]);
+    symlinkSync(nested, alias, "junction");
     refusesInside(repo, alias);
   });
   it("resolves registered worktree junctions before checking boundaries", () => {
@@ -265,12 +339,32 @@ describe("commit-verified pin exports", { timeout: 30_000 }, () => {
     git(["worktree", "add", "--detach", "--no-checkout", registered, commit]);
     moveFixture(registered, actual);
     symlinkSync(actual, registered, "junction");
-    refusesInside(repo, actual);
+    const nested = path.join(actual, "nested-repository");
+    mkdirSync(nested);
+    gitAt(nested, ["init"]);
+    const link = path.join(actual, ".git");
+    const saved = path.join(actual, "git-link.saved");
+    renameSync(link, saved);
+    try { refusesInside(repo, nested); }
+    finally { renameSync(saved, link); }
+  });
+  it("protects registered worktrees even around nested repositories", () => {
+    const nested = path.join(linked, "nested-repository");
+    mkdirSync(nested);
+    gitAt(nested, ["init"]);
+    const link = path.join(linked, ".git");
+    const saved = path.join(linked, "git-link.saved");
+    renameSync(link, saved);
+    try { refusesInside(repo, nested); }
+    finally { renameSync(saved, link); }
   });
   it("ignores inherited GIT_DIR rather than selecting a different repository", () => {
     const foreign = path.join(scratch, "foreign.git");
-    execFileSync("git", ["init", "--bare", foreign], { stdio: "pipe" });
-    const result = invoke(repo, commit, ["--out", destination()], { ...process.env, GIT_DIR: foreign });
+    git(["clone", "--bare", "--no-hardlinks", repo, foreign]);
+    const consumer = path.join(scratch, "environment-consumer");
+    mkdirSync(consumer);
+    gitAt(consumer, ["init"]);
+    const result = invoke(repo, commit, ["--out", path.join(consumer, "pin")], { ...process.env, GIT_DIR: foreign });
     expect(result.code, result.out).toBe(0);
     expect(JSON.parse(result.out).commit).toBe(commit);
   });

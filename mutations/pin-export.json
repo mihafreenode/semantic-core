@@ -4,104 +4,189 @@
     "why": "A self-consistent fingerprint hides changed or converted file bytes",
     "file": "tools/export-pin.mjs",
     "find": "if (!readFileSync(file).equals(entry.bytes))",
-    "replace": "if (false)"
+    "replace": "if (false)",
+    "expectedFailures": [
+      "commit-verified pin exports rejects converted bytes even when check-pin accepts their newly recorded fingerprint"
+    ]
   },
   {
     "id": "P2",
     "why": "A directory missing a tracked file is certified",
     "file": "tools/export-pin.mjs",
     "find": "for (const entry of entries) if (!seen.has(entry.name))",
-    "replace": "for (const entry of []) if (!seen.has(entry.name))"
+    "replace": "for (const entry of []) if (!seen.has(entry.name))",
+    "expectedFailures": [
+      "commit-verified pin exports refuses a missing file"
+    ]
   },
   {
     "id": "P3",
     "why": "Unexpected files are silently accepted as part of the selected commit",
     "file": "tools/export-pin.mjs",
-    "find": "if (!entry) throw new Error(`Unexpected pin file: ${JSON.stringify(member)}`);",
-    "replace": "if (!entry) continue;"
+    "find": "if (!entry) throw new Refusal(`Unexpected pin file: ${JSON.stringify(member)}`);",
+    "replace": "if (!entry) continue;",
+    "expectedFailures": [
+      "commit-verified pin exports refuses a extra file"
+    ]
   },
   {
     "id": "P4",
     "why": "A local replacement changes the exported tree while reporting the original commit",
     "file": "tools/export-pin.mjs",
     "find": "[\"--no-replace-objects\", \"-C\", repo, ...args]",
-    "replace": "[\"-C\", repo, ...args]"
+    "replace": "[\"-C\", repo, ...args]",
+    "expectedFailures": [
+      "commit-verified pin exports resolves the selected tag without honoring local commit replacements"
+    ]
   },
   {
     "id": "P5",
     "why": "Corrupt loose blob bytes are trusted because Git returned the requested id",
     "file": "tools/export-pin.mjs",
     "find": "if (actual !== entry.oid)",
-    "replace": "if (false)"
+    "replace": "if (false)",
+    "expectedFailures": [
+      "commit-verified pin exports rehashes blob bytes even when Git reads a loose object stored under the wrong id"
+    ]
   },
   {
     "id": "P6",
     "why": "An existing empty output directory is reused",
     "file": "tools/export-pin.mjs",
     "find": "mkdirSync(root);",
-    "replace": "mkdirSync(root, { recursive: true });"
+    "replace": "mkdirSync(root, { recursive: true });",
+    "expectedFailures": [
+      "commit-verified pin exports refuses an existing empty destination without populating it"
+    ]
   },
   {
     "id": "P7",
     "why": "An inherited GIT_DIR selects a different object store",
     "file": "tools/export-pin.mjs",
     "find": "[\"GIT_DIR\", \"GIT_WORK_TREE\",",
-    "replace": "[\"GIT_WORK_TREE\","
+    "replace": "[\"GIT_WORK_TREE\",",
+    "expectedFailures": [
+      "commit-verified pin exports ignores inherited GIT_DIR rather than selecting a different repository"
+    ]
   },
   {
     "id": "P8",
     "why": "Trailing dot or space paths are accepted before filesystem conversion",
     "file": "tools/export-pin.mjs",
     "find": "/[. ]$/u.test(part)",
-    "replace": "false"
+    "replace": "false",
+    "expectedFailures": [
+      "commit-verified pin exports refuses nonportable path trailing. before output exists"
+    ]
   },
   {
     "id": "P9",
-    "why": "Windows-reserved path characters are accepted",
+    "why": "The NTFS stream separator is admitted as a portable filename",
     "file": "tools/export-pin.mjs",
     "find": "/[<>:\"\\\\|?*\\x00-\\x1f]/u.test(part)",
-    "replace": "false"
+    "replace": "/[<>\"\\\\|?*\\x00-\\x1f]/u.test(part)",
+    "expectedFailures": [
+      "commit-verified pin exports refuses nonportable path colon:name before output exists"
+    ]
   },
   {
     "id": "P10",
     "why": "Unicode-equivalent names are exported as distinct paths",
     "file": "tools/export-pin.mjs",
     "find": "prefix.normalize(\"NFC\").toLowerCase()",
-    "replace": "prefix.toLowerCase()"
+    "replace": "prefix.toLowerCase()",
+    "expectedFailures": [
+      "commit-verified pin exports refuses Unicode-normalisation collisions before output exists"
+    ]
   },
   {
     "id": "P11",
     "why": "Output can be written inside another registered worktree",
     "file": "tools/export-pin.mjs",
     "find": "[gitDir, commonDir, ...current, ...worktrees]",
-    "replace": "[gitDir, commonDir, ...current]"
+    "replace": "[gitDir, commonDir, ...current]",
+    "expectedFailures": [
+      "commit-verified pin exports protects registered worktrees even around nested repositories"
+    ]
   },
   {
     "id": "P13",
     "why": "A checkout omitted from the worktree listing can receive an export",
     "file": "tools/export-pin.mjs",
     "find": "[gitDir, commonDir, ...current, ...worktrees]",
-    "replace": "[gitDir, commonDir, ...worktrees]"
+    "replace": "[gitDir, commonDir, ...worktrees]",
+    "expectedFailures": [
+      "commit-verified pin exports protects the current checkout with external metadata: core.worktree"
+    ]
   },
   {
     "id": "P14",
     "why": "A missing registered worktree no longer refuses export",
     "file": "tools/export-pin.mjs",
-    "find": "throw new Error(`Cannot resolve registered worktree ${JSON.stringify(name)} (${error.code ?? \"unknown error\"}); repair its path or inspect git worktree prune --dry-run before deliberately pruning stale registrations`);",
-    "replace": "return path.resolve(name);"
+    "find": "throw new Refusal(`Cannot resolve registered worktree ${JSON.stringify(name)} (${error.code ?? \"unknown error\"}); repair its path or inspect git worktree prune --dry-run before deliberately pruning stale registrations`);",
+    "replace": "return path.resolve(name);",
+    "expectedFailures": [
+      "commit-verified pin exports refuses a missing registered worktree with repair guidance before writing"
+    ]
   },
   {
     "id": "P15",
     "why": "A registered worktree behind a junction is checked using its unresolved path",
     "file": "tools/export-pin.mjs",
-    "find": "try { return realpathSync(name); }",
-    "replace": "try { realpathSync(name); return path.resolve(name); }"
+    "find": "try { return canonical(name); }",
+    "replace": "try { realpathSync(name); return path.resolve(name); }",
+    "expectedFailures": [
+      "commit-verified pin exports resolves registered worktree junctions before checking boundaries"
+    ]
   },
   {
     "id": "P16",
     "why": "A destination parent junction hides output inside the source",
     "file": "tools/export-pin.mjs",
-    "find": "path.join(realpathSync(path.dirname(root)), path.basename(root))",
-    "replace": "path.join(path.resolve(path.dirname(root)), path.basename(root))"
+    "find": "path.join(canonical(path.dirname(root)), path.basename(root))",
+    "replace": "path.join((canonical(path.dirname(root)), path.resolve(path.dirname(root))), path.basename(root))",
+    "expectedFailures": [
+      "commit-verified pin exports resolves a junction in the destination parent before checking boundaries"
+    ]
+  },
+  {
+    "id": "P17",
+    "why": "Windows short aliases bypass lexical boundaries",
+    "file": "tools/export-pin.mjs",
+    "find": "const resolved = realpathSync.native(name);",
+    "replace": "const resolved = realpathSync(name);",
+    "expectedFailures": [
+      "commit-verified pin exports resolves Windows short names before checking boundaries"
+    ]
+  },
+  {
+    "id": "P18",
+    "why": "A linked source can export into a separate-Git-dir main checkout omitted from the listing",
+    "file": "tools/export-pin.mjs",
+    "find": "insideSourceCheckout(path.dirname(destination), commonDir)",
+    "replace": "false",
+    "expectedFailures": [
+      "commit-verified pin exports protects the current checkout with external metadata: separate-git-dir"
+    ]
+  },
+  {
+    "id": "P19",
+    "why": "A configured checkout junction is compared using its alias",
+    "file": "tools/export-pin.mjs",
+    "find": "return [canonical(path.resolve(commonDir, name))]",
+    "replace": "return [path.resolve(commonDir, name)]",
+    "expectedFailures": [
+      "commit-verified pin exports resolves configured checkout junctions even around a nested repository"
+    ]
+  },
+  {
+    "id": "P20",
+    "why": "A missing registration loses the filesystem error needed to diagnose it",
+    "file": "tools/export-pin.mjs",
+    "find": "error.code ?? \"unknown error\"",
+    "replace": "\"unknown error\"",
+    "expectedFailures": [
+      "commit-verified pin exports refuses a missing registered worktree with repair guidance before writing"
+    ]
   }
 ]
