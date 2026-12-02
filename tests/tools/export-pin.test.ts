@@ -1,6 +1,6 @@
 /** A self-consistent fingerprint must not certify bytes different from the chosen commit. */
 import { execFileSync } from "node:child_process";
-import { chmodSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, rmSync, statSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
+import { chmodSync, mkdtempSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, symlinkSync, writeFileSync, existsSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,7 +31,22 @@ let sequence = 0;
 const destination = () => path.join(scratch, "output-" + sequence++);
 
 function git(args: string[], input?: string): string {
-  return execFileSync("git", ["-c", "filter.explode.required=false", "-c", "core.protectNTFS=false", "-C", repo, ...args], { encoding: "utf8", input, stdio: ["pipe", "pipe", "pipe"] }).trim();
+  return gitAt(repo, args, input);
+}
+function gitAt(source: string, args: string[], input?: string): string {
+  return execFileSync("git", ["-c", "filter.explode.required=false", "-c", "core.protectNTFS=false", "-C", source, ...args], { encoding: "utf8", input, stdio: ["pipe", "pipe", "pipe"] }).trim();
+}
+function refusesInside(source: string, parent: string) {
+  const out = path.join(parent, `pin-output-${sequence++}`);
+  const result = invoke(source, commit, ["--out", out]);
+  expect(result.code, result.out).toBe(1);
+  expect(result.out).toContain("outside the source repository");
+  expect(existsSync(out)).toBe(false);
+}
+function moveFixture(from: string, to: string) {
+  // Both are direct children of the fresh, owned scratch directory.
+  if (path.dirname(path.resolve(from)) !== scratch || path.dirname(path.resolve(to)) !== scratch) throw new Error("Unexpected fixture move");
+  renameSync(from, to);
 }
 function invoke(source: string, selected: string, args: string[], env = process.env) {
   try {
@@ -194,6 +209,63 @@ describe("commit-verified pin exports", { timeout: 30_000 }, () => {
     expect(invoke(bare, commit, ["--out", inside]).code).toBe(1);
     expect(existsSync(inside)).toBe(false);
     expect(invoke(bare, commit, ["--out", destination()]).code).toBe(0);
+  });
+  it.each(["separate-git-dir", "core.worktree", "submodule"])("protects the current checkout with external metadata: %s", layout => {
+    let checkout = path.join(scratch, `external-${layout}`);
+    let source = checkout;
+    if (layout === "separate-git-dir") {
+      const metadata = path.join(scratch, "separate-metadata");
+      mkdirSync(checkout);
+      gitAt(checkout, ["init", "--separate-git-dir", metadata]);
+      gitAt(checkout, ["fetch", repo, commit]);
+      gitAt(checkout, ["update-ref", "HEAD", commit]);
+    } else if (layout === "core.worktree") {
+      source = path.join(scratch, "configured-source");
+      git(["clone", "--no-hardlinks", "--no-checkout", repo, source]);
+      mkdirSync(checkout);
+      gitAt(source, ["config", "core.worktree", checkout]);
+    } else {
+      const parent = path.join(scratch, "superproject");
+      checkout = path.join(parent, "module");
+      source = checkout;
+      mkdirSync(parent);
+      gitAt(parent, ["init"]);
+      gitAt(parent, ["-c", "protocol.file.allow=always", "submodule", "add", repo, "module"]);
+    }
+    expect(realpathSync(gitAt(source, ["rev-parse", "--show-toplevel"]))).toBe(realpathSync(checkout));
+    refusesInside(source, checkout);
+    const metadata = gitAt(source, ["rev-parse", "--absolute-git-dir"]);
+    refusesInside(source, metadata);
+    const outside = invoke(source, commit, ["--out", destination()]);
+    expect(outside.code, outside.out).toBe(0);
+  });
+  it("refuses a missing registered worktree with repair guidance before writing", () => {
+    const registered = path.join(scratch, "missing-registered");
+    const moved = path.join(scratch, "temporarily-moved");
+    git(["worktree", "add", "--detach", "--no-checkout", registered, commit]);
+    moveFixture(registered, moved);
+    try {
+      const out = destination();
+      const result = run(["--out", out]);
+      expect(result.code, result.out).toBe(1);
+      expect(result.out).toContain("registered worktree");
+      expect(result.out).toContain("git worktree prune");
+      expect(existsSync(out)).toBe(false);
+    } finally { moveFixture(moved, registered); }
+    expect(run(["--out", destination()]).code).toBe(0);
+  });
+  it("resolves a junction in the destination parent before checking boundaries", () => {
+    const alias = path.join(scratch, "destination-alias");
+    symlinkSync(repo, alias, "junction");
+    refusesInside(repo, alias);
+  });
+  it("resolves registered worktree junctions before checking boundaries", () => {
+    const registered = path.join(scratch, "registered-alias");
+    const actual = path.join(scratch, "actual-worktree");
+    git(["worktree", "add", "--detach", "--no-checkout", registered, commit]);
+    moveFixture(registered, actual);
+    symlinkSync(actual, registered, "junction");
+    refusesInside(repo, actual);
   });
   it("ignores inherited GIT_DIR rather than selecting a different repository", () => {
     const foreign = path.join(scratch, "foreign.git");

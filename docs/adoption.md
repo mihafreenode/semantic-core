@@ -158,15 +158,20 @@ Disabling `core.autocrlf` alone is not a general proof of byte identity.
 The existing `--print` command prints the directory it sees, including an
 incorrectly exported one.
 
-Use the reviewed upstream tool against a local clone with the selected objects:
+Use the reviewed upstream tool against a local clone with the selected objects.
+It requires Git 2.36 or later for the NUL-delimited
+[`worktree list --porcelain -z`](https://git-scm.com/docs/git-worktree/2.36.0.html)
+format (introduced in the [2.36 release notes](https://github.com/git/git/blob/master/Documentation/RelNotes/2.36.0.adoc)):
 
 ```sh
 node upstream/tools/export-pin.mjs --repo upstream --ref <tag-or-full-commit> --out semantic-core.next
 node upstream/tools/export-pin.mjs --repo upstream --ref <full-commit> --verify semantic-core.next
 ```
 
-`--out` requires a nonexistent destination outside every registered source
-worktree and the source's private/shared Git directories, with an existing parent.
+`--out` requires a nonexistent destination outside the current source checkout,
+every registered worktree and the source's private/shared Git directories, with
+an existing parent. The current checkout is checked separately because Git's
+listing can omit it for separate Git directories, `core.worktree` and submodules.
 A missing registered worktree causes refusal; repair or prune that registration
 deliberately before retrying. The exporter never changes worktree registrations.
 It reads a resolved commit's complete file list and raw blobs
@@ -211,6 +216,11 @@ execution environment. Empty
 directories are not Git content. A failed write may leave a partial new directory;
 inspect it and use a fresh destination, rather than asking the tool to overwrite it.
 Run with no concurrent writers; verification does not lock the filesystem.
+The destination guard covers the selected repository, not repositories lending
+it objects through alternates (for example `clone --shared` or `--reference`).
+It does not traverse those providers' locations; choose a destination outside
+them as well. A submodule used as the source protects its own checkout and Git
+directories, not the enclosing superproject's entire checkout.
 The [verification record](pin-export-verification.md) gives the tested environment,
 real export reproduction, adversarial fixtures and mutation results.
 

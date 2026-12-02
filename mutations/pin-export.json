@@ -73,14 +73,35 @@
     "id": "P11",
     "why": "Output can be written inside another registered worktree",
     "file": "tools/export-pin.mjs",
-    "find": "[gitDir, commonDir, ...worktrees]",
-    "replace": "[gitDir, commonDir]"
+    "find": "[gitDir, commonDir, ...current, ...worktrees]",
+    "replace": "[gitDir, commonDir, ...current]"
   },
   {
-    "id": "P12",
-    "why": "A bare repository's object store is treated as an allowed output location",
+    "id": "P13",
+    "why": "A checkout omitted from the worktree listing can receive an export",
     "file": "tools/export-pin.mjs",
-    "find": "for (const boundary of [gitDir, commonDir, ...worktrees])",
-    "replace": "for (const boundary of (git(repo, [\"rev-parse\", \"--is-bare-repository\"]).toString(\"ascii\").trim() === \"true\" ? [] : [gitDir, commonDir, ...worktrees]))"
+    "find": "[gitDir, commonDir, ...current, ...worktrees]",
+    "replace": "[gitDir, commonDir, ...worktrees]"
+  },
+  {
+    "id": "P14",
+    "why": "A missing registered worktree no longer refuses export",
+    "file": "tools/export-pin.mjs",
+    "find": "throw new Error(`Cannot resolve registered worktree ${JSON.stringify(name)} (${error.code ?? \"unknown error\"}); repair its path or inspect git worktree prune --dry-run before deliberately pruning stale registrations`);",
+    "replace": "return path.resolve(name);"
+  },
+  {
+    "id": "P15",
+    "why": "A registered worktree behind a junction is checked using its unresolved path",
+    "file": "tools/export-pin.mjs",
+    "find": "try { return realpathSync(name); }",
+    "replace": "try { realpathSync(name); return path.resolve(name); }"
+  },
+  {
+    "id": "P16",
+    "why": "A destination parent junction hides output inside the source",
+    "file": "tools/export-pin.mjs",
+    "find": "path.join(realpathSync(path.dirname(root)), path.basename(root))",
+    "replace": "path.join(path.resolve(path.dirname(root)), path.basename(root))"
   }
 ]
