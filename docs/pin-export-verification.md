@@ -26,9 +26,19 @@ release creation and concurrent-writer behavior are not certified by these tests
 
 ## Reproduction
 
-Run npm run check and node tools/mutate.mjs mutations/pin-export.json in a
-checkout, outside any protected pin. The standard mutation command counts any
-failed test process; the recorded run instead used the existing bounded inquiry
+Current assertion-only command: `node tools/verify-pin-mutations.mjs` (optionally
+followed by mutation IDs). It runs only the export test file, retains per-run JSON
+reports under `node_modules/.cache/pin-mutations/`, rejects non-assertion failures,
+timeouts, runtime errors and unrelated suites, and requires passing clean and
+restored runs. Run it alone in a writable checkout, outside the protected pin.
+Its classifier has regression tests in `tests/tools/pin-export-mutations.test.ts`.
+The older reproduction description below records the original run; the generic
+`tools/mutate.mjs` process-exit count is not assertion-level verification and is
+not the recommended command for this manifest.
+
+The initial candidate used npm run check for its regression check. The standard
+node tools/mutate.mjs mutations/pin-export.json command counts any failed test
+process; the recorded run instead used the existing bounded inquiry
 runner's assertion/error classifier, with only these substitutions:
 
 - root becomes process.cwd(); run from the upstream checkout root;
@@ -199,3 +209,93 @@ The full check, repeat JSON reports and mutation output remain under the ignored
 node_modules/.cache directory. This is implementer verification of the follow-up,
 not independent acceptance. No POSIX/macOS execution, file-symlink coverage or
 256 MiB boundary test was added; the original platform limits remain.
+
+## Second review follow-up, 2026-12-02
+
+The independent delta review of 0aba3fb0b6d5f00249498599db5fe6d034b4e11e
+confirmed the timeout fix and earlier mutation results, but found a regression
+in the boundary rewrite: worktree listings can omit the current checkout when
+its Git metadata lives elsewhere. This invalidated acceptance of that candidate.
+The supplied review was retained privately, unchanged, with SHA-256
+3967a34d6f2644aa1bd2ac5f8ce77c9eb30ddc901a23991dec960eb004cfddce.
+That hash cannot be independently checked from the public repository alone.
+The reviewer's private probes were not rerun here; new fixtures supply the
+implementer evidence below.
+
+For non-bare sources, the exporter again includes the canonical current checkout
+from rev-parse --show-toplevel, alongside every registered worktree and private
+and shared Git metadata. It adds no writes, repair or pruning to the source.
+Missing registrations now name the failed path and suggest repairing it or
+inspecting git worktree prune --dry-run before deliberately pruning stale entries.
+
+The separate-git-dir and core.worktree fixtures failed by assertion against the
+unchanged candidate. The initial submodule fixture failed during setup because
+an absolute submodule argument was used on Windows; it was corrected to a relative
+path and that setup failure was not counted as detection. P13 removes precisely
+the restored current-checkout boundary: all three layout tests then fail by
+assertion, including the corrected submodule case. Each layout also checks refusal
+inside its Git metadata and successful export outside the source. Three other
+new cases cover missing registrations and both directions of junction resolution.
+
+The weak P12 mutation is retired, not silently redefined. P13 drops the current
+checkout; P14 allows a missing registration; P15 keeps a registered junction's
+unresolved path; P16 keeps the destination parent's unresolved path. P1-P11 remain
+active, with P11 adjusted for the restored current boundary. Dropping private or
+common metadata individually is still redundant with other boundaries in these
+fixtures; no independent mutation guarantee is claimed for each list member.
+The near-equivalent exclusive-write and final-verification cases remain as before.
+
+The formerly private verifier is now tools/verify-pin-mutations.mjs. It runs only
+the export file, rejects non-assertion failures, unrelated suites, runtime errors,
+skips, process-status mismatches and timeouts, retains a JSON report for each run,
+requires passing clean/restored runs, and restores original source bytes in finally.
+Nine classifier tests include the review's unrelated-inquiry false-detection case.
+This does not change the generic tools/mutate.mjs runner or explain the unrelated
+inquiry failures reported in that review; its process-exit count is not evidence
+of assertion-level detection. Use the checked-in focused verifier for this manifest.
+
+Adoption guidance now states the Git 2.36 minimum (with upstream references), the
+separate current-checkout boundary, and that borrowed object providers and the
+rest of a submodule's superproject are not traversed or protected as source roots.
+This is a destination guard for the selected repository, not a sandbox boundary.
+
+### Validation
+
+Windows, Node 24.19.0, npm 11.17.0, Git 2.55.0.windows.3; dependencies unchanged.
+Native filesystem access was used for junction fixtures. npm run check passed
+with no worker or timeout CLI overrides: 930 tests in 65 files, typecheck, corpus,
+catalog and all generated witnesses current. The focused run passed 44 tests
+(35 export plus 9 classifier tests). The established 30-second test allowance
+is unchanged; this follow-up does not claim another series of full-suite repeats.
+
+Command: node tools/verify-pin-mutations.mjs. Two workers, the checked-in suite's
+30-second test allowance and a 120-second outer process bound; no skipped tests,
+runtime/process errors or timeout-only detections. All 15 active mutations failed
+assertions and all 35 export tests passed before and after:
+
+```jsonl
+{"phase":"unmutated","passed":35,"selected":["P1","P2","P3","P4","P5","P6","P7","P8","P9","P10","P11","P13","P14","P15","P16"]}
+{"id":"P1","detected":true,"failedTests":2,"firstFailure":"commit-verified pin exports rejects converted bytes even when check-pin accepts their newly recorded fingerprint","failureKind":"AssertionError"}
+{"id":"P2","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports refuses a missing file","failureKind":"AssertionError"}
+{"id":"P3","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports refuses a extra file","failureKind":"AssertionError"}
+{"id":"P4","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports resolves the selected tag without honoring local commit replacements","failureKind":"AssertionError"}
+{"id":"P5","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports rehashes blob bytes even when Git reads a loose object stored under the wrong id","failureKind":"AssertionError"}
+{"id":"P6","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports refuses an existing empty destination without populating it","failureKind":"AssertionError"}
+{"id":"P7","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports ignores inherited GIT_DIR rather than selecting a different repository","failureKind":"AssertionError"}
+{"id":"P8","detected":true,"failedTests":2,"firstFailure":"commit-verified pin exports refuses nonportable path trailing. before output exists","failureKind":"AssertionError"}
+{"id":"P9","detected":true,"failedTests":2,"firstFailure":"commit-verified pin exports refuses nonportable path colon:name before output exists","failureKind":"AssertionError"}
+{"id":"P10","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports refuses Unicode-normalisation collisions before output exists","failureKind":"AssertionError"}
+{"id":"P11","detected":true,"failedTests":5,"firstFailure":"commit-verified pin exports refuses output across registered worktrees: main to linked","failureKind":"AssertionError"}
+{"id":"P13","detected":true,"failedTests":3,"firstFailure":"commit-verified pin exports protects the current checkout with external metadata: separate-git-dir","failureKind":"AssertionError"}
+{"id":"P14","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports refuses a missing registered worktree with repair guidance before writing","failureKind":"AssertionError"}
+{"id":"P15","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports resolves registered worktree junctions before checking boundaries","failureKind":"AssertionError"}
+{"id":"P16","detected":true,"failedTests":1,"firstFailure":"commit-verified pin exports resolves a junction in the destination parent before checking boundaries","failureKind":"AssertionError"}
+{"phase":"restored","passed":35,"detected":15,"survived":0}
+```
+
+Raw full-check and focused-run reports remain under node_modules/.cache; the
+verifier's per-mutation reports are in node_modules/.cache/pin-mutations. Source
+paths and full diagnostic text remain local; the summaries above carry test names
+and failure kinds. This is implementer verification, not independent acceptance.
+No POSIX/macOS run, file-symlink case, alternate-provider protection or 256 MiB
+boundary test was added. No release, downstream pin or inquiry model was changed.
