@@ -158,6 +158,8 @@ What each can settle:
 
 - A passing measurement is never reported as good design. Say "no measured fault", and say which rendering was measured.
 - A finding is a proposal until a person answers it. It is not written into the curated layer and it changes no drawing.
+- A person decides each thing once. Findings that one answer settles are grouped into a question (`data/findings/queue.json`), and the answer to the question is the verdict of each of them; a finding answered on its own keeps its own verdict.
+- A finding says what it was checked against: a static drawing, code read, or the running application. Only the last says anything about how the product behaves, and the atlas can show the findings that have not reached it yet.
 - A finding quotes what is visible and names the statement of intent or lifecycle it rests on. Without the first it is an opinion; without the second it is taste.
 - A reviewer reads the decisions recorded on a scene before challenging it, and lists them. The check refuses a finding that skips one.
 - The critic is not the designer and not the builder, and is asked to challenge the mock as well as the build.

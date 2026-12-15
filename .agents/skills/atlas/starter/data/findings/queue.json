@@ -1,0 +1,29 @@
+{
+ "groups": [
+  {
+   "id": "Q-01",
+   "question": "Should a loan show whether anyone is waiting for the item next to the action that depends on it?",
+   "kind": "convention",
+   "findings": [
+    "F-001"
+   ],
+   "patterns": [],
+   "scenes": [
+    "desk.loan-detail--overdue"
+   ],
+   "options": [
+    "Put the waiting line beside Renew on every loan screen.",
+    "Keep it in the paragraph; librarians read the whole loan before renewing."
+   ],
+   "recommendation": "Beside Renew, on every loan screen at once.",
+   "evidence": [],
+   "examples": [
+    {
+     "scene": "desk.loan-detail--overdue",
+     "what": "\"Nobody is waiting for it.\" ends a paragraph, far from Renew."
+    }
+   ],
+   "decider": "product owner"
+  }
+ ]
+}

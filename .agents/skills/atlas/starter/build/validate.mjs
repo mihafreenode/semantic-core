@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileDigest } from "./digest.mjs";
+import { checkQueue, groupIndex, verdictFor, SEEN } from "../viewer/queue.js";
 
 const ATLAS = path.resolve(import.meta.dirname, "..");
 const json = (rel, fallback) => {
@@ -225,10 +226,22 @@ for (const f of findings) {
     if ((t === sid || t === scr || (d.target?.area && d.target.area === screens.get(scr)?.area)) && !(f.considered || []).includes(d.id)) errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
   }
   for (const e of f.evidence || []) if (e.path && !fs.existsSync(path.join(ROOT, e.path.split("#")[0]))) errors.push(`finding ${f.id}: evidence ${e.path} does not exist`);
+  for (const s of [].concat(f.seen ?? [])) if (!SEEN[s]) errors.push(`finding ${f.id}: seen "${s}" is not one of ${Object.keys(SEEN).join(", ")}`);
 }
-for (const k of Object.keys(review.verdicts || {})) if (!findingIds.has(k)) gaps.push(`verdict on ${k}: the finding is gone; the verdict is kept`);
-const waiting = findings.filter((f) => !(review.verdicts || {})[f.id]).length;
+/* the decision queue: findings grouped into questions answered once */
+const queue = json("data/findings/queue.json", null);
+{
+  const q = checkQueue(queue, { findings, sceneExists: (s) => scenes.has(resolve(s)), pathExists: (p) => fs.existsSync(path.join(ROOT, p.split("#")[0])) });
+  errors.push(...q.errors); gaps.push(...q.gaps);
+}
+const groupIds = new Set((queue?.groups || []).map((g) => g.id));
+for (const k of Object.keys(review.verdicts || {})) if (!findingIds.has(k) && !groupIds.has(k)) gaps.push(`verdict on ${k}: the finding is gone; the verdict is kept`);
+const index = groupIndex(queue);
+const waiting = findings.filter((f) => !verdictFor(f, review.verdicts || {}, index)).length;
 if (findings.length) console.log(`${findings.length} findings, ${waiting} waiting for a verdict`);
+if (queue) console.log(`${(queue.groups || []).length} questions in the decision queue, ${(queue.groups || []).filter((g) => !(review.verdicts || {})[g.id]).length} unanswered`);
+const unseen = findings.filter((f) => !f.seen).length;
+if (unseen) gaps.push(`${unseen} finding(s) do not say what they were checked against (seen: drawing, code or running)`);
 console.log(`${screens.size} screens, ${scenes.size} scenes, ${curated.scenarios.length} scenarios, ${curated.links.length} links, ${curated.decisions.length} decisions, ${(review.comments || []).length} comments, ${Object.keys(review.marks || {}).length} marks`);
 if (gaps.length) console.log("\nGAPS\n" + few(gaps).map((g) => "  - " + g).join("\n"));
 if (errors.length) { console.error("\nERRORS\n" + errors.map((e) => "  - " + e).join("\n")); process.exit(1); }

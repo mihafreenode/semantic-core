@@ -10,6 +10,7 @@
   "basis": "The step expects the librarian to see whether anyone is waiting before renewing.",
   "suggestion": "Put the waiting line beside Renew.",
   "needs": "correction",
+  "seen": "drawing",
   "considered": [],
   "reviewer": "sample",
   "round": "sample"
