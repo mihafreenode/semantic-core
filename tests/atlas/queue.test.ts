@@ -143,3 +143,38 @@ describe("the starter's check", () => {
     expect(r.out).not.toMatch(/verdict on Q-01: the finding is gone/);
   });
 });
+
+describe("decisions recorded after a review round", () => {
+  const copy = (): string => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-after-"));
+    made.push(dir);
+    fs.cpSync(STARTER, dir, { recursive: true });
+    return dir;
+  };
+  const run = (dir: string): { code: number; out: string } => {
+    try { return { code: 0, out: execFileSync(process.execPath, ["build/validate.mjs"], { cwd: dir, encoding: "utf8", stdio: "pipe" }) }; }
+    catch (e) { const x = e as { status: number; stdout: string; stderr: string }; return { code: x.status, out: x.stdout + x.stderr }; }
+  };
+  const withDecision = (dir: string, extra: Record<string, unknown>): void => {
+    const file = path.join(dir, "data/curated/decisions.json");
+    const list = fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, "utf8")) as unknown[]) : [];
+    list.push({ id: "D-090", target: { scene: "desk.loan-detail--overdue" }, status: "accepted", date: "2031-04-01", text: "Waiting readers are shown beside Renew.", source: { kind: "owner", label: "Owner" }, ...extra });
+    fs.writeFileSync(file, JSON.stringify(list));
+  };
+
+  it("refuses a finding that skips a decision it could have read", () => {
+    const dir = copy();
+    withDecision(dir, {});
+    const r = run(dir);
+    expect(r.code).toBe(1);
+    expect(r.out).toMatch(/decision D-090 is recorded on this scene/);
+  });
+
+  it("asks for a recheck instead when the decision came after the finding's round", () => {
+    const dir = copy();
+    withDecision(dir, { after: "sample" });
+    const r = run(dir);
+    expect(r.code).toBe(0);
+    expect(r.out).toMatch(/decision D-090 was recorded after round sample; check whether it answers the finding/);
+  });
+});
