@@ -13,6 +13,7 @@
    screen with no rendering, a screen no scenario reaches. Gaps are the work list. */
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 
 const ATLAS = path.resolve(import.meta.dirname, "..");
 const json = (rel, fallback) => {
@@ -127,6 +128,90 @@ if (unreached.length) gaps.push(`${unreached.length} of ${screens.size} screens 
 gaps.push(`${scenes.size - stated} of ${scenes.size} scenes have no stated purpose`);
 
 const few = (list, n = 40) => (list.length > n ? [...list.slice(0, n), `… and ${list.length - n} more`] : list);
+/* diagrams: each is data, answers one question, stays small, and agrees with the others */
+const diagrams = json("data/curated/diagrams.json", []);
+const basis = json("data/derived/diagram-basis.json", {});
+const KINDS = ["actor", "capability", "external", "store", "state", "final", "question", "allow", "refuse", "note"];
+const fits = (text) => { const out = [""]; for (const w of String(text || "").split(/\s+/)) { if ((out[out.length - 1] + " " + w).trim().length <= 24) out[out.length - 1] = (out[out.length - 1] + " " + w).trim(); else out.push(w); } return out.length <= 3; };
+const dIds = new Map(diagrams.map((d) => [d.id, d]));
+for (const d of diagrams) {
+  const where = `diagram ${d.id}`;
+  if (!d.question) errors.push(`${where}: no question; a diagram that answers no stated question cannot be checked for answering it`);
+  if (!["overview", "lifecycle", "decision"].includes(d.type)) errors.push(`${where}: unknown type ${d.type}`);
+  const nIds = new Set();
+  for (const n of d.nodes || []) {
+    if (nIds.has(n.id)) errors.push(`${where}: duplicate box ${n.id}`); nIds.add(n.id);
+    if (!KINDS.includes(n.kind)) errors.push(`${where}: box ${n.id} has unknown kind ${n.kind}`);
+    if (!fits(n.label)) errors.push(`${where}: label does not fit its box: “${n.label}”`);
+    for (const s of n.scenes || []) if (!scenes.has(resolve(s)) && !screens.has(resolve(s))) errors.push(`${where}: box ${n.id} points at ${s}, which is not in the atlas`);
+    if (n.detail && !dIds.has(n.detail)) errors.push(`${where}: box ${n.id} looks closer into ${n.detail}, which does not exist`);
+    if (n.ref) {
+      const [rd, rn] = n.ref.split("/"); const target = dIds.get(rd)?.nodes?.find((x) => x.id === rn);
+      if (!target) errors.push(`${where}: box ${n.id} refers to ${n.ref}, which does not exist`);
+      else if (!n.label.toLowerCase().includes(target.label.toLowerCase()) && !(n.summary || "").toLowerCase().includes(target.label.toLowerCase())) gaps.push(`${where}: box “${n.label}” refers to “${target.label}” in ${rd} and does not use that name`);
+    }
+    if (!(n.sources || []).length && !n.uncertain) gaps.push(`${where}: box “${n.label}” names no source and is not marked uncertain`);
+    for (const s of n.sources || []) if (s.path && !fs.existsSync(path.join(ROOT, s.path.split("#")[0]))) errors.push(`${where}: source ${s.path} does not exist`);
+  }
+  for (const e of d.edges || []) {
+    if (!nIds.has(e.from) || !nIds.has(e.to)) errors.push(`${where}: connection ${e.from} → ${e.to} has an end that is not a box`);
+    for (const s of e.sources || []) if (s.path && !fs.existsSync(path.join(ROOT, s.path.split("#")[0]))) errors.push(`${where}: source ${s.path} does not exist`);
+  }
+  if ((d.nodes || []).length > 12) gaps.push(`${where}: ${d.nodes.length} boxes; split it and put the detail one level down`);
+  if ((d.edges || []).length > 18) gaps.push(`${where}: ${d.edges.length} connections`);
+  const linked = new Set((d.edges || []).flatMap((e) => [e.from, e.to]));
+  for (const n of d.nodes || []) if (!linked.has(n.id) && d.nodes.length > 1) gaps.push(`${where}: box “${n.label}” is connected to nothing`);
+  if (d.type === "lifecycle") {
+    const out = new Set((d.edges || []).map((e) => e.from));
+    for (const n of d.nodes || []) {
+      if (n.kind === "final" && out.has(n.id)) errors.push(`${where}: “${n.label}” is drawn as a state that does not change again, and a transition leaves it`);
+      if (n.kind === "state" && !out.has(n.id) && !n.uncertain) gaps.push(`${where}: nothing leaves “${n.label}”; is it final, or is a transition missing?`);
+    }
+  }
+  if (d.type === "decision") {
+    const out = new Set((d.edges || []).map((e) => e.from));
+    for (const n of d.nodes || []) {
+      if (n.kind === "question" && (d.edges || []).filter((e) => e.from === n.id).length < 2) gaps.push(`${where}: question “${n.label}” has fewer than two answers`);
+      if (["allow", "refuse"].includes(n.kind) && out.has(n.id)) gaps.push(`${where}: outcome “${n.label}” leads on to something`);
+    }
+  }
+  /* which diagrams a changed source may have made wrong */
+  const then = basis[d.id];
+  if (!then) gaps.push(`${where}: its sources have not been stamped (build/stamp.mjs); a later change to them will go unnoticed`);
+  else for (const [p, digest] of Object.entries(then)) {
+    const file = path.join(ROOT, p);
+    const now = fs.existsSync(file) ? crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 12) : "gone";
+    if (now !== digest) gaps.push(`${where}: source ${p} changed since the diagram was last checked against it`);
+  }
+}
+/* a scene shows a thing in one state: it cannot sit under two states of one lifecycle */
+{
+  for (const d of diagrams.filter((x) => x.type === "lifecycle")) {
+    const seen = new Map();
+    for (const n of d.nodes || []) for (const s of n.scenes || []) { const k = resolve(s); if (scenes.has(k)) { if (seen.has(k) && seen.get(k) !== n.label) gaps.push(`diagram ${d.id}: scene ${k} is listed under two states, “${seen.get(k)}” and “${n.label}”`); seen.set(k, n.label); } }
+  }
+}
+
+/* findings: an agent's claims about scenes; verdicts: a person's answers to them */
+const findings = json("data/findings/findings.json", []);
+const findingIds = new Set();
+for (const f of findings) {
+  if (!f.id || findingIds.has(f.id)) errors.push(`finding ${f.id || "(no id)"}: missing or duplicate id`);
+  findingIds.add(f.id);
+  if (!f.scene || !scenes.has(resolve(f.scene))) errors.push(`finding ${f.id}: scene ${f.scene} is not in the atlas`);
+  if (!f.claim) errors.push(`finding ${f.id}: no claim`);
+  if (!(f.evidence || []).length) errors.push(`finding ${f.id}: no evidence; a finding without something to look at is an opinion`);
+  /* A reviewer must have read what was already decided about the scene before challenging it. */
+  const sid = resolve(f.scene), scr = scenes.get(sid)?.screen;
+  for (const d of curated.decisions) {
+    const t = resolve(d.target?.scene || d.target?.screen || "");
+    if ((t === sid || t === scr) && !(f.considered || []).includes(d.id)) errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
+  }
+  for (const e of f.evidence || []) if (e.path && !fs.existsSync(path.join(ROOT, e.path.split("#")[0]))) errors.push(`finding ${f.id}: evidence ${e.path} does not exist`);
+}
+for (const k of Object.keys(review.verdicts || {})) if (!findingIds.has(k)) gaps.push(`verdict on ${k}: the finding is gone; the verdict is kept`);
+const waiting = findings.filter((f) => !(review.verdicts || {})[f.id]).length;
+if (findings.length) console.log(`${findings.length} findings, ${waiting} waiting for a verdict`);
 console.log(`${screens.size} screens, ${scenes.size} scenes, ${curated.scenarios.length} scenarios, ${curated.links.length} links, ${curated.decisions.length} decisions, ${(review.comments || []).length} comments, ${Object.keys(review.marks || {}).length} marks`);
 if (gaps.length) console.log("\nGAPS\n" + few(gaps).map((g) => "  - " + g).join("\n"));
 if (errors.length) { console.error("\nERRORS\n" + errors.map((e) => "  - " + e).join("\n")); process.exit(1); }

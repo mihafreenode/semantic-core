@@ -136,6 +136,60 @@ The check separates errors from gaps. An error is something the viewer would sho
 
 Before trusting the check, break something on purpose (rename a state in the source, delete a rendering) and confirm it is reported with every dependent that it strands.
 
+## Review: facts, findings, verdicts
+
+Three things are said about a scene in review, by three kinds of speaker, and they are never merged.
+
+| | said by | is | lives in |
+| --- | --- | --- | --- |
+| **fact** | a script, from a browser | a measurement: true of the drawing | `data/derived/` |
+| **finding** | a reviewing agent | a claim, with a quotation of what is visible and the statement of intent it rests on | `data/findings/` |
+| **verdict** | a person | agree, not a problem, intended, needs a decision | `data/review/` |
+
+What each can settle:
+
+| verified by measurement | needs judgment |
+| --- | --- |
+| overflow, clipping, alignment at each supported width | information hierarchy |
+| which controls exist and are enabled in which state | whether a control belongs there at all |
+| that a journey can be completed | whether the journey is the one the person wants |
+| difference from an approved reference | whether the reference was right |
+| a sentence that an agreed correction removed is still gone | whether a sentence is clear, or true of the domain |
+
+- A passing measurement is never reported as good design. Say "no measured fault", and say which rendering was measured.
+- A finding is a proposal until a person answers it. It is not written into the curated layer and it changes no drawing.
+- A finding quotes what is visible and names the statement of intent or lifecycle it rests on. Without the first it is an opinion; without the second it is taste.
+- A reviewer reads the decisions recorded on a scene before challenging it, and lists them. The check refuses a finding that skips one.
+- The critic is not the designer and not the builder, and is asked to challenge the mock as well as the build.
+- Intent comes first. A critic that is not told what a scene is for criticises its appearance and its wording and stays silent about what is missing.
+- A product question is escalated with its options. It is never settled by an assumption so that the loop can continue.
+
+*Failure prevented:* a green run read as a usable screen; an agent's taste applied as if someone had agreed to it; a reviewer confirming that the build matches a mock that was itself the problem.
+
+### Design intent is recorded when it is challenged
+
+Writing down why every element exists is documentation nobody maintains. Record intent at two moments only: when a scene's purpose is stated, and when a finding is answered "intended". The second becomes a decision on the scene, in the person's words, and every later review must list it as considered.
+
+A reviewer can then tell five things apart:
+
+| what is on the screen | how it is known |
+| --- | --- |
+| intentional | a decision on the scene says so |
+| an approved exception | a decision of kind `exception`, with the rule it departs from |
+| an unresolved decision | a decision with status `open` |
+| a regression | an agreed correction's check fails again, or a reviewed scene's drawing changed |
+| an accidental artefact | none of the above, and no source asks for it |
+
+*Failure prevented:* an interaction implemented correctly, its reason forgotten, and a later agent "fixing" it; or the opposite, every oddity defended as probably intended.
+
+### Feedback is asked whether it is a class
+
+When a person points at one screen, ask before fixing it: a principle, a shared component, a recurring shape, a rule nobody decided, or a preference that belongs to this screen? Search for the class with a written signature, and write for every candidate what about its context could make it not a problem. Propose the list; a person agrees to the class. See `workflows/review.md`.
+
+A project's history of interface corrections is evidence of the same kind: each correction is a remark someone once made. Read the implementation before and after, keep confirmed remarks apart from intent you inferred from a diff, and do not assume a change was an improvement because it was made. Kept with the implementation as it was before the correction, and with the correction sealed away, such cases test whether a review method finds what people found.
+
+*Failure prevented:* the same remark made twelve times on twelve screens; and its mirror, one person's preference on one screen applied everywhere.
+
 ## What the atlas does not claim
 
 - That the running application matches a mock. Link the tests that say so; where there are none, say so.

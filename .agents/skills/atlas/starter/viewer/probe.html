@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-atlas-no-start>
+<head><meta charset="utf-8"><title>Atlas probe</title>
+<style>body{font:14px/1.5 system-ui,sans-serif;margin:24px;max-width:80ch}#stage{position:fixed;left:-99999px;top:0}pre{background:#f5f6f8;padding:12px;overflow:auto}</style>
+</head>
+<body>
+<h1>Atlas probe</h1>
+<p>Loads every scene in every rendering at every viewport and measures what can be measured without judgment: overflow, clipped text, the controls present and whether each is enabled, small touch targets, repeated text, word count. The result is saved as <code>data/derived/probe.json</code>. It says nothing about whether a screen makes sense.</p>
+<p id="status" aria-live="polite">Starting…</p>
+<pre id="summary"></pre>
+<div id="stage"></div>
+<div id="main" hidden></div><div id="side" hidden></div><div id="rail" hidden></div><div id="crumbs" hidden></div><div id="save" hidden></div>
+<script type="module" src="probe.js"></script>
+</body>
+</html>

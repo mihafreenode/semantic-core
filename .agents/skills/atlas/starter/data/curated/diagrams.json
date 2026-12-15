@@ -1,0 +1,51 @@
+[
+ {
+  "id": "desk-overview", "type": "overview", "title": "The lending desk at a glance",
+  "question": "What are the parts of the lending desk, and who uses them?",
+  "summary": "Invented for the sample. One librarian, two things the desk does, one thing it keeps.",
+  "nodes": [
+   { "id": "librarian", "label": "Librarian", "kind": "actor", "band": "People", "summary": "Serves a reader at the desk.", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "lend", "label": "Lend and take back books", "kind": "capability", "band": "What the desk does", "summary": "See what a reader has out; lend, renew, return.", "scenes": ["desk.loans"], "detail": "loan-lifecycle", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "remind", "label": "Remind about late books", "kind": "capability", "band": "What the desk does", "uncertain": "Nothing in the sample says who sends reminders." },
+   { "id": "loans", "label": "Loans", "kind": "store", "band": "What it keeps", "summary": "Which copy is with which reader, and until when.", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] }
+  ],
+  "edges": [
+   { "from": "librarian", "to": "lend", "label": "a reader's request" },
+   { "from": "lend", "to": "loans", "label": "a loan" },
+   { "from": "loans", "to": "remind", "label": "what is overdue", "uncertain": true }
+  ],
+  "unknown": [{ "question": "Who sends reminders, and when?", "who": "the library" }]
+ },
+ {
+  "id": "loan-lifecycle", "type": "lifecycle", "title": "A loan, from desk to shelf",
+  "question": "Which states can a loan be in, and what may be done in each?",
+  "nodes": [
+   { "id": "out", "label": "On loan", "kind": "state", "summary": "The reader has the book and it is not yet due.", "scenes": ["desk.loans--listed"], "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "overdue", "label": "Overdue", "kind": "state", "summary": "The due date has passed.", "scenes": ["desk.loan-detail--overdue"], "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "returned", "label": "Returned", "kind": "final", "summary": "The book is back. A returned loan is never renewed; lending the book again is a new loan.", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] }
+  ],
+  "edges": [
+   { "from": "out", "to": "overdue", "label": "the due date passes" },
+   { "from": "overdue", "to": "out", "label": "Renew", "actor": "Librarian", "condition": "nobody is waiting for it" },
+   { "from": "out", "to": "returned", "label": "Return", "actor": "Librarian" },
+   { "from": "overdue", "to": "returned", "label": "Return", "actor": "Librarian" }
+  ]
+ },
+ {
+  "id": "why-no-renew", "type": "decision", "title": "Why can this loan not be renewed?",
+  "question": "Why is Renew offered for one loan and not for another?",
+  "nodes": [
+   { "id": "q-back", "label": "Is the book back?", "kind": "question", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "no-returned", "label": "No: Returned", "kind": "refuse", "ref": "loan-lifecycle/returned", "summary": "A returned loan is finished. Lend the book again instead.", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "q-waiting", "label": "Is anyone waiting for it?", "kind": "question", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "no-waiting", "label": "No: someone is waiting", "kind": "refuse", "summary": "The next reader comes first. The loan can be returned.", "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] },
+   { "id": "yes", "label": "Renew is offered", "kind": "allow", "scenes": ["desk.loan-detail--overdue"], "sources": [{ "kind": "sample", "label": "Wireframe page", "path": "sample/wire.html" }] }
+  ],
+  "edges": [
+   { "from": "q-back", "to": "no-returned", "label": "yes" },
+   { "from": "q-back", "to": "q-waiting", "label": "no" },
+   { "from": "q-waiting", "to": "no-waiting", "label": "yes" },
+   { "from": "q-waiting", "to": "yes", "label": "no" }
+  ]
+ }
+]

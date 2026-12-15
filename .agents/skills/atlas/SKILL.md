@@ -30,7 +30,7 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 ## Load order
 
 1. `method.md`: the vocabulary, the three layers, identity, and the rules each with the failure it prevents. Always.
-2. One workflow: `workflows/build.md` for a first atlas, `workflows/refresh.md` when one exists.
+2. One workflow: `workflows/build.md` for a first atlas, `workflows/refresh.md` when one exists, `workflows/review.md` to review whether the screens make sense to their users and to turn a person's feedback into corrections that hold, `workflows/diagrams.md` to add a system overview, lifecycles and decision flows.
 3. `contract.md` when you are about to write or read atlas data.
 4. `starter/` when the project has no viewer yet: copy it, do not reference it. It runs as it is, on an invented two-screen sample (`sample/`, `data/`, `atlas.config.json`), so you can see the contract working before any project data exists; replace all three with the project's own.
 
@@ -60,6 +60,9 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 - the same scene as wireframe, designed mock, or both at one logical width;
 - selection and opened details kept across that switch;
 - for each scene: its purpose, where it leads, accepted decisions, and links to the project's own sources;
+- measured differences between renderings and between widths, per scene, with a filter for the screens that still have unexplained ones;
+- agent findings awaiting a verdict, and the person's verdict on each;
+- a few diagrams of the bigger picture (overview, lifecycle, decision), each box leading to the screens that show it and the sources it rests on;
 - comments on a scene, a rendering or an element, and review marks, stored in the project and kept across refreshes;
 - an export of open comments as a work list for whoever implements them.
 
@@ -68,6 +71,8 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 ```bash
 node <atlas>/build/serve.mjs        # open the atlas; comments and marks are saved through this server
 node <atlas>/build/validate.mjs     # check the data contract; errors fail, gaps are the work list
+node <atlas>/build/facts.mjs        # after opening viewer/probe.html: measurements worth a reviewer's look
+node <atlas>/build/stamp.mjs        # after checking a diagram against its sources: record their state
 ```
 
 A project adds its own `build/discover.mjs`, which derives the inventory from that project's material; `workflows/build.md` says what it must and must not do.

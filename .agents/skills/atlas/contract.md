@@ -232,3 +232,110 @@ Old id to current id, for screens and scenes. An alias whose old id still exists
 ```
 
 A comment with no `rendering` is about the scene (content, flow); with one, about that drawing (look). `mark` is `reviewed` or `needs-change`. `revision` increases with every save; the server refuses a save based on an older one. No script other than the server writes this file, and the project decides whether it is committed (shared review) or ignored (personal review).
+
+A person's answers to agent findings are kept here too, under `verdicts`:
+
+```json
+"verdicts": { "F-012": { "verdict": "intended", "at": "2031-03-04T10:02:00.000Z", "note": "Staff asked for it during the pilot." } }
+```
+
+`verdict` is `agree`, `disagree` (not a problem), `intended` or `decide` (needs a decision).
+
+## data/derived/probe.json and facts.json
+
+Written by `viewer/probe.html` (through the server) and `build/facts.mjs`. Per scene, rendering and viewport: horizontal overflow, clipped text, every visible control with its label and whether it is enabled, and, at the first viewport, the visible text top to bottom, headings, repeated sentences and a word count. `facts.json` lists what is worth a look, each fact with a `kind`, the scene and the rendering. At every viewport the probe also records `structure` (tables with their mode `table`, `stacked` or `scrolls` and their visible headings, card groups, labels, help, used width, height) and, for the first viewport's frame, `breakpoints`: the widths at which the structure changes. A fact may carry `viewport`, `pattern` (the same wording on every scene that shows it), `sharedWith` (how many scenes) and `explained` (the recorded adaptation that covers it). Both are overwritten on every run and carry no judgment.
+
+A responsive change the owner has confirmed is recorded once and covers every matching fact:
+
+```json
+"review": { "adaptations": [
+  { "kind": "layout-transform", "rendering": "design", "viewport": "phone", "match": "stacked",
+    "reason": "Lists become one card per row on a phone; each value keeps its label.", "decision": "D-014",
+    "source": "where the rule is written, when it is" }
+] }
+```
+
+`atlas.config.json` may list words the project's users do not use, to be reported when visible:
+
+```json
+"review": { "internalTerms": ["record id", "sync token"] }
+```
+
+## data/findings/findings.json
+
+Written by reviewing agents. Never by the viewer, never by discovery, and never edited to make a check pass.
+
+```json
+[
+  {
+    "id": "F-012",
+    "scene": "desk.loan-detail--returned",
+    "rendering": "both",
+    "element": "Renew",
+    "kind": "lifecycle",
+    "claim": "Renew is drawn, disabled, on a loan that has been returned. A returned loan can never be renewed.",
+    "evidence": [
+      { "type": "text", "quote": "Renew" },
+      { "type": "source", "label": "Loan lifecycle", "path": "docs/domain/loans.md" }
+    ],
+    "basis": "lifecycle: returned is permanent; renew is not legal in it",
+    "suggestion": "Leave Renew out of the returned state.",
+    "needs": "correction",
+    "pattern": "control that can never be used in this state",
+    "considered": ["D-004"],
+    "check": { "absent": ["Renew"] },
+    "reviewer": "domain pass",
+    "round": "2031-03-03"
+  }
+]
+```
+
+`kind` is one of `hierarchy`, `load`, `language`, `control`, `lifecycle`, `journey`, `truth`, `consistency`. `needs` is `correction` or `decision`. `evidence` is required and at least one entry quotes what is visible. `considered` lists every decision recorded on the scene or its screen; the check fails otherwise. `check`, when present, is evaluated by `facts.mjs` once a person has agreed: text that must be gone, or must be there.
+
+A scene may also carry, beside `intent`, what the domain says about the thing it shows:
+
+```json
+"lifecycle": {
+  "state": "returned",
+  "permanence": "permanent",
+  "legalActions": ["Lend again"],
+  "illegalForever": ["Renew", "Return"],
+  "unavailableNow": [{ "action": "Lend again", "until": "the copy is back on the shelf" }]
+}
+```
+
+A decision may carry `"kind": "intended" | "exception"`, `"status": "open"` for one not yet taken, `"answers": ["F-012"]` for the finding that prompted it, and a `check` of the same shape.
+
+## data/curated/diagrams.json
+
+Authored; see `workflows/diagrams.md`. An array of diagrams. The example is invented.
+
+```json
+{
+  "id": "loan-lifecycle", "type": "lifecycle",
+  "title": "A loan, from desk to shelf",
+  "question": "Which states can a loan be in, and what may be done in each?",
+  "summary": "optional, one or two sentences a newcomer reads first",
+  "nodes": [
+    { "id": "overdue", "label": "Overdue", "kind": "state",
+      "summary": "The due date has passed.",
+      "scenes": ["desk.loan-detail--overdue"],
+      "sources": [{ "kind": "rule", "label": "Lending rules", "path": "docs/lending.md", "locator": "Overdue loans" }] },
+    { "id": "returned", "label": "Returned", "kind": "final", "uncertain": "Two documents disagree on whether a return can be undone." }
+  ],
+  "edges": [
+    { "from": "overdue", "to": "returned", "label": "Return", "actor": "Librarian", "condition": "optional", "sources": [] }
+  ],
+  "unknown": [{ "question": "Who sends reminders?", "who": "the library" }],
+  "sources": []
+}
+```
+
+- `type`: `overview`, `lifecycle` or `decision`.
+- `kind` of a box: `actor`, `capability`, `store`, `external` (overview, each with a `band`); `state`, `final` (lifecycle); `question`, `allow`, `refuse`, `note` (decision).
+- `scenes`: scene ids, or a screen id for all of its scenes. `detail`: the id of the diagram that looks closer. `ref`: `<diagram id>/<box id>`, the same thing in another diagram.
+- A connection may carry `actor` (a person named in an overview, for what a person does; anything else for what happens by itself), `condition`, and `control`, the exact wording of the control as drawn, when it differs from the label.
+- `uncertain` on a box or connection: `true` or one sentence. A box with neither sources nor `uncertain` is a gap.
+- Boxes are laid out in the order written; no coordinates are stored.
+
+`data/derived/diagram-basis.json` is written by `build/stamp.mjs`: per diagram, a digest of each cited source file. The check reports a diagram whose source has changed since.

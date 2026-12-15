@@ -1,0 +1,17 @@
+[
+ {
+  "id": "F-001",
+  "scene": "desk.loan-detail--overdue",
+  "rendering": "wireframe",
+  "element": "Nobody is waiting for it.",
+  "kind": "hierarchy",
+  "claim": "Whether anyone is waiting decides if the loan may be renewed, and it is the last sentence of a paragraph.",
+  "evidence": [{ "type": "text", "quote": "Overdue 3 days. Nobody is waiting for it." }],
+  "basis": "The step expects the librarian to see whether anyone is waiting before renewing.",
+  "suggestion": "Put the waiting line beside Renew.",
+  "needs": "correction",
+  "considered": [],
+  "reviewer": "sample",
+  "round": "sample"
+ }
+]

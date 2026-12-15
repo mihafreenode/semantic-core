@@ -9,7 +9,9 @@
      2. answers GET /__atlas/stamp with the newest modification time under the
         watched directories, so the viewer reloads itself after an edit;
      3. reads and writes the review file (comments and review marks) through
-        GET and PUT /__atlas/review. Nothing else is ever written.
+        GET and PUT /__atlas/review;
+     4. accepts PUT /__atlas/probe from the probe page and stores the measurements as
+        data/derived/probe.json. Nothing else is ever written.
 
    It listens on 127.0.0.1 only. It is a review tool, not a deployment. */
 import http from "node:http";
@@ -20,6 +22,7 @@ const ATLAS = path.resolve(import.meta.dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(ATLAS, "atlas.config.json"), "utf8"));
 const ROOT = path.resolve(ATLAS, config.serveRoot || ".");
 const REVIEW = path.join(ATLAS, "data", "review", "review.json");
+const PROBE = path.join(ATLAS, "data", "derived", "probe.json");
 const WATCH = [ATLAS, ...(config.watch || []).map((p) => path.resolve(ATLAS, p))];
 const PORT = Number(process.argv[2] || config.port || 8140);
 const REL = path.relative(ROOT, ATLAS).split(path.sep).join("/");
@@ -45,7 +48,7 @@ function newest(dir, depth = 0) {
     if (e.name === "node_modules" || e.name.startsWith(".")) continue;
     const full = path.join(dir, e.name);
     if (e.isDirectory()) { if (depth < 6) t = Math.max(t, newest(full, depth + 1)); continue; }
-    if (full === REVIEW || full.endsWith(".tmp")) continue;
+    if (full === REVIEW || full === PROBE || full.endsWith(".tmp")) continue;
     try { t = Math.max(t, fs.statSync(full).mtimeMs); } catch { /* removed meanwhile */ }
   }
   return t;
@@ -111,6 +114,22 @@ http.createServer((req, res) => {
       return;
     }
     return send(res, 405, { error: "GET or PUT" });
+  }
+
+  if (rel === "/__atlas/probe" && req.method === "PUT") {
+    const chunks = [];
+    req.on("data", (c) => chunks.push(c));
+    req.on("end", () => {
+      try {
+        const body = JSON.stringify(JSON.parse(Buffer.concat(chunks).toString("utf8")), null, 1) + "\n";
+        const tmp = PROBE + "." + process.pid + ".tmp";
+        fs.writeFileSync(tmp, body);
+        if (fs.statSync(tmp).size !== Buffer.byteLength(body)) throw new Error("short write");
+        fs.renameSync(tmp, PROBE);
+        send(res, 200, { bytes: Buffer.byteLength(body) });
+      } catch (e) { send(res, 400, { error: String(e.message || e) }); }
+    });
+    return;
   }
 
   if (rel === "/") { res.writeHead(302, { location: PREFIX + "/viewer/index.html" }); return res.end(); }
