@@ -23,7 +23,8 @@ function run(args: readonly string[]): { readonly code: number; readonly out: st
   }
 }
 
-describe("check-pin", () => {
+// Multiple subprocesses hash the complete tree; disk contention can exceed 5 s.
+describe("check-pin", { timeout: 30_000 }, () => {
   it("prints the same hash twice", () => {
     const first = run(["--print"]);
     const second = run(["--print"]);

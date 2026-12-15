@@ -1,5 +1,5 @@
 /**
- * Is the pinned tree exactly the released tree?
+ * Does the pinned tree still match its recorded byte fingerprint?
  *
  *   node semantic-core/tools/check-pin.mjs            # compare this tree's hash with the pin record beside it
  *   node semantic-core/tools/check-pin.mjs --print    # print the hash, to record it
@@ -7,7 +7,7 @@
  *
  * docs/adoption.md calls "semantic-core/ is the tree of the released tag,
  * exactly, no exceptions" the invariant that pays for itself four times, and
- * says guidance cannot enforce it. This is the check that can. It hashes
+ * says guidance cannot enforce it. This check detects local drift. It hashes
  * every file in the tree this script lives in (sorted relative paths and
  * contents; `node_modules`, `site` and `.git` excluded, because they are not
  * the tag's tree), and compares the result with the `tree hash` row of the
@@ -15,6 +15,9 @@
  * runs it in its own check so that a file written into the pin, by a person
  * or by an agent probing something, is noticed the same day rather than at
  * the next upgrade, when a replacement turns into a merge.
+ * This is a local integrity check, not proof of correspondence to a Git commit.
+ * At import/update time use tools/export-pin.mjs to verify against Git blobs
+ * independently; --print alone also hashes a converted or otherwise wrong tree.
  *
  * Deterministic and dependency-free. Runs from inside the pin, on the pin.
  * `tools/recon.mjs` imports `treeHash` and `pinRecord` from here to stamp
