@@ -223,7 +223,10 @@ for (const f of findings) {
   const sid = resolve(f.scene), scr = scenes.get(sid)?.screen;
   for (const d of curated.decisions) {
     const t = resolve(d.target?.scene || d.target?.screen || "");
-    if ((t === sid || t === scr || (d.target?.area && d.target.area === screens.get(scr)?.area)) && !(f.considered || []).includes(d.id)) errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
+    if (!(t === sid || t === scr || (d.target?.area && d.target.area === screens.get(scr)?.area)) || (f.considered || []).includes(d.id)) continue;
+    /* A decision made after a review round could not have been read by it: recheck, do not refuse. */
+    if (f.round && [].concat(d.after ?? []).includes(f.round)) gaps.push(`finding ${f.id}: decision ${d.id} was recorded after round ${f.round}; check whether it answers the finding`);
+    else errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
   }
   for (const e of f.evidence || []) if (e.path && !fs.existsSync(path.join(ROOT, e.path.split("#")[0]))) errors.push(`finding ${f.id}: evidence ${e.path} does not exist`);
   for (const s of [].concat(f.seen ?? [])) if (!SEEN[s]) errors.push(`finding ${f.id}: seen "${s}" is not one of ${Object.keys(SEEN).join(", ")}`);
