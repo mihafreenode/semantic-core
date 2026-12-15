@@ -1,0 +1,4 @@
+[
+ { "from": "desk.loans", "to": "desk.loan-detail", "kind": "open", "action": "Open a loan" },
+ { "from": "desk.loan-detail--overdue", "to": "desk.loans--listed", "kind": "act", "action": "Renew" }
+]

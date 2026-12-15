@@ -1,0 +1,12 @@
+[
+ {
+  "id": "renew-an-overdue-loan", "area": "desk", "title": "Renew a loan that is already overdue",
+  "actor": "Librarian", "goal": "Let the reader keep the book without a fine they did not expect.",
+  "when": "A reader asks to renew and the loan is past its date.",
+  "status": "draft", "origin": "Invented for the sample.",
+  "steps": [
+   { "id": "find", "scene": "desk.loans--listed", "title": "Find the loan", "expect": "The overdue loan is marked.", "why": "The decision here is about that one loan." },
+   { "id": "open", "scene": "desk.loan-detail--overdue", "title": "Open it", "do": "Open the overdue loan.", "expect": "How late it is, and whether anyone is waiting for it.", "gap": "No designed mock of the detail exists yet." }
+  ]
+ }
+]

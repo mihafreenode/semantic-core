@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas</title>
+<link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#/map" id="brand">Atlas</a>
+  <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+  <div class="spacer"></div>
+  <div class="seg" id="rendering" role="group" aria-label="Rendering"></div>
+  <div class="seg" id="viewport" role="group" aria-label="Viewport"></div>
+  <button class="btn" id="export" title="Download open comments and marks as a work list for an implementer">Export review</button>
+  <span class="save" id="save" aria-live="polite"></span>
+</header>
+<div class="layout">
+  <aside class="rail" id="rail" aria-label="Scenarios"></aside>
+  <main class="main" id="main"></main>
+  <aside class="side" id="side" aria-label="Explanation, sources and review"></aside>
+</div>
+<script type="module" src="atlas.js"></script>
+</body>
+</html>

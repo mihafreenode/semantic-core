@@ -1,0 +1,25 @@
+{
+ "derived": { "from": "written by hand for the sample; a project derives this file with its own build/discover.mjs" },
+ "screens": [
+  {
+   "id": "desk.loans", "name": "Loans", "area": "desk", "group": "Everyday", "kind": "page",
+   "facts": [{ "label": "Who", "value": "Librarian" }],
+   "states": [
+    { "key": "listed", "label": "Loans listed", "note": "Includes one overdue loan.", "digest": "sample-1",
+      "renderings": { "wireframe": { "url": "sample/wire.html", "isolate": "desk.loans--listed" }, "design": { "url": "sample/design-loans.html", "hash": "listed" } } },
+    { "key": "empty", "label": "Nothing on loan", "digest": "sample-2",
+      "renderings": { "wireframe": { "url": "sample/wire.html", "isolate": "desk.loans--empty" }, "design": { "url": "sample/design-loans.html", "hash": "empty" } } }
+   ],
+   "sources": [{ "kind": "mock", "label": "Wireframe page", "path": "sample/wire.html" }]
+  },
+  {
+   "id": "desk.loan-detail", "name": "Loan detail", "area": "desk", "group": "Everyday", "kind": "drawer",
+   "states": [
+    { "key": "overdue", "label": "Overdue", "digest": "sample-3",
+      "renderings": { "wireframe": { "url": "sample/wire.html", "isolate": "desk.loan-detail--overdue" } } }
+   ],
+   "missing": { "design": "Not drawn yet." },
+   "sources": []
+  }
+ ]
+}

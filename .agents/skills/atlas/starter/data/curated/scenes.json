@@ -1,0 +1,13 @@
+[
+ {
+  "id": "desk.loans--listed", "screen": "desk.loans", "state": "listed",
+  "intent": {
+   "actor": "Librarian, with a reader at the desk",
+   "goal": "See what this reader has out.",
+   "decision": "Whether another loan can be made.",
+   "needs": ["What is on loan and when it is due", "Whether anything is overdue"],
+   "onDemand": ["History of returned loans"],
+   "diagnostic": ["Internal record number"]
+  }
+ }
+]

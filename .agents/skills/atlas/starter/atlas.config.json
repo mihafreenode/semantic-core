@@ -1,0 +1,19 @@
+{
+  "title": "Sample atlas",
+  "summary": "An invented lending desk with two screens, drawn twice. Replace this file, the sample directory and the data with the project's own.",
+  "serveRoot": ".",
+  "port": 8140,
+  "watch": [],
+  "textTypes": [],
+  "sceneSeparator": "--",
+  "renderings": [
+    { "id": "wireframe", "label": "Wireframe" },
+    { "id": "design", "label": "Design", "hide": [".review-toolbar"] }
+  ],
+  "frames": {},
+  "viewports": [
+    { "id": "desktop", "label": "Desktop", "width": 1200, "height": 520, "overlayWidth": 640 },
+    { "id": "phone", "label": "Phone", "width": 390, "height": 640, "overlayWidth": 390 }
+  ],
+  "selection": { "row": "tbody tr, [role=row], li", "key": "td, th, [role=cell]" }
+}

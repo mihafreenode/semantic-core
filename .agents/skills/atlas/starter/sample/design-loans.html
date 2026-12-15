@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Sample design: loans</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;margin:0;background:#f4f1ea;color:#23201a}
+.review-toolbar{background:#23201a;color:#fff;padding:8px 16px}
+main{padding:24px;max-width:900px}
+h2{margin:0 0 12px}.card{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px #0002}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 10px;text-align:left;border-bottom:1px solid #e5dfd2}
+.late{color:#a3320b;font-weight:600}button{font:inherit;border:0;border-radius:6px;background:#2f5d50;color:#fff;padding:6px 12px}
+[data-state]{display:none}[data-state].on{display:block}
+</style></head><body>
+<div class="review-toolbar">Review chrome of the mock page: state switcher, notes.</div>
+<main>
+<section data-state="listed" class="card"><h2>Loans for A. Reader</h2>
+<table><thead><tr><th>Title</th><th>Due</th><th></th></tr></thead><tbody>
+<tr><td>The Left Hand of Darkness</td><td class="late">Overdue 3 days</td><td><button>Open</button></td></tr>
+<tr><td>A Pattern Language</td><td>Due in 9 days</td><td><button>Open</button></td></tr>
+</tbody></table></section>
+<section data-state="empty" class="card"><h2>Loans for A. Reader</h2><p>Nothing on loan.</p><button>Lend a book</button></section>
+</main>
+<script>
+const show=()=>{const k=location.hash.slice(1)||'listed';document.querySelectorAll('[data-state]').forEach(s=>s.classList.toggle('on',s.dataset.state===k))};
+addEventListener('hashchange',show);show();
+</script></body></html>
