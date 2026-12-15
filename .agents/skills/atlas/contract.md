@@ -239,7 +239,7 @@ A person's answers to agent findings are kept here too, under `verdicts`:
 "verdicts": { "F-012": { "verdict": "intended", "at": "2031-03-04T10:02:00.000Z", "note": "Staff asked for it during the pilot." } }
 ```
 
-`verdict` is `agree`, `disagree` (not a problem), `intended` or `decide` (needs a decision).
+`verdict` is `agree`, `disagree` (not a problem), `intended` or `decide` (needs a decision). A verdict may also be keyed by a group of the decision queue (`data/findings/queue.json`); it then carries `choice` when the person picked one of the group's options, and it is the verdict of every finding in the group that has none of its own. A finding's own verdict always wins.
 
 ## data/derived/probe.json and facts.json
 
@@ -281,6 +281,7 @@ Written by reviewing agents. Never by the viewer, never by discovery, and never 
     "basis": "lifecycle: returned is permanent; renew is not legal in it",
     "suggestion": "Leave Renew out of the returned state.",
     "needs": "correction",
+    "seen": "drawing",
     "pattern": "control that can never be used in this state",
     "considered": ["D-004"],
     "check": { "absent": ["Renew"] },
@@ -290,7 +291,39 @@ Written by reviewing agents. Never by the viewer, never by discovery, and never 
 ]
 ```
 
-`kind` is one of `hierarchy`, `load`, `language`, `control`, `lifecycle`, `journey`, `truth`, `consistency`. `needs` is `correction` or `decision`. `evidence` is required and at least one entry quotes what is visible. `considered` lists every decision recorded on the scene or its screen; the check fails otherwise. `check`, when present, is evaluated by `facts.mjs` once a person has agreed: text that must be gone, or must be there.
+`kind` is one of `hierarchy`, `load`, `language`, `control`, `lifecycle`, `journey`, `truth`, `consistency`. `needs` is `correction` or `decision`. `evidence` is required and at least one entry quotes what is visible. `considered` lists every decision recorded on the scene or its screen; the check fails otherwise. `check`, when present, is evaluated by `facts.mjs` once a person has agreed: text that must be gone, or must be there. `seen` says what the claim was checked against: `drawing` (a static drawing), `code` (code or documents read) or `running` (the running application), one value or several. A finding without it is reported as a gap; a claim about behaviour is not verified until it has been seen on the running application.
+
+## data/findings/queue.json
+
+Written by the agent that adjudicates the findings. Optional. It groups findings, and measured patterns from `facts.json`, into questions a person answers once: one cause, one convention, one product decision. The example is invented.
+
+```json
+{
+  "groups": [
+    {
+      "id": "Q-03",
+      "question": "Should every list of loans show the due date in the same place?",
+      "kind": "convention",
+      "findings": ["F-012", "F-019"],
+      "patterns": ["due date below the fold at phone width"],
+      "questions": ["Do staff ever sort loans by anything but the due date?"],
+      "scenes": ["desk.loans--listed", "desk.reader--loans"],
+      "options": [{ "label": "First column, every width", "changes": "Two list screens move one column." }, "Leave as drawn"],
+      "recommendation": "First column, every width.",
+      "answeredBy": [{ "path": "docs/decisions/lists.md", "note": "Lists lead with the date the reader acts on." }],
+      "evidence": [{ "path": "docs/style/lists.md", "note": "where the convention is written" }],
+      "examples": [{ "scene": "desk.reader--loans", "what": "the due date is the fourth column" }],
+      "decider": "product owner"
+    }
+  ]
+}
+```
+
+- `findings`, `patterns`, `questions`: what one answer settles; a group joins at least one of them. `questions` are open questions a review raised without a finding, for example where no source states the intent.
+- `findings`: a finding is in at most one group; the check refuses one in two. Findings in no group are answered one by one and counted as a gap.
+- `answeredBy`: sources the project has already accepted that answer the question. The group then asks for a confirmation, not a decision; it is still a proposal until a person confirms it.
+- `options`: strings or `{ label, changes }`. With more than one option the viewer offers each as an answer and records the pick as `choice`.
+- A group id must not be the id of a finding: both key verdicts.
 
 A scene may also carry, beside `intent`, what the domain says about the thing it shows:
 

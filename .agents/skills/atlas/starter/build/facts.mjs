@@ -47,6 +47,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
+import { groupIndex, verdictFor } from "../viewer/queue.js";
+
 const ATLAS = path.resolve(import.meta.dirname, "..");
 const read = (p, d) => { try { return JSON.parse(fs.readFileSync(path.join(ATLAS, p), "utf8")); } catch { return d; } };
 const config = read("atlas.config.json", {});
@@ -296,10 +298,11 @@ for (const [id, rid, vp, why] of unmeasuredList) add("unmeasured", id, rid, `not
 {
   const findings = read("data/findings/findings.json", []);
   const verdicts = read("data/review/review.json", {}).verdicts || {};
+  const index = groupIndex(read("data/findings/queue.json", null));
   const aliases = read("data/curated/aliases.json", {});
   const resolve = (id) => { let x = id, n = 0; while (aliases[x] && n++ < 8) x = aliases[x]; return x; };
   const checked = [
-    ...findings.filter((f) => f.check && verdicts[f.id]?.verdict === "agree").map((f) => ({ ...f, what: "agreed finding " + f.id })),
+    ...findings.filter((f) => f.check && verdictFor(f, verdicts, index)?.verdict === "agree").map((f) => ({ ...f, what: "agreed finding " + f.id })),
     ...read("data/curated/decisions.json", []).filter((d) => d.check && d.target?.scene).map((d) => ({ scene: d.target.scene, rendering: d.target.rendering, check: d.check, what: "decision " + d.id })),
   ];
   for (const c of checked) {
