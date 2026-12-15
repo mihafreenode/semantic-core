@@ -339,3 +339,30 @@ Authored; see `workflows/diagrams.md`. An array of diagrams. The example is inve
 - Boxes are laid out in the order written; no coordinates are stored.
 
 `data/derived/diagram-basis.json` is written by `build/stamp.mjs`: per diagram, a digest of each cited source file. The check reports a diagram whose source has changed since.
+
+## data/curated/counterparts.json
+
+Authored, on an owner's stated rule; see "Screens that should mirror each other" in `workflows/review.md`. Optional. The example is invented.
+
+```json
+{
+  "decision": "D-021",
+  "between": ["members-desk", "staff-desk"],
+  "renderings": ["design"],
+  "pairs": [
+    { "model": "members.loans", "mirror": "staff.loans" },
+    { "model": "members.account", "mirror": "staff.reader", "states": { "overdue": "has-overdue" },
+      "except": "the staff page adds the fines ledger", "confidence": "guess" }
+  ],
+  "unpaired": [ { "screen": "staff.stocktake", "why": "Staff only." } ]
+}
+```
+
+- `decision`: the recorded decision that states the rule. Required; a mirror rule is a person's decision.
+- `between`: the areas the rule covers. Every screen in them is paired, or unpaired with a reason, or a gap.
+- `renderings`: which renderings are compared. Omitted, all of them.
+- `states`: which state of the model corresponds to which state of the mirror, when the keys differ. Omitted, states with the same key are compared.
+- `except`: what may differ; switches off the structural comparison for the pair.
+- `confidence: "guess"`: inferred, not confirmed by a person; reported until removed.
+
+A decision may target a whole area instead of a screen or scene: `"target": { "area": "staff-desk" }`. It is then shown on every scene of that area.

@@ -35,6 +35,11 @@
                          name, and the diagram has no such transition out of the state the scene shows
      action-not-offered  the diagram has a transition out of the scene's state and no rendering of
                          the scene shows a control with that name
+     unmeasured          the probe saw nothing in a frame, or it did not load: nothing below is known
+                         about that scene at that width, and nothing is concluded from it
+     mirror-undrawn      a screen is recorded as the counterpart of another, the other is drawn in a
+                         rendering and this one is not, or one of its states is not
+     mirror-differs      a paired state is built differently from its counterpart in the same rendering
      still-there         a finding a person agreed with, or a decision, carries a check
                          ({ "absent": [text], "present": [text] }) and the drawing does not meet it:
                          not corrected yet, or corrected once and back again
@@ -59,6 +64,10 @@ const kindOfScreen = new Map((inventory.screens || []).map((s) => [s.id, s.kind]
 /* a dialog or a drawer is narrow on purpose; shown alone on a wide viewport it is mostly empty */
 const OVERLAY = config.review?.overlayKinds || ["dialog", "drawer", "modal", "popover", "sheet", "panel"];
 const isOverlay = (sceneId) => OVERLAY.includes(kindOfScreen.get(sceneId.split(SEP)[0]));
+const unmeasuredList = [];
+for (const [id, entry] of Object.entries(probe.scenes)) for (const [rid, per] of Object.entries(entry.renderings)) for (const [vp, m] of Object.entries(per)) {
+  if (m.unmeasured || (!m.error && !(m.lines || []).length && !(m.controls || []).length)) { unmeasuredList.push([id, rid, vp, m.unmeasured || "nothing visible"]); per[vp] = { error: "unmeasured" }; }
+}
 const add = (kind, scene, rendering, detail, extra = {}) => facts.push({ kind, scene, rendering, detail, ...extra });
 
 /* A static mock often disables every control so that nothing can be clicked. Such a
@@ -243,6 +252,42 @@ if (words.length > 8) {
         for (const a of here) if ([...drawn].some((c) => c.includes(a) || a.includes(c) || c.split(/\W+/).includes(verb(a)))) offered.add(a);
       }
       if (measured.length) for (const a of here) if (!offered.has(a)) add("action-not-offered", measured[0], null, `${d.title} allows “${a}” from “${n.label}”; none of the ${measured.length} scene(s) that show this state draws a control with that name`, { diagram: d.id, node: n.id, scenes: measured });
+    }
+  }
+}
+
+for (const [id, rid, vp, why] of unmeasuredList) add("unmeasured", id, rid, `not measured at ${vp}: ${why}. Run the probe again for this scene`, { viewport: vp });
+
+/* Counterparts: screens the owner has said should mirror each other (data/curated/counterparts.json).
+   The comparison is of what is drawn and how it is built. A named exception is left alone. */
+{
+  const cp = read("data/curated/counterparts.json", null);
+  if (cp?.pairs?.length) {
+    const byId = new Map((inventory.screens || []).map((s) => [s.id, s]));
+    const rids = cp.renderings || Object.keys(probe.scenes[Object.keys(probe.scenes)[0]]?.renderings || {});
+    const statesOf = (s) => (s.states?.length ? s.states : [{ key: null }]).map((st) => ({ key: st.key, label: st.label || st.key, id: st.key ? s.id + SEP + st.key : s.id, has: (rid) => !!(st.renderings || s.renderings || {})[rid] }));
+    const builtAs = (m) => { if (!m?.structure) return null; const t = m.structure.tables || [], g = m.structure.groups || [];
+      return [t.length ? `${t.length} table(s): ${t.map((x) => x.mode).join(", ")}` : "no table", g.length ? `card groups in ${g.map((x) => x.columns).join("/")} column(s)` : "no card groups"].join(", "); };
+    for (const pair of cp.pairs) {
+      const a = byId.get(pair.model), b = byId.get(pair.mirror); if (!a || !b) continue;
+      const sa = statesOf(a), sb = statesOf(b), tag = { counterpart: true, decision: cp.decision, pair: [a.id, b.id] };
+      for (const rid of rids) {
+        /* either side may be the one that is behind: the rule says they match, not which is finished */
+        for (const [x, sx, y, sy] of [[a, sa, b, sb], [b, sb, a, sa]]) {
+          const drawnX = sx.filter((s) => s.has(rid)), drawnY = sy.filter((s) => s.has(rid));
+          if (drawnX.length && !drawnY.length) add("mirror-undrawn", sy[0].id, rid, `“${y.name}” has no ${rid} rendering at all; its counterpart “${x.name}” has ${drawnX.length} state(s) drawn`, { ...tag, pattern: `counterpart has no ${rid} rendering` });
+          else if (drawnX.length) for (const s of sy.filter((s) => !s.has(rid))) add("mirror-undrawn", s.id, rid, `state “${s.label}” of “${y.name}” has no ${rid} rendering; its counterpart “${x.name}” is drawn in ${rid}`, { ...tag, pattern: `state without a ${rid} rendering where the counterpart has one` });
+        }
+        if (!sa.some((s) => s.has(rid)) && !sb.some((s) => s.has(rid))) add("mirror-undrawn", sb[0].id, rid, `neither “${b.name}” nor its counterpart “${a.name}” has a ${rid} rendering`, { ...tag, pattern: `neither counterpart has a ${rid} rendering` });
+        const map = pair.states || Object.fromEntries(sa.filter((s) => sb.some((t) => t.key === s.key)).map((s) => [s.key, s.key]));
+        for (const [ka, kb] of Object.entries(map)) {
+          const x = sa.find((s) => String(s.key) === ka), y = sb.find((s) => String(s.key) === kb); if (!x || !y || !x.has(rid) || !y.has(rid)) continue;
+          if (pair.except) continue;
+          /* one fact per pair of states: where it differs first, and at which other widths */
+          const diff = vps.map((vp) => [vp, builtAs(probe.scenes[x.id]?.renderings?.[rid]?.[vp]), builtAs(probe.scenes[y.id]?.renderings?.[rid]?.[vp])]).filter(([, bx, by]) => bx && by && bx !== by);
+          if (diff.length) add("mirror-differs", y.id, rid, `“${b.name} — ${y.label}” is built differently from its counterpart “${a.name} — ${x.label}” at ${diff.map((d) => d[0]).join(", ")}. At ${diff[0][0]}: ${diff[0][2]}; the counterpart: ${diff[0][1]}`, { ...tag, viewport: diff[0][0], other: x.id, at: diff.map((d) => d[0]) });
+        }
+      }
     }
   }
 }

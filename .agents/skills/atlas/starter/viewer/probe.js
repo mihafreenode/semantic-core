@@ -152,7 +152,18 @@ function measure(doc, win, width, withText) {
   return out;
 }
 
-function probeOne(scene, rid, viewport, withText, sweep) {
+/* A frame that measures as empty is far more often a page that had not finished drawing than an
+   empty page. Measure again with more time; if it is still empty, say so instead of recording
+   an empty scene as if it were a fact about the scene. */
+async function probeOne(scene, rid, viewport, withText, sweep) {
+  let m;
+  for (const settle of [60, 400, 1500]) {
+    m = await probeOnce(scene, rid, viewport, withText, sweep, settle);
+    if (m.error || (m.lines || []).length || (m.controls || []).length) return m;
+  }
+  return { ...m, unmeasured: "nothing visible after three attempts" };
+}
+function probeOnce(scene, rid, viewport, withText, sweep, settle) {
   return new Promise((resolve) => {
     const target = renderingOf(scene, rid);
     const rendering = A.config.renderings.find((r) => r.id === rid);
@@ -182,9 +193,9 @@ function probeOne(scene, rid, viewport, withText, sweep) {
               }
               done(m);
             } catch (e) { done({ error: String(e.message || e) }); }
-          }, 60));
+          }, settle));
         } catch (e) { done({ error: String(e.message || e) }); }
-      }, 80);
+      }, 80 + settle);
     });
     stage.append(iframe);
     iframe.src = "/" + target.url + (target.hash ? "#" + target.hash : "");
@@ -221,8 +232,11 @@ async function run() {
   };
   result.summary = summary;
   document.getElementById("summary").textContent = JSON.stringify(summary, null, 1);
+  /* a partial run (?only=) replaces only the scenes it measured */
+  if (only) { try { const old = await (await fetch(new URL("../data/derived/probe.json", import.meta.url), { cache: "no-store" })).json(); result.scenes = { ...old.scenes, ...result.scenes }; } catch { /* no earlier run */ } }
+  const unmeasured = Object.values(result.scenes).flatMap((e) => Object.values(e.renderings).flatMap((r) => Object.values(r))).filter((x) => x.unmeasured || x.error).length;
   const res = await fetch("/__atlas/probe", { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(result) });
-  status.textContent = res.ok ? "Done. Saved data/derived/probe.json." : "Done, but not saved: " + (await res.text());
+  status.textContent = res.ok ? `Done. Saved data/derived/probe.json.${unmeasured ? ` ${unmeasured} measurement(s) failed or saw nothing: facts.mjs lists them; run again with ?only=<scene id>.` : ""}` : "Done, but not saved: " + (await res.text());
   window.__probe = result;
 }
 run().catch((e) => { status.textContent = "Probe failed: " + e.message; });

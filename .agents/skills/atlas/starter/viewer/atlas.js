@@ -45,6 +45,7 @@ async function load() {
   ]);
   A.findings = findings;
   A.diagrams = await getJson("data/curated/diagrams.json", []);
+  A.counterparts = await getJson("data/curated/counterparts.json", { pairs: [] });
   /* measured differences between renderings and widths; absent until the probe has run */
   A.facts = ((await getJson("data/derived/facts.json", { facts: [] })).facts || []).filter((f) => f.scene && DIFFERENCE_KINDS.includes(f.kind));
   A.config = config; A.aliases = aliases; A.problems = [];
@@ -83,7 +84,7 @@ async function load() {
   A.review.comments ||= []; A.review.marks ||= {}; A.review.verdicts ||= {};
 }
 
-const DIFFERENCE_KINDS = ["layout-transform", "lost-at-width", "structure-differs", "content-differs", "breakpoint", "clipped", "overflow", "misaligned", "viewport-only", "never-enabled", "still-there", "action-not-from-here", "action-not-offered", "height-differs", "small-targets"];
+const DIFFERENCE_KINDS = ["layout-transform", "lost-at-width", "structure-differs", "content-differs", "breakpoint", "clipped", "overflow", "misaligned", "viewport-only", "never-enabled", "still-there", "action-not-from-here", "action-not-offered", "height-differs", "small-targets", "mirror-undrawn", "mirror-differs", "unmeasured"];
 const factsOfScene = (scene) => (A.facts || []).filter((f) => resolveId(f.scene) === scene.id || f.scene === scene.screen);
 const factsOfScreen = (id) => (A.facts || []).filter((f) => resolveId(f.scene).split(A.config.sceneSeparator || "--")[0] === id);
 const sceneIdOf = (screen, state) => (state ? `${screen}${A.config.sceneSeparator || "--"}${state}` : screen);
@@ -334,12 +335,16 @@ function renderMap() {
     const groups = new Map();
     for (const s of screens) { const g = s.group || ""; if (!groups.has(g)) groups.set(g, []); groups.get(g).push(s); }
     const col = el("section", { class: "area" }, el("h2", { text: area.name }), area.summary ? el("p", { class: "area-sum", text: area.summary }) : null);
+    let hidden = 0;
     for (const [g, list] of groups) {
-      col.append(el("h3", { text: g }));
       const grid = el("div", { class: "cards" });
       for (const s of list) { const c = card(s, onPath.get(s.id)); cards.set(s.id, c); grid.append(c); }
-      col.append(grid);
+      /* a heading with every card filtered away reads as "this group is empty", which is false */
+      const out = [...grid.children].filter((c) => c.classList.contains("filtered-out")).length;
+      hidden += out;
+      if (out < list.length) col.append(el("h3", { text: g }), grid); else col.append(grid);
     }
+    if (hidden) col.append(el("p", { class: "gap filter-note" }, el("span", { text: `${hidden} of ${screens.length} screens here are hidden by the filter “${({ differences: "With unexplained differences", findings: "With findings waiting", either: "Either" })[session.filter]}”. ` }), el("button", { class: "btn", text: "Show all screens", onclick: () => { session.filter = "all"; keepSession(); renderMap(); } })));
     wrap.append(col);
   }
   main.replaceChildren(wrap);
@@ -568,13 +573,21 @@ function renderSide(scene, scenario, step) {
     return el("li", {}, el("span", { class: "link-kind " + (l.kind || "navigate"), text: l.kind || "navigate" }), t ? el("a", { href: `#/scene/${encodeURIComponent(t.id)}?r=${loc.r}&vp=${loc.vp}`, text: l.action || sceneTitle(t) }) : el("span", { class: "bad", text: (l.action || "") + " → " + l.to + " (not in the atlas)" }), t && l.action ? el("span", { class: "quiet", text: " → " + (screenOf(t)?.name || t.id) }) : null);
   })));
 
-  const decisions = A.decisions.filter((d) => [scene.id, scene.screen].includes(resolveId(d.target.scene || d.target.screen)));
+  const decisions = A.decisions.filter((d) => d.target.area ? d.target.area === screenOf(scene)?.area : [scene.id, scene.screen].includes(resolveId(d.target.scene || d.target.screen)));
   if (decisions.length) kids.push(el("h3", { text: "Accepted decisions" }), el("ul", { class: "decisions" }, ...decisions.map((d) => el("li", {}, el("strong", { text: d.id + " " }), el("span", { text: d.text }), el("span", { class: "quiet", text: ` (${[d.status, d.date, d.target.rendering, d.target.element].filter(Boolean).join(" · ")}) ` }), d.source?.path ? el("a", { href: "/" + d.source.path, target: "_blank", rel: "noopener", text: d.source.label || "source" }) : null))));
 
   kids.push(el("dl", { class: "facts small" }, ...(screen.facts || []).flatMap((f) => [el("dt", { text: f.label }), el("dd", { text: f.value })])));
   const src = sources([...(step?.sources || []), ...(scene.sources || []), ...(st?.sources || []), ...(screen.sources || [])]);
   if (src) kids.push(src);
 
+  /* the screen this one is meant to mirror, or that mirrors it */
+  for (const p of A.counterparts.pairs || []) {
+    if (p.model !== scene.screen && p.mirror !== scene.screen) continue;
+    const other = A.screens.get(p.model === scene.screen ? p.mirror : p.model); if (!other) continue;
+    const want = p.states ? (p.model === scene.screen ? p.states[scene.state] : Object.entries(p.states).find(([, v]) => v === scene.state)?.[0]) : scene.state;
+    const all = [...A.scenes.values()].filter((s) => s.screen === other.id), target = all.find((s) => s.state === want) || all[0];
+    kids.push(el("h3", { text: "Counterpart" }), el("p", {}, target ? el("a", { href: `#/scene/${encodeURIComponent(target.id)}?r=${loc.r}&vp=${loc.vp}`, text: sceneTitle(target) }) : el("span", { text: other.name }), el("span", { class: "quiet", text: (p.except ? ` · differs on purpose: ${p.except}` : " · should match") + (p.confidence === "guess" ? " · pairing not confirmed" : "") })));
+  }
   const inDiagrams = diagramsWith(scene);
   if (inDiagrams.length) kids.push(el("h3", { text: "In the bigger picture" }), el("ul", { class: "onward" }, ...inDiagrams.map(({ d, n }) => el("li", {}, el("a", { href: `#/diagram/${encodeURIComponent(d.id)}?node=${encodeURIComponent(n.id)}`, text: `${d.title}: ${n.label}` })))));
 

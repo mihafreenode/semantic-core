@@ -62,6 +62,7 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 - for each scene: its purpose, where it leads, accepted decisions, and links to the project's own sources;
 - measured differences between renderings and between widths, per scene, with a filter for the screens that still have unexplained ones;
 - agent findings awaiting a verdict, and the person's verdict on each;
+- for screens the owner says should mirror each other: the counterpart of each scene, and what is undrawn or built differently on either side;
 - a few diagrams of the bigger picture (overview, lifecycle, decision), each box leading to the screens that show it and the sources it rests on;
 - comments on a scene, a rendering or an element, and review marks, stored in the project and kept across refreshes;
 - an export of open comments as a work list for whoever implements them.

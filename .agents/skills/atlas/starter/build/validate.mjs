@@ -114,7 +114,9 @@ for (const l of curated.links) {
 }
 for (const d of curated.decisions) {
   const t = d.target?.scene || d.target?.screen;
-  if (!t || !isEnd(t)) errors.push(`decision ${d.id}: target ${t} is not a screen or scene; a decision is never dropped, re-point it`);
+  /* a rule for a whole area names the area; it then applies to every screen in it */
+  if (d.target?.area) { if (!curated.areas.some((a) => a.id === d.target.area)) errors.push(`decision ${d.id}: area ${d.target.area} is not declared`); }
+  else if (!t || !isEnd(t)) errors.push(`decision ${d.id}: target ${t} is not a screen or scene; a decision is never dropped, re-point it`);
   if (d.target?.rendering && !renderingIds.includes(d.target.rendering)) errors.push(`decision ${d.id}: rendering ${d.target.rendering} is not declared`);
   if (!d.text || !d.status) errors.push(`decision ${d.id}: needs text and status`);
 }
@@ -192,6 +194,21 @@ for (const d of diagrams) {
   }
 }
 
+/* counterparts: screens that should mirror each other, and the ones deliberately left out */
+{
+  const cp = json("data/curated/counterparts.json", null);
+  if (cp) {
+    if (!cp.decision || !curated.decisions.some((d) => d.id === cp.decision)) errors.push("counterparts: names no recorded decision; a mirror rule is a person's decision and is recorded as one");
+    const seen = new Set();
+    for (const p of cp.pairs || []) {
+      for (const id of [p.model, p.mirror]) { if (!screens.has(id)) errors.push(`counterparts: ${id} is not a screen`); if (seen.has(id)) gaps.push(`counterparts: ${id} is in more than one pair`); seen.add(id); }
+      if (p.confidence === "guess") gaps.push(`counterparts: ${p.model} ↔ ${p.mirror} was inferred from names and nobody has confirmed it`);
+    }
+    for (const u of cp.unpaired || []) { if (!screens.has(u.screen)) errors.push(`counterparts: ${u.screen} is not a screen`); if (!u.why) gaps.push(`counterparts: ${u.screen} is left unpaired without a reason`); seen.add(u.screen); }
+    for (const s of inventory.screens) if ((cp.between || []).includes(s.area) && !seen.has(s.id)) gaps.push(`counterparts: ${s.id} (${s.name}) is neither paired nor listed as unpaired`);
+  }
+}
+
 /* findings: an agent's claims about scenes; verdicts: a person's answers to them */
 const findings = json("data/findings/findings.json", []);
 const findingIds = new Set();
@@ -205,7 +222,7 @@ for (const f of findings) {
   const sid = resolve(f.scene), scr = scenes.get(sid)?.screen;
   for (const d of curated.decisions) {
     const t = resolve(d.target?.scene || d.target?.screen || "");
-    if ((t === sid || t === scr) && !(f.considered || []).includes(d.id)) errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
+    if ((t === sid || t === scr || (d.target?.area && d.target.area === screens.get(scr)?.area)) && !(f.considered || []).includes(d.id)) errors.push(`finding ${f.id}: decision ${d.id} is recorded on this scene and the finding does not list it under "considered"`);
   }
   for (const e of f.evidence || []) if (e.path && !fs.existsSync(path.join(ROOT, e.path.split("#")[0]))) errors.push(`finding ${f.id}: evidence ${e.path} does not exist`);
 }

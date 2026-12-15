@@ -46,11 +46,28 @@ A responsive layout is supposed to change, so most of these are not defects. Thr
 
 - **Patterns.** A fact carries a `pattern` and the number of scenes that share it. Thirty scenes whose table scrolls at the narrowest width are one decision, taken once.
 - **Recorded adaptations.** When the owner says a pattern is intended, record it in `atlas.config.json` under `review.adaptations` with the reason and where the rule is written. Matching facts are then shown as explained and leave the filter. Record one only on a person's word or a source that states the rule; a pattern being common is not a reason.
-- **Review by exception.** The map filters to screens with unexplained differences or findings awaiting a verdict. Each fact on a scene has a control that shows both renderings at the affected width.
+- **Review by exception.** The map filters to screens with unexplained differences or findings awaiting a verdict, and says how many screens of each area the filter hides: a filter that silently empties a column reads as "nothing here". Each fact on a scene has a control that shows both renderings at the affected width.
 
 Neither rendering is the reference. The wireframe is not assumed right and the design is not assumed newer; a difference is a question until someone answers it. Do not compare pixels: two renderings are meant to look different, and the comparison is of structure, content and what is available to the person.
 
 Before anyone reads the facts, an agent checks the measurement itself against the pages' own styles, pattern by pattern: a rule that hides column headings may repeat each heading inside its cell, in which case nothing was lost; a drawing may be fixed-width by design; a figure isolated from a long page may measure as mostly empty. A fact kind that turns out to be an artefact of the measuring is removed from the script or marked so, and the correction is kept, because the next project will hit it too. The same agent then looks for differences the script did not report, on a sample of dense scenes, and says what measurement would have caught each.
+
+### Screens that should mirror each other
+
+A product family often has a rule nobody wrote down: this product's screens follow that product's, except for a few widgets that belong to its domain. Until it is written, every divergence is a matter of taste and nobody can list what is missing. When the owner states such a rule:
+
+1. Record it as a decision on the area it governs (`target.area`), in the owner's words, with the exceptions they named. From then on every finding on a screen in that area has to list it as considered.
+2. Pair the screens in `data/curated/counterparts.json`. An agent may propose the pairing from names, kinds and the project's own register; every pairing it inferred is marked `guess` and shown as unconfirmed until a person confirms it. A screen with no counterpart is listed as unpaired with the reason. A screen in neither list is a gap.
+3. Name what may differ per pair (`except`). That switches off the structural comparison for the pair. Whether both are drawn is still compared.
+4. `facts.mjs` then reports, in the renderings the file names: a screen or state that is not drawn where its counterpart is (`mirror-undrawn`, in either direction, and when neither is), and a paired state built differently (`mirror-differs`). On a scene the atlas links to its counterpart.
+
+The rule says the two match. It does not say which one is finished, so the check runs both ways: the model can be the one that is behind.
+
+In the first use, the missing drawings turned out to sit exactly on the screens the main journeys pass through, and the scene-by-scene view had reported each one correctly without anyone seeing the pattern. A rule stated once turned fifteen separate "no rendering" notes into one work list in journey order.
+
+### An empty measurement is not a measurement
+
+A frame that had not finished drawing measures as a page with no text and no tables, and every comparison then reports a difference that does not exist. The probe measures an empty frame again with more time and, if it stays empty, records it as `unmeasured`. `facts.mjs` lists those and concludes nothing from them. Run the probe again for those scenes with `?only=<part of a scene id>`; a partial run replaces only what it measured. When a comparison reports that a page "has no table" and the page plainly has one, suspect the measurement before the page.
 
 What the first real run of this measurement got wrong, and what the script now does about it. Expect the next project to find more of the same kind:
 
