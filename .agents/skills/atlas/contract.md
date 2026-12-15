@@ -94,7 +94,7 @@ Every path inside the data is relative to `serveRoot`, the directory the server 
 
 - `area` groups screens on the map; `group` is a sub-heading inside the area.
 - A rendering target is `{ url }` plus, optionally, `hash` (the page shows a state by its fragment), `isolate` (the id of the one element to show out of a page that draws many) and `frame` (page family).
-- `digest` is a short hash of the drawn content of this state, across its renderings. It is what makes a review mark go stale when the drawing changes. Compute it from the slice of the page that draws the state, not from the whole page.
+- `digest` is a short hash of the drawn content of this state, across its renderings. It is what makes a review mark go stale when the drawing changes. Compute it from the slice of the page that draws the state, not from the whole page, with `textDigest` from `build/digest.mjs`, which ignores how the checkout stores line endings.
 - `missing` gives the reason a rendering does not exist, per rendering id, or `"*"` for none at all.
 - `badges[].tone` is `real`, `proposed` or `none`; it only colours the badge.
 - `sources[].kind` is free text; the viewer groups by it.
@@ -338,7 +338,7 @@ Authored; see `workflows/diagrams.md`. An array of diagrams. The example is inve
 - `uncertain` on a box or connection: `true` or one sentence. A box with neither sources nor `uncertain` is a gap.
 - Boxes are laid out in the order written; no coordinates are stored.
 
-`data/derived/diagram-basis.json` is written by `build/stamp.mjs`: per diagram, a digest of each cited source file. The check reports a diagram whose source has changed since.
+`data/derived/diagram-basis.json` is written by `build/stamp.mjs`: per diagram, a digest of each cited source file (`fileDigest` from `build/digest.mjs`: text is hashed with its line endings normalised, a binary file as it is). The check reports a diagram whose source has changed since.
 
 ## data/curated/counterparts.json
 

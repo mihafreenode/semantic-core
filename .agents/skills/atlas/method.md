@@ -67,7 +67,7 @@ A refresh can change what the atlas knows. It cannot change what somebody decide
 - A scene's default id is its screen id and state key joined. Authored scenes that add view state get their own id.
 - An id is not derived from a file path, a component name, a route or a position in a list. Those move.
 - When an id has to change, add the old id to the alias table. Comments, marks, steps, links and decisions follow the alias.
-- A review mark remembers a fingerprint of what was reviewed: the content of the scene and of its drawings, not its name. When the content changes, the mark is shown as stale and the reviewer looks again. A rename is not a change.
+- A review mark remembers a fingerprint of what was reviewed: the content of the scene and of its drawings, not its name. When the content changes, the mark is shown as stale and the reviewer looks again. A rename is not a change, and neither is the way a checkout stores line endings: a digest that changes with the machine it was computed on makes every mark stale for a reviewer on another one.
 - Anything left pointing at an identity that no longer exists is an error the check reports, and is kept. The check must not register a broken scene "so that the rest still works": tolerating the break hides every step, comment and mark that depends on it.
 
 *Failure prevented:* a renamed component silently detaching the comments made on its screen; or a review mark that still says "reviewed" over a drawing that has since changed.

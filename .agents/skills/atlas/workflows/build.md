@@ -39,7 +39,7 @@ Inside the project's documentation, next to the material it reads, under a name 
 - fails loudly on a placement that points nowhere or a mapped drawing that is not found;
 - writes through a temporary file and a rename;
 - has a `--check` mode that fails when the committed inventory is stale;
-- is deterministic: the same inputs give the same bytes.
+- is deterministic: the same inputs give the same bytes, in any checkout of the same commit. Hash text with `build/digest.mjs`, never the raw bytes: a checkout that converts line endings must not see every drawing as changed. Run `--check` once in a checkout with the other line endings before trusting it.
 
 Run it, then the check. Fix what the check reports before going on.
 

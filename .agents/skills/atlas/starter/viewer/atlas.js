@@ -5,6 +5,7 @@
    project-specific fact arrives as data. */
 
 import { draw as drawDiagram, KINDS as DIAGRAM_KINDS } from "./diagrams.js";
+import { markFingerprint } from "./fingerprint.js";
 
 const BASE = new URL("..", import.meta.url);          // the atlas directory
 const el = (tag, attrs = {}, ...kids) => {
@@ -97,14 +98,10 @@ const renderingOf = (scene, rid) => (stateOf(scene)?.renderings || screenOf(scen
 /* A link end may name a screen or a scene. */
 const endScreen = (id) => (A.screens.has(resolveId(id)) ? resolveId(id) : sceneOf(id)?.screen);
 
-/* What a review mark was given to: when this changes, the mark is shown as stale, never silently kept or dropped. */
+/* What a review mark was given to (fingerprint.js): when this changes, the mark is shown as stale. */
 function fingerprint(scene) {
   const st = stateOf(scene);
-  /* Content only, no identities: renaming a scene is not a change to what was reviewed. */
-  const body = JSON.stringify([scene.ui || null, scene.intent || null, st?.label || null, Object.keys(st?.renderings || screenOf(scene)?.renderings || {}).sort(), st?.digest || screenOf(scene)?.digest || null]);
-  let h = 5381;
-  for (let i = 0; i < body.length; i++) h = ((h << 5) + h + body.charCodeAt(i)) >>> 0;
-  return h.toString(36);
+  return markFingerprint({ ui: scene.ui, intent: scene.intent, label: st?.label, renderings: Object.keys(st?.renderings || screenOf(scene)?.renderings || {}), digest: st?.digest || screenOf(scene)?.digest });
 }
 
 /* ---------- location and session ---------- */
