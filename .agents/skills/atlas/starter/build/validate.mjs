@@ -13,7 +13,7 @@
    screen with no rendering, a screen no scenario reaches. Gaps are the work list. */
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import { fileDigest } from "./digest.mjs";
 
 const ATLAS = path.resolve(import.meta.dirname, "..");
 const json = (rel, fallback) => {
@@ -182,7 +182,7 @@ for (const d of diagrams) {
   if (!then) gaps.push(`${where}: its sources have not been stamped (build/stamp.mjs); a later change to them will go unnoticed`);
   else for (const [p, digest] of Object.entries(then)) {
     const file = path.join(ROOT, p);
-    const now = fs.existsSync(file) ? crypto.createHash("sha1").update(fs.readFileSync(file)).digest("hex").slice(0, 12) : "gone";
+    const now = fileDigest(file);
     if (now !== digest) gaps.push(`${where}: source ${p} changed since the diagram was last checked against it`);
   }
 }

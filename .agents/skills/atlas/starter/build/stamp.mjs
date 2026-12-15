@@ -7,7 +7,7 @@
    Do not stamp to silence the check. Writes data/derived/diagram-basis.json. */
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
+import { fileDigest } from "./digest.mjs";
 
 const ATLAS = path.resolve(import.meta.dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(ATLAS, "atlas.config.json"), "utf8"));
@@ -20,7 +20,7 @@ for (const d of diagrams) {
   if (only.length && !only.includes(d.id)) continue;
   const paths = new Set();
   for (const s of [...(d.sources || []), ...(d.nodes || []).flatMap((n) => n.sources || []), ...(d.edges || []).flatMap((e) => e.sources || [])]) if (s.path) paths.add(s.path.split("#")[0]);
-  basis[d.id] = Object.fromEntries([...paths].sort().map((p) => { const f = path.join(ROOT, p); return [p, fs.existsSync(f) ? crypto.createHash("sha1").update(fs.readFileSync(f)).digest("hex").slice(0, 12) : "gone"]; }));
+  basis[d.id] = Object.fromEntries([...paths].sort().map((p) => { const f = path.join(ROOT, p); return [p, fileDigest(f)]; }));
   console.log(`${d.id}: ${paths.size} sources stamped`);
 }
 const file = path.join(ATLAS, "data", "derived", "diagram-basis.json");
