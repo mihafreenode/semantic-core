@@ -137,9 +137,17 @@ Merge the passes. Join findings that are one problem. Before a finding goes to a
 
 Write the result to `data/findings/findings.json`. Decisions go to the owner as questions with the options and what each changes. Never settle one by assumption to keep the loop moving.
 
+Then group the findings into `data/findings/queue.json`, so the person decides each thing once:
+
+- Join findings, and measured patterns, that one answer would settle: a shared component, a root cause, a convention, a product question. Forty findings about one table rule are one question.
+- For each group, look for an answer the project has already accepted: a recorded decision, an accepted design rule, the behaviour of the shipped product. Cite it under `answeredBy`; the group then asks for a confirmation. Where the sources disagree or say nothing, it asks for a decision, with the options and what each changes.
+- Give two or three examples that show the problem best and list every scene it touches, so that the answer can be applied everywhere at once.
+- Order the groups by the attention they save: findings and patterns joined times scenes touched.
+- Say on every finding what it was checked against (`seen`). A finding from a drawing or from reading code is a claim about the design; only one seen on the running application is a claim about the product.
+
 ## 6. Verdict
 
-The person opens the atlas and answers each finding with one click: agree, not a problem, intended, needs a decision. The verdict is theirs and lives with the review, not with the findings.
+The person opens the atlas and answers each finding with one click: agree, not a problem, intended, needs a decision. The verdict is theirs and lives with the review, not with the findings. With a decision queue, they answer a group once under "Decisions to make", and the answer becomes the verdict of every finding in the group that has none of its own; a single finding can still be answered differently on its scene. Measure the queue by the answers it saves: findings joined against questions asked.
 
 What each verdict becomes:
 

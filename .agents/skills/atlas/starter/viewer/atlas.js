@@ -5,6 +5,8 @@
    project-specific fact arrives as data. */
 
 import { draw as drawDiagram, KINDS as DIAGRAM_KINDS } from "./diagrams.js";
+import { markFingerprint } from "./fingerprint.js";
+import { groupIndex, verdictFor, groupState, seenOf, SEEN } from "./queue.js";
 
 const BASE = new URL("..", import.meta.url);          // the atlas directory
 const el = (tag, attrs = {}, ...kids) => {
@@ -44,6 +46,9 @@ async function load() {
     getJson("data/findings/findings.json", []),
   ]);
   A.findings = findings;
+  /* findings grouped into questions answered once; absent until a reviewer writes one */
+  A.queue = await getJson("data/findings/queue.json", { groups: [] });
+  A.qIndex = groupIndex(A.queue);
   A.diagrams = await getJson("data/curated/diagrams.json", []);
   A.counterparts = await getJson("data/curated/counterparts.json", { pairs: [] });
   /* measured differences between renderings and widths; absent until the probe has run */
@@ -98,6 +103,8 @@ async function load() {
 const DIFFERENCE_KINDS = ["layout-transform", "lost-at-width", "structure-differs", "content-differs", "breakpoint", "clipped", "overflow", "misaligned", "viewport-only", "never-enabled", "still-there", "action-not-from-here", "action-not-offered", "height-differs", "small-targets", "mirror-undrawn", "mirror-differs", "unmeasured"];
 const factsOfScene = (scene) => (A.facts || []).filter((f) => resolveId(f.scene) === scene.id || f.scene === scene.screen);
 const factsOfScreen = (id) => (A.facts || []).filter((f) => resolveId(f.scene).split(A.config.sceneSeparator || "--")[0] === id);
+/* A finding's verdict: its own, else the one given to its group in the decision queue. */
+const verdictOf = (f) => verdictFor(f, A.review.verdicts, A.qIndex);
 const sceneIdOf = (screen, state) => (state ? `${screen}${A.config.sceneSeparator || "--"}${state}` : screen);
 const resolveId = (id) => { let x = id, n = 0; while (A.aliases?.[x] && n++ < 8) x = A.aliases[x]; return x; };
 const sceneOf = (id) => A.scenes.get(resolveId(id));
@@ -112,14 +119,10 @@ const renderingOf = (scene, rid) => (stateOf(scene)?.renderings || screenOf(scen
 /* A link end may name a screen or a scene. */
 const endScreen = (id) => (A.screens.has(resolveId(id)) ? resolveId(id) : sceneOf(id)?.screen);
 
-/* What a review mark was given to: when this changes, the mark is shown as stale, never silently kept or dropped. */
+/* What a review mark was given to (fingerprint.js): when this changes, the mark is shown as stale. */
 function fingerprint(scene) {
   const st = stateOf(scene);
-  /* Content only, no identities: renaming a scene is not a change to what was reviewed. */
-  const body = JSON.stringify([scene.ui || null, scene.intent || null, st?.label || null, Object.keys(st?.renderings || screenOf(scene)?.renderings || {}).sort(), st?.digest || screenOf(scene)?.digest || null]);
-  let h = 5381;
-  for (let i = 0; i < body.length; i++) h = ((h << 5) + h + body.charCodeAt(i)) >>> 0;
-  return h.toString(36);
+  return markFingerprint({ ui: scene.ui, intent: scene.intent, label: st?.label, renderings: Object.keys(st?.renderings || screenOf(scene)?.renderings || {}), digest: st?.digest || screenOf(scene)?.digest });
 }
 
 /* ---------- location and session ---------- */
@@ -134,6 +137,7 @@ function parseHash() {
   loc.scenario = null; loc.scene = null; loc.step = 0;
   if (p[0] === "run" && p[1]) { loc.view = "run"; loc.scenario = p[1]; loc.step = Math.max(0, Number(p[2] || 1) - 1); }
   else if (p[0] === "scene" && p[1]) { loc.view = "scene"; loc.scene = p[1]; }
+  else if (p[0] === "queue") { loc.view = "queue"; }
   else if (p[0] === "diagram" && p[1]) { loc.view = "diagram"; loc.diagram = p[1]; loc.node = q.get("node"); }
   else { loc.view = "map"; loc.scenario = q.get("scenario"); }
 }
@@ -325,6 +329,10 @@ function renderRail() {
   const byArea = new Map();
   for (const s of A.scenarios) { if (!byArea.has(s.area)) byArea.set(s.area, []); byArea.get(s.area).push(s); }
   const kids = [el("a", { class: "rail-map" + (loc.view === "map" && !loc.scenario ? " on" : ""), href: "#/map", text: "Map of everything" })];
+  if ((A.queue.groups || []).length) {
+    const open = A.queue.groups.filter((g) => groupState(g, A.review.verdicts) !== "answered").length;
+    kids.push(el("a", { class: "rail-map" + (loc.view === "queue" ? " on" : ""), href: "#/queue", text: `Decisions to make (${open} of ${A.queue.groups.length} open)` }));
+  }
   if ((A.diagrams || []).length) {
     kids.push(el("h2", { text: "The bigger picture" }));
     for (const d of A.diagrams) kids.push(el("div", { class: "rail-item" + (loc.view === "diagram" && loc.diagram === d.id ? " on" : "") },
@@ -408,10 +416,10 @@ function card(s, steps) {
   const talk = scenes.reduce((n, sc) => n + commentsFor(sc.id).filter((c) => c.status !== "resolved").length, 0);
   const has = (rid) => scenes.some((sc) => renderingOf(sc, rid));
   const diffs = factsOfScreen(s.id).filter((f) => !f.explained).length;
-  const waiting = (A.findings || []).filter((f) => !A.review.verdicts[f.id] && scenes.some((sc) => sc.id === resolveId(f.scene))).length;
+  const waiting = (A.findings || []).filter((f) => !verdictOf(f) && scenes.some((sc) => sc.id === resolveId(f.scene))).length;
   const flt = session.filter || "all";
   const off = (flt === "differences" && !diffs) || (flt === "findings" && !waiting) || (flt === "either" && !diffs && !waiting);
-  const first = (flt !== "all" && scenes.find((sc) => factsOfScene(sc).some((f) => !f.explained) || (A.findings || []).some((f) => !A.review.verdicts[f.id] && resolveId(f.scene) === sc.id))) || scenes.find((sc) => A.config.renderings.some((r) => renderingOf(sc, r.id))) || scenes[0];
+  const first = (flt !== "all" && scenes.find((sc) => factsOfScene(sc).some((f) => !f.explained) || (A.findings || []).some((f) => !verdictOf(f) && resolveId(f.scene) === sc.id))) || scenes.find((sc) => A.config.renderings.some((r) => renderingOf(sc, r.id))) || scenes[0];
   return el("a", { class: "card" + (off ? " filtered-out" : "") + (steps ? " on-path" : "") + (first && !A.config.renderings.some((r) => has(r.id)) ? " undrawn" : ""), href: `#/scene/${encodeURIComponent(first.id)}?r=${loc.r}&vp=${loc.vp}`, "data-screen": s.id, title: s.id },
     steps ? el("span", { class: "steps", text: steps.join(" · ") }) : null,
     s.thumb ? el("img", { class: "thumb", src: "/" + s.thumb, alt: "", loading: "lazy" }) : el("div", { class: "thumb none", text: s.kind || "" }),
@@ -469,11 +477,11 @@ function renderMapSide(scenario) {
         el("dt", { text: "Need change" }), el("dd", { text: String(marks.filter((m) => m?.mark === "needs-change").length) }),
         el("dt", { text: "Changed since review" }), el("dd", { text: String(marks.filter((m) => m?.stale).length) }),
         el("dt", { text: "Open comments" }), el("dd", { text: String(open.length) }),
-        ...((A.findings || []).length ? [el("dt", { text: "Agent findings" }), el("dd", { text: `${A.findings.length}, ${A.findings.filter((f) => !A.review.verdicts[f.id]).length} waiting` })] : []),
+        ...((A.findings || []).length ? [el("dt", { text: "Agent findings" }), el("dd", { text: `${A.findings.length}, ${A.findings.filter((f) => !verdictOf(f)).length} waiting` })] : []),
         el("dt", { text: "Detached" }), el("dd", { text: String(orphan.length), title: "comments or marks whose scene is no longer in the atlas; they are kept" })),
       ...(() => {
         const waiting = new Map();
-        for (const f of A.findings || []) if (!A.review.verdicts[f.id]) { const id = resolveId(f.scene); waiting.set(id, (waiting.get(id) || 0) + 1); }
+        for (const f of A.findings || []) if (!verdictOf(f)) { const id = resolveId(f.scene); waiting.set(id, (waiting.get(id) || 0) + 1); }
         if (!waiting.size) return [];
         return [el("h3", { text: "Findings waiting for you" }), el("ul", { class: "onward" }, ...[...waiting].sort((x, y) => y[1] - x[1]).map(([id, n]) => { const sc = sceneOf(id); return el("li", {}, el("a", { href: `#/scene/${encodeURIComponent(id)}?r=${loc.r}&vp=${loc.vp}`, text: sc ? sceneTitle(sc) : id }), el("span", { class: "quiet", text: ` · ${n}` })); }))];
       })(),
@@ -639,22 +647,24 @@ function renderSide(scene, scenario, step) {
   const found = (A.findings || []).filter((f) => resolveId(f.scene) === scene.id);
   if (found.length) {
     const VERDICTS = [["agree", "Agree"], ["disagree", "Not a problem"], ["intended", "Intended"], ["decide", "Needs a decision"]];
-    const open = found.filter((f) => !A.review.verdicts[f.id]).length;
+    const open = found.filter((f) => !verdictOf(f)).length;
     kids.push(el("h2", { text: `Agent findings (${open} waiting)` }), el("ul", { class: "findings" }, ...found.map((f) => {
-      const v = A.review.verdicts[f.id];
+      const own = A.review.verdicts[f.id], v = verdictOf(f), group = A.qIndex.get(f.id);
       const set = (verdict) => {
-        if (v?.verdict === verdict) delete A.review.verdicts[f.id];
-        else A.review.verdicts[f.id] = { verdict, at: new Date().toISOString(), ...(v?.note ? { note: v.note } : {}) };
+        if (own?.verdict === verdict) delete A.review.verdicts[f.id];
+        else A.review.verdicts[f.id] = { verdict, at: new Date().toISOString(), ...(own?.note ? { note: own.note } : {}) };
         saveReview(); renderSide(scene, scenario, step); renderRail();
       };
       return el("li", { class: "finding" + (v ? " judged" : "") },
         el("div", {}, el("span", { class: "link-kind", text: f.kind || "finding" }), f.needs === "decision" ? el("span", { class: "link-kind event", text: "product decision" }) : null, el("span", { class: "quiet", text: " " + [f.id, f.reviewer, f.rendering, f.pattern].filter(Boolean).join(" · ") })),
         el("p", { text: f.claim }),
+        el("p", { class: "quiet", text: "Seen on " + (seenOf(f).map((s) => SEEN[s] || s).join(" and ") || "— not stated") + "." }),
+        group ? el("p", { class: "quiet" }, el("span", { text: v?.via ? `Answered with ${group.id}: ` : `Decided with ${group.id}: ` }), el("a", { href: `#/queue?q=${encodeURIComponent(group.id)}`, text: group.question })) : null,
         f.basis ? el("p", { class: "quiet", text: "Because: " + f.basis }) : null,
         f.suggestion ? el("p", { class: "quiet", text: "Proposed: " + f.suggestion }) : null,
         (f.evidence || []).length ? el("details", {}, el("summary", { text: `evidence (${f.evidence.length})` }), el("ul", {}, ...f.evidence.map((e) => el("li", { class: "quiet" }, e.path ? el("a", { href: "/" + e.path, target: "_blank", rel: "noopener", text: e.label || e.path }) : el("span", { text: e.label || e.type || "" }), el("span", { text: e.quote ? ` “${e.quote}”` : "" }))))) : null,
         el("div", { class: "seg" }, ...VERDICTS.map(([k, label]) => el("button", { class: v?.verdict === k ? "on" : "", text: label, onclick: () => set(k) }))),
-        v ? el("input", { class: "note", placeholder: "why (optional, kept with the verdict)", value: v.note || "", onchange: (e) => { v.note = e.target.value; saveReview(); } }) : null);
+        own ? el("input", { class: "note", placeholder: "why (optional, kept with the verdict)", value: own.note || "", onchange: (e) => { own.note = e.target.value; saveReview(); } }) : null);
     })));
   }
 
@@ -708,6 +718,12 @@ function exportReview() {
     for (const c of commentsFor(id).filter((c) => c.status !== "resolved")) lines.push(`- [ ] ${c.text}  \n  _${[c.target.rendering ? c.target.rendering + " rendering" : "scene", c.target.element ? "element “" + c.target.element + "”" : null, c.target.selected ? "selected " + c.target.selected : null, c.id].filter(Boolean).join("; ")}_`);
     lines.push("");
   }
+  const answered = (A.queue.groups || []).filter((g) => A.review.verdicts[g.id]);
+  if (answered.length) {
+    lines.push("## Decisions answered in the queue", "");
+    for (const g of answered) { const v = A.review.verdicts[g.id]; lines.push(`- ${g.id}: ${g.question}  \n  _${v.verdict}${v.choice ? ": " + v.choice : ""}${v.note ? "; " + v.note : ""}; applies to ${(g.findings || []).length} finding(s) on ${(g.scenes || []).length} scene(s)_`); }
+    lines.push("");
+  }
   const a = el("a", { href: URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/markdown" })), download: "atlas-review.md" });
   document.body.append(a); a.click(); a.remove();
 }
@@ -717,7 +733,78 @@ function render() {
   document.body.dataset.view = loc.view;
   if (loc.view === "map") { $("crumbs").replaceChildren(); renderMap(); }
   else if (loc.view === "diagram") renderDiagram();
+  else if (loc.view === "queue") renderQueue();
   else renderStage();
+}
+
+/* ---------- decision queue ----------
+   The findings grouped into questions. A person answers a group once; the answer is the
+   verdict of every finding in it that has none of its own. Groups the project's evidence
+   already answers ask for a confirmation, the rest for a decision. */
+const QSTATE = { decide: "Needs a decision", confirm: "Answered by the evidence: confirm", answered: "Answered" };
+function renderQueue() {
+  frames.clear();
+  const main = $("main"), side = $("side");
+  const q = new URLSearchParams(location.hash.split("?")[1] || "");
+  const pick = q.get("q");
+  const fState = session.qState || "open", fSeen = session.qSeen || "any";
+  const findingsOf = (g) => (g.findings || []).map((id) => (A.findings || []).find((f) => f.id === id)).filter(Boolean);
+  const seenIn = (g) => new Set(findingsOf(g).flatMap(seenOf));
+  const order = { decide: 0, confirm: 1, answered: 2 };
+  const all = [...(A.queue.groups || [])].sort((a, b) => order[groupState(a, A.review.verdicts)] - order[groupState(b, A.review.verdicts)]);
+  const shown = all.filter((g) => {
+    const st = groupState(g, A.review.verdicts);
+    if (fState === "open" && st === "answered") return false;
+    if (fState !== "open" && fState !== "all" && st !== fState) return false;
+    /* drawing and code: findings not yet confirmed on the running application */
+    const s = seenIn(g);
+    if (fSeen === "running" && !s.has("running")) return false;
+    if ((fSeen === "drawing" || fSeen === "code") && (!s.has(fSeen) || s.has("running"))) return false;
+    if (fSeen === "unstated" && s.size) return false;
+    return true;
+  });
+  const chips = (label, key, cur, items) => el("div", { class: "seg filter", role: "group", "aria-label": label }, ...items.map(([k, text]) => el("button", { class: cur === k ? "on" : "", "aria-pressed": String(cur === k), text, onclick: () => { session[key] = k; sessionStorage.setItem("atlas.session", JSON.stringify(session)); renderQueue(); } })));
+  $("crumbs").replaceChildren(el("span", { text: "Decisions to make" }));
+  const count = (st) => all.filter((g) => groupState(g, A.review.verdicts) === st).length;
+  main.replaceChildren(el("div", { class: "queue" },
+    el("h1", { text: "Decisions to make" }),
+    el("p", { text: `${all.length} questions join ${(A.findings || []).filter((f) => A.qIndex.has(f.id)).length} of ${(A.findings || []).length} findings: ${count("decide")} need a decision, ${count("confirm")} are answered by the evidence and need a confirmation, ${count("answered")} are answered. An answer here is the verdict of every finding in the group that has none of its own.` }),
+    chips("Show questions", "qState", fState, [["open", "Open"], ["decide", "Needs a decision"], ["confirm", "To confirm"], ["answered", "Answered"], ["all", "All"]]),
+    chips("Findings seen on", "qSeen", fSeen, [["any", "Any basis"], ["drawing", "On drawings, not the app"], ["code", "From code read, not the app"], ["running", "Seen on the running app"], ["unstated", "Basis not stated"]]),
+    el("p", { class: "quiet", text: `Showing ${shown.length} of ${all.length}.` }),
+    ...shown.map((g) => queueCard(g, findingsOf(g), g.id === pick))));
+  if (pick) document.getElementById("q-" + pick)?.scrollIntoView({ block: "start" });
+  side.replaceChildren(el("h2", { text: "How to answer" }),
+    el("p", { text: "Read the question, the examples and the evidence, then answer once. Agree accepts the recommendation; pick an option when there are several. Not a problem, Intended and Needs a decision mean what they mean on a single finding." }),
+    el("p", { class: "quiet", text: "Every entry here is a reviewing agent's proposal. A finding's own verdict, given on its scene, always wins over the group's." }));
+}
+function queueCard(g, members, open) {
+  const v = A.review.verdicts[g.id], st = groupState(g, A.review.verdicts);
+  const set = (verdict, choice) => {
+    if (v?.verdict === verdict && (v.choice || null) === (choice || null)) delete A.review.verdicts[g.id];
+    else A.review.verdicts[g.id] = { verdict, at: new Date().toISOString(), ...(choice ? { choice } : {}), ...(v?.note ? { note: v.note } : {}) };
+    saveReview(); renderQueue(); renderRail();
+  };
+  const scenes = (g.scenes || []).map((id) => sceneOf(id)).filter(Boolean);
+  const seen = [...new Set(members.flatMap(seenOf))];
+  const evid = (list) => el("ul", {}, ...list.map((e) => el("li", { class: "quiet" }, e.path ? el("a", { href: "/" + e.path, target: "_blank", rel: "noopener", text: e.label || e.path }) : el("span", { text: e.label || "" }), el("span", { text: e.note ? " — " + e.note : "" }))));
+  const opt = (o) => (typeof o === "string" ? o : o.label);
+  return el("section", { class: "qcard finding" + (v ? " judged" : ""), id: "q-" + g.id },
+    el("div", {}, el("span", { class: "link-kind" + (st === "decide" ? " event" : ""), text: QSTATE[st] }), el("span", { class: "quiet", text: " " + [g.id, g.kind, g.decider, `${members.length} finding(s)`, (g.patterns || []).length ? `${g.patterns.length} measured pattern(s)` : null, (g.questions || []).length ? `${g.questions.length} open question(s)` : null, `${scenes.length} scene(s)`, seen.length ? "seen on " + seen.map((s) => SEEN[s] || s).join(", ") : "basis not stated"].filter(Boolean).join(" · ") })),
+    el("h2", { text: g.question }),
+    g.recommendation ? el("p", {}, el("strong", { text: "Recommended: " }), el("span", { text: g.recommendation })) : null,
+    (g.answeredBy || []).length ? el("div", {}, el("p", { class: "quiet", text: "Answered by:" }), evid(g.answeredBy)) : null,
+    (g.examples || []).length ? el("ul", { class: "onward" }, ...g.examples.map((e) => el("li", {}, el("a", { href: `#/scene/${encodeURIComponent(resolveId(e.scene))}`, text: sceneOf(e.scene) ? sceneTitle(sceneOf(e.scene)) : e.scene }), el("span", { class: "quiet", text: " — " + e.what })))) : null,
+    el("div", { class: "seg" },
+      ...((g.options || []).length > 1 ? g.options.map((o) => el("button", { class: v?.choice === opt(o) ? "on" : "", text: opt(o), title: typeof o === "string" ? "" : o.changes || "", onclick: () => set("agree", opt(o)) })) : [el("button", { class: v?.verdict === "agree" && !v.choice ? "on" : "", text: "Agree", onclick: () => set("agree") })]),
+      ...[["disagree", "Not a problem"], ["intended", "Intended"], ["decide", "Needs a decision"]].map(([k, label]) => el("button", { class: v?.verdict === k ? "on" : "", text: label, onclick: () => set(k) }))),
+    v ? el("input", { class: "note", placeholder: "why (optional, kept with the answer)", value: v.note || "", onchange: (e) => { v.note = e.target.value; saveReview(); } }) : null,
+    el("details", open ? { open: true } : {}, el("summary", { text: "Findings, scenes and evidence" }),
+      members.length ? el("ul", { class: "findings" }, ...members.map((f) => { const own = A.review.verdicts[f.id]; return el("li", { class: "quiet" }, el("a", { href: `#/scene/${encodeURIComponent(resolveId(f.scene))}`, text: f.id }), el("span", { text: " " + f.claim + (own ? ` (own verdict: ${own.verdict})` : "") })); })) : null,
+      (g.patterns || []).length ? el("p", { class: "quiet", text: "Measured patterns: " + g.patterns.join(" | ") }) : null,
+      (g.questions || []).length ? el("ul", {}, ...g.questions.map((x) => el("li", { class: "quiet", text: "Open question: " + x }))) : null,
+      scenes.length ? el("p", { class: "quiet" }, el("span", { text: "Scenes: " }), ...scenes.flatMap((sc, i) => [i ? ", " : "", el("a", { href: `#/scene/${encodeURIComponent(sc.id)}`, text: sceneTitle(sc) })])) : null,
+      (g.evidence || []).length ? evid(g.evidence) : null));
 }
 
 /* ---------- diagrams ---------- */

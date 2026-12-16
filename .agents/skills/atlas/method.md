@@ -67,7 +67,7 @@ A refresh can change what the atlas knows. It cannot change what somebody decide
 - A scene's default id is its screen id and state key joined. Authored scenes that add view state get their own id.
 - An id is not derived from a file path, a component name, a route or a position in a list. Those move.
 - When an id has to change, add the old id to the alias table. Comments, marks, steps, links and decisions follow the alias.
-- A review mark remembers a fingerprint of what was reviewed: the content of the scene and of its drawings, not its name. When the content changes, the mark is shown as stale and the reviewer looks again. A rename is not a change.
+- A review mark remembers a fingerprint of what was reviewed: the content of the scene and of its drawings, not its name. When the content changes, the mark is shown as stale and the reviewer looks again. A rename is not a change, and neither is the way a checkout stores line endings: a digest that changes with the machine it was computed on makes every mark stale for a reviewer on another one.
 - Anything left pointing at an identity that no longer exists is an error the check reports, and is kept. The check must not register a broken scene "so that the rest still works": tolerating the break hides every step, comment and mark that depends on it.
 
 *Failure prevented:* a renamed component silently detaching the comments made on its screen; or a review mark that still says "reviewed" over a drawing that has since changed.
@@ -158,6 +158,8 @@ What each can settle:
 
 - A passing measurement is never reported as good design. Say "no measured fault", and say which rendering was measured.
 - A finding is a proposal until a person answers it. It is not written into the curated layer and it changes no drawing.
+- A person decides each thing once. Findings that one answer settles are grouped into a question (`data/findings/queue.json`), and the answer to the question is the verdict of each of them; a finding answered on its own keeps its own verdict.
+- A finding says what it was checked against: a static drawing, code read, or the running application. Only the last says anything about how the product behaves, and the atlas can show the findings that have not reached it yet.
 - A finding quotes what is visible and names the statement of intent or lifecycle it rests on. Without the first it is an opinion; without the second it is taste.
 - A reviewer reads the decisions recorded on a scene before challenging it, and lists them. The check refuses a finding that skips one.
 - The critic is not the designer and not the builder, and is asked to challenge the mock as well as the build.
