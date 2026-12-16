@@ -1,0 +1,11 @@
+{
+  "call": "ILoanDesk.ListAsync",
+  "arguments": [
+    null
+  ],
+  "result": {
+    "Loans": [],
+    "MayRenew": true
+  },
+  "origin": "recorded from the application\u0027s own service"
+}

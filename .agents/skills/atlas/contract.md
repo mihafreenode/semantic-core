@@ -54,6 +54,7 @@ Every path inside the data is relative to `serveRoot`, the directory the server 
 - `watch`: directories outside the atlas whose changes should reload the open viewer (the mocks).
 - `textTypes`: extensions of source files the atlas links to, served as plain text.
 - `renderings[].hide`: selectors of page chrome to hide anywhere in the page. `hideInside`: the same, inside the isolated element only. `css`: extra rules for the framed page. `flatten: false` turns off flattening of the path to an isolated element.
+- `renderings[].evidence`: the path, from the atlas directory, of an evidence manifest written by a rendering provider (`rendering/contract.md`). Such a rendering has no targets in the inventory: its pages are the ones the manifest lists, per scene, and the viewer shows beside each how it was made and within what limits. The validator counts its coverage separately and does not list it among missing drawings.
 - `frames`: per page family, the same keys; a rendering target names its family with `frame`.
 - `selection`: what counts as a selectable row in a framed page, and which cell holds its readable key. A row may also carry `data-key`.
 
@@ -243,7 +244,7 @@ A person's answers to agent findings are kept here too, under `verdicts`:
 
 ## data/derived/probe.json and facts.json
 
-Written by `viewer/probe.html` (through the server) and `build/facts.mjs`. Per scene, rendering and viewport: horizontal overflow, clipped text, every visible control with its label and whether it is enabled, and, at the first viewport, the visible text top to bottom, headings, repeated sentences and a word count. `facts.json` lists what is worth a look, each fact with a `kind`, the scene and the rendering. At every viewport the probe also records `structure` (tables with their mode `table`, `stacked` or `scrolls` and their visible headings, card groups, labels, help, used width, height) and, for the first viewport's frame, `breakpoints`: the widths at which the structure changes. A fact may carry `viewport`, `pattern` (the same wording on every scene that shows it), `sharedWith` (how many scenes) and `explained` (the recorded adaptation that covers it). Both are overwritten on every run and carry no judgment.
+Written by `viewer/probe.html` (through the server) and `build/facts.mjs`. Per scene, rendering and viewport: horizontal overflow, clipped text, every visible control with its label and whether it is enabled, and, at the first viewport, the visible text top to bottom, headings, repeated sentences and a word count. `facts.json` lists what is worth a look, each fact with a `kind`, the scene and the rendering. At every viewport the probe also records `structure` (tables with their mode `table`, `stacked` or `scrolls` and their visible headings, card groups, labels, help, used width, height) and, for the first viewport's frame, `breakpoints`: the widths at which the structure changes. A fact may carry `viewport`, `pattern` (the same wording on every scene that shows it), `sharedWith` (how many scenes) and `explained` (the recorded adaptation that covers it). With more than two renderings, every pair is compared and a fact that compares two carries `between`, the two rendering ids. Both are overwritten on every run and carry no judgment.
 
 A responsive change the owner has confirmed is recorded once and covers every matching fact:
 

@@ -49,6 +49,17 @@ async function load() {
   /* measured differences between renderings and widths; absent until the probe has run */
   A.facts = ((await getJson("data/derived/facts.json", { facts: [] })).facts || []).filter((f) => f.scene && DIFFERENCE_KINDS.includes(f.kind));
   A.config = config; A.aliases = aliases; A.problems = [];
+  /* A rendering may come from evidence instead of the inventory: a manifest written by whatever drew the
+     scenes (the application itself with fixture data, a recording of the running application), one page
+     per scene beside it. The manifest says how each page was made and what it cannot show. */
+  A.evidence = {};
+  for (const r of config.renderings) {
+    if (!r.evidence) continue;
+    const manifest = await getJson(r.evidence, null);
+    if (!manifest) continue;
+    const dir = new URL(r.evidence.replace(/[^/]*$/, ""), BASE).pathname.replace(/^\//, "");
+    A.evidence[r.id] = { manifest, dir, scenes: new Map((manifest.scenes || []).filter((x) => x.file).map((x) => [x.scene, x])) };
+  }
   A.screens = new Map(inventory.screens.map((s) => [s.id, s]));
   A.derivedAt = inventory.derived;
 
@@ -93,7 +104,11 @@ const sceneOf = (id) => A.scenes.get(resolveId(id));
 const screenOf = (scene) => A.screens.get(scene.screen);
 const stateOf = (scene) => (screenOf(scene)?.states || []).find((s) => s.key === scene.state) || null;
 const sceneTitle = (scene) => scene.title || [screenOf(scene)?.name || scene.screen, stateOf(scene)?.label].filter(Boolean).join(" — ");
-const renderingOf = (scene, rid) => (stateOf(scene)?.renderings || screenOf(scene)?.renderings || {})[rid] || null;
+const evidenceOf = (scene, rid) => {
+  const source = A.evidence?.[rid]; const entry = source?.scenes.get(scene.id);
+  return entry ? { url: source.dir + entry.file, evidence: entry, manifest: source.manifest } : null;
+};
+const renderingOf = (scene, rid) => (stateOf(scene)?.renderings || screenOf(scene)?.renderings || {})[rid] || evidenceOf(scene, rid);
 /* A link end may name a screen or a scene. */
 const endScreen = (id) => (A.screens.has(resolveId(id)) ? resolveId(id) : sceneOf(id)?.screen);
 
@@ -167,14 +182,31 @@ const markFor = (scene) => {
 let picking = null;      // a callback while the reviewer is choosing an element to comment on
 const frames = new Set();
 
+/* How a page of evidence was made, said beside the page: a drawing made from fixture data must never be
+   read as a run of the whole application. */
+function evidenceNote(target) {
+  const m = target.manifest, e = target.evidence;
+  const kind = m.kind === "live" ? "Recorded from the running application" : "Drawn by the application's own code from fixture data, not an end-to-end run";
+  const problems = e.problems || [];
+  return el("details", { class: "evidence" + (problems.length ? " bad" : "") },
+    el("summary", { text: kind + (problems.length ? ` · ${problems.length} problem${problems.length > 1 ? "s" : ""}` : "") }),
+    el("dl", {},
+      el("dt", { text: "How" }), el("dd", { text: m.mechanism || m.provider || "not stated" }),
+      el("dt", { text: "State" }), el("dd", { text: [e.state, e.path].filter(Boolean).join(" at ") || "not stated" }),
+      el("dt", { text: "Build" }), el("dd", { text: [m.commit, m.capturedAt].filter(Boolean).join(" · ") || "not stated" }),
+      ...(problems.length ? [el("dt", { text: "Problems" }), el("dd", { text: problems.join("; ") })] : []),
+      ...((m.fidelity || []).length ? [el("dt", { text: "Limits" }), el("dd", {}, el("ul", {}, ...m.fidelity.map((x) => el("li", { text: x }))))] : [])));
+}
+
 function frameFor(scene, rid, viewport, { overlay = false } = {}) {
   const rendering = A.config.renderings.find((r) => r.id === rid);
   const target = renderingOf(scene, rid);
   const box = el("section", { class: "frame" + (overlay ? " overlay" : ""), "data-rendering": rid });
   box.append(el("header", { class: "frame-head" }, el("span", { class: "tag", text: rendering.label }), el("span", { class: "frame-title", text: overlay ? sceneTitle(scene) : "" }),
     target ? el("a", { class: "open", href: "/" + target.url + (target.hash ? "#" + target.hash : target.isolate ? "#" + target.isolate : ""), target: "_blank", rel: "noopener", text: "open source ↗" }) : null));
+  if (target?.evidence) box.append(evidenceNote(target));
   if (!target) {
-    const why = screenOf(scene)?.missing?.[rid] || screenOf(scene)?.missing?.["*"];
+    const why = screenOf(scene)?.missing?.[rid] || screenOf(scene)?.missing?.["*"] || (rendering.evidence ? (A.evidence[rid] ? "This scene is not among the ones this evidence covers." : "No evidence has been produced for this rendering yet.") : null);
     box.append(el("div", { class: "absent" }, el("strong", { text: `No ${rendering.label.toLowerCase()} rendering of this scene.` }), why ? el("p", { text: why }) : null));
     return box;
   }
@@ -282,7 +314,7 @@ function renderBar() {
   const seg = (host, items, current, set) => {
     host.replaceChildren(...items.map((it) => el("button", { class: "seg-btn" + (it.id === current ? " on" : ""), "aria-pressed": String(it.id === current), text: it.label, onclick: () => set(it.id) })));
   };
-  seg($("rendering"), [...A.config.renderings, { id: "both", label: "Both" }], loc.r, (id) => { localStorage.setItem("atlas.r", id); loc.r = id; go(here()); });
+  seg($("rendering"), [...A.config.renderings, { id: "both", label: A.config.renderings.length > 2 ? "All" : "Both" }], loc.r, (id) => { localStorage.setItem("atlas.r", id); loc.r = id; go(here()); });
   seg($("viewport"), A.config.viewports, loc.vp, (id) => { localStorage.setItem("atlas.vp", id); loc.vp = id; go(here()); });
   $("brand").textContent = A.config.title || "Atlas";
   document.title = A.config.title || "Atlas";

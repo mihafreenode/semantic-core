@@ -1,0 +1,51 @@
+{
+  "provider": "LendingDesk.AtlasRender",
+  "kind": "fixture",
+  "mechanism": "The application\u0027s own entry point started in the integration test host (WebApplicationFactory) with its data service wrapped by a recording seam and its clock replaced through ConfigureTestServices, over storage in a temporary folder. A scene is the server\u0027s prerendered answer, or the page as a browser held it after the scene\u0027s steps; scripts are removed from the saved page.",
+  "fidelity": [
+    "The application\u0027s own pages, layout, components and stylesheets.",
+    "A prerendered scene ran no script: nothing drawn after the first render or by script is in it.",
+    "A scene in state \u0027seed\u0027 or \u0027record:*\u0027 was answered by the application\u0027s own services; \u0027replay:*\u0027 only by recorded fixtures.",
+    "Outbound HTTP is refused; every socket and name lookup is recorded in the manifest.",
+    "Not an end-to-end run: the deployed database engine, identity provider and integrations were not involved."
+  ],
+  "commit": "unknown",
+  "capturedAt": "2026-12-15T17:54:26.0256638\u002B00:00",
+  "clock": "2026-12-15T17:52:37.3829876\u002B00:00",
+  "startupMilliseconds": 280,
+  "totalMilliseconds": 1673,
+  "hostedServicesKept": [
+    "DataProtectionHostedService",
+    "GenericWebHostService"
+  ],
+  "hostedServicesRemoved": [],
+  "startupNetwork": [],
+  "scenes": [
+    {
+      "scene": "desk.loans--empty",
+      "path": "/loans",
+      "state": "record:empty",
+      "status": 200,
+      "ok": true,
+      "milliseconds": 391,
+      "bytes": 3550,
+      "file": "desk.loans--empty.html",
+      "problems": [],
+      "network": [],
+      "capture": "prerender"
+    },
+    {
+      "scene": "desk.loans--listed",
+      "path": "/loans",
+      "state": "record:two",
+      "status": 200,
+      "ok": true,
+      "milliseconds": 48,
+      "bytes": 4070,
+      "file": "desk.loans--listed.html",
+      "problems": [],
+      "network": [],
+      "capture": "prerender"
+    }
+  ]
+}

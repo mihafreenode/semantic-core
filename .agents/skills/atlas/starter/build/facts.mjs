@@ -69,6 +69,8 @@ for (const [id, entry] of Object.entries(probe.scenes)) for (const [rid, per] of
   if (m.unmeasured || (!m.error && !(m.lines || []).length && !(m.controls || []).length)) { unmeasuredList.push([id, rid, vp, m.unmeasured || "nothing visible"]); per[vp] = { error: "unmeasured" }; }
 }
 const add = (kind, scene, rendering, detail, extra = {}) => facts.push({ kind, scene, rendering, detail, ...extra });
+const addFact = add;
+const pairsOf = (ids) => ids.flatMap((a, i) => ids.slice(i + 1).map((b) => [a, b]));
 
 /* A static mock often disables every control so that nothing can be clicked. Such a
    rendering says nothing about which controls are available in which state. */
@@ -114,11 +116,11 @@ for (const [id, entry] of Object.entries(probe.scenes)) {
     byScreen.get(key).push({ id, controls: base.controls || [] });
   }
   /* what one rendering offers and the other does not */
-  const rids = Object.keys(entry.renderings).filter((r) => !entry.renderings[r][first]?.error);
-  if (rids.length === 2) {
-    const [a, b] = rids.map((r) => new Set((entry.renderings[r][first].controls || []).filter((c) => /button/.test(c.kind)).map((c) => norm(c.label)).filter(Boolean)));
+  const rids = Object.keys(entry.renderings).filter((r) => entry.renderings[r][first] && !entry.renderings[r][first].error);
+  for (const [ra, rb] of pairsOf(rids)) {
+    const [a, b] = [ra, rb].map((r) => new Set((entry.renderings[r][first].controls || []).filter((c) => /button/.test(c.kind)).map((c) => norm(c.label)).filter(Boolean)));
     const onlyA = [...a].filter((x) => !b.has(x)), onlyB = [...b].filter((x) => !a.has(x));
-    if (onlyA.length || onlyB.length) add("rendering-differs", id, null, `${rids[0]} only: ${onlyA.join(" | ") || "—"}; ${rids[1]} only: ${onlyB.join(" | ") || "—"}`);
+    if (onlyA.length || onlyB.length) add("rendering-differs", id, null, `${ra} only: ${onlyA.join(" | ") || "—"}; ${rb} only: ${onlyB.join(" | ") || "—"}`, { between: [ra, rb] });
   }
 }
 
@@ -153,8 +155,8 @@ for (const [id, entry] of Object.entries(probe.scenes)) {
     }
     for (const b of wide.breakpoints || []) { const k = rid + "|" + b.between[0]; (bpTally[k] ||= []).push(id); }
   }
-  if (rids.length === 2) {
-    const [ra, rb] = rids;
+  for (const [ra, rb] of pairsOf(rids)) {
+    const add = (kind, scene, rid, text, extra = {}) => addFact(kind, scene, rid, text, { between: [ra, rb], ...extra });
     for (const vp of vps) {
       const a = entry.renderings[ra][vp]?.structure, b = entry.renderings[rb][vp]?.structure; if (!a || !b) continue;
       if (tableSig(a) !== tableSig(b)) add("structure-differs", id, null, `at ${vp}: ${ra} lays its table(s) out as ${tableSig(a)}, ${rb} as ${tableSig(b)}`, { viewport: vp, pattern: `table ${tableSig(a)} vs ${tableSig(b)} at ${vp}` });

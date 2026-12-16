@@ -79,8 +79,10 @@ for (const s of screens.values()) {
       if (html === null) { errors.push(`${id}: ${rid} rendering file is missing: ${t.url}`); continue; }
       if (t.isolate && !html.includes(`id="${t.isolate}"`)) errors.push(`${id}: ${rid} rendering has no element with id ${t.isolate} in ${t.url}`);
     }
-    const missing = renderingIds.filter((r) => !renderings[r]);
-    if (missing.length === renderingIds.length) gaps.push(`no rendering at all: ${id}${s.missing?.["*"] ? " (reason recorded)" : " (no reason recorded)"}`);
+    /* a rendering fed by evidence is counted where its manifest is read, below */
+    const drawnIds = config.renderings.filter((r) => !r.evidence).map((r) => r.id);
+    const missing = drawnIds.filter((r) => !renderings[r]);
+    if (missing.length === drawnIds.length) gaps.push(`no rendering at all: ${id}${s.missing?.["*"] ? " (reason recorded)" : " (no reason recorded)"}`);
     else if (missing.length) gaps.push(`${id}: no ${missing.join(", ")} rendering`);
   }
   if (s.thumb && !fs.existsSync(path.join(ROOT, s.thumb))) errors.push(`${s.id}: thumbnail is missing: ${s.thumb}`);
@@ -231,6 +233,26 @@ const waiting = findings.filter((f) => !(review.verdicts || {})[f.id]).length;
 if (findings.length) console.log(`${findings.length} findings, ${waiting} waiting for a verdict`);
 console.log(`${screens.size} screens, ${scenes.size} scenes, ${curated.scenarios.length} scenarios, ${curated.links.length} links, ${curated.decisions.length} decisions, ${(review.comments || []).length} comments, ${Object.keys(review.marks || {}).length} marks`);
 if (gaps.length) console.log("\nGAPS\n" + few(gaps).map((g) => "  - " + g).join("\n"));
+/* Evidence: renderings produced by something that ran (the application with fixtures, a recording),
+   described by a manifest. A page of evidence must belong to a scene, exist, and say how it was made. */
+for (const r of config.renderings || []) {
+  if (!r.evidence) continue;
+  const manifest = json(r.evidence, null);
+  if (!manifest) { gaps.push(`rendering ${r.id}: no evidence yet at ${r.evidence}`); continue; }
+  if (!manifest.mechanism) errors.push(`rendering ${r.id}: the evidence manifest does not say how the pages were made (mechanism)`);
+  if (!["fixture", "live"].includes(manifest.kind)) errors.push(`rendering ${r.id}: the evidence manifest must say kind "fixture" or "live"`);
+  const dir = path.dirname(path.join(ATLAS, r.evidence));
+  let covered = 0;
+  for (const e of manifest.scenes || []) {
+    if (!scenes.has(e.scene)) { errors.push(`rendering ${r.id}: evidence for ${e.scene}, which is not a scene of this atlas`); continue; }
+    if (e.ok === false || (e.problems || []).length) { gaps.push(`rendering ${r.id}: ${e.scene} was produced with problems: ${(e.problems || []).join("; ").slice(0, 200)}`); continue; }
+    if (!e.file || !fs.existsSync(path.join(dir, e.file))) { errors.push(`rendering ${r.id}: ${e.scene} names a page that does not exist (${e.file})`); continue; }
+    covered++;
+  }
+  console.log(`  evidence ${r.id}: ${covered} of ${scenes.size} scenes (${manifest.kind}; ${manifest.commit || "build not stated"})`);
+  if (/dirty/.test(manifest.commit || "")) gaps.push(`rendering ${r.id}: the evidence was produced from uncommitted source (${manifest.commit})`);
+}
+
 if (errors.length) { console.error("\nERRORS\n" + errors.map((e) => "  - " + e).join("\n")); process.exit(1); }
 if (process.argv.includes("--strict") && gaps.length) process.exit(2);
 console.log("\nno errors");

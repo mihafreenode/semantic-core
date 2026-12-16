@@ -159,3 +159,10 @@ button.link { border: 0; background: none; color: var(--accent); cursor: pointer
 .swatch.k-actor{background:#fde9d0;border-color:#c7772b}.swatch.k-capability,.swatch.k-state{background:#dbe9fb;border-color:#3f74b8}.swatch.k-external,.swatch.k-note{background:#eceef1;border-color:#7b8494}.swatch.k-store{background:#e9e4f6;border-color:#6c59a8}.swatch.k-final{background:#c9d3df;border-color:#4a5566}.swatch.k-question{background:#fbefc4;border-color:#a98516}.swatch.k-allow{background:#d6efdc;border-color:#3c8a52}.swatch.k-refuse{background:#f8dad6;border-color:#b3463a}
 .filter-note{display:flex;align-items:center;gap:10px;margin-top:10px}
 .seg.filter button.on{background:#1c2430;color:#fff}
+
+/* evidence: how a rendering that was produced, not drawn by hand, came to be */
+.evidence { font-size: 12px; padding: 4px 8px; border-bottom: 1px solid var(--line); color: var(--quiet); }
+.evidence.bad summary { color: #a4380a; }
+.evidence summary { cursor: pointer; }
+.evidence dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; margin: 6px 0 2px; }
+.evidence dt { font-weight: 600; } .evidence dd { margin: 0; } .evidence ul { margin: 0; padding-left: 16px; }

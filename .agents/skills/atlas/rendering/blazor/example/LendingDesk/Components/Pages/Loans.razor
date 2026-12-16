@@ -1,0 +1,45 @@
+@page "/loans"
+@rendermode InteractiveServer
+@inject LendingDesk.ILoanDesk Desk
+@inject TimeProvider Time
+
+<PageTitle>Loans</PageTitle>
+<h1>Loans</h1>
+@if (_list is null) { <p>Loading…</p> }
+else if (_list.Loans.Count == 0) { <p class="empty">Nothing is on loan.</p> }
+else
+{
+    <table class="table">
+        <thead><tr><th>Record</th><th>Title</th><th>Member</th><th>Due</th><th>Renewals</th><th></th></tr></thead>
+        <tbody>
+            @foreach (var loan in _list.Loans)
+            {
+                <tr>
+                    <td>@loan.Record</td><td>@loan.Title</td><td>@loan.Member</td>
+                    <td>in @((int)Math.Round((loan.Due - Time.GetUtcNow()).TotalDays)) days</td><td>@loan.Renewals</td>
+                    <td>@if (_list.MayRenew) { <button class="btn btn-secondary" @onclick="() => _asking = loan">Renew</button> }</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+@if (_asking is not null)
+{
+    <div role="dialog" aria-label="Renew loan" class="card p-3">
+        <p>Renew “@_asking.Title” for three more weeks?</p>
+        <button class="btn btn-primary" @onclick="RenewAsync">Renew</button>
+        <button class="btn btn-link" @onclick="() => _asking = null">Keep the due date</button>
+    </div>
+}
+
+@code {
+    private LendingDesk.LoanList? _list;
+    private LendingDesk.Loan? _asking;
+    protected override async Task OnInitializedAsync() => _list = await Desk.ListAsync(null);
+    private async Task RenewAsync()
+    {
+        await Desk.RenewAsync(_asking!.Record);
+        _asking = null;
+        _list = await Desk.ListAsync(null);
+    }
+}

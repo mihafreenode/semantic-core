@@ -1,0 +1,87 @@
+{
+  "recipes": [
+    {
+      "name": "two",
+      "steps": [
+        {
+          "method": "POST",
+          "path": "/api/loans",
+          "body": {
+            "title": "The Left Hand of Darkness",
+            "member": "M. Okafor"
+          },
+          "capture": {
+            "first": "record"
+          }
+        },
+        {
+          "method": "POST",
+          "path": "/api/loans",
+          "body": {
+            "title": "A Wizard of Earthsea",
+            "member": "R. Lind"
+          }
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "scene": "desk.loans--empty",
+      "path": "/loans",
+      "state": "record:empty",
+      "beforeRecipes": true
+    },
+    {
+      "scene": "desk.loans--listed",
+      "path": "/loans",
+      "state": "record:two"
+    },
+    {
+      "scene": "desk.loans--renewing",
+      "path": "/loans",
+      "state": "record:two",
+      "capture": "browser",
+      "steps": [
+        {
+          "click": "role=button[name=\"Renew\"]"
+        },
+        {
+          "waitFor": "role=dialog"
+        }
+      ]
+    },
+    {
+      "scene": "trial-notice-refused",
+      "path": "/notice",
+      "state": "seed",
+      "note": "Asks another service on purpose: must be refused and reported.",
+      "trial": true
+    },
+    {
+      "scene": "desk.loans--loading",
+      "path": "/loans",
+      "state": "record:two",
+      "capture": "browser",
+      "hold": [
+        "ILoanDesk.ListAsync"
+      ],
+      "steps": [
+        {
+          "waitFor": "text=Loading"
+        }
+      ],
+      "note": "The list call is held once the page is live."
+    },
+    {
+      "scene": "trial-loans-failure",
+      "trial": true,
+      "path": "/loans",
+      "state": "record:two",
+      "fail": [
+        "ILoanDesk.ListAsync"
+      ],
+      "note": "The list call fails. This page has no handling for it, so the scene is reported as a problem rather than drawn as if it were fine."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: atlas
-description: Use when a project has screens scattered across mocks, wireframes, the running application, manuals, decision records and tests, and somebody needs to see the whole application at once, walk real user journeys through it, look at the same scene as a wireframe or as a designed mock, and leave comments and review marks that survive the next refresh. Builds and maintains a self-contained, interactive atlas of user scenarios and screens inside the project that owns them, from that project's existing material.
+description: Use when a project has screens scattered across mocks, wireframes, the running application, manuals, decision records and tests, and somebody needs to see the whole application at once, walk real user journeys through it, look at the same scene as a wireframe, as a designed mock or as the application's own code draws it from fixture data, and leave comments and review marks that survive the next refresh. Builds and maintains a self-contained, interactive atlas of user scenarios and screens inside the project that owns them, from that project's existing material.
 ---
 
 # Atlas
@@ -15,9 +15,10 @@ This skill is self-contained. Everything it needs is in this directory, and it i
 - Review happens one screen at a time, through a slow build of the real application, and the reviewer wants to comment on many screens in one sitting.
 - Generated screens keep growing developer detail, and somebody has to decide, screen by screen, what a person needs there.
 - A wireframe set and a designed set exist for the same screens and nobody can flip between them.
+- Somebody needs to see what the application itself draws for a scene, in a known state, beside the wireframe and the mock, without bringing up the whole system.
 - An atlas built earlier has to be refreshed after the application or its documents changed, without losing what people said and decided.
 
-It does not apply to deciding what the application means (the project's product and architecture records do that), to implementing screens, or to proving that the running application matches a mock. The atlas links to such proof where it exists; it does not produce it.
+It does not apply to deciding what the application means (the project's product and architecture records do that), to implementing screens, or to proving that the deployed application behaves as a mock shows. The atlas can draw a scene with the application's own code over fixture data and measure how that differs from a mock; that is evidence about the implementation in a prepared state, kept visibly apart from an end-to-end run. Proof of the running system stays with the project's own tests, and the atlas links to it.
 
 ## Install
 
@@ -30,8 +31,8 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 ## Load order
 
 1. `method.md`: the vocabulary, the three layers, identity, and the rules each with the failure it prevents. Always.
-2. One workflow: `workflows/build.md` for a first atlas, `workflows/refresh.md` when one exists, `workflows/review.md` to review whether the screens make sense to their users and to turn a person's feedback into corrections that hold, `workflows/diagrams.md` to add a system overview, lifecycles and decision flows.
-3. `contract.md` when you are about to write or read atlas data.
+2. One workflow: `workflows/build.md` for a first atlas, `workflows/refresh.md` when one exists, `workflows/review.md` to review whether the screens make sense to their users and to turn a person's feedback into corrections that hold, `workflows/diagrams.md` to add a system overview, lifecycles and decision flows, `workflows/render.md` to draw scenes with the application's own code from fixture data and compare them with the mocks.
+3. `contract.md` when you are about to write or read atlas data; `rendering/contract.md` when the data is a rendering provider's scenes file or evidence. One technology note under `rendering/` only when that technology is in front of you; `rendering/other-stacks.md` is research and not an adapter.
 4. `starter/` when the project has no viewer yet: copy it, do not reference it. It runs as it is, on an invented two-screen sample (`sample/`, `data/`, `atlas.config.json`), so you can see the contract working before any project data exists; replace all three with the project's own.
 
 ## Eight rules that override everything else in this skill
@@ -58,6 +59,7 @@ Updating the skill later is the same copy, reviewed as an ordinary diff. Updatin
 - a list of scenarios; choosing one shows its path on the map;
 - stepping through a scenario, each step a scene with what to do, what to expect and why;
 - the same scene as wireframe, designed mock, or both at one logical width;
+- where the project has a rendering provider, the same scene as the application's own code draws it from fixture data, with how it was made, from which state and build, and within what limits;
 - selection and opened details kept across that switch;
 - for each scene: its purpose, where it leads, accepted decisions, and links to the project's own sources;
 - measured differences between renderings and between widths, per scene, with a filter for the screens that still have unexplained ones;
@@ -75,5 +77,7 @@ node <atlas>/build/validate.mjs     # check the data contract; errors fail, gaps
 node <atlas>/build/facts.mjs        # after opening viewer/probe.html: measurements worth a reviewer's look
 node <atlas>/build/stamp.mjs        # after checking a diagram against its sources: record their state
 ```
+
+A project that draws scenes with its own code adds a rendering provider in its test area; `workflows/render.md` says how it is discovered and built, and the atlas reads only its pages and manifest.
 
 A project adds its own `build/discover.mjs`, which derives the inventory from that project's material; `workflows/build.md` says what it must and must not do.

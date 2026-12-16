@@ -1,0 +1,26 @@
+{
+  "call": "ILoanDesk.ListAsync",
+  "arguments": [
+    null
+  ],
+  "result": {
+    "Loans": [
+      {
+        "Record": "L-1001",
+        "Title": "The Left Hand of Darkness",
+        "Member": "M. Okafor",
+        "Due": "2027-01-05T19:11:43.4967113\u002B00:00",
+        "Renewals": 0
+      },
+      {
+        "Record": "L-1002",
+        "Title": "A Wizard of Earthsea",
+        "Member": "R. Lind",
+        "Due": "2027-01-05T19:11:43.5086613\u002B00:00",
+        "Renewals": 0
+      }
+    ],
+    "MayRenew": true
+  },
+  "origin": "recorded from the application\u0027s own service"
+}
