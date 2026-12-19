@@ -90,3 +90,33 @@ node tools/catalog-route.mjs --profile planning-software-and-ai-agents-for-an-eu
 - description: We publish quantitative results that other people will act on, and we want them to be able to check us.
 - tokens: scientific-publication, research-organisation, statistical-inference
 - note: assumes publication rather than internal reporting, and that the results are quantitative. It does not assume clinical research, which brings a regulatory regime of its own and would change the answer.
+
+### A request arrives before scheduled deletion in Slovenia
+
+- description: An employee asks for access to information about workplace monitoring. Some consultation records are due for disposal tomorrow.
+- tokens: slovenia, eu-eea, controller, national-law-dependent, personal-data-processing, employee-monitoring, rights-request, records-retention
+- note: assumes processing in the context of a controller established in Slovenia and a request about personal data. It leaves the authority to monitor, the affected records, the processing log trigger and the end of any preservation restriction open.
+
+### Repeated interruptions at a managed service provider
+
+- description: An operator in Slovenia administers networks for other organisations. Several short outages look related. How far back do we investigate and what records are we expected to keep?
+- tokens: slovenia, eu-eea, managed-services, security-logging, incident-recurrence, network-and-information-security
+- note: the provider role is a lead. A financial classification source matching recurrence alone would need a separate financial role. Scope, significance, attribution and the distinction between a classification window and a preservation period all need testing.
+
+### A financial entity revisits earlier incidents
+
+- description: A payments team reviewing last month’s incidents finds a similar interruption earlier in the year. It also needs to explain why it kept some records longer than others.
+- tokens: eu-eea, financial-entity, operational-resilience, incident-recurrence, security-logging
+- note: assumes an EU financial entity, leaving its exact category open. Check the simplified framework and the exclusions from collective assessment separately. Security logging alone supplies neither a Slovenian connection nor a listed digital service.
+
+### A Slovenian archive changes providers
+
+- description: We need to produce a digital copy as equivalent to an original after a qualified archive service ends. The documents contain qualified signatures.
+- tokens: slovenia, eu-eea, original-equivalence, archival-preservation, qualified-archiving, historical-qualification, service-exit
+- note: a qualified archive is claimed. Historical status is a question, with no ledger assumed. An embedded signature alone does not establish a separate qualified preservation service. Ask about that service separately if one was used.
+
+### A cloud agreement names an older edition
+
+- description: A cloud customer is renewing an agreement that divides security responsibilities by reference to a dated standard.
+- tokens: cloud-services, contractual-requirement, edition-transition, network-and-information-security
+- note: check the service and the actual reference. Publication of a successor alone cannot answer whether the agreement changed.

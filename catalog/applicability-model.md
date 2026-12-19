@@ -41,6 +41,7 @@ not yet found the trigger.
 | token | meaning |
 | --- | --- |
 | `eu-eea` | the European Union or the European Economic Area as a whole |
+| `slovenia` | a Slovenian legal connection needs examination, independently of any Union instrument |
 | `eu-member-state` | the law of a particular member state matters, not only Union law |
 | `european-non-eu` | Europe outside the Union, including the United Kingdom and Switzerland |
 | `international` | applies or is used across jurisdictions, typically through adoption or trade |
@@ -89,6 +90,19 @@ not yet found the trigger.
 
 | token | meaning |
 | --- | --- |
+| `rights-request` | a person has made a request to exercise a right over information about them |
+| `employee-monitoring` | workers' actions are observed or tracked, beyond merely holding personnel data |
+| `security-logging` | activity is recorded for security detection, investigation or response |
+| `incident-recurrence` | separate events may need collective assessment |
+| `cloud-services` | a cloud service is used or provided, with responsibilities divided across parties |
+| `managed-services` | a provider actively administers or operates another party's ICT systems or security |
+| `original-equivalence` | a digital copy is proposed as equivalent to an original |
+| `qualified-archiving` | qualified electronic archiving is claimed or sought for data or documents |
+| `qualified-ledger` | qualified status is at issue for the service that records and orders entries |
+| `qualified-signature-preservation` | a qualified preservation service for qualified signatures or seals is at issue |
+| `historical-qualification` | a service's qualification at a past date needs to be established |
+| `service-exit` | responsibility or access changes when a provider stops or is replaced |
+| `edition-transition` | an adopted reference may differ from a later published edition |
 | `product-placed-on-eu-market` | a product is made available on the Union market |
 | `regulated-product` | the product falls under a sectoral product regime |
 | `product-with-digital-elements` | hardware or software with a data connection |

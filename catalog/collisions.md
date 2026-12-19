@@ -983,6 +983,15 @@ standards bodies for the same two words, and neither is a loose usage.
 - Packs: `data-protection-purpose-limitation.md` takes no position; it cites all three sources and no
   definition of a breach reached a vocabulary row.
 
+## preservation
+
+Which object is expected to survive, and what claim about that object is being made?
+
+- [ZVDAGA](sources/si-zvdaga.md), Articles 31 and 33. Is the captured unit equivalent to its original under Slovenian law?
+- [Regulation 2025/2532](sources/eidas-archiving-2025-2532.md), Articles 1–2. What is the qualified archive preserving, including any qualified signatures or seals inside a document?
+- [Regulation 2025/1946](sources/eidas-preservation-2025-1946.md), Article 1 and Annex. What supports a later technical determination about a qualified signature or seal at preservation time?
+- [Regulation 2025/2531](sources/eidas-ledgers-2025-2531.md), Annex REQ-7.5-03 to 05. Origin, ordering and integrity concern ledger records. A position in that order need not supply the original document.
+
 ## provenance
 
 The question is whether provenance is where a thing came from or who has held it since. One tradition needs
@@ -1043,6 +1052,13 @@ institution keeps, or a machine log.
 - Packs: the records pack took the diplomatics definition, a document made or received and set aside,
   over the ISO 15489 definition and over the continuum reading in which record-ness is conferred across
   time and has no single moment.
+
+## recurrence
+
+- [Regulation 2024/2690](sources/nis2-implementing-2024-2690.md), Article 4. For specified providers the collective criterion refers to Article 3(1)(a) on financial impact.
+- [Regulation 2024/1772](sources/dora-classification-2024-1772.md), Article 8(2). For covered financial entities the collective test refers to the major incident criteria in paragraph 1, with exclusions and a monthly assessment.
+
+Both use six months and an apparent root cause. The same pair of events can require different assessments.
 
 ## requirement
 
@@ -1139,6 +1155,15 @@ a duty allocated inside an organisation.
 - Packs: the audit pack adopted the assurance framework's separation of the responsible party from the
   engaging party, against the single auditee of ISO 19011 and the management of the internal audit
   tradition.
+
+## retention
+
+- [ZVOP-2](sources/si-zvop-2.md), Articles 21–22. For Slovenian processing logs the ordinary period starts from calendar year end. A restriction ending or a request arriving raises a different question about disposal.
+- [ZInfV-1](sources/si-zinfv-1.md), Article 24(4). A minimum period for covered Slovenian security logs, with longer storage linked to risk.
+- [Regulation 2024/2690](sources/nis2-implementing-2024-2690.md), Annex 3.2.5. A predefined period for keeping and backing up logs.
+- [Regulation 2024/1774](sources/dora-ict-risk-2024-1774.md), Articles 12 and 22(d). Defining routine log retention and justifying continued retention of evidence about an incident are distinct decisions.
+
+A number of months alone loses the object, starting event, direction of the limit and any intervening restriction. A recurrence window is another use of time again.
 
 ## review
 

@@ -31,7 +31,7 @@ versions:
   - Directive (EU) 2016/1148 | repealed | 2016-07-19 | repealed with effect from 18 October 2024 by Article 44
 supersedes: external:Directive (EU) 2016/1148
 superseded_by:
-related_sources: [dora-2022-2554, eidas-regulation-910-2014, cyber-resilience-act-2024-2847]
+related_sources: [dora-2022-2554, eidas-regulation-910-2014, cyber-resilience-act-2024-2847, nis2-implementing-2024-2690, si-zinfv-1]
 researched: 2026-09-13
 research_depth: full
 ---
@@ -155,8 +155,8 @@ Attempted and refused or unavailable: an automated summarising fetch of the full
 
 ## Known gaps
 
-- No national transposing law was examined. Which member states had transposed by the date of this entry, and what each statute says, is unestablished. The national official gazettes and the Commission's transposition notifications would establish it.
+- The original reading examined no national transposing law. See the [later Slovenian reading](si-zinfv-1.md) for selected provisions. The status and scope of transposition in every member state remain unestablished. The national official gazettes and the Commission's transposition notifications would establish it.
 - The entity type rows of Annexes I and II were read at sector and subsector level, not at the level of the exact entity types in the third column. The Annex itself would establish those.
-- Commission Implementing Regulation (EU) 2024/2690 was not read. It matters because for the digital sector entities it covers, it converts Article 21(2) into specific technical requirements.
+- The original reading did not cover Commission Implementing Regulation (EU) 2024/2690. See the [separate partial reading](nis2-implementing-2024-2690.md). It matters because for the digital sector entities it covers, it converts Article 21(2) into specific technical requirements.
 - The interaction with Regulation (EU) 2022/2554 for financial entities, and with Directive (EU) 2022/2557 for critical entities, was not traced through Article 4. A specialist in financial regulation would establish which regime displaces which.
 - Whether any member state used the Article 2(2)(f)(ii) option for regional public administration, or the Article 2(5) option to extend the regime further, was not checked.

@@ -76,8 +76,12 @@ researched, the field carries `external:` and the identifier, so that the end of
 visible rather than implied:
 
 ```
-superseded_by: external:ISO 9001:2026 (in development)
+supersedes: external:ISO/IEC 27017:2015
 ```
+
+Where both editions are held, follow the link from [ISO 9001:2015](sources/iso-9001-2015.md)
+to [ISO 9001:2026](sources/iso-9001-2026.md). Record the edition a scheme or agreement adopted
+separately from the publisher's current edition. A dated citation can still govern earlier work.
 
 A chain that silently stops is the failure this rule exists to prevent. A reader must always be able to
 tell the difference between "this is the last edition" and "this is the last edition we looked at".

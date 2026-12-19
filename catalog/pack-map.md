@@ -18,22 +18,22 @@ conditions from [the applicability model](applicability-model.md), then `- speak
 
 ### zero-trust
 
-- tokens: identity-and-access, network-and-information-security, service-provider, software-development
+- tokens: identity-and-access, network-and-information-security, service-provider, software-development, cloud-services, managed-services, security-logging
 - speaks-to: what a grant of access is, how long it lasts, what an enforcement point knows that a decision point does not, and why a withdrawn permission is not the same as an ended session.
 
 ### data-protection-purpose-limitation
 
-- tokens: personal-data-processing, special-category-data, employee-data, controller, processor, automated-decision-making
+- tokens: personal-data-processing, special-category-data, employee-data, controller, processor, automated-decision-making, rights-request, employee-monitoring
 - speaks-to: purpose as a property of an operation rather than of a datum, basis as separate from compatibility, and correction that annotates rather than overwrites.
 
 ### records-archives-documentary-evidence
 
-- tokens: records-retention, archival-preservation, dispute-or-litigation
+- tokens: records-retention, archival-preservation, dispute-or-litigation, original-equivalence, qualified-archiving, qualified-ledger, qualified-signature-preservation, service-exit
 - speaks-to: the moment a record becomes fixed, authenticity as a claim inferred from evidence rather than a property held, and the bond between records as part of the record.
 
 ### legal-evidence-adjudication
 
-- tokens: dispute-or-litigation, records-retention, public-authority
+- tokens: dispute-or-litigation, records-retention, public-authority, original-equivalence
 - speaks-to: admissibility as a gate distinct from weight, who bears the burden, and what makes a finding final rather than merely recorded.
 
 ### audit-assurance

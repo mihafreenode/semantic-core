@@ -9,11 +9,11 @@ not, is [the register](register.md). This page counts what the catalog holds and
 
 | measure | count |
 | --- | --- |
-| entries | 203 |
-| lineages | 201 |
-| lineages with more than one edition held | 2 |
-| entries no pack cites | 83 |
-| entries whose normative text we could not read | 70 |
+| entries | 214 |
+| lineages | 211 |
+| lineages with more than one edition held | 3 |
+| entries no pack cites | 94 |
+| entries whose normative text we could not read | 72 |
 | entries not current | 49 |
 | entries with an ambiguous type | 51 |
 
@@ -21,12 +21,12 @@ not, is [the register](register.md). This page counts what the catalog holds and
 
 | type | entries |
 | --- | --- |
-| `certifiable-management-system-standard` | 12 |
+| `certifiable-management-system-standard` | 13 |
 | `framework` | 11 |
-| `guidance` | 26 |
+| `guidance` | 27 |
 | `harmonised-or-referenced-standard` | 19 |
 | `historical-intellectual-source` | 6 |
-| `law-or-regulation` | 33 |
+| `law-or-regulation` | 42 |
 | `literature` | 21 |
 | `professional-standard` | 21 |
 | `technical-standard` | 54 |
@@ -35,8 +35,8 @@ not, is [the register](register.md). This page counts what the catalog holds and
 
 | status | entries |
 | --- | --- |
-| `amended` | 30 |
-| `current` | 124 |
+| `amended` | 34 |
+| `current` | 131 |
 | `evolving` | 32 |
 | `superseded` | 11 |
 | `unknown` | 4 |
@@ -47,7 +47,7 @@ not, is [the register](register.md). This page counts what the catalog holds and
 | depth | entries |
 | --- | --- |
 | `full` | 88 |
-| `partial` | 115 |
+| `partial` | 126 |
 
 ## What the catalog does not know
 
@@ -57,12 +57,12 @@ it did.
 
 | measure | count |
 | --- | --- |
-| entries whose normative text we could not read | 70 |
-| entries researched only partially | 115 |
+| entries whose normative text we could not read | 72 |
+| entries researched only partially | 126 |
 | entries that are stubs | 0 |
 | entries whose status we could not establish | 4 |
 | entries with an ambiguous type | 51 |
-| sources named by an entry and not held | 407 |
+| sources named by an entry and not held | 406 |
 
 Every source in the last row is listed in [the register](register.md) with the reason it has no entry.
 The register also holds the sources the packs cite that nobody has researched at all.
@@ -85,11 +85,16 @@ The register also holds the sources the packs cite that nobody has researched at
 | [Sidney Dekker, The Field Guide to Understanding Human Error, third edition, 2014](sources/dekker-field-guide-2014.md) | Sidney Dekker, The Field Guide to Understanding Human Error, third edition, 2014 | `literature` | `current` | 2026-09-13 | `partial` | safety-incident-learning |
 | [Directive 95/46/EC on the protection of individuals with regard to the processing of personal data and on the free movement of such data](sources/directive-95-46-ec.md) | Directive 95/46/EC on the protection of individuals with regard to the processing of personal data and on the free movement of such data | `law-or-regulation` | `superseded` | 2026-09-13 | `partial` | none |
 | [Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA)](sources/dora-2022-2554.md) | Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA) | `law-or-regulation` | `current` | 2026-09-13 | `full` | none |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA | `law-or-regulation` | `current` | 2026-12-19 | `partial` | none |
+| [Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA](sources/dora-ict-risk-2024-1774.md) | Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA | `law-or-regulation` | `amended` | 2026-12-19 | `partial` | none |
 | [Luciana Duranti, Diplomatics, New Uses for an Old Science, Parts I to VI](sources/duranti-diplomatics-1989-1992.md) | Luciana Duranti, Diplomatics, New Uses for an Old Science, Parts I to VI | `literature` | `current` | 2026-09-20 | `partial` | records-archives-documentary-evidence |
 | [Luciana Duranti and Maria Guercio, Definitions of Electronic Records, Research Issues in Archival Bond](sources/duranti-guercio-1997-archival-bond.md) | Luciana Duranti and Maria Guercio, Definitions of Electronic Records, Research Issues in Archival Bond | `literature` | `current` | 2026-09-20 | `full` | records-archives-documentary-evidence |
 | [ETS No. 005, Article 6](sources/echr-article-6.md) | Convention for the Protection of Human Rights and Fundamental Freedoms, Article 6, Right to a fair trial | `law-or-regulation` | `current` | 2026-09-13 | `full` | none |
 | [Guidelines 07/2020](sources/edpb-guidelines-07-2020-controller-processor.md) | EDPB Guidelines 07/2020 on the concepts of controller and processor in the GDPR, Version 2.1 | `guidance` | `current` | 2026-09-13 | `full` | data-protection-purpose-limitation |
 | [EIA-748 (current revision EIA-748-E)](sources/eia-748-earned-value.md) | EIA-748, Earned Value Management Systems | `certifiable-management-system-standard` | `current` | 2026-09-13 | `full` | project-programme-management |
+| [Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services](sources/eidas-archiving-2025-2532.md) | Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services | `law-or-regulation` | `current` | 2026-12-19 | `partial` | none |
+| [Commission Implementing Regulation (EU) 2025/2531, reference standards and specifications for qualified electronic ledgers](sources/eidas-ledgers-2025-2531.md) | Commission Implementing Regulation (EU) 2025/2531, reference standards and specifications for qualified electronic ledgers | `law-or-regulation` | `current` | 2026-12-19 | `partial` | none |
+| [Commission Implementing Regulation (EU) 2025/1946, qualified preservation services for qualified electronic signatures and seals](sources/eidas-preservation-2025-1946.md) | Commission Implementing Regulation (EU) 2025/1946, qualified preservation services for qualified electronic signatures and seals | `law-or-regulation` | `current` | 2026-12-19 | `partial` | none |
 | [Regulation (EU) No 910/2014, electronic identification and trust services for electronic transactions in the internal market (eIDAS)](sources/eidas-regulation-910-2014.md) | Regulation (EU) No 910/2014, electronic identification and trust services for electronic transactions in the internal market (eIDAS) | `law-or-regulation` | `amended` | 2026-09-13 | `full` | none |
 | [EN 13306:2017](sources/en-13306-2017.md) | EN 13306:2017, Maintenance, Maintenance terminology | `technical-standard` | `current` | 2026-09-19 | `partial` | reliability-maintenance |
 | [EN 50160:2022, with A1:2025](sources/en-50160-2022.md) | EN 50160, Voltage characteristics of electricity supplied by public electricity networks | `technical-standard` | `current` | 2026-09-20 | `partial` | none |
@@ -214,12 +219,14 @@ The register also holds the sources the packs cite that nobody has researched at
 | [ISO 5725:1994, Accuracy (trueness and precision) of measurement methods and results, parts 1 to 6](sources/iso-5725-1994.md) | ISO 5725:1994, Accuracy (trueness and precision) of measurement methods and results, parts 1 to 6 | `technical-standard` | `superseded` | 2026-09-13 | `partial` | measurement-metrology |
 | [ISO 9000:2015](sources/iso-9000-2015.md) | ISO 9000:2015, Quality management systems, Fundamentals and vocabulary | `technical-standard` | `superseded` | 2026-09-13 | `full` | quality-management-nonconformity, requirements-verification, audit-assurance |
 | [ISO 9001:2015](sources/iso-9001-2015.md) | ISO 9001:2015, Quality management systems, Requirements | `certifiable-management-system-standard` | `superseded` | 2026-09-19 | `partial` | quality-management-nonconformity |
+| [ISO 9001:2026](sources/iso-9001-2026.md) | ISO 9001:2026, Quality management systems, Requirements | `certifiable-management-system-standard` | `current` | 2026-12-19 | `partial` | none |
 | [ISO Guide 73:2009](sources/iso-guide-73-2009.md) | ISO Guide 73:2009, Risk management, Vocabulary | `technical-standard` | `withdrawn` | 2026-09-13 | `partial` | none |
 | [ISO/IEC 17021-1:2015](sources/iso-iec-17021-1-2015.md) | ISO/IEC 17021-1:2015, Conformity assessment, Requirements for bodies providing audit and certification of management systems, Part 1: Requirements | `certifiable-management-system-standard` | `current` | 2026-09-18 | `partial` | audit-assurance |
 | [ISO/IEC 17025:2017](sources/iso-iec-17025-2017.md) | ISO/IEC 17025:2017, General requirements for the competence of testing and calibration laboratories | `certifiable-management-system-standard` | `current` | 2026-09-13 | `partial` | measurement-metrology |
 | [ISO/IEC 27001:2013](sources/iso-iec-27001-2013.md) | ISO/IEC 27001:2013, Information technology, Security techniques, Information security management systems, Requirements | `certifiable-management-system-standard` | `superseded` | 2026-09-13 | `partial` | none |
 | [ISO/IEC 27001:2022](sources/iso-iec-27001-2022.md) | ISO/IEC 27001:2022, Information security, cybersecurity and privacy protection, Information security management systems, Requirements | `certifiable-management-system-standard` | `amended` | 2026-09-13 | `partial` | none |
 | [ISO/IEC 27002:2022](sources/iso-iec-27002-2022.md) | ISO/IEC 27002:2022, Information security, cybersecurity and privacy protection, Information security controls | `guidance` | `current` | 2026-09-13 | `partial` | none |
+| [ISO/IEC 27017:2026](sources/iso-iec-27017-2026.md) | ISO/IEC 27017:2026, Information security, cybersecurity and privacy protection, Information security controls based on ISO/IEC 27002 for cloud services | `guidance` | `current` | 2026-12-19 | `partial` | none |
 | [ISO/IEC 29100:2024, second edition](sources/iso-iec-29100-2024.md) | ISO/IEC 29100, Information technology, Security techniques, Privacy framework | `framework` | `current` | 2026-09-20 | `partial` | data-protection-purpose-limitation |
 | [ISO/IEC/IEEE 15288:2023](sources/iso-iec-ieee-15288-2023.md) | ISO/IEC/IEEE 15288:2023, Systems and software engineering, System life cycle processes | `technical-standard` | `current` | 2026-09-13 | `partial` | requirements-verification |
 | [ISO/IEC/IEEE 29148:2018, second edition](sources/iso-iec-ieee-29148-2018.md) | ISO/IEC/IEEE 29148, Systems and software engineering, Life cycle processes, Requirements engineering | `technical-standard` | `current` | 2026-09-24 | `partial` | requirements-verification |
@@ -242,6 +249,7 @@ The register also holds the sources the packs cite that nobody has researched at
 | [NASA/SP-2016-6105 Rev 2](sources/nasa-se-handbook-2016.md) | NASA Systems Engineering Handbook | `guidance` | `current` | 2026-09-20 | `partial` | requirements-verification |
 | [DOI 10.17226/25303; ISBN 978-0-309-48616-3](sources/nasem-reproducibility-2019.md) | Reproducibility and Replicability in Science, 2019 | `literature` | `current` | 2026-09-13 | `partial` | scientific-evidence-reproducibility |
 | [Directive (EU) 2022/2555, measures for a high common level of cybersecurity across the Union (NIS 2 Directive)](sources/nis2-directive-2022-2555.md) | Directive (EU) 2022/2555, measures for a high common level of cybersecurity across the Union (NIS 2 Directive) | `law-or-regulation` | `current` | 2026-09-13 | `full` | none |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services | `law-or-regulation` | `amended` | 2026-12-19 | `partial` | none |
 | [NIST CSWP 29](sources/nist-csf-2-0.md) | The NIST Cybersecurity Framework (CSF) 2.0 | `framework` | `current` | 2026-09-13 | `full` | none |
 | [NIST Privacy Framework, A Tool for Improving Privacy through Enterprise Risk Management](sources/nist-privacy-framework-1-0.md) | NIST Privacy Framework, A Tool for Improving Privacy through Enterprise Risk Management | `framework` | `current` | 2026-09-20 | `full` | data-protection-purpose-limitation |
 | [NIST SP 800-207](sources/nist-sp-800-207-zero-trust.md) | NIST SP 800-207, Zero Trust Architecture | `framework` | `current` | 2026-09-13 | `full` | none |
@@ -263,6 +271,9 @@ The register also holds the sources the packs cite that nobody has researched at
 | [JA1012_201108; DOI 10.4271/JA1012_201108](sources/sae-ja1012.md) | SAE JA1012, A Guide to the Reliability-Centered Maintenance (RCM) Standard | `guidance` | `evolving` | 2026-09-19 | `partial` | reliability-maintenance |
 | [Leonard J. Savage, The Foundations of Statistics, 1954](sources/savage-1954.md) | Leonard J. Savage, The Foundations of Statistics, 1954 | `historical-intellectual-source` | `current` | 2026-09-13 | `partial` | decision-analysis-choice |
 | [The Scrum Guide, November 2020](sources/scrum-guide-2020.md) | The Scrum Guide, The Definitive Guide to Scrum, The Rules of the Game, November 2020 | `framework` | `current` | 2026-09-13 | `full` | project-programme-management |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | Zakon o informacijski varnosti (ZInfV-1), Slovenia | `law-or-regulation` | `current` | 2026-12-19 | `partial` | none |
+| [Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia](sources/si-zvdaga.md) | Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia | `law-or-regulation` | `amended` | 2026-12-19 | `partial` | none |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia | `law-or-regulation` | `amended` | 2026-12-19 | `partial` | none |
 | [126 Harvard Law Review 1880 (2013)](sources/solove-2013-privacy-self-management.md) | Daniel J. Solove, Introduction, Privacy Self-Management and the Consent Dilemma | `literature` | `current` | 2026-09-20 | `full` | data-protection-purpose-limitation |
 | [DOI 10.1016/j.infsof.2005.02.006](sources/some-2006-use-case-requirements.md) | Supporting use case based requirements engineering, 2006 | `literature` | `current` | 2026-09-17 | `partial` | none |
 | [Uniform Commercial Code (United States), sections 2-508, 2-606, 2-607 and 1-308](sources/ucc-article-2-sale-of-goods.md) | Uniform Commercial Code (United States), sections 2-508, 2-606, 2-607 and 1-308 | `law-or-regulation` | `unknown` | 2026-09-25 | `partial` | contractual-obligations-performance |
@@ -280,6 +291,7 @@ The register also holds the sources the packs cite that nobody has researched at
 | lineage | editions held |
 | --- | --- |
 | `iso-31000` | [ISO 31000:2009](sources/iso-31000-2009.md) (`superseded`), [ISO 31000:2018](sources/iso-31000-2018.md) (`evolving`) |
+| `iso-9001` | [ISO 9001:2015](sources/iso-9001-2015.md) (`superseded`), [ISO 9001:2026](sources/iso-9001-2026.md) (`current`) |
 | `iso-iec-27001` | [ISO/IEC 27001:2013](sources/iso-iec-27001-2013.md) (`superseded`), [ISO/IEC 27001:2022](sources/iso-iec-27001-2022.md) (`amended`) |
 
 ## Which pack rests on which source
@@ -513,3 +525,14 @@ as soon as the dates stop being old, without reading a single entry body.
 | [OIML V 1:2022 (E/F)](sources/oiml-v-1-2022.md) | 2026-09-25 | 2026-09-25 | `current` |
 | [Uniform Commercial Code (United States), sections 2-508, 2-606, 2-607 and 1-308](sources/ucc-article-2-sale-of-goods.md) | 2026-09-25 | 2026-09-25 | `unknown` |
 | [Wasserstein, Schirm and Lazar, Moving to a World Beyond "p < 0.05", The American Statistician 73(sup1), 2019](sources/wasserstein-schirm-lazar-2019.md) | 2026-09-25 | 2026-09-25 | `current` |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA](sources/dora-ict-risk-2024-1774.md) | 2026-12-19 | 2026-12-19 | `amended` |
+| [Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services](sources/eidas-archiving-2025-2532.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [Commission Implementing Regulation (EU) 2025/2531, reference standards and specifications for qualified electronic ledgers](sources/eidas-ledgers-2025-2531.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [Commission Implementing Regulation (EU) 2025/1946, qualified preservation services for qualified electronic signatures and seals](sources/eidas-preservation-2025-1946.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [ISO 9001:2026](sources/iso-9001-2026.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [ISO/IEC 27017:2026](sources/iso-iec-27017-2026.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | 2026-12-19 | 2026-12-19 | `amended` |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | 2026-12-19 | 2026-12-19 | `current` |
+| [Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia](sources/si-zvdaga.md) | 2026-12-19 | 2026-12-19 | `amended` |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | 2026-12-19 | 2026-12-19 | `amended` |

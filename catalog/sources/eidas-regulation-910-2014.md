@@ -33,7 +33,7 @@ versions:
   - Consolidated text 02014R0910-20241018 | consolidated | 2024-10-18 | the version read for this entry
 supersedes: external:Directive 1999/93/EC
 superseded_by:
-related_sources: [nis2-directive-2022-2555]
+related_sources: [nis2-directive-2022-2555, eidas-ledgers-2025-2531, eidas-archiving-2025-2532, eidas-preservation-2025-1946]
 researched: 2026-09-13
 research_depth: full
 ---
@@ -165,6 +165,9 @@ Attempted and refused or unavailable: nothing was refused.
 - Articles 5a to 5f on wallets were read only in part. The obligations on relying parties in Article 5b, which are the ones most likely to reach an ordinary organisation, were not read in full.
 - Article 45l, the requirements for qualified electronic ledgers, was read only as a title. Anyone relying on the Article 45k presumption needs that text and the implementing acts under it.
 - Article 45j on qualified electronic archiving services was likewise read only as a title.
+- Separate readings cover selected implementing provisions on [ledgers](eidas-ledgers-2025-2531.md),
+  [archiving](eidas-archiving-2025-2532.md) and [signature and seal preservation](eidas-preservation-2025-1946.md).
+  They leave the scope of this original reading unchanged.
 - The implementing acts that start the twenty-four month wallet clock were not identified, so the wallet date is unestablished here. The Official Journal and the Commission's digital identity pages would establish it.
 - Whether qualified electronic ledger services are actually available on any member state trusted list was not checked. The national trusted lists would show it.
 - National law on form, which Article 2(3) preserves, was not examined for any member state.

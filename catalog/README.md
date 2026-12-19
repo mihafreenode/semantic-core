@@ -17,7 +17,7 @@ entries carefully.
 | 3 | the whole of at most one entry: the semantic cache, the questions, the provenance | moderate |
 | 4 | the source itself, at the `url` in the entry, under [the fetch policy](fetch-policy.md) | external |
 
-Condition tokens are defined in [applicability-model.md](applicability-model.md). Twelve worked project
+Condition tokens are defined in [applicability-model.md](applicability-model.md). Worked project
 descriptions and the tokens they map to are in [queries.md](queries.md).
 
 An answer has four parts, because they are four different things: what to investigate, what these facts
@@ -39,7 +39,7 @@ it, so that a reader can check it rather than trust it.
 | [pack-map.md](pack-map.md) | which pack speaks to which conditions | authored |
 | [fetch-policy.md](fetch-policy.md) | what to do when you go and read a source | authored |
 | [INDEX.md](INDEX.md) | holdings, counts, the staleness ranking | generated |
-| [ROUTER.md](ROUTER.md) | the twelve worked descriptions and their answers | generated |
+| [ROUTER.md](ROUTER.md) | the worked descriptions and their answers | generated |
 | [CONDITIONS.md](CONDITIONS.md) | which entries name which condition and topic | generated |
 | [QUESTIONS.md](QUESTIONS.md) | the assurance and specialist question caches | generated |
 
@@ -84,7 +84,7 @@ the words in every quotation.
 
 ```bash
 npm run catalog          # validate; fail if a generated page is stale
-npm run catalog:write    # regenerate INDEX.md, ROUTER.md and QUESTIONS.md
+npm run catalog:write    # regenerate INDEX.md, ROUTER.md, QUESTIONS.md and CONDITIONS.md
 node tools/catalog-route.mjs --profiles
 node tools/catalog-route.mjs --profile planning-software-and-ai-agents-for-an-eu-manufacturer
 node tools/catalog-route.mjs eu-eea controller personal-data-processing employee-data

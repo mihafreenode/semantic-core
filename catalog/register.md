@@ -2,14 +2,13 @@
 
 Every externally referenced source found in the twenty opinionated packs, researched or not.
 
-A row is one source as some pack cites it. It records the citation, who issued or wrote it, the
+A row records a pack citation or a neighbouring source explicitly marked as uncited. It records the citation, who issued or wrote it, the
 identifier and edition the pack gave or the catalog holds, which packs cite it, a provisional type,
 and either a link to a researched entry or a stated reason there is no entry yet. Entries are the
 catalog's depth. This register is its completeness: a source cited by a pack and absent here is a bug,
 and a source here without an entry is a known gap with a reason attached to it.
 
-**Presence in this register is not endorsement and not applicability.** A row says that a pack cited a
-source, and nothing else. It does not say the source is good, current, authoritative for any reader, or
+**Presence in this register is not endorsement and not applicability.** A neighbouring source does not establish that a pack relied on it. It does not say the source is good, current, authoritative for any reader, or
 applicable to any project. Applicability is decided in an entry, under the four verdicts of
 [applicability-model.md](applicability-model.md), and never here.
 
@@ -77,8 +76,12 @@ its recorded rivals, and the horizontal European digital instruments the catalog
 | Supervisory-authority guidance on erasure and backups | several supervisory authorities, unnamed | a 2026 coordinated enforcement report, otherwise unidentified | data-protection-purpose-limitation.md | guidance | not researched: low value. The pack names no authority and no document and calls it nothing normative. |
 | Property and control theories of privacy (Westin) | Westin | no work identified | data-protection-purpose-limitation.md (named, not used) | literature | not researched: low value. A tradition named as absent; no work identified. |
 | Regulation (EU) 2016/679, General Data Protection Regulation | European Parliament and Council | Regulation (EU) 2016/679, text of 27 April 2016 | none (neighbour of data-protection-purpose-limitation.md, which cites the lineage and no law) | law-or-regulation | [researched](sources/gdpr-2016-679.md) |
+| Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia | National Assembly of Slovenia | PISRS ZAKO7959, unofficial consolidated text 2 | none (neighbour of data-protection-purpose-limitation.md) | law-or-regulation | [researched](sources/si-zvop-2.md) |
 | Directive 95/46/EC on the protection of individuals with regard to the processing of personal data | European Parliament and Council | Directive 95/46/EC, repealed 25 May 2018 | none (the text the two Working Party opinions in this catalog read) | law-or-regulation | [researched](sources/directive-95-46-ec.md) Superseded, kept because the opinions read its articles and not the Regulation. |
 | Regulation (EU) No 910/2014, eIDAS | European Parliament and Council | Regulation (EU) No 910/2014, consolidated to 18 October 2024 | none (neighbour of records-archives-documentary-evidence.md, which names long-term signature validation as unrepresented) | law-or-regulation | [researched](sources/eidas-regulation-910-2014.md) |
+| Commission Implementing Regulation (EU) 2025/2531, reference standards and specifications for qualified electronic ledgers | European Commission | OJ L 2025/2531, 2025-12-17 | none (neighbour of records-archives-documentary-evidence.md) | law-or-regulation | [researched](sources/eidas-ledgers-2025-2531.md) |
+| Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services | European Commission | OJ L 2025/2532, 2025-12-17 | none (neighbour of records-archives-documentary-evidence.md) | law-or-regulation | [researched](sources/eidas-archiving-2025-2532.md) |
+| Commission Implementing Regulation (EU) 2025/1946, qualified preservation services for qualified electronic signatures and seals | European Commission | OJ L 2025/1946, 2025-09-30 | none (neighbour of records-archives-documentary-evidence.md) | law-or-regulation | [researched](sources/eidas-preservation-2025-1946.md) |
 | Regulation (EU) 2024/1689, Artificial Intelligence Act | European Parliament and Council | Regulation (EU) 2024/1689, consolidated to 27 July 2026 | none (held as a horizontal instrument beside the data-protection pack) | law-or-regulation | [researched](sources/eu-ai-act-2024-1689.md) |
 
 ## Security and identity
@@ -98,8 +101,13 @@ entries beside them are the instruments the first wave researched in that silenc
 | ISO/IEC 27001:2022, information security management systems, requirements | ISO/IEC | ISO/IEC 27001:2022, third edition, with Amendment 1:2024 | none (neighbour of zero-trust.md) | certifiable-management-system-standard | [researched](sources/iso-iec-27001-2022.md) |
 | ISO/IEC 27001:2013, information security management systems, requirements | ISO/IEC | ISO/IEC 27001:2013, second edition, with Cor 1:2014 and Cor 2:2015 | none (predecessor of the 2022 edition) | certifiable-management-system-standard | [researched](sources/iso-iec-27001-2013.md) Superseded, kept because certificates and contracts name it by year. |
 | ISO/IEC 27002:2022, information security controls | ISO/IEC | ISO/IEC 27002:2022, third edition | none (neighbour of zero-trust.md) | guidance | [researched](sources/iso-iec-27002-2022.md) |
+| ISO/IEC 27017:2026, Information security, cybersecurity and privacy protection, Information security controls based on ISO/IEC 27002 for cloud services | ISO and IEC | second edition, 2026-07 | none (neighbour of zero-trust.md) | guidance | [researched](sources/iso-iec-27017-2026.md) |
 | Directive (EU) 2022/2555, NIS 2 | European Parliament and Council | Directive (EU) 2022/2555, 14 December 2022 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/nis2-directive-2022-2555.md) |
+| Zakon o informacijski varnosti (ZInfV-1), Slovenia | National Assembly of Slovenia | Act published 4 June 2025 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/si-zinfv-1.md) |
+| Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services | European Commission | OJ L 2024/2690, 2024-10-18 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/nis2-implementing-2024-2690.md) |
 | Regulation (EU) 2022/2554, DORA | European Parliament and Council | Regulation (EU) 2022/2554, 14 December 2022 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/dora-2022-2554.md) |
+| Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA | European Commission | OJ L 2024/1774, 2024-06-25 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/dora-ict-risk-2024-1774.md) |
+| Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA | European Commission | OJ L 2024/1772, 2024-06-25 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/dora-classification-2024-1772.md) |
 | Regulation (EU) 2024/2847, Cyber Resilience Act | European Parliament and Council | Regulation (EU) 2024/2847, 23 October 2024 | none (neighbour of zero-trust.md) | law-or-regulation | [researched](sources/cyber-resilience-act-2024-2847.md) |
 | OWASP Application Security Verification Standard 5.0.0 | OWASP Foundation, ASVS project | OWASP ASVS 5.0.0, May 2025 | none (requested for docs/normative-sources-as-semantic-models-2026-09-24.md) | technical-standard | [researched](sources/owasp-asvs-5-0-0.md), partial: four of twenty-seven chapter files read. CC BY-SA 4.0; held by reference and reading, not by reproduced wording |
 | NIST SP 800-53 Rev. 5, Security and Privacy Controls, release 5.2.0 | National Institute of Standards and Technology | NIST SP 800-53 Rev. 5, release 5.2.0, 27 August 2025 | none (requested for docs/normative-sources-as-semantic-models-2026-09-24.md) | framework | [researched](sources/nist-sp-800-53-r5.md), partial: twelve of 324 base controls read from the OSCAL catalog, with their SP 800-53A objectives |
@@ -114,6 +122,7 @@ automotive practice that sharpens it, and the counter-lineages it records.
 | --- | --- | --- | --- | --- | --- |
 | ISO 9000:2015, Quality management systems, Fundamentals and vocabulary | ISO | ISO 9000:2015, fourth edition | audit-assurance.md, measurement-metrology.md, quality-management-nonconformity.md, requirements-verification.md | technical-standard | [researched](sources/iso-9000-2015.md) The quality pack read it through the ISO/TC 176/SC 1 alphabetical listing; metrology and requirements each name it for one contested sense. |
 | ISO 9001:2015, clauses 8.7.1, 8.7.2, 10.2 and 8.2.4 | ISO | ISO 9001:2015, fifth edition | quality-management-nonconformity.md | certifiable-management-system-standard | [researched](sources/iso-9001-2015.md) |
+| ISO 9001:2026, Quality management systems, Requirements | International Organization for Standardization | sixth edition, 2026-09 | none (neighbour of quality-management-nonconformity.md) | certifiable-management-system-standard | [researched](sources/iso-9001-2026.md) |
 | ISO 19011:2018, Guidelines for auditing management systems | ISO | ISO 19011:2018, third edition | audit-assurance.md (named, not used), quality-management-nonconformity.md | guidance | [researched](sources/iso-19011-2018.md) |
 | ISO/IEC 17021-1, requirements for bodies certifying management systems | ISO/IEC | ISO/IEC 17021-1:2015, first edition, June 2015 | audit-assurance.md (named, not used) | certifiable-management-system-standard | [researched](sources/iso-iec-17021-1-2015.md) Partial: the publicly available clauses were read from the ISO platform; clauses 4 to 10 are paywalled and were not read. The provisional `technical-standard` in this row was a guess and the entry corrects it. |
 | IATF 16949:2016, clauses 10.2.3 and 10.2.6 | IATF | first edition, October 2016, effective 1 January 2017, as altered by Sanctioned Interpretations to November 2025 | quality-management-nonconformity.md | certifiable-management-system-standard | [researched](sources/iatf-16949-2016.md) Partial: the standard is sold and was not obtained; clause 10.2.3 was read in its current text from the issuing body Sanctioned Interpretations, and clause 10.2.6 could not be reached at all. |
@@ -275,6 +284,7 @@ of the second was researched, and the reason is stated in every row.
 | source as cited | issuer or author | identifier and edition | cited by | provisional type | entry or gap |
 | --- | --- | --- | --- | --- | --- |
 | ISO 15489-1:2016, Records management, Part 1, Concepts and principles | ISO | ISO 15489-1:2016, second edition | records-archives-documentary-evidence.md | technical-standard | [researched](sources/iso-15489-1-2016.md) |
+| Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia | National Assembly of Slovenia | PISRS ZAKO4284, unofficial consolidated text 2 | none (neighbour of records-archives-documentary-evidence.md) | law-or-regulation | [researched](sources/si-zvdaga.md) |
 | DCC briefing paper | Digital Curation Centre | none | records-archives-documentary-evidence.md | guidance | not researched: secondary carrier. One of two routes to ISO 15489-1 after the preview could not be read. |
 | CASRAI guide | CASRAI | none | records-archives-documentary-evidence.md | guidance | not researched: secondary carrier. The second route to ISO 15489-1. |
 | ISO 23081-1:2017, Metadata for records, Part 1, Principles | ISO | ISO 23081-1:2017 | records-archives-documentary-evidence.md | technical-standard | [researched](sources/iso-23081-1-2017.md). Second edition, confirmed 2023. The browsing platform served the contents, front matter and terms 3.1 to 3.10 only; clauses 4 to 9 not read, so the entry is partial. |
@@ -656,7 +666,6 @@ listed below.
 - ISO 9000:2005, predecessor, from `iso-9000-2015`
 - ISO 9000:2026, successor, from `iso-9000-2015`
 - ISO 9001:2008, predecessor, from `iso-9001-2015`
-- ISO 9001:2026, successor under publication, from `iso-9001-2015`
 - ISO 14224:2006, predecessor, from `iso-14224-2016`
 - ISO 14721:2003, predecessor, from `iso-14721-oais-2012`
 - ISO 14721:2025, successor, from `iso-14721-oais-2012`
@@ -681,7 +690,7 @@ listed below.
 - `iso-iec-27000-2018`, related, from `iso-iec-27001-2022` and `iso-iec-27002-2022`
 - `iso-iec-27005-2022`, related, from `iso-iec-27001-2022` and `iso-iec-27002-2022`
 - `iso-iec-27006-1-2024`, related, from `iso-iec-27001-2022`
-- `iso-iec-27017`, related, from `iso-iec-27002-2022`
+- ISO/IEC 27017:2015, predecessor, from `iso-iec-27017-2026`
 - `iso-iec-27701`, related, from `iso-iec-27002-2022`
 - ISO/IEC/IEEE 15288:2015, predecessor, from `iso-iec-ieee-15288-2023`
 - `iso-iec-ieee-29148-2018`, related, from `iso-iec-ieee-15288-2023`

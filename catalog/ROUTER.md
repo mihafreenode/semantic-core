@@ -42,7 +42,7 @@ Assumed in the mapping: assumes the company both builds the agents and runs the 
 | [ISO 9001:2015](sources/iso-9001-2015.md) | MAY APPLY | clause 1 states the requirements are generic and intended for any organisation, so the trigger is a customer or scheme adopting it, not the standard itself (in the set because nothing better spoke to `supplier`) | fifth edition, 2015-09, `superseded` checked 2026-09-19, read 2026-09-13 at depth `partial` |
 | [NIST SP 800-207](sources/nist-sp-800-207-zero-trust.md) | MAY APPLY | the tenets in Section 2.1 address an enterprise that grants access to individual resources on a per-session basis after evaluating dynamic policy, which is the document's own trigger (in the set because nothing better spoke to `network-and-information-security`) | August 2020, first and only edition, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-91 further candidate(s) matched and are not listed.
+97 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -50,8 +50,8 @@ Assumed in the mapping: assumes the company both builds the agents and runs the 
 | --- | --- | --- |
 | [Directive 95/46/EC on the protection of individuals with regard to the processing of personal data and on the free movement of such data](sources/directive-95-46-ec.md) | Article 94(1) of Regulation (EU) 2016/679 repealed this Directive with effect from 25 May 2018, so processing after that date is governed by the Regulation | the fact that reverses this is a processing operation, a claim or an audit period falling before the repeal |
 | [OWASP ASVS 5.0.0, May 2025](sources/owasp-asvs-5-0-0.md) | processes outside the application, such as backups, DNS or CI/CD pipelines, are stated to be out of scope | a requirement that the product itself implements a control reverses this |
-| [ETS No. 108; CETS No. 223](sources/convention-108-plus-cets-223.md) | within the Union the operative instrument for most processing is Regulation (EU) 2016/679 | the fact that reverses this is processing outside that Regulation's scope in a Member State that is also a Party, where the Convention baseline still runs through national law |
 | [CISG, Vienna, 1980](sources/cisg-1980.md) | Article 1(2) disregards different places of business where that fact was not apparent from the contract or the dealings, so a purely domestic supply falls outside | parties in different States reverse this |
+| [Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA)](sources/dora-2022-2554.md) | an undertaking that provides ICT services to no financial entity is reached by neither Article 2(1)(u) in practice nor Article 30 | a single contract with a financial entity reverses this |
 
 **Needs specialist determination**
 
@@ -95,7 +95,7 @@ Assumed in the mapping: assumes the equipment is made available on the Union mar
 | [IEC 62955:2018, edition 1.0; EN 62955:2018](sources/iec-62955-2018.md) | LIKELY RELEVANT | it states the product and test requirements for residual direct current detecting devices in permanently connected AC charging stations | the IEC text is the first edition of 2018, published 2018-03-12, 315 pages, with a second edition under development; the European adoption is designated EN 62955:2018, evidenced from a national adoption's title and not from a CENELEC or distributor record, `evolving` checked 2026-09-20, read 2026-09-20 at depth `partial` |
 | [WP 216; 0829/14/EN; Opinion 05/2014](sources/wp29-opinion-05-2014-anonymisation.md) | LIKELY RELEVANT | the opinion reads the identifiability test of Recital 26 of Directive 95/46/EC, whose means-reasonably-likely formula reappears in Recital 26 GDPR (in the set because nothing better spoke to `software-development`) | adopted 10 April 2014, `evolving` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-78 further candidate(s) matched and are not listed.
+81 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -200,7 +200,7 @@ Assumed in the mapping: assumes the organisation decides why and how the data ar
 | [2019 Columbia Business Law Review 494](sources/wachter-mittelstadt-2019-reasonable-inferences.md) | LIKELY RELEVANT | its whole subject is inferences drawn by analytics and the decisions made on them, and the protections it argues are missing | Volume 2019, Issue 2, pages 494 to 620; the copy read is the author-deposited version in the Oxford University Research Archive, `current` checked 2026-09-20, read 2026-09-20 at depth `partial` |
 | [ISO 45001:2018](sources/iso-45001-2018.md) | LIKELY RELEVANT | clause 0.5 names certification or registration by an external organisation as one of the ways conformity is demonstrated, and clauses 4 to 10 are the requirements assessed | first edition, 2018-03, amended by ISO 45001:2018/Amd 1:2024, `amended` checked 2026-09-13, read 2026-09-13 at depth `partial` |
 
-50 further candidate(s) matched and are not listed.
+56 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -250,7 +250,7 @@ Assumed in the mapping: the trigger here is a commitment, not a law. The useful 
 | [ISO 9001:2015](sources/iso-9001-2015.md) | LIKELY RELEVANT | clause 1 offers the standard to an organisation that needs to demonstrate consistent provision of conforming products and services, and certification schemes assess against its clause structure | fifth edition, 2015-09, `superseded` checked 2026-09-19, read 2026-09-13 at depth `partial` |
 | [ISSA 5000](sources/issa-5000.md) | MAY APPLY | paragraph 8's reach does not depend on a reporting mandate, so a customer or a scheme demanding assured sustainability information can bring the standard into play without any regulator doing so | first edition, approved September 2024, certified by the PIOB and published November 2024; read in the 2025 IAASB Handbook, Volume 3, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-48 further candidate(s) matched and are not listed.
+49 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -269,7 +269,7 @@ Assumed in the mapping: the trigger here is a commitment, not a law. The useful 
 | [ISO/IEC 27002:2022](sources/iso-iec-27002-2022.md) | where a contract names ISO 27002, whether it means the control set, the implementation guidance or conformity to ISO/IEC 27001 is a reading of the contract and not of this document |
 | [ISO/IEC 17021-1:2015](sources/iso-iec-17021-1-2015.md) | whether a nonconformity is major or minor turns under 3.12 on whether it affects the capability of the management system to achieve the intended results, and Note 1 to 3.12 lets a number of minor nonconformities on the same requirement or issue constitute a major one; the judgment belongs to the audit team and is reviewed on accreditation |
 | [ISO 9001:2015](sources/iso-9001-2015.md) | the scope of a certificate, and whether a requirement is applicable to a given scope, is settled by the certification body under ISO/IEC 17021-1, not by this standard |
-| [RFC 6749](sources/rfc-6749-oauth-2-0.md) | RFC 9700, BCP 240, updates this document and deprecates modes of operation that it defines, so what current practice requires is a reading of the BCP against a particular deployment |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | Determine the actual listed service, jurisdiction and interaction with the national implementing regime |
 
 **Packs worth reading beside these sources**
 
@@ -302,7 +302,7 @@ Assumed in the mapping: assumes the customer is a regulated financial entity and
 | [ISO 13381-1:2025, third edition](sources/iso-13381-1-2025.md) | MAY APPLY | a prognosis delivered by a condition monitoring contractor is the output this document governs, and its evaluability depends on the parameters this document names | third edition, published 2025-09, 23 pages, stage 60.60; it cancels and replaces ISO 13381-1:2015, which is recorded as withdrawn, `current` checked 2026-09-20, read 2026-09-20 at depth `partial` |
 | [Regulation (EU) 2024/2847, horizontal cybersecurity requirements for products with digital elements (Cyber Resilience Act)](sources/cyber-resilience-act-2024-2847.md) | LIKELY RELEVANT | Article 3(1) defines a product with digital elements as a software or hardware product and its remote data processing solutions, and Article 13 places the design, documentation and vulnerability obligations on its manufacturer (in the set because nothing better spoke to `software-producer`) | text of 23 October 2024, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-76 further candidate(s) matched and are not listed.
+84 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -319,9 +319,9 @@ Assumed in the mapping: assumes the customer is a regulated financial entity and
 | --- | --- |
 | [Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA)](sources/dora-2022-2554.md) | whether an entity falls in a listed category, whether an exclusion in Article 2(3) applies, and which authority is the relevant competent authority under Article 46 are supervisory questions |
 | [NIST CSWP 29](sources/nist-csf-2-0.md) | the GOVERN Function carries cybersecurity supply chain risk management outcomes, but whether a particular supplier falls inside a customer's Organizational Profile is set by that Profile's scope, which the framework leaves to the organisation |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | Confirm the population and exclusions before applying Article 8(2) or evaluating collective materiality |
+| [Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA](sources/dora-ict-risk-2024-1774.md) | DORA Article 16 status changes which risk management provisions govern the entity |
 | [Referencing of CENELEC Standards under the Frankfurt Agreement](sources/cenelec-frankfurt-referencing-2018.md) | whether a particular designation follows these rules, and whether later Technical Board decisions have changed them, is for CENELEC and its members |
-| [ISO 31000:2009](sources/iso-31000-2009.md) | whether a contract naming ISO 31000 without a year imports the edition in force at signature or the current one is a question of contract interpretation that neither edition answers |
-| [ISO 31000:2018](sources/iso-31000-2018.md) | whether a contract naming ISO 31000 imports the 2018 edition or the revision now in development is a question about the contract |
 
 **Packs worth reading beside these sources**
 
@@ -351,9 +351,10 @@ Assumed in the mapping: deliberately sector-neutral. Material traceability is go
 | [FSC-STD-40-004 V3-1 EN](sources/fsc-std-40-004-v3-1.md) | LIKELY RELEVANT | it is the core standard for FSC chain of custody certification and states the requirements a certificate holder must meet | version 3-1, approved by the FSC Board of Directors 14 January 2021, published 2 February 2021, effective 1 September 2021, 52 pages; period of validity "until replaced or withdrawn", `current` checked 2026-09-20, read 2026-09-20 at depth `partial` |
 | [GS1 EPCIS Standard 2.0, with the Core Business Vocabulary Standard 2.0](sources/gs1-epcis-2-0.md) | LIKELY RELEVANT | clause 2.3 defines visibility event data as details about physical or digital activity in the supply chain, shared across organisations and not only within one organisation's own walls | Release 2.0, ratified, June 2022, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 | [CISG, Vienna, 1980](sources/cisg-1980.md) | LIKELY RELEVANT | Article 1(1)(a) applies the Convention to sales of goods between parties whose places of business are in different Contracting States | adopted 11 April 1980, in force 1 January 1988, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
-| [ISO 14721:2012; CCSDS 650.0-M-2](sources/iso-14721-oais-2012.md) | LIKELY RELEVANT | section 1.2 addresses organisations that have accepted responsibility for making information available for the long term, and section 3.1 lists the six responsibilities that distinguish an OAIS archive from any other use of the word archive | second edition, September 2012; CCSDS Magenta Book, Recommended Practice Issue 2, June 2012, `superseded` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [United States, Drug Supply Chain Security Act, definitions, 21 U.S.C. 360eee](sources/us-dscsa-21-usc-360eee.md) | LIKELY RELEVANT | the terms defined here govern the obligations of manufacturers and repackagers to affix product identifiers and to pass transaction information, history and statements | the United States Code, 2023 Edition, as published by the Government Publishing Office; the section's credit line shows the 2013 enactment and no subsequent amendment, `current` checked 2026-09-20, read 2026-09-20 at depth `full` |
+| [ISO 14721:2012; CCSDS 650.0-M-2](sources/iso-14721-oais-2012.md) | LIKELY RELEVANT | section 1.2 addresses organisations that have accepted responsibility for making information available for the long term, and section 3.1 lists the six responsibilities that distinguish an OAIS archive from any other use of the word archive (in the set because nothing better spoke to `custodian`) | second edition, September 2012; CCSDS Magenta Book, Recommended Practice Issue 2, June 2012, `superseded` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-56 further candidate(s) matched and are not listed.
+55 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -372,13 +373,13 @@ Assumed in the mapping: deliberately sector-neutral. Material traceability is go
 | [FSC-STD-40-004 V3-1 EN](sources/fsc-std-40-004-v3-1.md) | which components of a product need to be certified turns on whether a component has a "functional purpose", tested by whether the product's function is compromised by its removal |
 | [GS1 EPCIS Standard 2.0, with the Core Business Vocabulary Standard 2.0](sources/gs1-epcis-2-0.md) | whether a regulator or a sector scheme has made EPCIS the mandated exchange format for a given product is decided outside the standard, which presents itself as a GS1 standard adopted by agreement |
 | [CISG, Vienna, 1980](sources/cisg-1980.md) | Article 3(2) removes contracts whose preponderant part is labour or services, and Article 2 removes six categories of goods, so where a mixed supply falls is a legal question |
-| [ETS No. 108; CETS No. 223](sources/convention-108-plus-cets-223.md) | whether the amended text applies between two given Parties today depends on ratification and on declarations of provisional application under Article 37(3), which only the treaty office record settles |
+| [United States, Drug Supply Chain Security Act, definitions, 21 U.S.C. 360eee](sources/us-dscsa-21-usc-360eee.md) | whether a transfer is a "transaction" turns on eighteen lettered exemptions in paragraph (24)(B), several of which describe particular products and kit configurations |
 
 **Packs worth reading beside these sources**
 
 | pack | why | reached by |
 | --- | --- | --- |
-| [supply-chain-chain-of-custody](../docs/packs/supply-chain-chain-of-custody.md) | custody, possession and title as three separate facts, and a mass balance claim as a statement about a book rather than about a thing. | the pack map on physical-material-traceability, supplier, custodian, regulated-product; citing iso-22095-2020, iso-22005-2007, fsc-std-40-004-v3-1, gs1-epcis-2-0 |
+| [supply-chain-chain-of-custody](../docs/packs/supply-chain-chain-of-custody.md) | custody, possession and title as three separate facts, and a mass balance claim as a statement about a book rather than about a thing. | the pack map on physical-material-traceability, supplier, custodian, regulated-product; citing iso-22095-2020, iso-22005-2007, fsc-std-40-004-v3-1, gs1-epcis-2-0, us-dscsa-21-usc-360eee |
 | [contractual-obligations-performance](../docs/packs/contractual-obligations-performance.md) | late performance being both performance and non-performance, notice carrying dispatch, receipt and reading moments, and consequences left open when the rule that would close them is absent. | the pack map on supplier; citing cisg-1980 |
 | [quality-management-nonconformity](../docs/packs/quality-management-nonconformity.md) | nonconformity as a judgement against a stated requirement, correction as distinct from corrective action, and disposition as a decision somebody takes and owns. | the pack map on supplier |
 | [records-archives-documentary-evidence](../docs/packs/records-archives-documentary-evidence.md) | cites a source in the candidate set | citing iso-14721-oais-2012 |
@@ -404,7 +405,7 @@ Assumed in the mapping: assumes calibration rather than testing, and accreditati
 | [JCGM 200:2012(E/F)](sources/jcgm-200-2012-vim.md) | LIKELY RELEVANT | the vocabulary defines the terms measurand, measurement result, calibration and metrological traceability that a measuring or calibrating activity has to use consistently | third edition, 2008 version with minor corrections, issued 2012, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 | [IEC 62586-2, Power quality measurement in power supply systems, Part 2, Functional tests and uncertainty requirements, with its CENELEC adoption EN 62586-2](sources/iec-62586-2.md) | LIKELY RELEVANT | it specifies the functional tests and uncertainty requirements by which an instrument's class A or class S claim is verified | the IEC text is the consolidated version of the second edition of 2017 with amendment 1 of 2021, edition 2.1, published 2021-09-15, 617 pages, with the contents of the corrigendum of June 2018 included; the European text is EN 62586-2:2017, 147 pages, with A1:2021 and AC:2018-09, and a revising draft in development, `evolving` checked 2026-09-20, read 2026-09-20 at depth `partial` |
 
-48 further candidate(s) matched and are not listed.
+49 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -503,7 +504,7 @@ Assumed in the mapping: added by this catalog rather than asked for. It is the d
 | [Zivilprozessordnung (ZPO), BJNR005330950](sources/german-zpo-evidence-sections.md) | LIKELY RELEVANT | the sections read govern how a German civil court establishes facts, what a document proves, and when a final judgment may be reopened | German text as republished 5 December 2005 and last amended by Article 2 of the Act of 22 December 2025; the official English translation reflects the law only as amended to 10 October 2013, `current` checked 2026-09-24, read 2026-09-24 at depth `partial` |
 | [United States Federal Rules of Evidence, rules 104, 201, 301, 401, 403, 702, 801, 803 and 901, with the advisory committee and congressional notes](sources/us-federal-rules-of-evidence.md) | LIKELY RELEVANT | they govern what a United States court may receive as evidence and on what conditions | effective 1 July 1975, as amended to 1 December 2025, read in House Committee on the Judiciary Committee Print No. 6, 119th Congress; the notes read in the United States Code, 2024 edition, as amended to 6 January 2025, `current` checked 2026-09-24, read 2026-09-24 at depth `partial` |
 
-43 further candidate(s) matched and are not listed.
+47 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -553,7 +554,7 @@ Assumed in the mapping: assumes the body is exercising public power and is imple
 | [CM/Rec(2007)7](sources/coe-recommendation-2007-7-good-administration.md) | LIKELY RELEVANT | Article 1(2)(a) of the appended code defines public authorities as public law entities of any kind or level providing a public service or acting in the public interest | adopted 20 June 2007 at the 999bis meeting of the Ministers' Deputies, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
 | [Regulation (EU) 2016/679, General Data Protection Regulation](sources/gdpr-2016-679.md) | LIKELY RELEVANT | Article 3(1) attaches to processing in the context of the activities of an establishment of a controller or processor in the Union, wherever the processing happens | text of 27 April 2016, as corrected by three corrigenda, `amended` checked 2026-09-13, read 2026-09-13 at depth `full` |
 
-71 further candidate(s) matched and are not listed.
+77 further candidate(s) matched and are not listed.
 
 **Probably not reached by these facts**
 
@@ -633,6 +634,248 @@ Assumed in the mapping: assumes publication rather than internal reporting, and 
 | [scientific-evidence-reproducibility](../docs/packs/scientific-evidence-reproducibility.md) | the difference between repeating a computation and repeating a study, and correction of the record as an act with its own provenance. | the pack map on scientific-publication, research-organisation; citing goodman-fanelli-ioannidis-2016, nasem-reproducibility-2019, asa-statement-p-values-2016 |
 
 Ask a person: For a statistician or a methodologist in the relevant field: does the disagreement between these two studies sit at the computation, at the experiment or at the interpretation? The article gives the three categories and no test for assigning a case to one of them.
+
+### A request arrives before scheduled deletion in Slovenia
+
+> An employee asks for access to information about workplace monitoring. Some consultation records are due for disposal tomorrow.
+
+Tokens: `slovenia`, `eu-eea`, `controller`, `national-law-dependent`, `personal-data-processing`, `employee-monitoring`, `rights-request`, `records-retention`
+
+Assumed in the mapping: assumes processing in the context of a controller established in Slovenia and a request about personal data. It leaves the authority to monitor, the affected records, the processing log trigger and the end of any preservation restriction open.
+
+**Investigate**
+
+| source | verdict | why | cached |
+| --- | --- | --- | --- |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | MAY APPLY | Article 21(1) protects the material concerned by a covered individual request even if a scheduled disposal falls due | PISRS ZAKO7959, unofficial consolidated text 2, `amended` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Guidelines 07/2020](sources/edpb-guidelines-07-2020-controller-processor.md) | LIKELY RELEVANT | the guidelines interpret Article 4(7) and Chapter IV GDPR, and paragraph 12 treats controller status as a finding about actual activities rather than about designation | Version 2.1, adopted 7 July 2021, minor corrections 20 September 2022, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [Regulation (EU) 2016/679, General Data Protection Regulation](sources/gdpr-2016-679.md) | LIKELY RELEVANT | Article 3(1) attaches to processing in the context of the activities of an establishment of a controller or processor in the Union, wherever the processing happens | text of 27 April 2016, as corrected by three corrigenda, `amended` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [WP 203; 00569/13/EN; Opinion 03/2013](sources/wp29-opinion-03-2013-purpose-limitation.md) | LIKELY RELEVANT | the opinion reads the purpose limitation principle of Article 6(1)(b) of Directive 95/46/EC, whose two building blocks reappear in Article 5(1)(b) GDPR | adopted 2 April 2013, `unknown` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [OECD/LEGAL/0188](sources/oecd-privacy-guidelines-2013.md) | LIKELY RELEVANT | Parts Two and Three address the data controller directly, and Part Three sets out what a privacy management programme is to contain | adopted 23 September 1980 as C(80)58/FINAL, revised 11 July 2013; the copy read is the OECD Legal Instruments printing dated 2025, `current` checked 2026-09-20, read 2026-09-20 at depth `full` |
+| [2019 Columbia Business Law Review 494](sources/wachter-mittelstadt-2019-reasonable-inferences.md) | LIKELY RELEVANT | its whole subject is inferences drawn by analytics and the decisions made on them, and the protections it argues are missing | Volume 2019, Issue 2, pages 494 to 620; the copy read is the author-deposited version in the Oxford University Research Archive, `current` checked 2026-09-20, read 2026-09-20 at depth `partial` |
+
+72 further candidate(s) matched and are not listed.
+
+**Probably not reached by these facts**
+
+| source | why not | what would reverse it |
+| --- | --- | --- |
+| [Directive 95/46/EC on the protection of individuals with regard to the processing of personal data and on the free movement of such data](sources/directive-95-46-ec.md) | Article 94(1) of Regulation (EU) 2016/679 repealed this Directive with effect from 25 May 2018, so processing after that date is governed by the Regulation | the fact that reverses this is a processing operation, a claim or an audit period falling before the repeal |
+| [Enterprise Risk Management, Integrating with Strategy and Performance, 2017](sources/coso-erm-2017.md) | we found no Union instrument that names this framework, and this entry records that as the result of our search rather than as a legal conclusion | an instrument or a published supervisory expectation naming it would reverse this line |
+| [Technical Report UCB/EECS-2026-158](sources/jain-2026-executable-specifications.md) | nothing in the abstract bears on these | not stated in the entry |
+| [DOI 10.1016/S0164-1212(97)10016-4](sources/morrey-siddiqi-1998-specification-animation.md) | nothing in the metadata or the secondary description bears on these | not stated in the entry |
+
+**Needs specialist determination**
+
+| source | the question that is not ours |
+| --- | --- |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | Article 23(3) and (4) distinguish knowing where certain data are stored from keeping specified collections in Slovenia |
+| [Guidelines 07/2020](sources/edpb-guidelines-07-2020-controller-processor.md) | which role an organisation holds for a named operation is a legal characterisation that the guidelines say is not negotiable between the parties |
+| [Regulation (EU) 2016/679, General Data Protection Regulation](sources/gdpr-2016-679.md) | Articles 6(2), 6(3), 9(4), 23 and Chapter IX leave defined room for member state law, and only that law settles what the room was filled with |
+| [WP 203; 00569/13/EN; Opinion 03/2013](sources/wp29-opinion-03-2013-purpose-limitation.md) | the opinion's own framework turns on unweighted factors and on restrictions that Article 13 of the Directive left to national law |
+| [OECD/LEGAL/0188](sources/oecd-privacy-guidelines-2013.md) | whether particular data are in scope depends on whether their processing, nature or context poses a risk to privacy and individual liberties, which the instrument states and does not resolve |
+
+**Packs worth reading beside these sources**
+
+| pack | why | reached by |
+| --- | --- | --- |
+| [data-protection-purpose-limitation](../docs/packs/data-protection-purpose-limitation.md) | purpose as a property of an operation rather than of a datum, basis as separate from compatibility, and correction that annotates rather than overwrites. | the pack map on personal-data-processing, controller, rights-request, employee-monitoring; citing edpb-guidelines-07-2020-controller-processor, wp29-opinion-03-2013-purpose-limitation, oecd-privacy-guidelines-2013, wachter-mittelstadt-2019-reasonable-inferences |
+| [legal-evidence-adjudication](../docs/packs/legal-evidence-adjudication.md) | admissibility as a gate distinct from weight, who bears the burden, and what makes a finding final rather than merely recorded. | the pack map on records-retention |
+| [records-archives-documentary-evidence](../docs/packs/records-archives-documentary-evidence.md) | the moment a record becomes fixed, authenticity as a claim inferred from evidence rather than a property held, and the bond between records as part of the record. | the pack map on records-retention |
+
+Ask a person: For Slovenian privacy counsel: which requests engage Article 21, when is the decision legally final, and which related copies are covered?
+
+### Repeated interruptions at a managed service provider
+
+> An operator in Slovenia administers networks for other organisations. Several short outages look related. How far back do we investigate and what records are we expected to keep?
+
+Tokens: `slovenia`, `eu-eea`, `managed-services`, `security-logging`, `incident-recurrence`, `network-and-information-security`
+
+Assumed in the mapping: the provider role is a lead. A financial classification source matching recurrence alone would need a separate financial role. Scope, significance, attribution and the distinction between a classification window and a preservation period all need testing.
+
+**Investigate**
+
+| source | verdict | why | cached |
+| --- | --- | --- | --- |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | MAY APPLY | Articles 1–2 and Annex 3.2 address monitoring and logging by listed providers including managed service and managed security service providers | OJ L 2024/2690, 2024-10-18, `amended` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | MAY APPLY | In Slovenia Articles 22(2) point 6 and 24 address monitoring and preservation for covered essential and important entities | Act published 4 June 2025, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | MAY APPLY | For covered financial entities Article 8(2) treats some recurring incidents that are individually below the major threshold as a single major incident | OJ L 2024/1772, 2024-06-25, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [ISO/IEC 27001:2022](sources/iso-iec-27001-2022.md) | LIKELY RELEVANT | Clause 1 states that excluding any of the requirements in Clauses 4 to 10 is not acceptable when an organisation claims conformity, so a conformity claim is assessed against the whole clause structure (in the set because nothing better spoke to `network-and-information-security`) | third edition, October 2022, amended by Amendment 1:2024, `amended` checked 2026-09-13, read 2026-09-13 at depth `partial` |
+
+41 further candidate(s) matched and are not listed.
+
+**Probably not reached by these facts**
+
+| source | why not | what would reverse it |
+| --- | --- | --- |
+| [IEC 61851-1, Electric vehicle conductive charging system, Part 1, General requirements, with its CENELEC adoption EN IEC 61851-1](sources/iec-61851-1.md) | requirements concerning electromagnetic compatibility were removed from this edition and placed with another part of the series | not stated in the entry |
+| [IEEE Std 519-2022](sources/ieee-519-2022.md) | the document states that it does not cover the effects of radio-frequency interference, offering guidance only for wired telephone systems | not stated in the entry |
+| [NRC Regulatory Guide 1.168 Revision 2, Verification, Validation, Reviews, and Audits for Digital Computer Software Used in Safety Systems of Nuclear Power Plants](sources/nrc-rg-1-168-rev2.md) | it states that the two standards it endorses are not endorsed as appropriate for compliance with the cyber security regulation at 10 CFR 73.54 | not stated in the entry |
+| [OWASP ASVS 5.0.0, May 2025](sources/owasp-asvs-5-0-0.md) | processes outside the application, such as backups, DNS or CI/CD pipelines, are stated to be out of scope | a requirement that the product itself implements a control reverses this |
+
+**Needs specialist determination**
+
+| source | the question that is not ours |
+| --- | --- |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | Determine the actual listed service, jurisdiction and interaction with the national implementing regime |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | Article 3 excludes specified sectors from particular chapters before any Article 24 location exception is considered |
+| [Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia](sources/si-zvdaga.md) | Article 72 connects particular services protecting digital archival material to certification under Article 85 |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | Article 23(3) and (4) distinguish knowing where certain data are stored from keeping specified collections in Slovenia |
+| [RFC 6749](sources/rfc-6749-oauth-2-0.md) | RFC 9700, BCP 240, updates this document and deprecates modes of operation that it defines, so what current practice requires is a reading of the BCP against a particular deployment |
+
+**Packs worth reading beside these sources**
+
+| pack | why | reached by |
+| --- | --- | --- |
+| [zero-trust](../docs/packs/zero-trust.md) | what a grant of access is, how long it lasts, what an enforcement point knows that a decision point does not, and why a withdrawn permission is not the same as an ended session. | the pack map on network-and-information-security, managed-services, security-logging |
+
+Ask a person: For a security regulator or counsel: is the activity one of the listed services, and which significance and national storage rules also govern it?
+
+### A financial entity revisits earlier incidents
+
+> A payments team reviewing last month’s incidents finds a similar interruption earlier in the year. It also needs to explain why it kept some records longer than others.
+
+Tokens: `eu-eea`, `financial-entity`, `operational-resilience`, `incident-recurrence`, `security-logging`
+
+Assumed in the mapping: assumes an EU financial entity, leaving its exact category open. Check the simplified framework and the exclusions from collective assessment separately. Security logging alone supplies neither a Slovenian connection nor a listed digital service.
+
+**Investigate**
+
+| source | verdict | why | cached |
+| --- | --- | --- | --- |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | MAY APPLY | For covered financial entities Article 8(2) treats some recurring incidents that are individually below the major threshold as a single major incident | OJ L 2024/1772, 2024-06-25, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA](sources/dora-ict-risk-2024-1774.md) | MAY APPLY | For financial entities Article 12 addresses logging under the general framework and Article 34(f) covers a separate simplified route | OJ L 2024/1774, 2024-06-25, `amended` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA)](sources/dora-2022-2554.md) | LIKELY RELEVANT | Article 2(1) lists twenty-one kinds of entity, from credit institutions to crowdfunding service providers, and Article 2(2) collects points (a) to (t) under the term financial entity | text of 14 December 2022, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [Commission Implementing Regulation (EU) 2024/2690, NIS 2 measures for specified digital and trust services](sources/nis2-implementing-2024-2690.md) | MAY APPLY | Articles 1–2 and Annex 3.2 address monitoring and logging by listed providers including managed service and managed security service providers | OJ L 2024/2690, 2024-10-18, `amended` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [ISA 570 (Revised); ISA 570 (Revised 2024)](sources/isa-570.md) | MAY APPLY | the subject matter is the entity's ability to continue operations for the foreseeable future, assessed from forecasts, cash flows and financing conditions under paragraph 12 of the 2024 text, which overlaps what a financial supervisor asks about viability while answering a different question | two texts read together, because two are in force at different dates; ISA 570 (Revised), effective for audits of financial statements for periods ending on or after 15 December 2016; and ISA 570 (Revised 2024), effective for periods beginning on or after 15 December 2026; both read in Volume 1 of the 2025 IAASB Handbook, which prints the second among the standards not yet effective, `evolving` checked 2026-09-18, read 2026-09-18 at depth `full` |
+| [Regulation (EU) No 537/2014 on specific requirements regarding statutory audit of public-interest entities and repealing Commission Decision 2005/909/EC](sources/eu-audit-regulation-537-2014.md) | LIKELY RELEVANT | Article 2(1) states that the Regulation applies to statutory auditors and audit firms carrying out statutory audits of public-interest entities, and to public-interest entities themselves | original act of 16 April 2014; consolidated version 02014R0537 of 09.01.2024, `amended` checked 2026-09-13, read 2026-09-13 at depth `full` |
+
+38 further candidate(s) matched and are not listed.
+
+**Probably not reached by these facts**
+
+| source | why not | what would reverse it |
+| --- | --- | --- |
+| [ETS No. 108; CETS No. 223](sources/convention-108-plus-cets-223.md) | within the Union the operative instrument for most processing is Regulation (EU) 2016/679 | the fact that reverses this is processing outside that Regulation's scope in a Member State that is also a Party, where the Convention baseline still runs through national law |
+| [AC 20-115D](sources/faa-ac-20-115d.md) | it is an FAA circular | its European counterpart is EASA AMC 20-115D, with which it is "as far as practicable harmonized" |
+| [AC 20-174](sources/faa-ac-20-174.md) | it is an FAA circular | the publisher's scope records that the recommended practice was written in the context of CS-25 as well, but no European recognition instrument was read |
+| [NRC Regulatory Guide 1.168 Revision 2, Verification, Validation, Reviews, and Audits for Digital Computer Software Used in Safety Systems of Nuclear Power Plants](sources/nrc-rg-1-168-rev2.md) | it is a United States instrument resting on 10 CFR Parts 50 and 52 | its own periodic review records an industry committee exploring IEC standards instead |
+
+**Needs specialist determination**
+
+| source | the question that is not ours |
+| --- | --- |
+| [Commission Delegated Regulation (EU) 2024/1772, classification of ICT incidents under DORA](sources/dora-classification-2024-1772.md) | Confirm the population and exclusions before applying Article 8(2) or evaluating collective materiality |
+| [Commission Delegated Regulation (EU) 2024/1774, ICT risk management and simplified framework under DORA](sources/dora-ict-risk-2024-1774.md) | DORA Article 16 status changes which risk management provisions govern the entity |
+| [Regulation (EU) 2022/2554, digital operational resilience for the financial sector (DORA)](sources/dora-2022-2554.md) | whether an entity falls in a listed category, whether an exclusion in Article 2(3) applies, and which authority is the relevant competent authority under Article 46 are supervisory questions |
+| [Referencing of CENELEC Standards under the Frankfurt Agreement](sources/cenelec-frankfurt-referencing-2018.md) | whether a particular designation follows these rules, and whether later Technical Board decisions have changed them, is for CENELEC and its members |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | Article 3 excludes specified sectors from particular chapters before any Article 24 location exception is considered |
+
+**Packs worth reading beside these sources**
+
+| pack | why | reached by |
+| --- | --- | --- |
+| [zero-trust](../docs/packs/zero-trust.md) | what a grant of access is, how long it lasts, what an enforcement point knows that a decision point does not, and why a withdrawn permission is not the same as an ended session. | the pack map on security-logging |
+| [risk-management](../docs/packs/risk-management.md) | risk as a stated effect on a stated objective, ownership of a risk as a real assignment, and treatment as a decision with a date. | the pack map on operational-resilience |
+| [audit-assurance](../docs/packs/audit-assurance.md) | cites a source in the candidate set | citing isa-570, eu-audit-regulation-537-2014 |
+
+Ask a person: For the financial supervisor or regulatory counsel: which exclusions apply to this assessment and how are the combined paragraph 1 criteria evaluated?
+
+### A Slovenian archive changes providers
+
+> We need to produce a digital copy as equivalent to an original after a qualified archive service ends. The documents contain qualified signatures.
+
+Tokens: `slovenia`, `eu-eea`, `original-equivalence`, `archival-preservation`, `qualified-archiving`, `historical-qualification`, `service-exit`
+
+Assumed in the mapping: a qualified archive is claimed. Historical status is a question, with no ledger assumed. An embedded signature alone does not establish a separate qualified preservation service. Ask about that service separately if one was used.
+
+**Investigate**
+
+| source | verdict | why | cached |
+| --- | --- | --- | --- |
+| [Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services](sources/eidas-archiving-2025-2532.md) | MAY APPLY | Article 2 addresses the eIDAS Article 45j(2) reference standards route for qualified archiving services | OJ L 2025/2532, 2025-12-17, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia](sources/si-zvdaga.md) | MAY APPLY | Articles 31 and 33 distinguish the statutory route for a safely preserved digital unit from assessment in an individual case | PISRS ZAKO4284, unofficial consolidated text 2, `amended` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Commission Implementing Regulation (EU) 2025/2531, reference standards and specifications for qualified electronic ledgers](sources/eidas-ledgers-2025-2531.md) | MAY APPLY | Article 1 concerns the Article 45l(3) reference specifications only where a qualified electronic ledger is at issue | OJ L 2025/2531, 2025-12-17, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [Commission Implementing Regulation (EU) 2025/1946, qualified preservation services for qualified electronic signatures and seals](sources/eidas-preservation-2025-1946.md) | MAY APPLY | Article 1 refers to the Annex for preservation under eIDAS Articles 34 and 40, concerning qualified signatures and seals | OJ L 2025/1946, 2025-09-30, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+
+46 further candidate(s) matched and are not listed.
+
+**Probably not reached by these facts**
+
+| source | why not | what would reverse it |
+| --- | --- | --- |
+| [Enterprise Risk Management, Integrating with Strategy and Performance, 2017](sources/coso-erm-2017.md) | we found no Union instrument that names this framework, and this entry records that as the result of our search rather than as a legal conclusion | an instrument or a published supervisory expectation naming it would reverse this line |
+| [ETS No. 108; CETS No. 223](sources/convention-108-plus-cets-223.md) | within the Union the operative instrument for most processing is Regulation (EU) 2016/679 | the fact that reverses this is processing outside that Regulation's scope in a Member State that is also a Party, where the Convention baseline still runs through national law |
+| [AC 20-115D](sources/faa-ac-20-115d.md) | it is an FAA circular | its European counterpart is EASA AMC 20-115D, with which it is "as far as practicable harmonized" |
+| [AC 20-174](sources/faa-ac-20-174.md) | it is an FAA circular | the publisher's scope records that the recommended practice was written in the context of CS-25 as well, but no European recognition instrument was read |
+
+**Needs specialist determination**
+
+| source | the question that is not ours |
+| --- | --- |
+| [Commission Implementing Regulation (EU) 2025/2532, qualified electronic archiving services](sources/eidas-archiving-2025-2532.md) | A qualified service at one date does not settle the status of the service throughout the claimed period |
+| [Zakon o varstvu dokumentarnega in arhivskega gradiva ter arhivih (ZVDAGA), Slovenia](sources/si-zvdaga.md) | Article 72 connects particular services protecting digital archival material to certification under Article 85 |
+| [ISO/IEC 27017:2026](sources/iso-iec-27017-2026.md) | A service-specific agreement and allocation of control determine what evidence each party can obtain after exit |
+| [Zakon o informacijski varnosti (ZInfV-1), Slovenia](sources/si-zinfv-1.md) | Article 3 excludes specified sectors from particular chapters before any Article 24 location exception is considered |
+| [Zakon o varstvu osebnih podatkov (ZVOP-2), Slovenia](sources/si-zvop-2.md) | Article 23(3) and (4) distinguish knowing where certain data are stored from keeping specified collections in Slovenia |
+
+**Packs worth reading beside these sources**
+
+| pack | why | reached by |
+| --- | --- | --- |
+| [records-archives-documentary-evidence](../docs/packs/records-archives-documentary-evidence.md) | the moment a record becomes fixed, authenticity as a claim inferred from evidence rather than a property held, and the bond between records as part of the record. | the pack map on archival-preservation, original-equivalence, qualified-archiving, service-exit |
+| [legal-evidence-adjudication](../docs/packs/legal-evidence-adjudication.md) | admissibility as a gate distinct from weight, who bears the burden, and what makes a finding final rather than merely recorded. | the pack map on original-equivalence |
+
+Ask a person: For a qualified trust service assessor: which service, dates and termination arrangements fall under the claimed qualification, and where does the legal or contractual period come from?
+
+### A cloud agreement names an older edition
+
+> A cloud customer is renewing an agreement that divides security responsibilities by reference to a dated standard.
+
+Tokens: `cloud-services`, `contractual-requirement`, `edition-transition`, `network-and-information-security`
+
+Assumed in the mapping: check the service and the actual reference. Publication of a successor alone cannot answer whether the agreement changed.
+
+**Investigate**
+
+| source | verdict | why | cached |
+| --- | --- | --- | --- |
+| [ISO/IEC 27017:2026](sources/iso-iec-27017-2026.md) | LIKELY RELEVANT | The publisher addresses cloud security controls for customers and providers sharing responsibilities | second edition, 2026-07, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [ISO 9001:2026](sources/iso-9001-2026.md) | MAY APPLY | For quality management systems ISO lists a sixth edition replacing the fifth, while a prior citation may still govern a particular assessment | sixth edition, 2026-09, `current` checked 2026-12-19, read 2026-12-19 at depth `partial` |
+| [ISO/IEC 27001:2013](sources/iso-iec-27001-2013.md) | MAY APPLY | a contract, a security schedule or a questionnaire that names ISO/IEC 27001:2013 by year names a document ISO records as withdrawn, and what the clause now obliges is a question about the contract rather than about the standard | second edition, October 2013, corrected by two technical corrigenda, `superseded` checked 2026-09-13, read 2026-09-13 at depth `partial` |
+| [NIST SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations, release 5.2.0](sources/nist-sp-800-53-r5.md) | MAY APPLY | the catalog is published as controls an organisation selects and tailors, and nothing in the controls read names an addressee outside the adopting organisation | Revision 5, release 5.2.0 of 27 August 2025, read as the OSCAL catalog last modified 2026-05-11, `current` checked 2026-09-24, read 2026-09-24 at depth `partial` |
+| [Directive (EU) 2022/2555, measures for a high common level of cybersecurity across the Union (NIS 2 Directive)](sources/nis2-directive-2022-2555.md) | LIKELY RELEVANT | Article 2(1) applies the Directive to entities of a type listed in Annex I or II that reach the medium-sized enterprise thresholds of Recommendation 2003/361/EC | text of 14 December 2022, `current` checked 2026-09-13, read 2026-09-13 at depth `full` |
+| [ISO/IEC 27001:2022](sources/iso-iec-27001-2022.md) | LIKELY RELEVANT | Clause 1 states that excluding any of the requirements in Clauses 4 to 10 is not acceptable when an organisation claims conformity, so a conformity claim is assessed against the whole clause structure | third edition, October 2022, amended by Amendment 1:2024, `amended` checked 2026-09-13, read 2026-09-13 at depth `partial` |
+
+34 further candidate(s) matched and are not listed.
+
+**Probably not reached by these facts**
+
+| source | why not | what would reverse it |
+| --- | --- | --- |
+| [IEC 61851-1, Electric vehicle conductive charging system, Part 1, General requirements, with its CENELEC adoption EN IEC 61851-1](sources/iec-61851-1.md) | requirements concerning electromagnetic compatibility were removed from this edition and placed with another part of the series | not stated in the entry |
+| [IEEE Std 519-2022](sources/ieee-519-2022.md) | the document states that it does not cover the effects of radio-frequency interference, offering guidance only for wired telephone systems | not stated in the entry |
+| [NRC Regulatory Guide 1.168 Revision 2, Verification, Validation, Reviews, and Audits for Digital Computer Software Used in Safety Systems of Nuclear Power Plants](sources/nrc-rg-1-168-rev2.md) | it states that the two standards it endorses are not endorsed as appropriate for compliance with the cyber security regulation at 10 CFR 73.54 | not stated in the entry |
+| [OWASP ASVS 5.0.0, May 2025](sources/owasp-asvs-5-0-0.md) | processes outside the application, such as backups, DNS or CI/CD pipelines, are stated to be out of scope | a requirement that the product itself implements a control reverses this |
+
+**Needs specialist determination**
+
+| source | the question that is not ours |
+| --- | --- |
+| [ISO/IEC 27017:2026](sources/iso-iec-27017-2026.md) | A service-specific agreement and allocation of control determine what evidence each party can obtain after exit |
+| [ISO 9001:2026](sources/iso-9001-2026.md) | A certification body can identify the scheme transition and period covered by a particular assessment |
+| [ISO/IEC 27001:2013](sources/iso-iec-27001-2013.md) | whether a contractual reference to this edition survives its withdrawal, and what it then obliges, is a question of contract law and of what the parties meant by naming a year |
+| [RFC 6749](sources/rfc-6749-oauth-2-0.md) | RFC 9700, BCP 240, updates this document and deprecates modes of operation that it defines, so what current practice requires is a reading of the BCP against a particular deployment |
+| [ISO 31000:2009](sources/iso-31000-2009.md) | whether a contract naming ISO 31000 without a year imports the edition in force at signature or the current one is a question of contract interpretation that neither edition answers |
+
+**Packs worth reading beside these sources**
+
+| pack | why | reached by |
+| --- | --- | --- |
+| [zero-trust](../docs/packs/zero-trust.md) | what a grant of access is, how long it lasts, what an enforcement point knows that a decision point does not, and why a withdrawn permission is not the same as an ended session. | the pack map on network-and-information-security, cloud-services |
+| [contractual-obligations-performance](../docs/packs/contractual-obligations-performance.md) | late performance being both performance and non-performance, notice carrying dispatch, receipt and reading moments, and consequences left open when the rule that would close them is absent. | the pack map on contractual-requirement |
+
+Ask a person: For a cloud assurance specialist: which edition, services and responsibilities does the contract incorporate and what evidence can the customer rely on?
 
 ## Where the tokens are
 
