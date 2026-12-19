@@ -1,0 +1,25 @@
+# Where the answer belongs
+
+Check the existing mechanism first. In A only compare locally with the verified reference. All edits, generation and validation below belong to B in its writable public checkout or disposable public copy. In B read the destination's AGENTS.md, README.md and PHILOSOPHY.md, check the current public base and repeat independently. Record public inputs, method, observation date, result, limits and competing explanations in the destination's own form. The handover is disposable.
+
+## If an external source matters
+
+1. Read `catalog/README.md` and `catalog/fetch-policy.md`. Run `node tools/catalog-route.mjs <condition tokens>` or consult the relevant rows of `catalog/ROUTER.md`. Use `node tools/catalog-route.mjs --card <id>` or the first 80 lines for up to three candidates, then at most one full entry per question. Check the index for aliases and prior editions. A routing miss alone does not establish a missing source.
+2. Follow the fetch policy. Use the issuer's exact public version, only relevant passages and current status. Verify identity, authority, jurisdiction, role, thresholds, effective and application dates, amendments, corrections and supersession. Distinguish binding text from consolidation, guidance, contractual adoption and interpretation. Record failures, retrieval and actual status-check dates separately, reading depth, access limits and the primary URL. Never infer unread provisions from a title or reconstruct paywalled material. Public visibility alone grants no redistribution right. Prefer attributed paraphrase. Mark quotes, cite the clause, stay under 25 words and respect narrower rights.
+3. Follow `catalog/version-model.md` and existing entry structure. Before adding any edition follow section 7 of `docs/standards-catalog-design.md` and maintain `catalog/register.md` even when no pack cites it. Include a specialist question and a separate assurance question or semantic challenge. Update the same edition in place, preserving history. Link distinct editions. Maintain provenance, researched and status fields only for checks actually made. For a missed route check `catalog/applicability-model.md`, register, existing conditions and worked queries first. Show one relevant query and one near miss. For competing meanings use `catalog/collisions.md`. For competing readings record the question, consequence and competent resolver in the entry. Preserve disagreement.
+4. Regenerate with `npm run catalog:write`, inspect derived changes, rerun the route and `npm run catalog`. Routing identifies possible relevance. Never infer compliance, settle owner choices, change a pack or derive a requirement from retrieval alone. A publication in the catalog cannot witness a scenario in the corpus.
+
+## If a method or distinction matters
+
+| Question | Smallest useful change | Challenge |
+| --- | --- | --- |
+| Architecture, trade-off or invariant | A conditional statement with a scenario in existing guidance | Change a premise and show when it fails. What cost or owner choice remains? |
+| Failure pattern, regression or conformance | A fresh minimal synthetic pair in the relevant example or test suite | Exhibit the failing case and a positive control. Trace the expected result to a public contract or explicit assumption. |
+| Verification, assurance or research protocol | An exercise with input, procedure, observation, rival explanation and falsifier | Repeat independently and report scope and limitations. A proposed method has no measured effect until tested. |
+| Collaboration, handover or skill gap | A precise change to the existing skill's routing, refusal, template or worked example | Give a fresh reader only the intended inputs. Check what they can do and where they must stop. |
+
+Seek contrary results independently. Show exclusions and limitations of the public trial. Withhold the claim if an omitted premise or adverse case would change the conclusion. A synthetic pair from one design is one family. It can illustrate a distinction or refute a universal claim only within the stated domain and assumptions. A toy model alone cannot refute a claim about a specific implementation. It cannot establish prevalence, independent corroboration or generality across domains. Do not invent a corpus witness, create a second catalog, promote an abstraction to the kernel, loosen a frozen contract or start a profile. Route unresolved modeling choices to the owner.
+
+## Verify the result
+
+Check the smallest affected tests first, including deliberate failures. Run the corresponding repository generator for changed authored inputs (for example `npm run inquiry:write` for changed inquiry examples). Inspect every generated delta. Run `npm run check` at the public root with the repository's pinned dependencies. Follow any additional destination instructions for the affected surface. A missing dependency, skipped comparison or unverified citation is an explicit limitation. Never repair derived pages by hand. Apply the review procedure to the whole result before release.

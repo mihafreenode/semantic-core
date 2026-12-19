@@ -1,0 +1,11 @@
+question: Does equality of totals establish that a transformation preserved the count for each label?
+target: Give the audit skill a worked example of the limits of a reconciliation, under What examination adds to the method.
+standing: synthetic
+claim: Two different assignments of counts to labels can have the same total.
+applies: The contract requires preservation by stable label. Both lists have exactly one count for each of the same labels.
+limits: If only the total matters, a per-label test would impose an extra requirement.
+evidence: Compare red 2 and blue 1 with red 1 and blue 2. Both totals are 3.
+check: Sum both lists, then compare counts by label. Exchange row order without changing counts as a control.
+uncertainty: The example says nothing about which comparison a real contract requires or how often failures occur.
+resolver: The contract owner defines which distinctions matter.
+rights: Newly composed fictional counts and original explanation for public reuse under Apache-2.0 with no third-party content.

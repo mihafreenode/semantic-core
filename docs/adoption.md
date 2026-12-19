@@ -245,6 +245,12 @@ A copy would lose exactly this, and would also break on arrival: a skill copied 
 
 Refreshing the agent integration is a step in "Updating the pin", not a separate ritual: after replacing the snapshot, re-read the skills' delta alongside the semantic delta. A changed `core.md` principle, a new example, a precedent that gained a known limitation, a template that changed what it records — these change how agents will build the project's model, and they are as much a part of the upgrade as a changed type. If the project keeps stubs, check that the descriptions still match. Nothing else moves.
 
+## Returning reusable knowledge
+
+After applying the pinned method, a team may find a gap. Use [upstream-knowledge](../.agents/skills/upstream-knowledge/SKILL.md) to compare it privately, reconstruct a generic question and test whether a stranger could answer it. A fresh reader checks the authorized handover against public sources in a separate checkout. The next consumer receives any accepted improvement through ordinary adoption. Often the right result is no contribution.
+
+Use the skill in the pin as usual. For a project without an embedded pin, point at a separate read-only checkout or install only the upstream-knowledge directory in an external tools location with its licence and revision. Its own files travel together. Supply a separate verified public reference for coverage checks. This standalone method does not install the modeling machinery or change how maintained models are pinned. The [fictional exercises](../.agents/skills/upstream-knowledge/examples/exercises.md) need no private material.
+
 ## Graduating a fork into a maintained project
 
 There is no migration tooling and there should not be. A capable coding agent, given the fork and this document, is expected to:
