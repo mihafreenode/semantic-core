@@ -196,6 +196,72 @@ describe("the catalog does not leak into the corpus", () => {
   });
 });
 
+describe("routes for records, incidents and editions", () => {
+  const candidates = (...tokens: string[]) =>
+    route(catalog, tokens).candidates.map((item: any) => item.entry.id);
+
+  it("distinguishes three questions in one jurisdiction", () => {
+    expect(candidates("slovenia", "employee-monitoring", "rights-request")[0]).toBe("si-zvop-2");
+    expect(candidates("slovenia", "security-logging")[0]).toBe("si-zinfv-1");
+    expect(candidates("slovenia", "archival-preservation", "original-equivalence")[0]).toBe("si-zvdaga");
+  });
+
+  it("retrieves both legal layers for the worked Slovenian rights request", () => {
+    const query = parseQueries(ROOT).find((q: any) => q.tokens.includes("slovenia") && q.tokens.includes("rights-request"));
+    expect(query).toBeDefined();
+    expect(candidates(...query.tokens)).toEqual(
+      expect.arrayContaining(["si-zvop-2", "gdpr-2016-679", "edpb-guidelines-07-2020-controller-processor"]),
+    );
+  });
+
+  it("keeps sector exclusions available to a specialist alongside candidate sources", () => {
+    const result = route(catalog, ["slovenia", "financial-entity", "national-law-dependent"]);
+    expect(result.specialist.some((item: any) =>
+      item.entry.id === "si-zinfv-1" && item.line.verdict === "REQUIRES SPECIALIST DETERMINATION"
+    )).toBe(true);
+  });
+
+  it("routes recurrence by role and connects the corrected reference to its target", () => {
+    expect(candidates("eu-eea", "managed-services", "incident-recurrence", "security-logging")[0])
+      .toBe("nis2-implementing-2024-2690");
+    const financial = candidates("financial-entity", "incident-recurrence", "operational-resilience");
+    expect(financial[0]).toBe("dora-classification-2024-1772");
+    const risk = catalog.byId.get("dora-ict-risk-2024-1774");
+    expect(risk.related).toContain(financial[0]);
+    expect(risk.versions).toContainEqual(expect.objectContaining({
+      identifier: "32024R1774R(02)", status: "corrigendum", date: "2025-05-15",
+    }));
+  });
+
+  it.each([
+    ["qualified-ledger", "eidas-ledgers-2025-2531"],
+    ["qualified-archiving", "eidas-archiving-2025-2532"],
+    ["qualified-signature-preservation", "eidas-preservation-2025-1946"],
+  ])("keeps the %s service distinguishable from its neighbours", (token, source) => {
+    expect(candidates(token)[0]).toBe(source);
+    expect(catalog.byId.get("eidas-regulation-910-2014").related).toContain(source);
+    expect(catalog.byId.get(source).related).toContain("eidas-regulation-910-2014");
+  });
+
+  it("preserves the historical quality edition and limits the new readings to public metadata", () => {
+    const previous = catalog.byId.get("iso-9001-2015");
+    const current = catalog.byId.get("iso-9001-2026");
+    expect(previous.data.superseded_by).toBe(current.id);
+    expect(current.data.supersedes).toBe(previous.id);
+    expect(previous.data.status).toBe("superseded");
+    expect(current.data.lineage).toBe(previous.data.lineage);
+    expect(candidates("quality-management", "certification-sought", "edition-transition"))
+      .toEqual(expect.arrayContaining([previous.id, current.id]));
+    const cloud = candidates("cloud-services", "network-and-information-security")[0];
+    expect(cloud).toBe("iso-iec-27017-2026");
+    for (const id of [current.id, cloud]) {
+      expect(catalog.byId.get(id).data).toMatchObject({
+        research_depth: "partial", text_availability: "paywalled",
+      });
+    }
+  });
+});
+
 describe("applicability", () => {
   it("never rests a positive verdict on who the reader is alone", () => {
     const carrying = new Set(catalog.vocab.carrying);
