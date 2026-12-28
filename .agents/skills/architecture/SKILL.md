@@ -1,0 +1,38 @@
+---
+name: architecture
+description: Use when an agent designs, reviews or changes the architecture of a system: choosing how state is stored, derived, verified, exchanged, recovered, migrated and tested, whether the system is being built forward from a semantic model or an existing one is being changed. Holds cross-cutting design concerns that apply to any system regardless of domain; the first is design for incrementality, which asks of every operation over growing state whether its cost follows the change or the accumulated history.
+---
+
+# Architecture
+
+A semantic model says what a system means. It does not say how the system stays affordable, checkable and recoverable as it runs for years. This skill holds the design concerns that cut across every domain and that an agent is expected to raise without being asked, in the same breath as correctness, security, observability and maintainability.
+
+One concern is written so far: **incrementality** (`incrementality.md`). The others are not written here, and nothing in this skill should be read as covering them.
+
+This skill is loaded progressively: read this file, then the one concern that matches the decision in front of you.
+
+## When this applies
+
+- An architecture is being proposed: components, stores, derived views, indexes, caches, pipelines, protocols between participants, jobs.
+- An operation is being designed or reviewed that reads, checks, writes, exchanges, restores, converts or tests state that grows while the system is in use.
+- A change to an existing system is being analysed and the question is what it costs to keep doing as the data ages.
+- A design is being reviewed and somebody has to say which of its costs will be discovered only in the third year.
+
+It does not apply to deciding what the system means (`.agents/skills/semantic-modeling/`), or to understanding a system that already exists (`.agents/skills/reconnaissance/`), though both feed it: the model names what is derived from what, and a reconnaissance shows what an existing system actually does on its routine paths.
+
+## Load order
+
+1. This file.
+2. `incrementality.md` whenever state grows and anything is computed, verified, persisted, synchronised, recovered, migrated or tested over it. In practice: almost always.
+
+## Three rules that override everything else in this skill
+
+**A concern is raised at design time or paid for at retrofit time.** The questions here are cheap before the first line is written and expensive after the data exists. Raise them in the first architecture, and record the answer even when the answer is "not now".
+
+**Preserve the option; do not build the mechanism.** A concern here asks a design to keep a door open (a stable identity, a declared dependency, a deterministic rule, a version), not to build what nothing yet needs. A first implementation that does the simple thing is fine. A first implementation that makes the better thing impossible without redesign is the failure.
+
+**A departure is recorded with its reason, where the next reader will find it.** Every concern here has legitimate exceptions. An exception that is stated, bounded and visible is a design decision. One that is silent is a defect waiting for enough data.
+
+## Portability
+
+This skill carries design questions, not a history. Its examples are generic and synthetic; no system it was distilled from is named. A finding from a real design travels back as a neutral scenario and an open question, as for every other skill here.
