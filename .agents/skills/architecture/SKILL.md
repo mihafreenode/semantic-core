@@ -5,9 +5,11 @@ description: Use when an agent designs, reviews or changes the architecture of a
 
 # Architecture
 
-A semantic model says what a system means. It does not say how the system stays affordable, checkable and recoverable as it runs for years. This skill holds the design concerns that cut across every domain and that an agent is expected to raise without being asked, in the same breath as correctness, security, observability and maintainability.
+A semantic model says what a system means. It does not say how the system stays affordable, checkable and recoverable as it runs for years. This skill holds design concerns that cut across every domain and that an agent is expected to raise without being asked.
 
-One concern is written so far: **incrementality** (`incrementality.md`). The others are not written here, and nothing in this skill should be read as covering them.
+It is not an architecture textbook. A concern earns a place here when it is a question a capable agent tends not to ask unprompted, and when asking it changes the first design. Each concern opens with that question.
+
+One concern is written so far: **incrementality** (`incrementality.md`): *what happens after an operation succeeds ten million times?* Other concerns are candidates only, recorded in `docs/architecture-skill-direction-2026-12-28.md`; nothing in this skill should be read as covering them.
 
 This skill is loaded progressively: read this file, then the one concern that matches the decision in front of you.
 
