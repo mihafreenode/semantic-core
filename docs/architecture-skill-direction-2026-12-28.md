@@ -93,3 +93,14 @@ Added 2026-12-28, from the owner: ten further blind spots observed across projec
 One thing the grouping shows: the *knowing* group restates, for a running system, rules Semantic Core already holds for models. If a second concern is ever written from that group, it should begin from those rules and add only what a running system changes.
 
 **Status.** Further work on any of this waits for a real project that meets the problem; it will be researched then.
+
+## 7. Continuity, residency and convergence
+
+Added 2026-12-28. Further owner-supplied observations from an in-development system were handled **inside the incrementality concern**, not as new concerns; the evidence is in section 10 of the research record. They touch four candidates above, and are the first project need recorded for any of them:
+
+- **temporal identity**: "is this the same source, the same incarnation of it" turned out to be the first of five facts that make up continuity. An epoch or timeline mark is the clearest independent example of the candidate's question.
+- **liveness and convergence**: recovery that keeps its progress and never catches up is a convergence failure with no safety violation. This candidate now has independent examples where it had almost none.
+- **resource bounds**: resident state growing with history is a bound on one component, without contention. The candidate's own question, about competition for shared resources, is still unexamined, except that recovery throughput must be measured under shared load.
+- **recoverability**: unchanged; the continuation invariant still lives in incrementality.
+
+If any of these is later written as its own concern, the material in incrementality sections 3 and 7 is where it would start from, and should move, not be copied.

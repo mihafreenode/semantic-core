@@ -10,6 +10,15 @@ The principle is not "make everything incremental". It is three commitments:
 2. **Keep the option** of an incremental version open, even when the first implementation recomputes in full.
 3. **Never trust an incremental result on its own word.** Full recomputation defines the answer, and the incremental path is checked against it.
 
+Per-step correctness and per-step cost are not enough. Four properties are separate, and a design can hold any of them while failing another:
+
+- **correctness**: the current result agrees with an authoritative reconstruction;
+- **continuation validity**: the maintained state can safely support the next operation;
+- **resource sustainability**: the system keeps operating within what it has, both in *work* repeated and in information that must stay *resident*, over its intended lifetime;
+- **convergence**: recovery completes while new work keeps arriving.
+
+They are separable, not unrelated. A continuation failure is a correctness failure that has not happened yet. Unsustainable resources and non-convergence both end as unavailability. And each can be bought with another: a bound on what is held, by weakening what can be answered. A design chooses among them knowingly.
+
 It applies to an ordinary business application as much as to a log, a stream processor or a verifier. A balance summed from every movement since go-live, a close that re-reads all prior months, a nightly export of every customer, a start-up that replays everything and a schema change that rewrites a ten-year table are one shape.
 
 This is advisory guidance. What supports it, what contradicts it and what is only inferred are in `docs/design-for-incrementality-research-2026-12-28.md`; section 10 summarises.
@@ -36,13 +45,14 @@ Ask these of the architecture, then of each operation over growing state. Write 
 4. **How is dependence represented**, so that a change finds what it touches? Recorded from what was read is stronger than declared, and still misses what was absent and what was never declared.
 5. **What evidence permits reuse of a previous result, and what does that evidence assume?** A content digest, a rule or tool version, a sealed boundary, or a size and a timestamp. Weaker evidence is a priced choice when it is named, and a defect when it is not.
 6. **After an update, is the state a valid basis for the next one?** This is a separate question from whether the visible result is right. (Section 3.)
-7. **Can processing resume after interruption**, keeping the progress already made?
-8. **Can the incremental result be checked against full recomputation**, and how often is it?
-9. **What happens when the incremental path cannot continue?** (Section 7.)
-10. **What does the incremental path retain, and is that bounded?**
-11. **For how long does full recomputation remain possible?** If history is trimmed, the oracle goes with it.
-12. **What does each design cost in total**: to build, to run routinely, to hold, to invalidate, to recover, to verify and to operate? (Section 5.)
-13. **Which architectural decisions made today would make incremental processing prohibitively expensive or impossible to introduce later?** (Section 6.)
+7. **On resuming, what establishes that the source still contains what was already verified**, and not merely that it is longer? (Section 3.)
+8. **Can processing resume after interruption**, keeping the progress already made, and does it converge while new work keeps arriving? (Section 7.)
+9. **Can the incremental result be checked against full recomputation**, and how often is it?
+10. **What happens when the incremental path cannot continue?** (Section 7.)
+11. **What must stay resident, what need only remain answerable, and is each bounded over the intended lifetime?** Avoiding repeated work does not bound what is held.
+12. **For how long does full recomputation remain possible?** If history is trimmed, the oracle goes with it.
+13. **What does each design cost in total**: to build, to run routinely, to hold, to invalidate, to recover, to verify and to operate? (Section 5.)
+14. **Which architectural decisions made today would make incremental processing prohibitively expensive or impossible to introduce later?** (Section 6.)
 
 ## 3. Two obligations, made executable
 
@@ -58,6 +68,32 @@ Valid(S ⊕ Δ, R', A')       the state is a sound basis for the next update
 They are distinct obligations. A step can return the right answer and leave a basis from which the next step goes wrong: the visible result passes every check, and the fault appears one change later, or after a restore. So `Valid` is an **inductive invariant**: it holds initially, every `Update` preserves it, and it is what a checkpoint, a restore, an upgrade or a hand-over must re-establish before continuing. A result that was verified is not thereby a basis that was verified.
 
 If `Update` must read all of `S`, it is not incremental, whatever it is called.
+
+**The invariant rests on assumptions `Update` cannot preserve by itself.** State them; each is a way an incrementally correct design stops being sustainable.
+
+| assumption | what it says | what establishes it |
+| --- | --- | --- |
+| **continuity** | the source now is the source that was verified, extended: nothing below the verified position was lost or replaced | evidence from the source at each resumption, never the position alone |
+| **invalidation** | everything that can make a retained result stale is signalled or detectable | a declared list, checked when the source or rule changes |
+| **resource** | resident state stays within a stated bound over the lifetime | a bound, or a measured growth rate and the date it runs out |
+| **progress** | the path completes work faster than work arrives | a margin, measured under the load it shares |
+
+**Continuity is five different facts**, and a check usually establishes fewer than it seems to:
+
+- *identity*: this is the same source, the same incarnation of it;
+- *position*: the frontier has not moved backwards. A larger position says nothing about what lies beneath it;
+- *prefix continuity*: what was verified up to the position is still what the source holds up to it;
+- *integrity*: what is stored there is what was written;
+- *availability*: it can still be read.
+
+A source that loses its tail and is appended to again can pass an "is it longer?" check while the verified state describes history that no longer exists. Weaker checks are sufficient only under stated assumptions:
+
+- comparing **one record at the verified frontier** establishes the prefix if the source can only lose a suffix (never be edited beneath), and if differing records differ in what is compared;
+- a **position and an incarnation mark** (an epoch, a timeline, a generation) suffice if every loss or replacement of history is guaranteed to change the mark;
+- where each record **commits to its predecessor**, the latest commitment establishes the whole prefix;
+- a **sampled** record establishes that record.
+
+Which of these holds is a property of the source, to be read from its contract and not assumed.
 
 Make both run: differential tests over generated histories, property tests, a proof where the stakes warrant. Full recomputation is then the **reference** that defines the answer, the **recovery** when incremental state is lost or distrusted, and the **oracle**. The oracle costs something. It may be sampled or scheduled instead of run on every change, and a periodic full pass also resets whatever drift the incremental path accumulated.
 
@@ -132,7 +168,15 @@ No concept and no machinery is added on speculation. A decision that would forec
 
 **A history-proportional cost on a routine path carries a justification.** A routine path is one whose frequency does not fall as history grows: each request, write, start, health check, sync, commit or scheduled run. The justification states which operation and path; what it is proportional to and how fast that grows; why it is acceptable (bounded by something named, or the full pass is the point); the size or duration at which it stops being acceptable; the incremental alternative and what keeps it open; and how the work is made visible.
 
-Full passes that legitimately stay: one from the authority at start, when the faster store is not the authority; a re-inspection after a crash, bounded by one segment; a full read where section 4 chose withdrawal; a scheduled full verification or rebuild, as oracle and drift reset; growth that is the guarantee, such as remembering every identity ever admitted so that a late retry is still recognised. "The data is small today" and "it can be optimised later", with nothing in the design saying how, are not justifications.
+Full passes that legitimately stay: one from the authority at start, when the faster store is not the authority; a re-inspection after a crash, bounded by one segment; a full read where section 4 chose withdrawal; a scheduled full verification or rebuild, as oracle and drift reset; growth that is the guarantee, such as remembering every identity ever admitted so that a late retry is still recognised. Even then, answerability does not require residency: what must be answerable for ever need not be held in memory for ever, and bounding it by age instead changes the answer, which is a decision about meaning. "The data is small today" and "it can be optimised later", with nothing in the design saying how, are not justifications.
+
+**Recovery must converge, not only make progress.** Keeping progress across attempts is necessary and not sufficient when the system keeps operating:
+
+- progress towards a **fixed boundary** (the position observed when recovery began) is finite work; convergence on a **moving boundary** needs recovery throughput above the arrival rate, with a margin;
+- measure that throughput **under the load it shares**: a recovery that reads a shared log or store competes with, and reads through, work unrelated to it;
+- a common shape is to catch up to a fixed boundary, then close the remaining gap in a bounded final step;
+- **detect inactivity, not total duration.** A deadline on the whole of recovery fails precisely when there is most to recover; a limit on time without progress does not. Keep a total bound as an alarm, not as a kill switch;
+- a recovery that cannot converge will, where history is trimmed, eventually lose its source. That is then a refusal by name, not a slow success.
 
 **When the incremental path cannot continue**, decide per operation, at design time:
 
@@ -163,6 +207,7 @@ At 80,000 executions one oversized unit stopped the whole host from serving any 
 - **Resumable reconstruction.** A retry that restarts from zero cannot finish work longer than its deadline, however often it is retried. Progress must survive the attempt.
 - **Bounded readiness.** A health or readiness check is a routine path and should answer from maintained state in bounded work. A check that walks history fails as history grows, and reports the system unhealthy for having been used.
 - **Total recovery time is not an operation deadline.** Recovery may legitimately take long; no single deadline-bound operation may be required to contain all of it. Split the work so that each step fits its deadline and the whole can exceed any one.
+- **Three further questions the same investigation raised**, all still open there. An incremental reconstruction that no longer rescans history can still hold an ever-growing index in memory (residency, question 11). A readiness check that resumes from a verified position when the log is merely longer would not notice a lost and replaced tail; this is a counterexample found by reasoning, not an observed failure (continuity, question 7). And a recovery that keeps its progress may still never catch up with a log that grows while it runs (convergence, section 7).
 - **One unit's history should not decide every unit's availability.**
 
 Raising the timeout moves the threshold and leaves the curve. It is a postponement, and is recorded as one under section 7.
@@ -185,7 +230,8 @@ Kept on purpose: the index of every external document number ever posted grows f
 
 - **Origin.** Distilled from systems built under one direction: one family of witnesses by this repository's rule.
 - **Independent evidence.** Statements by some fifty unrelated open-source projects, read at passage depth, support most of it, refine several rules, and contradict two as absolutes: that reuse always rests on strong evidence, and that software never resets silently. Both are kept here as advice and worded accordingly.
-- **Inferred.** The continuation invariant as a general principle, and the separation of obligations from techniques. Projects handle both case by case; none states them generally.
+- **Continuity, residency and convergence.** Added after the first version, prompted by owner-supplied observations from the same in-development system: one about a proposed design, one a hypothetical counterexample, none an independently established finding. Independent support exists for each: replication protocols that replaced a position with an epoch because positions alone let logs diverge, a database that numbers its timelines for the same reason, state backends bounded by disk and not memory, and replicas dropped or slots lost when they fall too far behind.
+- **Inferred.** The continuation invariant as a general principle, its four assumptions as a set, and the separation of obligations from techniques. Projects handle both case by case; none states them generally.
 - **Not independently supported.** Counting work in tests, comparing transitions, and the order-of-commitment rule rest on the origin family alone. Section 8 is one owner-supplied observation. Section 9 is synthetic.
 
 - **Untested in use.** Whether this guidance improves the first design an agent produces has not been measured. An experiment is designed and deferred (`docs/architecture-skill-experiment-01-design-2026-12-28.md`); the first real project to use this is the first evidence either way.
