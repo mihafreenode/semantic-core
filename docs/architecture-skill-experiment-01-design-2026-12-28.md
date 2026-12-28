@@ -2,6 +2,8 @@
 
 Date: 2026-12-28. **Pre-registered design. Nothing has been run.** AI-generated, human-directed. This record fixes the question, the conditions, the tasks, the measures and the decision rules before any subject agent is started. It is committed before launch so that the criteria cannot follow the results. Launch waits for the owner's approval of the design and its cost (section 10).
 
+**Status, 2026-12-28: deferred by the owner.** The experiment is not to be run now; the skill is to be revisited when a real project needs it. Until it or something like it is run, the claim that the guidance improves a first design is untested, and the guidance says so.
+
 ## 1. Question
 
 Does giving a capable coding agent the incrementality guidance change the **first completed implementation** it produces, before any corrective prompting: for the better where accumulated history creates a real architectural problem, and without harm where full recomputation is the right design?

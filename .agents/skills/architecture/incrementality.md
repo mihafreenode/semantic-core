@@ -188,4 +188,6 @@ Kept on purpose: the index of every external document number ever posted grows f
 - **Inferred.** The continuation invariant as a general principle, and the separation of obligations from techniques. Projects handle both case by case; none states them generally.
 - **Not independently supported.** Counting work in tests, comparing transitions, and the order-of-commitment rule rest on the origin family alone. Section 8 is one owner-supplied observation. Section 9 is synthetic.
 
+- **Untested in use.** Whether this guidance improves the first design an agent produces has not been measured. An experiment is designed and deferred (`docs/architecture-skill-experiment-01-design-2026-12-28.md`); the first real project to use this is the first evidence either way.
+
 Nothing here is mechanically enforced by Semantic Core. Enforcement belongs to the system being designed. A design in which one of these questions does not apply should say which and why; that finding is worth carrying back.
