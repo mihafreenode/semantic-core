@@ -159,8 +159,6 @@ Each entry: what the sources establish, what they do not, and the consequence dr
 | an update framework (S50) | a target is verified | trusted metadata at version N, from which only N+1 is accepted |
 | a compiler (S2, S3) | a loaded result matches its fingerprint | the persisted state was written by this compiler version |
 | a stream processor (S30) | a checkpoint recovers the job | a savepoint restores under a changed job |
-| a node (S48, S49) | the chain is validated | history is retained to revalidate; an assumed snapshot is validated in the background |
-| a proof session (S54) | a proof attempt succeeded | it was run on the current task, not an earlier one |
 
 Failures where the two were conflated: a type checker's run produced correct output and left a cache that made a later run miss errors, open about five years (S51); a view restored with its contents and without what maintains it (S21); an upgrade that keeps data and drops slots (S25); a build that reported errors correctly and persisted nothing to continue from (S11).
 
@@ -208,7 +206,7 @@ The question worth a first experiment: given one change to a specification or an
 | cost follows the change and its necessary consequences | S31, S3, S6, S16 | supported |
 | full recomputation as reference, recovery and oracle | S2, S5, S18, S19, S53 | supported; cost refined by S2, S19, S37 |
 | periodic full pass as drift reset | S33, S52, S10 | supported |
-| continuation invariant: valid basis is a separate obligation | S46, S47, S22, S23, S44, S50, S3, S30, S54; failures S51, S21, S25, S11 | supported case by case; generalisation inferred |
+| continuation invariant: valid basis is a separate obligation | S46, S47, S22, S23, S44, S50, S3, S30; failures S51, S21, S25, S11 | supported case by case; generalisation inferred |
 | auxiliary state is part of the state | S28, S21, S25 | supported |
 | order of commitment, not numbering | none raw-checked | origin family and S33 (late rows) only |
 | evidence for reuse, and what it assumes | S6, S3 for; S7, S40, S42, S8 against the absolute | refined |
@@ -226,7 +224,7 @@ The question worth a first experiment: given one change to a specification or an
 
 ## 10. Addendum: continuity, residency and convergence
 
-Added 2026-12-28, after the guidance was first merged. Prompted by further owner-supplied observations from the same in-development system as section 5. Their standing, stated once: **(A)** is about a *proposed* design, an incremental reconstruction that would stop rescanning history and still hold an ever-growing identity index in memory; **(B)** is a *hypothetical counterexample found by reasoning*, not an observed failure; **(C)** is a concern raised about a recovery procedure, not a measurement. None is an independent finding and none is presented as one. The pass was deliberately small: eight further quotations, each checked on the raw page as in section 1, same limits.
+Added 2026-12-28, after the guidance was first merged. Prompted by further owner-supplied observations from the same in-development system as section 5. Their standing, stated once: **(A)** is about a *proposed* design, an incremental reconstruction that would stop rescanning history and still hold an ever-growing identity index in memory; **(B)** is a *hypothetical counterexample found by reasoning*, not an observed failure; **(C)** is a concern raised about a recovery procedure, not a measurement. None is an independent finding and none is presented as one. The pass was deliberately small: nine further quotations, each checked on the raw page as in section 1, same limits.
 
 ### 10.1 Further sources
 
@@ -240,6 +238,7 @@ Added 2026-12-28, after the guidance was first merged. Prompted by further owner
 | S61 | Kubernetes, [liveness, readiness and startup probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/) u | "If a startup probe is configured, Kubernetes does not execute liveness or readiness probes until the startup probe succeeds" | D |
 | S62 | Flink 1.20, [state backends](https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/ops/state/state_backends/) | "the amount of state that you can keep is only limited by the amount of disk space available" | D |
 | S63 | PostgreSQL 17, [replication configuration](https://www.postgresql.org/docs/17/runtime-config-replication.html), `max_slot_wal_keep_size` | "the standby using the slot may no longer be able to continue replication due to removal of required WAL files" | D |
+| S64 | Ongaro and Ousterhout, [In Search of an Understandable Consensus Algorithm (Extended Version)](https://raft.github.io/raft.pdf), section 5.3 | "If two entries in different logs have the same index and term, then the logs are identical in all preceding entries."; "The consistency check acts as an induction step" | paper by the protocol's authors; section 5.3 read from the PDF text |
 
 ### 10.2 Did the guidance already distinguish these?
 
@@ -252,7 +251,13 @@ Added 2026-12-28, after the guidance was first merged. Prompted by further owner
 
 **A position does not establish a prefix.** A replication protocol truncated by position and found that this could "create an unexpected lineage in the log"; it replaced the position with a position and an epoch (S56). A database numbers its timelines so that a history written after recovery does not overwrite, or pass for, the one before (S57). A transparency log does not accept a larger tree as a continuation of a smaller one without a consistency proof (S46, S47); a snapshot stream applies only where the receiver's latest snapshot is the one the stream was cut from (S44). These are four unrelated lineages making the distinction that observation B rests on. *Does not establish:* that the specific hypothetical in B occurs in the owner's system; that is the owner's to test.
 
-**Which weaker check suffices is a property of the source.** An epoch with a position suffices in S56 because the protocol guarantees every change of leadership changes the epoch. A consistency proof suffices in S46 because each tree head commits to all leaves. The four conditions listed in the guidance generalise these; **the generalisation, including the claim about comparing one record at the verified frontier, is inferred**, and rests on the stated assumption that a source loses only a suffix. Not verified: the log-matching property in the Raft paper, which would be the cleanest primary statement of "same position and term implies same prefix".
+**Which weaker check suffices is a property of the source, and an equal record is not one of them.** The first version of this addendum said that comparing one record at the verified frontier establishes the prefix if the source can only lose a suffix and differing records differ. **That was wrong**, and the owner's review supplied the counterexample: A, B, C, D loses C, D and X, D is appended; the frontier record is equal, only a suffix was lost, and the prefix differs. What makes a frontier comparison sufficient is that the compared value *binds the history beneath it*:
+
+- *By commitment.* A tree head commits to every leaf, so a consistency proof between two heads establishes the prefix (S46).
+- *By protocol.* In Raft, "If two entries in different logs have the same index and term, then the logs are identical in all preceding entries" (S64, section 5.3). This does not follow from the entries being equal. The paper gives two properties and a reason for each. That entries with the same index and term store the same command follows because a leader "creates at most one entry with a given log index in a given term" and entries never change position. That the preceding entries are identical is guaranteed by the AppendEntries consistency check: a follower refuses new entries unless it holds the entry with the index and term immediately preceding them, and that check "acts as an induction step". The mark stands for the prefix only because every append is guarded so. *Does not establish:* anything about a log that carries positions and terms without enforcing the check, or about any other system; S56 adopts an epoch for a related purpose and was not read for an equivalent proof. *Inferred here:* the paper states the property between different logs. Using it for one source across time, what was verified then against what is held now, follows by the same induction only together with what section 5.3 does not restate: one leader per term, a leader that never overwrites its own log, and stable storage.
+- *By incarnation.* A position and an epoch or timeline suffice where every loss or replacement of history moves the mark to a value never used before, and the mark compared is the one recorded with the frontier's own record (S56, S57, as mechanisms; neither was read for a proof).
+
+The three conditions in the guidance generalise these, with a residual: anything else establishes only the record compared. **The generalisation is inferred**; each source establishes its own case.
 
 **Resident and answerable are separate.** A state backend is documented as keeping state "limited by the amount of disk space" and not by memory (S62); a node validates everything while holding none of the history (S48). The counterweight: bounding retained identity by age or by retention changes what can be answered, since producer identities "may expire sooner" when their last write is trimmed (S59, with S28). So the bound is available, and it is bought from the guarantee.
 
@@ -264,20 +269,27 @@ Added 2026-12-28, after the guidance was first merged. Prompted by further owner
 
 The owner asked whether correctness, continuation validity, resource sustainability and convergence can each hold while another fails. Cases at hand:
 
-| holds | fails | case | strength |
-| --- | --- | --- | --- |
-| correctness | continuation validity | every run reports correctly and leaves a cache that makes a later run miss errors (S51); a view restored with correct contents and nothing to maintain it (S21) | independent |
-| continuation validity | correctness | a view maintained exactly as designed that knowingly differs from its source (S34); maintained models said to drift from source (S33) | independent, with a caveat: the design's notion of "valid" is weaker than agreement with the source |
-| correctness, continuation validity | resource sustainability | a correct, maintainable query that must "maintain all emitted rows" (S31); a dependency graph that is itself large (S16); observation A | independent for the first two; A is owner-supplied and about a proposal |
-| resource sustainability | continuation validity, later correctness | a pruned node within its resources that can no longer recompute (S48); identities expired to bound state, after which a retry is not recognised (S59) | independent; the second is inferred from the quoted behaviour |
-| correctness, continuation validity, resource sustainability | convergence | a correct, healthy follower that never reaches the moving log end and is dropped (S58); a standby that loses its source by lagging (S63); the measured start-up that timed out and restarted from zero (section 5) | independent for the first two; the third is one owner-supplied measurement |
-| convergence | correctness | replicas that complete catch-up onto a divergent lineage (S56) | independent |
+Each row was re-examined after the owner's review against one standard: the case must establish that the particular property named failed, not something near it. Three rows changed; section 10.7 says how.
 
-**What this shows, and its limit.** Each property can be observed holding while another fails, so they are worth asking about separately. They are not independent in the strong sense:
+| holds | fails | case | what it establishes, and what it does not |
+| --- | --- | --- | --- |
+| correctness | continuation validity | a type checker's run reports correctly and leaves a cache from which a later run misses errors (S51) | independent; the maintainer's account of the mechanism. The clearest case in the record |
+| correctness | continuation validity | a maintained view dumped and restored: contents present, maintenance metadata "not included" (S21) | independent for the missing basis; the source does not say what a later update then does |
+| continuation validity | correctness | a view maintained exactly as designed, over inserted batches, that does not follow changes to existing source data (S34) | **not a clean case.** It holds only if correctness is redefined as what the design promises. Measured against the source, a state from which later results all disagree is not clearly a valid basis either. This direction has no clean witness here |
+| correctness, continuation validity | resource sustainability (work) | a start-up that reconstructs correctly and exceeds its deadline at 80,000 executions (section 5) | one owner-supplied measurement; it is a failure of work against a deadline, not of convergence, since no new work was arriving |
+| correctness, continuation validity | resource sustainability (residency) | a correct query that must "maintain all emitted rows" (S31); observation A | S31 establishes the requirement to hold the state, not an exhaustion; A is owner-supplied and about a proposal. **No observed failure of residency is in this record** |
+| resource sustainability | continuation validity | producer identities are expired or trimmed to bound state; a producer that returns then meets a broker without its state, where resetting is "fundamentally unsafe" (S59, S28) | independent: the bound removes exactly what the next operation needs. The guidance calls the same choice a change of meaning; both are true, since the bound alters what can be answered and thereby what can safely continue. That the two settings interact as described is read from two passages, not one statement, and current behaviour was not checked |
+| (not established) | convergence | a follower not at the leader's log end within a time limit is removed from the in-sync set (S58); a standby that lags far enough "may no longer be able to continue replication" (S63) | independent for a protocol that defines "caught up" against a moving boundary and acts on it. Neither is an incident, neither shows the other three properties holding, and S63 strictly establishes loss of the source, with non-convergence as its inferred cause |
+
+A row citing diverging replicas (S56) as convergence holding while correctness fails was removed after review: divergence after truncation by position is itself a failure of prefix continuity, so it shows two properties failing together and separates nothing.
+
+**Continuation validity, reconstructibility and independent verifiability are three things.** The first version of this table cited a pruned node (S48) as resources sustained and continuation validity lost. **That was wrong.** A pruned node holds what it needs to validate the next block; what it gave up is the ability to rebuild its state from what it holds (*reconstructibility*) and to re-check or serve the history itself (*independent verifiability*). S48 is evidence for those, and for "the oracle can expire", and not for a loss of continuation validity. The same standard removed two rows from the table in section 6: a node starting from a snapshot (S49), which does process the next block and is waiting only for independent verification, and a proof session (S54), which is evidence for reusing a result and not a basis for continuing. Six lineages remain there.
+
+**What this shows, and its limit.** Separation is *observed* in one direction only: correctness holding while continuation validity fails (S51), and, in one owner-supplied measurement, both holding while work against a deadline fails. For residency and convergence there is a documented mechanism and no observed failure; for continuation validity holding while correctness fails there is no clean case. So the properties are worth asking about separately, and the claim that each can fail alone is a possibility supported unevenly. They are also not independent in the strong sense:
 
 - a continuation failure is a correctness failure of some *later* result; at any one moment they differ, and over time one becomes the other;
 - unsustainable resources and non-convergence are different causes with one symptom, unavailability, and convergence depends on resources, since throughput is one;
-- sustainability can be bought from continuation validity or from correctness (S48, S59), so the properties trade.
+- sustainability can be bought from continuation validity (S59 with S28), and separately from reconstructibility (S48), so the properties trade.
 
 ### 10.5 The proposed principle
 
@@ -296,3 +308,58 @@ Refined, as adopted in the guidance's opening: per-step correctness and per-step
 Four properties in the opening; one question added (what establishes on resuming that the source still contains what was verified) and two refined (resident against answerable; resuming *and* converging); the invariant's four assumptions, continuity, invalidation, resource and progress, stated as a table; continuity taken apart into identity, position, prefix continuity, integrity and availability, with the conditions under which a weaker check suffices; a short passage on recovery that must converge; three sentences in the owner-supplied observation, each labelled. No technique is recommended: compact or disk-backed indexes, bounded working sets, verified recovery bases and selective reconstruction remain techniques, chosen by the economics.
 
 Not done: no experiment, no change to any other system, no new concern.
+
+### 10.7 Corrections after the owner's review
+
+Two claims of the first version of this addendum were withdrawn, both for the same fault: the evidence established something adjacent to what was claimed.
+
+1. *One equal frontier record establishes the prefix, given suffix-only loss.* Refuted by a four-record counterexample. Replaced by history-binding comparison, with Raft's Log Matching Property read and cited (S64) as a protocol property, distinct from record equality.
+2. *A pruned node shows continuation validity lost.* It shows reconstructibility and independent verifiability given up, with continuation validity kept. Replaced in the separability table by identity state bounded by expiry (S59, S28).
+
+Reviewing the remaining rows by the same standard also moved the measured start-up from the convergence row to work against a deadline, removed "models said to drift" (S33) from the row for correctness failing under valid continuation, because late rows missed by a cursor are a continuation fault, and marked which rows establish a mechanism and which an incident. After the review, the table holds no observed failure of residency and no recorded incident of non-convergence; both rest on documented mechanisms.
+
+3. *An independent review of these two corrections* (a fresh agent, given the files and the paper's text and asked to break them) found further faults of the same kind, all accepted. The protocol condition as first reworded still admitted the four-record counterexample with a re-issued mark; it now requires that each position-and-mark pair be created once, by one writer. The incarnation condition said the mark must change, and a mark that changes back defeats it; it now requires a value never used before. The account of Raft merged the reasons for two properties and is now given as the paper gives it, with the across-time use marked as inferred. In the tables, the diverging-replicas row and two rows of section 6 were removed, the convergence row no longer claims that the other properties held, and the summary no longer says that each separation was observed.
+
+### 10.8 Ordering, frontiers and confirmation identity
+
+Added 2026-12-28. Two further owner-supplied observations, **both hypothetical counterexamples under investigation, neither a confirmed defect**: one authorised process submits A and B concurrently, A commits at 100 and B at 101, the application sees B's completion first, and a check against the highest observed position reports divergence; and a confirmation that a position is occupied is taken to mean the intended operation was committed. Assessed against a few further sources, checked as before.
+
+| id | project, source | quotation | kind |
+| --- | --- | --- | --- |
+| S65 | Kafka 4.1, [producer configuration](https://kafka.apache.org/41/configuration/producer-configs/), `max.in.flight.requests.per.connection` | "there is a risk of message reordering after a failed send due to retries" | D |
+| S66 | Kafka 4.1, [consumer configuration](https://kafka.apache.org/41/configuration/consumer-configs/), `isolation.level` | "will only return messages up to the last stable offset (LSO), which is the one less than the offset of the first open transaction" | D |
+| S67 | PostgreSQL 17, [`pg_stat_replication`](https://www.postgresql.org/docs/17/monitoring-stats.html) | columns `sent_lsn`, `write_lsn`, `flush_lsn`, `replay_lsn`; the last is "Last write-ahead log location replayed into the database on this standby server" | D |
+| S68 | PostgreSQL 17, [snapshot functions](https://www.postgresql.org/docs/17/functions-info.html) | "pg_snapshot's textual representation is xmin:xmax:xip_list"; xmax is "One past the highest completed transaction ID" | D |
+| S69 | Kafka 4.1, [`KafkaConsumer`](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html) | "The committed offset should always be the offset of the next message that your application will read." | D |
+| S70 | Kafka 4.1, [`KafkaProducer`](https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/producer/KafkaProducer.html) | "Callbacks for records being sent to the same partition are guaranteed to execute in order." | D |
+| S71 | PostgreSQL 17, [`CREATE SEQUENCE`](https://www.postgresql.org/docs/17/sql-createsequence.html) | "sequence objects cannot be used if “gapless” assignment of sequence numbers is needed" | D |
+
+Two further passages of S64 are used: section 8, "The solution is for clients to assign unique serial numbers to every command", and section 5.4.2, "a leader cannot immediately conclude that an entry from a previous term is committed once it is stored on a majority of servers".
+
+**One writer is not sequential writes. Supported as a distinction.** One producer with several requests in flight can have its messages reordered by retries unless a further guarantee is switched on (S65). That acknowledgements arrive in order is given as a specific guarantee, and only within one partition (S70), which shows it is not implied by there being one writer. Numbers assigned before commit are not commit order, and have gaps (S71). *Does not establish:* the owner's scenario itself, an application observing completions out of commit order and misreading it; no source read here describes that failure. *Not measured:* whether agents commonly infer one kind of order from another. That is a claim about agents and nothing here bears on it.
+
+**A frontier is a claim, and one system holds several. Supported.** One standby is described by four positions, sent, written, flushed and replayed (S67). A reader's boundary is deliberately held below the writer's: a committed-read consumer sees only to the last stable offset and "will not be able to read up to the high watermark" while a transaction is open (S66). A snapshot is not one number but a lower bound, an upper bound and a list of what is still in progress between them (S68), which is the difference between a high-water mark and a contiguous prefix made explicit. And an endpoint convention has to be stated: a committed offset is the *next* message, not the last (S69).
+
+**A position does not identify an operation. Supported.** A consensus protocol does not treat an entry stored on a majority as committed in every case (S64, 5.4.2), and identifies a client's command by a serial number of its own so that a retry is recognised (S64, 8). With S56, where a position can come to hold a different record after truncation, these are three statements that occupancy, content and operation identity are separate.
+
+**A notation, for research and not imposed on implementations**, proposed by the owner:
+
+```
+F = (source, incarnation, domain, position, semantics, guarantees)
+```
+
+A frontier is a proposition about a history, encoded as a position. Two frontiers are comparable only where source, incarnation and ordering domain agree and semantics, endpoint convention and guarantees are compatible; comparing them otherwise is comparing measurements without their units. Every source above fits: S67 is four frontiers differing only in semantics and guarantee; S66 is two differing in visibility; S56 and S57 add the incarnation; S68 shows a semantics that one position cannot carry.
+
+**The five review questions proposed, assessed.**
+
+| proposed question | disposition |
+| --- | --- |
+| Which ordering guarantees does this design actually require, and where are they established? | adopted, as a refinement of the existing question on the unit of change |
+| What exactly does each frontier assert, and what does it leave unknown? | adopted, as one new question, merged with the next |
+| What establishes that two positions are meaningfully comparable? | merged into the same question |
+| Does observing a later position establish completeness of the earlier prefix? | not a separate question; stated as a consequence in the text (a high-water mark is not a contiguous prefix) |
+| Does confirmation identify the intended operation or merely an occupied position? | not a separate question; stated as a consequence in the text |
+
+Net: one question added, one refined, fifteen in all.
+
+**Where this belongs.** Inside incrementality, as a refinement of continuity: a frontier is how verified state names the history it rests on. It is also the strongest material yet for the candidate *temporal identity* (incarnation, and the identity of an operation as distinct from its position), and the five kinds of order touch *compositional correctness*. No new candidate is added. If temporal identity is ever written, this passage would move there.
