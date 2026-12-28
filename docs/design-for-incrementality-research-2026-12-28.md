@@ -363,3 +363,26 @@ A frontier is a proposition about a history, encoded as a position. Two frontier
 Net: one question added, one refined, fifteen in all.
 
 **Where this belongs.** Inside incrementality, as a refinement of continuity: a frontier is how verified state names the history it rests on. It is also the strongest material yet for the candidate *temporal identity* (incarnation, and the identity of an operation as distinct from its position), and the five kinds of order touch *compositional correctness*. No new candidate is added. If temporal identity is ever written, this passage would move there.
+
+### 10.9 Comparison, confirmation and retiring evidence
+
+Added 2026-12-28. Further owner-supplied findings from the same implementation. Their standing: **from code inspection, recorded in the owner's working plan, which was read here; the code was not read, and the counterexamples against a real broker are pending.** No new source was fetched for this part; it is assessed against sources already held.
+
+What was reported, in neutral terms:
+
+1. A proposed continuity check, "an own append below the highest position seen is a divergence", was withdrawn. One logical writer uses several producers; an earlier append can be acknowledged after a later one, so the check would report divergence under ordinary concurrency. The corrected rule compares the position an append receives only with the highest end *known before that append was sent*.
+2. Confirming that a frontier has passed an operation's expected position does not establish that the intended operation was applied. Confirmation needs the operation's identity, its meaning, and acceptance by the authority; otherwise the answer is that the outcome is unknown.
+3. A record of "the last thing seen" that is overwritten whenever a newer one arrives can erase the only evidence of a loss; and a full reconstruction shows that the present history is valid, not that it is the one seen before.
+
+**Do they generalise?**
+
+- *Compare only with what was established before the operation began.* **Yes, as an inferred principle.** It is the ordinary rule that two events are ordered only where something establishes the order, applied to positions: an observation made while an operation is in flight is concurrent with it. S70 shows acknowledgement order being a specific guarantee, given within one partition, and so not available across producers; S65 shows one writer reordered by its own concurrency. *Not verified here:* the standard literature on ordering in distributed systems, which was not fetched; this entry rests on the two sources and on the reasoning.
+- *Confirmation needs identity, meaning and authority.* **Yes, with independent support.** A consensus protocol identifies a client's command by a serial number so that a retry is recognised, and does not treat an entry stored on a majority as committed in every case (S64, sections 8 and 5.4.2); a broker that has lost a producer's state cannot safely reset it (S28). The third outcome, unknown, is what the candidate concern *uncertainty* asks about.
+- *Evidence may be superseded only after it has been used.* **Yes, with independent support.** An update framework accepts version N+1 only from trusted version N (S50); a checksum-database client keeps its own timeline of tree heads and accepts a new one only against the old (S47, S46). In each, the old evidence is what the new is verified against, and is replaced only then. That verification and replacement must not be separable by a concurrent change is **inferred**; no source here was read for it.
+- *Reconstruction proves validity, not identity.* **Yes, and it limits a claim this guidance made.** The guidance called full recomputation the recovery when incremental state is distrusted. That holds only if the source is the one that was seen. S47 and S46 exist for this reason: the client holds evidence apart from the log. Corrected in section 3 of the guidance.
+
+A conclusion from the owner's plan worth keeping, as theirs: no check of constant cost proves an unchanged prefix against arbitrary replacement. It agrees with the conditions in 10.3, each of which gets its force from a commitment, a protocol or an incarnation mark and not from the comparison.
+
+**What changed in the guidance.** No question was added. Three existing ones were sharpened: what a frontier asserts now also asks what establishes that an intended operation was applied; how long full recomputation remains possible now also asks what must be established before history or evidence is retired or superseded; and the passage on frontiers gained the rule about comparing only with what was established beforehand. One sentence limits full recomputation as recovery.
+
+**Whether architecture guidance should ask these four things.** What ordering guarantees exist, what proposition a frontier represents, what establishes an operation's outcome, and when evidence may be retired: the guidance now asks all four, inside existing questions 2, 8 and 13. That they deserve asking is supported; that capable agents omit them is the owner's observation and is not measured here.

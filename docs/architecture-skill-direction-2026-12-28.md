@@ -106,3 +106,9 @@ Added 2026-12-28. Further owner-supplied observations from an in-development sys
 If any of these is later written as its own concern, the material in incrementality sections 3 and 7 is where it would start from, and should move, not be copied.
 
 Later the same day, two further observations, on kinds of ordering and on what a frontier asserts, were also placed inside incrementality (research record, 10.8). They are the strongest material so far for **temporal identity**, since they turn on incarnation and on the identity of an operation as distinct from its position, and the kinds of order touch **compositional correctness**. No candidate was added.
+
+A further round (research record, 10.9) adds project evidence to three candidates, still without writing any of them:
+
+- **uncertainty**: an operation whose outcome cannot be established must be answered as unknown, neither applied nor refused, and a retry with the same identity must converge. This is the first project need recorded for the candidate.
+- **evidence completeness**, in a form not listed before: *when may evidence be retired or superseded?* A record that overwrites itself can erase the trace of the fault it existed to detect. It could equally sit under recoverability.
+- **compositional correctness**: one logical writer built from several producers has the authority of one and the ordering of many. Each part is correct and the inference across them is not.

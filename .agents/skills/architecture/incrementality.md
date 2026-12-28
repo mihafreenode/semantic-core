@@ -46,12 +46,12 @@ Ask these of the architecture, then of each operation over growing state. Write 
 5. **What evidence permits reuse of a previous result, and what does that evidence assume?** A content digest, a rule or tool version, a sealed boundary, or a size and a timestamp. Weaker evidence is a priced choice when it is named, and a defect when it is not.
 6. **After an update, is the state a valid basis for the next one?** This is a separate question from whether the visible result is right. (Section 3.)
 7. **On resuming, what establishes that the source still contains what was already verified**, and not merely that it is longer? (Section 3.)
-8. **What exactly does each position or frontier assert, what does it leave unknown, and what makes two of them comparable?** (Section 3.)
+8. **What exactly does each position or frontier assert, what does it leave unknown, what makes two of them comparable, and what establishes that an intended operation was applied?** (Section 3.)
 9. **Can processing resume after interruption**, keeping the progress already made, and does it converge while new work keeps arriving? (Section 7.)
 10. **Can the incremental result be checked against full recomputation**, and how often is it?
 11. **What happens when the incremental path cannot continue?** (Section 7.)
 12. **What must stay resident, what need only remain answerable, and is each bounded over the intended lifetime?** Avoiding repeated work does not bound what is held.
-13. **For how long does full recomputation remain possible?** If history is trimmed, the oracle goes with it.
+13. **For how long does full recomputation remain possible, and what must be established before history or evidence is retired or superseded?** If history is trimmed, the oracle goes with it. (Section 7.)
 14. **What does each design cost in total**: to build, to run routinely, to hold, to invalidate, to recover, to verify and to operate? (Section 5.)
 15. **Which architectural decisions made today would make incremental processing prohibitively expensive or impossible to introduce later?** (Section 6.)
 
@@ -92,7 +92,8 @@ If `Update` must read all of `S`, it is not incremental, whatever it is called.
 **A frontier is a claim about a history, written as a number.** Read it in full: of which source and incarnation, in which ordering domain, at what position, meaning what, with what guarantee. It may mean the latest submitted, acknowledged, observed, visible, materialised or durable position, or a contiguous verified prefix; and it may be inclusive or exclusive. Two frontiers compare only where all of that is compatible, as two measurements compare only in the same units. Equal numbers need not be equal knowledge, and different numbers need not be divergence. Two consequences:
 
 - **a high-water mark is not a contiguous prefix.** Having seen position 101 does not show that everything through 101 was examined;
-- **a confirmation that a position is occupied does not identify what occupies it.** After a rollback or a replacement, the intended operation is recognised by an identity of its own, not by its position.
+- **compare only with what was established before the operation began.** What was learned while it was in flight is concurrent with it, not earlier, and comparing against it reports divergence where there is only concurrency;
+- **a position that is occupied, or a frontier that has passed it, does not show that the intended operation was applied.** That takes the operation's own identity, the same meaning, and acceptance by the authority. Where these cannot be shown the outcome is unknown, which is neither success nor failure.
 
 A source that loses its tail and is appended to again can pass an "is it longer?" check while the verified state describes history that no longer exists.
 
@@ -105,7 +106,7 @@ Nor is an equal record continuity. If A, B, C, D loses C, D and then X, D is app
 
 Which of these holds is a property of the source, to be read from its contract and not assumed.
 
-Make both run: differential tests over generated histories, property tests, a proof where the stakes warrant. Full recomputation is then the **reference** that defines the answer, the **recovery** when incremental state is lost or distrusted, and the **oracle**. The oracle costs something. It may be sampled or scheduled instead of run on every change, and a periodic full pass also resets whatever drift the incremental path accumulated.
+Make both run: differential tests over generated histories, property tests, a proof where the stakes warrant. Full recomputation is then the **reference** that defines the answer, the **recovery** when incremental state is lost or distrusted, and the **oracle**. It has one limit: recomputing from the source shows that the history presented now is valid, not that it is the history seen before. That takes evidence held apart from the source. The oracle costs something. It may be sampled or scheduled instead of run on every change, and a periodic full pass also resets whatever drift the incremental path accumulated.
 
 What the properties need in order to hold:
 
@@ -193,7 +194,7 @@ Full passes that legitimately stay: one from the authority at start, when the fa
 - **Rebuild** an accelerator whose source is intact, and say that it happened.
 - **Refuse, by name,** when the state is authoritative, the history needed is gone, an outcome is uncertain, or a budget would be exceeded.
 - **Reset or degrade only as a declared, visible choice**: a specified reset, or an opt-in partial answer whose full corrective is named. Never silently, and never by reading a missing checkpoint as an empty one. Defaults that do this exist in widely used software; it is a common failure, not an accepted practice.
-- **Before history is removed, establish what stands in for it**, including its auxiliary state, while a full computation can still check it.
+- **Before history or evidence is removed or superseded, establish what stands in for it**, including its auxiliary state, while it can still be checked. Advancing a checkpoint, or replacing a retained record with a newer one, erases the trace of whatever went wrong in between unless the old was verified first; and verifying and replacing must not be separable by a concurrent change.
 
 ## 8. An observation: failing because it worked
 
@@ -241,7 +242,7 @@ Kept on purpose: the index of every external document number ever posted grows f
 - **Origin.** Distilled from systems built under one direction: one family of witnesses by this repository's rule.
 - **Independent evidence.** Statements by some fifty unrelated open-source projects, read at passage depth, support most of it, refine several rules, and contradict two as absolutes: that reuse always rests on strong evidence, and that software never resets silently. Both are kept here as advice and worded accordingly.
 - **Continuity, residency and convergence.** Added after the first version, prompted by owner-supplied observations from the same in-development system: one about a proposed design, one a hypothetical counterexample, none an independently established finding. Independent support exists for each: replication protocols that replaced a position with an epoch because positions alone let logs diverge, a database that numbers its timelines for the same reason, state backends bounded by disk and not memory, and replicas dropped or slots lost when they fall too far behind.
-- **Ordering and frontiers.** The reading of a frontier as a claim, and the five kinds of order, were prompted by two further owner-supplied counterexamples, both hypothetical and under investigation. Independent systems document the distinctions themselves: several differently defined positions for one replica, a reader's boundary held below a writer's, one producer whose concurrent sends can reorder.
+- **Ordering and frontiers.** The reading of a frontier as a claim, and the five kinds of order, were prompted by two further owner-supplied counterexamples, both hypothetical and under investigation. The system's first continuity check was withdrawn on inspection because ordinary concurrency would have reported false divergence, and its retained evidence was found to be replaceable without being checked; both findings come from code inspection, with tests against a real broker pending. Independent systems document the distinctions themselves: several differently defined positions for one replica, a reader's boundary held below a writer's, one producer whose concurrent sends can reorder.
 - **Inferred.** The continuation invariant as a general principle, its four assumptions as a set, the conditions under which a frontier comparison suffices, and the separation of obligations from techniques. An independent review of those conditions found and removed two that admitted counterexamples; they have not been proved. Projects handle both case by case; none states them generally.
 - **Not independently supported.** Counting work in tests, comparing transitions, and the order-of-commitment rule rest on the origin family alone. Section 8 is one owner-supplied observation. Section 9 is synthetic.
 
