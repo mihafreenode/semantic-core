@@ -127,7 +127,17 @@ try {
     }
     await page.locator("#arrival").fill("121");
     assert((await text("time")).includes("1 record per second"));
-    assert.equal(await page.locator(".eq .pan").count(),11);
+    // Each equation should fit in full without scrolling, clipping or upscaling.
+    const equations = page.locator(".eq > img");
+    assert.equal(await equations.count(),11);
+    assert.deepEqual(await equations.evaluateAll(images=>images.filter(img=>{
+      const box = img.parentElement.getBoundingClientRect();
+      const bounds = img.getBoundingClientRect();
+      const expected = Math.min(parseFloat(img.style.width),box.width);
+      return bounds.left < box.left-1 || bounds.right > box.right+1 ||
+        Math.abs(bounds.width-expected)>1 || bounds.height===0;
+    }).map(img=>img.alt)),[], "Equation sizing at "+width+"px");
+    assert.equal(await page.locator(".diagram .pan").count(),1);
     assert(await page.locator(".pan").evaluateAll(nodes=>nodes.every(x=>{
       x.scrollLeft=x.scrollWidth;
       const ok=x.scrollLeft+x.clientWidth>=x.scrollWidth-1;

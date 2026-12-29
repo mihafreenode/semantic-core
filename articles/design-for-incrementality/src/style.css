@@ -525,7 +525,6 @@ sup,sub{font-family:inherit;font-weight:400;font-size:70%;margin-left:0;line-hei
 .pan{max-width:100%}
 @media screen{
  .pan{overflow-x:auto;overscroll-behavior-inline:contain}
- .eq .pan img{max-width:none}
  .diagram .pan img{min-width:570px}
  .pan:focus-visible{outline:2px solid var(--accent)}
 }

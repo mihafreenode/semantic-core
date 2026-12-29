@@ -48,8 +48,6 @@ export function render(){
   };
   const body=sections().map(({id,blocks})=>'<section id="'+id+'">\n'+
     blocks.map(b=>b.html
-      .replace(/(<div class="eq"[^>]*>)(<img [^>]+>)/g,
-        '$1<div class="pan" tabindex="0" role="group" aria-label="Equation">$2</div>')
       .replace(/(<figure class="diagram" data-key="machine">)(<img [^>]+>)/,
         '$1<div class="pan" tabindex="0" role="group" aria-label="Recovery diagram">$2</div>')
       .replace(/ data-key="(?!frontier")[a-z]+"/g,"")).join('\n')+'\n</section>').join('\n');
