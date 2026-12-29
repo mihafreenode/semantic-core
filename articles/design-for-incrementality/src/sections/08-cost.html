@@ -1,0 +1,34 @@
+<!-- cost-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Work, storage and recovery</span></header>
+
+<!-- cost-02 -->
+<h2>Will it ever catch up?</h2>
+
+<!-- cost-03 -->
+<p>Suppose the warehouse checks the balance after each of <i>n</i> messages. How many records do the full scans visit in total? How many membership checks does the updater make? Count one test of the seen set per message. Leave out the cost of inserting the key and validating the input.</p>
+
+<!-- cost-04 -->
+<div class="eq" data-key="work"><img style="width:419.5px" src="data:image/svg+xml;base64,{{figures/work.svg}}" alt="Full rescans visit n times n plus one divided by two records. The incremental rule uses n membership lookups."></div>
+
+<!-- cost-05 -->
+<p>Over 80,000 messages that’s <strong>3,200,040,000 record visits or 80,000 lookups</strong>. Here we’ve added up 80,000 balance checks. The opening table gives the time for one readiness check at each size. Lookups have a cost, and the index grows with distinct IDs. Expiring keys would put a time limit on the promise to recognise retries.</p>
+
+<!-- cost-06 -->
+<h3>Measure the margin under load</h3>
+
+<!-- cost-07 -->
+<p>Start with <i>L</i><sub>0</sub> records waiting. Treat the queue as a continuous flow with constant rates and no idle time while work waits. Each second, <i>λ</i> arrive and we can process <i>μ</i>. Here <i>t</i> measures elapsed time. By time <i>t</i> we’ve processed the smaller of all work supplied so far and the capacity available over that time. Subtract that from the supply to get the lag. The backlog shrinks only when <i>μ</i> exceeds <i>λ</i>. If processing slows as history grows, the constant-rate model no longer applies.</p>
+
+<!-- cost-08 -->
+<div class="eq" data-key="queue"><img style="width:501.6px" src="data:image/svg+xml;base64,{{figures/queue.svg}}" alt="Lag at time t equals max of zero and initial lag plus the difference between arrival and processing rates times t. Catch-up time is initial lag divided by net processing rate, when positive."></div>
+
+<!-- cost-09 -->
+<figure class="diagram" data-key="lag"><img src="data:image/svg+xml;base64,{{figures/lag.svg}}" alt="From 6,000 waiting, after five minutes at 120 processed per second there are 0, 6,000 or 9,000 waiting for 100, 120 or 130 arrivals per second.">
+<figcaption>At 120 processed per second and 6,000 waiting, the three arrival rates produce catch-up in five minutes, permanent lag, or a growing backlog. These are calculated examples.</figcaption>
+</figure>
+
+<!-- cost-10 -->
+<div class="webonly lagcontrol"><label for="arrival">Arrivals per second</label><input id="arrival" type="range" min="60" max="160" value="100" step="1"><output id="time" aria-live="polite"></output></div>
+
+<!-- cost-11 -->
+<aside>For a real recovery trade-off, see <a href="https://www.postgresql.org/docs/17/wal-configuration.html">PostgreSQL 17, §28.5</a>. More frequent checkpoints reduce replay work at the cost of more frequent writes.</aside>

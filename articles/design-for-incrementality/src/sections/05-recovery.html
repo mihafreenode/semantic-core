@@ -1,0 +1,55 @@
+<!-- recovery-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Recovery state machine</span></header>
+
+<!-- recovery-02 -->
+<h2>Is it still the same history?</h2>
+
+<!-- recovery-03 -->
+<p>Consider one warehouse we can bring online independently. A source generation identifies one append-only history. The rule version identifies how we interpret its receipts. Save a checkpoint <i>C</i> with state, frontier, source identity, rule version and evidence of the input prefix it covers. On restart, the source is longer. Even the last saved record matches. Is it safe to continue?</p>
+
+<!-- recovery-04 -->
+<figure class="diagram" data-key="replacement"><img src="data:image/svg+xml;base64,{{figures/replacement.svg}}" alt="Saved prefix R17, R42, R17. Current log R17, R89, R17, R42. The first three messages produce 24 in both histories but count different IDs.">
+<figcaption>The line marks f = 3. The first three records still total 24. R42 has been replaced by R89, so the saved set wrongly treats the fourth record, R42, as a retry. The result is 24 instead of 36.</figcaption>
+</figure>
+
+<!-- recovery-05 -->
+<p>Raft’s log matching property lets matching index and term establish a shared prefix under its protocol rules. PostgreSQL gives divergent recovery histories separate timelines. A receipt ID alone says nothing about preceding records.</p>
+
+<!-- recovery-replace -->
+<div class="counter" id="case-replace">
+<h3>Same offset, different delivery</h3>
+<p>Two journals have one receipt apiece. A contains R17 and B contains R42. Both have the same frontier, 1. Both total twelve boxes. Switch from A to B while keeping A’s checkpoint.</p>
+<div class="claim"><b>Claim</b> If the positions match, my saved state still matches the source.</div>
+{{trace-replace}}
+<dl>
+<dt>Result</dt><dd>The saved ID is R17. At the same offset B requires R42. The control clears the view before reading B.</dd>
+<dt>Assumptions</dt><dd>The journal can change. The unsafe reader compares positions alone.</dd>
+<dt>Replay</dt><dd>Switch the input in the test harness and offer B’s first record. The shortcut skips it. Rebuilding in SQLite stores R42 instead of R17.</dd>
+<dt>Limit</dt><dd>The switch is simulated. The extra offer exposes the consequence after the two-step trace. It says nothing about a particular source’s ability to detect a switch.</dd>
+</dl>
+</div>
+
+<!-- recovery-06 -->
+<figure class="diagram" data-key="machine"><img src="data:image/svg+xml;base64,{{figures/machine.svg}}" alt="Validate a checkpoint. If valid, replay until the target is reached and enter Ready. A later target returns to Replay. If invalid, rebuild and validate again. A failed rebuild or lack of a safe basis leads to Blocked. Interruptions restart at Validate.">
+<figcaption>Recovery for one warehouse. A later target under the same rules and generation leads back to Replay. Treat a change of generation or rule as an interruption. Even a Ready warehouse must go back to Validate. Validate source continuity, rule compatibility and checkpoint integrity. Rebuild only from a complete, authoritative history. A blocked unit stays unavailable until a safe basis is supplied.</figcaption>
+</figure>
+
+<!-- recovery-07 -->
+<p>The formula assumes the checkpoint, target and serving state share a source generation and rule version. Here <i>SamePrefix</i> means that the checkpoint covers the same records at the same positions in the same source generation. Read this as a condition for serving a target. Checking the positions alone cannot establish it.</p>
+<div class="eq" data-key="ready"><img style="width:484.9px" src="data:image/svg+xml;base64,{{figures/ready.svg}}" alt="Within the same source generation and rule version, Ready for target t implies a matching history prefix, valid state for the saved frontier, and frontier at least t."></div>
+
+<!-- recovery-08 -->
+<p>Capture a target <i>t</i> at startup. Label it with the source generation and rule version. Within a generation the log can only grow. The warehouse can be ready through that target yet behind the live stream.</p>
+
+<!-- recovery-09 -->
+<p>Suppose I’ve checked the first record and aim to reach the second. If someone replaces that second record before I read it, the saved first record still matches. If I ignore the generation, I can reach the same number and miss the delivery I promised to include.</p>
+<p>A rewrite anywhere in the log must start a new generation. On a change of generation or rule, withdraw Ready before serving again, capture a fresh target and revalidate. Do the same if continuity becomes uncertain.</p>
+<h3>What earns Ready?</h3>
+<p>The balance and IDs must match a fresh calculation over the saved prefix, and the source must still contain that prefix. One way to avoid reading it again is to start from a validated checkpoint and allow only the next record in each partition. Commit its effect, position and source and rule identities together. Each step preserves the match.</p>
+<p>Suppose only this updater can write the checkpoint and we trust storage to preserve its committed rows. The source must also keep the prefix intact and never reuse a generation name. On restart, check the source, generation, rule and positions before replaying the suffix. If the evidence fails, we may need to scan the entire history again or stay offline. A change of rule can cost a full rebuild too, unless we can establish that existing state is valid under the new rule.</p>
+<h3>How long should “Are you ready?” take?</h3>
+<p>Keep the validation result in memory for this generation and rule. Discard it on restart or any doubt about continuity. Let the replay worker catch up in batches. The probe can then check one status and compare one position per partition, even after years of use.</p>
+<p>When serving a balance, coordinate the read with invalidation and target changes. Check the in-memory status and read the balance, frontier, generation and rule as one consistent snapshot. Return the values together only if they match the validated generation and rule and cover the target. The answer describes that snapshot. A single local transaction can give us a consistent set of rows. We still need the source to signal changes in time to prevent a stale answer. Replay may never catch up.</p>
+
+<!-- recovery-10 -->
+<aside>Ongaro and Ousterhout, <a href="https://raft.github.io/raft.pdf#page=7"><i>In Search of an Understandable Consensus Algorithm</i></a>, extended version, §5.3. PostgreSQL 17, <a href="https://www.postgresql.org/docs/17/continuous-archiving.html#BACKUP-TIMELINES">§25.3.6, “Timelines.”</a></aside>

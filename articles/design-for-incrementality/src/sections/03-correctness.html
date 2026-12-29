@@ -1,0 +1,61 @@
+<!-- correctness-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Two correctness obligations</span></header>
+
+<!-- correctness-02 -->
+<h2>What has to stay true?</h2>
+
+<!-- correctness-03 -->
+<p>Store the balance and the set of receipt IDs together as state <i>s</i>. The number <i>b</i> is the balance and <i>D</i> is the set of IDs already counted. For receipt ID <i>x</i>, the indicator is one if the ID is new and zero otherwise.</p>
+
+<!-- correctness-04 -->
+<div class="eq" data-key="update"><img style="width:367.8px" src="data:image/svg+xml;base64,{{figures/update.svg}}" alt="U of (b, D) and x returns the old balance plus the receipt quantity only for an unseen ID, together with the union of D and x."></div>
+
+<!-- correctness-05 -->
+<figure class="diagram" data-key="square"><img src="data:image/svg+xml;base64,{{figures/square.svg}}" alt="Two paths to 24 boxes and the same two IDs. Append R17 then rebuild, or rebuild then incrementally apply R17.">
+<figcaption>Follow either route from the top left. Rebuilding after appending R17 must agree with updating the old state. Here the last message is a retry, so both results still contain two IDs.</figcaption>
+</figure>
+
+<!-- correctness-06 -->
+<p><strong>Result correctness.</strong> The balance must equal <i>F(H)</i>. In the language of Hammer and colleagues, <em>from-scratch consistency</em> means getting “the same answer as simply re-running the computation.”</p>
+
+<!-- correctness-07 -->
+<p><strong>Continuation validity.</strong> To handle the next receipt correctly, this updater needs the stored IDs to be exactly those already counted. Together these conditions give an invariant.</p>
+
+<!-- correctness-08 -->
+<div class="eq" data-key="invar"><img style="width:434.7px" src="data:image/svg+xml;base64,{{figures/invar.svg}}" alt="V is true exactly when the balance equals F(H) and D equals I(H)."></div>
+
+<!-- correctness-09 -->
+<p>Start with zero boxes and an empty set. Prove the invariant initially, then show that every permitted update preserves it.</p>
+
+<!-- correctness-10 -->
+<div class="eq" data-key="step"><img style="width:378.5px" src="data:image/svg+xml;base64,{{figures/step.svg}}" alt="V holds for empty history and the initial state. If V holds for H and s, it holds after appending x and updating s."></div>
+
+<!-- correctness-11 -->
+<p>A known ID leaves the balance and the set of IDs unchanged. A new ID joins both sets and adds its quantity to both totals. Induction gives the result for histories of any length. <strong>Restore is another transition.</strong> It must preserve the same invariant.</p>
+
+<!-- correctness-12 -->
+<p>A replay worker may process messages in batches. Split each input at every boundary and check that applying both halves gives the same state as applying the whole. Check the result against a fresh calculation too.</p>
+
+<!-- correctness-13 -->
+<aside>Matthew A. Hammer et al., <a href="https://www.cs.tufts.edu/~jfoster/papers/oopsla15.pdf#page=25"><i>Incremental Computation with Names</i></a>, OOPSLA 2015, abstract and Theorem B.13 in the extended version. <a href="https://doi.org/10.1145/2814270.2814305">DOI</a>. Under its assumptions, evaluation in the core calculus of Nominal Adapton preserves the consistency of the in-memory computation graph.</aside>
+
+<!-- correctness-trials -->
+<p>Let’s try to break six tempting claims as we go. Each diagram starts with an empty view. Follow the left path to the counterexample and the right to a comparison run. One arrow is one action, even when it leaves the balance unchanged.</p>
+<p>We checked each example by searching a small model breadth first. <strong>Shortest</strong> counts arrows from the empty view to the failure named in the caption. Lean checks the path and excludes shorter ones in that model. A single permitted run can refute a claim. A bounded search without a failure leaves longer runs open.</p>
+
+<!-- correctness-tickets -->
+<p>In the diagrams, <i>f</i> is the next offset, starting at zero. If you number consecutive records from one instead, the last record in the completed prefix has that same number. After the first record (offset 0), <i>f</i> is 1. Both conventions use zero for an empty prefix.</p>
+
+<!-- correctness-restore -->
+<div class="counter" id="case-restore">
+<h3>What’s missing from a perfect balance?</h3>
+<p>R17 arrives at offset 0. I save the balance of twelve and the next offset. On restore I leave out the receipt register. The balance looks right until R17 arrives again, this time at offset 1.</p>
+<div class="claim"><b>Claim</b> This updater can resume correctly from a stock row and frontier alone.</div>
+{{trace-restore}}
+<dl>
+<dt>Result</dt><dd>The partial restore loses the ID on step two. The first wrong balance comes on step three, with 24 boxes instead of 12.</dd>
+<dt>Assumptions</dt><dd>Each scan gets a new offset. A retry keeps its delivery ID.</dd>
+<dt>Replay</dt><dd>SQLite repeats the addition after we delete the ID row. Keeping it gives 12 boxes at the same frontier.</dd>
+<dt>Limit</dt><dd>We deliberately damaged the checkpoint. A restore that includes the receipt rows keeps the very information at issue.</dd>
+</dl>
+</div>

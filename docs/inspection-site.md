@@ -4,14 +4,16 @@ A plan, with the small part that already exists. The future semantic-core site m
 
 ## What exists now
 
-`npm run site` renders `site/` (gitignored, disposable) from `corpus/`:
+Run `npm run site` to build the disposable `site/` directory and check its relative links. Open `site/index.html` for *Notes on software assurance*. The [welcome page](../tools/welcome.mjs) lists the articles in registry order. Its Corpus link leads to `site/overview.html`. The Home and Overview tabs work from both the corpus and the catalog, including when served under a GitHub Pages project path.
+
+The corpus explorer is generated from `corpus/` and includes
 
 - an overview with derived counts by classification and evidence (single-witness, single-family, single-corpus, unclear, unwitnessed scenarios, citations from designed scenarios), a witness-family table, and a table of every precedent;
 - a page per precedent with a **derived panel** (witness count, corpora, witness families, designed witnesses, concentration by corpus and by family, related precedents) computed from frontmatter and a clearly marked **authored** body;
 - a scenarios page per source corpus with each scenario's family, whether it was designed to exercise the kernel, and the precedents it witnesses;
 - the vocabulary, negative-space and open-questions documents.
 
-The approach is extracted from Situation Room's Atlas share pack and keeps its three rules: self-contained (one inlined stylesheet, no CDN, no fonts, no script that computes meaning), low fidelity on purpose (a polished surface invites acceptance instead of argument), and every distinction carried by a label or a sentence rather than by colour alone. Every page's footer states that authored means deliberately asserted, that the project is AI-generated and human-directed, and that the executable corpus wins disagreements.
+The approach is extracted from Situation Room's Atlas share pack and keeps its three rules: self-contained (one inlined stylesheet, no CDN, no fonts, no script that computes meaning), low fidelity on purpose (a polished surface invites acceptance instead of argument), and every distinction carried by a label or a sentence rather than by colour alone. Each explorer page’s footer states that authored means deliberately asserted, that the project is AI-generated and human-directed, and that the executable corpus wins disagreements.
 
 ## The catalog pages
 
@@ -27,6 +29,22 @@ different questions and resolves none of them.
 
 The same three rules hold, with one addition specific to this material: the page must never let our
 reading of a source look like the source.
+
+## Authored articles
+
+The [article registry](../articles/index.mjs) supplies the homepage listings, the explorer’s article tabs and the individual pages. The builder writes the returned HTML and copies the named illustration unchanged to `site/images/`. No directory copy or discovery step brings drafts, review notes or proof data along. Only `site/` is suitable for the Pages artifact.
+
+Articles are a separate editorial surface. The restrictions on computing corpus meaning in a browser remain in force. An article can run a self-contained experiment on synthetic data and offer the example code for download. It cannot change a standing or supply evidence to a corpus page. The first example is [Design for incrementality](../articles/design-for-incrementality/REVIEW.md).
+
+For another article, add one directory, a deterministic renderer returning an HTML string, and local `*.test.mjs` checks. Append one entry to the registry with `href` (`articles/<slug>/index.html`), `label` (series topic), `title`, `introduction`, `illustration` and `render`. Give the illustration’s filename under the article’s `src/figures/`, its intrinsic width and height and descriptive alt text. The homepage numbers entries automatically. Use `../../index.html` to return to the homepage. Add any article-specific release checks to `article:release`. Keep reader assets local, provide a link back, and keep evidence beside the source. There is no shared article template. The build re-renders each page from scratch, as it does for the inspection pages. Each renderer owns one stable path, so a later build can cache pages independently if rebuilding them becomes expensive.
+
+`npm run check` includes the Node article tests. Run `npm run article:release` before using a site artifact for publication. It runs those checks, generates the whole site and verifies the staged output, including the first article's [additional tools](../articles/design-for-incrementality/README.md). Neither command uploads anything.
+
+## Publish from main
+
+In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source. After checking the intended main revision locally with `npm run article:release`, open **Actions → Publish GitHub Pages → Run workflow**, select **main** and run it. Follow the deployment URL on the completed run.
+
+The [manual workflow](../.github/workflows/pages.yml) repeats the Node article tests and generates the site with its local link checks. It uploads only `site/`. The full solver, Lean and browser checks run locally. A push alone does not deploy anything.
 
 ## What the site should eventually show
 

@@ -340,6 +340,7 @@ function collisionsPage(text, { page, markdown }) {
  */
 function siteLinks(text) {
   return text
+    .replaceAll("](../collisions.md)", "](collisions.html)")
     .replace(/\]\(sources\/([a-z0-9-]+)\.md\)/g, "]($1.html)")
     .replace(/\[([^\]]+)\]\((?:\.\.\/)+docs\/packs\/([a-z0-9-]+)\.md\)/g, "$1")
     .replace(/\[([^\]]+)\]\((?:\.\.\/)+(?:docs|corpus)\/[^)]+\)/g, "$1");

@@ -1,0 +1,89 @@
+<!-- sqlite-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>An executable checkpoint</span></header>
+
+<!-- sqlite-02 -->
+<h2>Put the frontier in the transaction</h2>
+
+<!-- sqlite-03 -->
+<p>Here’s the single-partition version the experiment runs in SQLite. Take a fixed, trusted log with dense offsets starting at zero. With one partition, <i>f</i> is a single number again. The only state row starts with a zero balance and the frontier at zero. The primary key of <span class="tag">receipt</span> is the delivery ID. Its rows are the set <i>D</i>. The caller reads the ID from the log at the supplied offset. A different ID at the right offset would pass the guard.</p>
+
+<!-- sqlite-04 -->
+<div class="test"><div class="eyebrow">SQLite · one input record</div>
+<pre>BEGIN IMMEDIATE;
+INSERT INTO receipt(id) VALUES (:id)
+  ON CONFLICT(id) DO NOTHING;
+
+UPDATE state
+   SET balance = balance + 12 * changes(), f = f + 1
+ WHERE slot = 1 AND f = :o;
+
+-- The caller checks that UPDATE affected exactly one row.
+-- Otherwise roll back the entire transaction.
+COMMIT;</pre></div>
+
+<!-- sqlite-05 -->
+<p>With both statements on the same connection and no other INSERT, UPDATE or DELETE in between, even one affecting zero rows, SQLite’s <i>changes()</i> reports the preceding insert’s row count. The update adds twelve for a new ID and zero for a duplicate. Both advance the frontier. If the record arrived at the wrong offset, the update affects zero rows. The caller rolls back the insert too.</p>
+
+<!-- sqlite-06 -->
+<figure class="dataTable" data-weights="1.45,1.12,1.2,1.85">
+<table aria-label="One transaction per receipt"><thead><tr><th scope="col">Offset / ID</th><th scope="col">Inserted</th><th scope="col">Balance</th><th scope="col">Next offset f</th></tr></thead><tbody>{{traceRows}}</tbody></table>
+<figcaption>Inserted is the row count from <i>changes()</i> after inserting the receipt ID.</figcaption>
+</figure>
+
+<!-- sqlite-07 -->
+<h3>Interrupt the writer</h3>
+
+<!-- sqlite-08 -->
+<p>For each of those four records the test stopped a child process immediately after BEGIN, INSERT, UPDATE or COMMIT. On reopening the database, the test checked the balance, the IDs and the frontier before replaying the suffix. <strong>All 16 runs reopened at the expected prefix and finished at 36.</strong></p>
+
+<!-- sqlite-09 -->
+<p>The test exercises exits between statements. Seeing the old prefix after an exit does not show that SQLite had to undo a write to disk. It leaves power loss, failure inside COMMIT, changing sources and concurrent writers open. With sparse offsets, use the source’s next position and check the prior cursor separately.</p>
+
+<!-- sqlite-10 -->
+<aside>Run <b>node receipts.mjs</b> with Node.js 24. No packages or server required. <a href="data:text/plain;base64,{{receipts.mjs}}" download="receipts.mjs">Save the script</a>. It creates temporary SQLite files and removes them afterwards. SQLite docs cover <a href="https://sqlite.org/lang_corefunc.html#changes">changes()</a> and <a href="https://sqlite.org/lang_transaction.html">transactions</a>. The KafkaConsumer Javadoc describes committing the result and offset together under “Storing Offsets Outside Kafka”.</aside>
+
+<!-- sqlite-attempt -->
+<div class="counter" id="case-attempt">
+<h3>How many times did the reducer run?</h3>
+<p>The reducer calculates the new balance. Let it return, then abort the transaction. Resubmit the very same record at the same offset. This time the commit succeeds.</p>
+<div class="claim"><b>Claim</b> One committed receipt means one call to the reducer.</div>
+{{trace-attempt}}
+<dl>
+<dt>Result</dt><dd>After the abort, one call and no commit. After resubmission, two calls and one committed addition. The control commits first and filters the repeat.</dd>
+<dt>Assumptions</dt><dd>The attempt counter lives outside the transaction. The new balance and ID live inside it.</dd>
+<dt>Replay</dt><dd>A separate SQLite version counts calls to a balance function. The first transaction rolls back and the second leaves twelve boxes.</dd>
+<dt>Limit</dt><dd>This is a deliberate abort between statements. Rolling back the stock update leaves the caller’s count untouched.</dd>
+</dl>
+</div>
+
+<!-- sqlite-confirm -->
+<div class="counter" id="case-confirm">
+<h3>Can the scanner trust yesterday’s reply?</h3>
+<p>Run the same delivery twice, starting with an empty warehouse each time. The scanner keeps the confirmation for R17. In one run the warehouse clears its view for a rebuild. In the other it leaves the view alone. The scanner hears nothing further.</p>
+<div class="claim"><b>Claim</b> The saved confirmation alone tells the scanner whether R17 is in the view now.</div>
+{{trace-confirm}}
+<dl>
+<dt>Result</dt><dd>Same reply, different answers. Only the untouched view contains R17. Any yes-or-no answer based solely on that reply is wrong in one run.</dd>
+<dt>Assumptions</dt><dd>The reply confirms the commit. The scanner has no fresh status or position. We inspect the rows before catch-up.</dd>
+<dt>Replay</dt><dd>The test keeps the reply in JavaScript and clears the SQLite rows and cursor. Submitting R17 again restores twelve boxes.</dd>
+<dt>Limit</dt><dd>The original commit happened in both runs. A warehouse that withholds service during the rebuild can still be correct.</dd>
+</dl>
+</div>
+
+<!-- sqlite-live -->
+<div class="counter" id="case-live">
+<h3>Healthy, current, and wrong</h3>
+<p>Suppose the scanner asks again and gets a fresh status report. The worker is running, the lag is zero and there’s no error. Can we trust the balance now?</p>
+<p>The log holds R17 and R42. After counting R17, the worker remembers offset 1 as its next read. Clear the saved balance, IDs and frontier. On the left the worker keeps running. On the right we stop it before clearing the view, then start a fresh worker at the saved position, now zero.</p>
+<div class="claim"><b>Claim</b> The final frontier, lag, running status and error count tell us whether the current balance includes both deliveries.</div>
+{{trace-live}}
+<dl>
+<dt>Result</dt><dd>The restarted worker reads R17 again and ends with 24 boxes. The live worker skips it and ends with 12. We’ve seen <a href="#case-gap">this gap</a> before. This time the position lived in two places, and we cleared only one. The final position can’t tell us which rows survived.</dd>
+<dt>Assumptions</dt><dd>Both runs use the same writer. It commits the receipt and the offset just past it together, without checking the previous frontier. The four readings come in pairs. Lag is the distance from the saved frontier to the end of this fixed, dense log. The worker stops at its first refused write, so running status and error count change together.</dd>
+<dt>Replay</dt><dd>JavaScript holds the worker’s next offset. SQLite stores the view. Try the guarded transaction above instead and it rejects R42 at offset 1 when the saved frontier is still zero.</dd>
+<dt>Limit</dt><dd>We compare the final readings only. The paths differ along the way. The live reset deliberately breaks the rule that the updater controls the checkpoint.</dd>
+</dl>
+</div>
+<p>In a separate Kafka and PostgreSQL experiment, the fourth record arrived after the reset. At the final reading both runs showed the same frontier, zero lag, running status and no current error. The view reset under the live worker held only the fourth record. The view rebuilt after restart held all four. <strong>That system did not support resetting the view under a running worker.</strong> The experiment tested what happens outside that contract. The two-receipt proof above concerns our warehouse model.</p>
+<p>Back in the warehouse, the SQLite guard rejected R42 because the offsets differed. Now replace the journal and let the new worker count R17 at offset 0. Its next offset is 1. An old worker offers R42 at that offset, but the new journal calls for R89. The position check passes.</p>
+<p>Before replacing saved state, account for every participant that can resume or publish work from an old position. Stop them, drain outstanding writes and reload positions from the replacement. If old writes can still arrive, give the replacement a fresh identity. Require each worker to send the identity it started with and reject any mismatch in the write transaction.</p>

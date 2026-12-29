@@ -1,0 +1,17 @@
+# Reading the draft before the proofs
+
+I read the standalone v3 HTML as data, including the text in the outlined SVGs, before opening the handoff or its proofs. This is the question list for the review. Numbers follow display order. Diagrams and numerical examples count too.
+
+1. Specify the domain. A history is a finite sequence with unrestricted retries. Membership ignores multiplicity. Give a fresh once-per-distinct-ID sum, independent of stored state. Either quantify over a fixed quantity function or specialise the whole article to twelve.
+2. Equal complete memories and the same input must stay equal for a whole suffix by induction. Use correctness of the current readout at reachable states and a one-step implementation law. Assuming a correct answer for each suffix in the premises hides the argument. Include the empty continuation. For n IDs, realise every subset, distinguish unequal sizes now and equal sizes with one retry. Count the subsets. This needs positive identical quantities, exact arithmetic and no expiry. It bounds distinguishable states across all storage, not resident bytes.
+3. Define a concrete transition, including the duplicate branch. Compare its two fields with rebuilding from the extended input, including the retry in the square.
+4. Define the invariant extensionally, rejecting extra IDs as well as lost ones. Right balance alone does not imply it.
+5. Establish the base, arbitrary valid-state step and arbitrary finite run. Prove batch composition for every split. A restore needs its own contract. Prove what intact restore preserves and exhibit failures for broken ones.
+6. Project a fixed set of located records at a strict per-partition cut. Relate componentwise order to inclusion. Check incomparable cuts and the actual totals, excluding buffered work. A sparse gap alone proves nothing.
+7. Give operational guards for validation, replay and readiness. Connect a saved witness to the current source, generation, rules and target. Establish safety over reachable states including invalidation and restart. Include reachable success and rejection. Changing the interior while matching the tail, reusing a target after a generation switch or advancing past a hole must break a weakened design. No claim of eventual availability.
+8. Count words and pointed cuts independently of the generator. Check every bounded result cell with a second implementation.
+9. Derive the suffix effect from the update itself. With a correct balance and a subset of prefix IDs restored, count each forgotten and returning ID exactly once, including repeated retries. Extra IDs allow undercount. Finite tests cannot replace the arbitrary-suffix argument.
+10. Derive visits from the scan recurrence and membership probes from one per message. Prove the closed form by induction, including zero and the 80,000 example. Neither is elapsed time.
+11. Give explicit continuous-flow premises, derive the clamped trajectory and first zero, cover equal and negative margin and check the three numerical endpoints. Defining the lag by the displayed expression and substituting the proposed time alone does not justify a first hit.
+
+Separately check the relationship between the abstract step and a committed row, rollback, wrong offset, process exit and replay. Witnesses about one machine need their own evidence. Examples inspired by projects need both primary sources and runnable cases.

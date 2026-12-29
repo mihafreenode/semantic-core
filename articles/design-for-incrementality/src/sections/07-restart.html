@@ -1,0 +1,47 @@
+<!-- restart-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Bounded exhaustive checking</span></header>
+
+<!-- restart-02 -->
+<h2>A test that passes every time</h2>
+
+<!-- restart-03 -->
+<p>In a separate in-memory experiment I tried three ways of restoring the receipt index. Keep all IDs, keep only the ID in the last message, or forget them all. Each restores the exact balance and frontier. A test that checks just those two values passes <strong>every time</strong>.</p>
+
+<!-- restart-04 -->
+<p>For R17, R42 and R89, generate every message sequence of length zero through six. For each sequence of length <i>n</i>, restart at each of its <i>n + 1</i> cuts, including both ends.</p>
+
+<!-- restart-05 -->
+<div class="eq" data-key="count"><img style="width:381.5px" src="data:image/svg+xml;base64,{{figures/count.svg}}" alt="There are 1,093 histories and 7,108 history and restart combinations per policy."></div>
+
+<!-- restart-06 -->
+<figure class="dataTable" data-weights="1.06,1.22,1.18,1.16">
+<table aria-label="Restart checks through length six"><thead><tr><th scope="col">IDs kept</th><th scope="col">Wrong at restart</th><th scope="col">Invalid at restart</th><th scope="col">Wrong at end</th></tr></thead><tbody>{{restoreRows}}</tbody></table>
+<figcaption>Each row covers 7,108 runs for histories of length zero through six. The control below runs a separate check. The first and last checks compare balances against a fresh calculation from the input. The middle check also compares the restored set and frontier.</figcaption>
+</figure>
+
+<!-- restart-07 -->
+<div class="webonly experiment">
+<label for="depth">Maximum history length</label><select id="depth"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select>
+<button id="run">Run all cuts</button><output id="summary" aria-live="polite"></output>
+</div>
+
+<!-- restart-08 -->
+<h3>Why do some invalid states get away with it?</h3>
+
+<!-- restart-09 -->
+<p>Split the history into prefix <i>P</i> and remaining messages <i>Z</i>. Assume the saved balance is correct and the restored index contains only IDs from the prefix. A lost ID causes an overcount only when it comes back. The first retry charges twelve again and puts the ID back. Further retries add nothing. Every other ID contributes the same amount to both totals, so the error is exact.</p>
+
+<!-- restart-10 -->
+<div class="eq" data-key="error"><img style="width:370.9px" src="data:image/svg+xml;base64,{{figures/error.svg}}" alt="The overcount is twelve times the number of forgotten prefix IDs that reappear after restart."></div>
+
+<!-- restart-11 -->
+<p>A shortest trace with a wrong final balance under “last only” is <strong>R17, R42 / restart / R17</strong>. The saved balance is 24. The saved set contains only R42. R17 comes back, the updater adds twelve and the display reads 36. Stop one message earlier and the balance check passes, though the ID check already fails.</p>
+
+<!-- restart-12 -->
+<p>Try replacing the last message with R89. Both the broken and the correct versions display 36. They still disagree about R17. A test can exercise a defect and never observe it.</p>
+
+<!-- restart-13 -->
+<p>The equation matched the error in all 21,324 runs. In {{wrongTotals}} of them the final balance was wrong. That comparison covers the finite experiment. A separate Lean proof establishes the overcount equation for arbitrary history lengths under the two assumptions above. It says nothing about the storage engine.</p>
+
+<!-- restart-14 -->
+<aside>For a related check on a recomputed query, see the Rust compiler team’s <a href="https://blog.rust-lang.org/2021/05/10/Rust-1.52.1/">Rust 1.52.1 release note</a>. New checks caught inconsistencies during compilation. The underlying bugs could produce incorrect code. The team temporarily disabled incremental compilation by default.</aside>

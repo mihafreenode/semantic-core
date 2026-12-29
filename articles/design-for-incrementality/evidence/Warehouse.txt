@@ -1,0 +1,105 @@
+Warehouse.occurrence : ∀ (h : Warehouse.History) (x : Nat), Warehouse.ids (h ++ [x]) = Warehouse.put (Warehouse.ids h) x
+'Warehouse.occurrence' depends on axioms: [propext, Quot.sound]
+Warehouse.indicator : ∀ (q : Nat → Nat) (s : Warehouse.State) (x : Nat),
+  (Warehouse.step q s x).fst = s.fst + q x * if s.snd x = true then 0 else 1
+'Warehouse.indicator' depends on axioms: [propext]
+Warehouse.delta : ∀ (q : Nat → Nat) (u : List Nat) (d : Warehouse.Keys) (x : Nat),
+  u.Nodup → Warehouse.total q u (Warehouse.put d x) = Warehouse.total q u d + if x ∈ u ∧ d x = false then q x else 0
+'Warehouse.delta' depends on axioms: [propext, Quot.sound]
+@Warehouse.appendFresh : ∀ {n x : Nat} {q : Nat → Nat} (h : Warehouse.History),
+  x < n → Warehouse.fresh n q (h ++ [x]) = Warehouse.fresh n q h + if Warehouse.ids h x = true then 0 else q x
+'Warehouse.appendFresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.base : ∀ (n : Nat) (q : Nat → Nat), Warehouse.valid n q [] Warehouse.empty
+'Warehouse.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.preserve : ∀ {n x : Nat} {q : Nat → Nat} {h : Warehouse.History} {s : Warehouse.State},
+  Warehouse.valid n q h s → x < n → Warehouse.valid n q (h ++ [x]) (Warehouse.step q s x)
+'Warehouse.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.run : ∀ {n : Nat} {q : Nat → Nat} {h z : Warehouse.History} {s : Warehouse.State},
+  Warehouse.valid n q h s → Warehouse.legal n z → Warehouse.valid n q (h ++ z) (List.foldl (Warehouse.step q) s z)
+'Warehouse.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.splitRun : ∀ (p z : Warehouse.History) (s : Warehouse.State) (q : Nat → Nat),
+  List.foldl (Warehouse.step q) s (p ++ z) = List.foldl (Warehouse.step q) (List.foldl (Warehouse.step q) s p) z
+'Warehouse.splitRun' depends on axioms: [propext, Quot.sound]
+@Warehouse.appendLegal : ∀ {n : Nat} {h z : Warehouse.History},
+  Warehouse.legal n h → Warehouse.legal n z → Warehouse.legal n (h ++ z)
+'Warehouse.appendLegal' depends on axioms: [propext]
+@Warehouse.continuation : ∀ {n : Nat} {q : Nat → Nat} {z : Warehouse.History} {M : Type} {a b : Warehouse.History}
+  (m : Warehouse.Machine n q M),
+  Warehouse.legal n a →
+    Warehouse.legal n b →
+      m.mem a = m.mem b → Warehouse.legal n z → Warehouse.fresh n q (a ++ z) = Warehouse.fresh n q (b ++ z)
+'Warehouse.continuation' depends on axioms: [propext, Quot.sound]
+@Warehouse.lowerBound : ∀ {n : Nat} {M : Type} (m : Warehouse.Machine n Warehouse.dozen M) (i j : Fin (2 ^ n)),
+  m.mem (Warehouse.word n ↑i) = m.mem (Warehouse.word n ↑j) → i = j
+'Warehouse.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.suffix : ∀ {n : Nat} {z : Warehouse.History} (s : Warehouse.State),
+  Warehouse.legal n z →
+    ∀ (q : Nat → Nat),
+      let r := List.foldl (Warehouse.step q) s z;
+      r.fst + Warehouse.total q (List.range n) s.snd = s.fst + Warehouse.total q (List.range n) r.snd ∧
+        ∀ (i : Nat), r.snd i = (s.snd i || Warehouse.ids z i)
+'Warehouse.suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.partition : ∀ (u : Warehouse.History) (p d z : Warehouse.Keys),
+  (∀ (i : Nat), d i = true → p i = true) →
+    (Warehouse.total Warehouse.dozen u p + Warehouse.total Warehouse.dozen u fun i => d i || z i) =
+      (Warehouse.total Warehouse.dozen u d + Warehouse.total Warehouse.dozen u fun i => p i || z i) +
+        12 * (List.filter (Warehouse.lost p d z) u).length
+'Warehouse.partition' depends on axioms: [propext, Quot.sound]
+@Warehouse.overcount : ∀ {n : Nat} {z : Warehouse.History} (p : Warehouse.History) (d : Warehouse.Keys),
+  (∀ (i : Nat), d i = true → Warehouse.ids p i = true) →
+    Warehouse.legal n z →
+      (List.foldl (Warehouse.step Warehouse.dozen) (Warehouse.fresh n Warehouse.dozen p, d) z).fst =
+        Warehouse.fresh n Warehouse.dozen (p ++ z) +
+          12 * (List.filter (Warehouse.lost (Warehouse.ids p) d (Warehouse.ids z)) (List.range n)).length
+'Warehouse.overcount' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.cost : ∀ (k : Nat), 2 * (Warehouse.work k).fst = k * (k + 1) ∧ (Warehouse.work k).snd = k
+'Warehouse.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.visits : ∀ (k : Nat), (Warehouse.work k).fst = k * (k + 1) / 2
+'Warehouse.visits' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.totalRange : ∀ (n : Nat) (h : Warehouse.History), ∃ k, k ≤ n ∧ Warehouse.fresh n Warehouse.dozen h = 12 * k
+'Warehouse.totalRange' depends on axioms: [propext, Quot.sound]
+Warehouse.reachableTotal : ∀ (k n : Nat),
+  k ≤ n → Warehouse.legal n (List.range k) ∧ Warehouse.fresh n Warehouse.dozen (List.range k) = 12 * k
+'Warehouse.reachableTotal' depends on axioms: [propext, Quot.sound]
+@Warehouse.monotone : ∀ {l : Warehouse.Log} {f g : Warehouse.Cut},
+  Warehouse.before f g ↔ ∀ (p o i : Nat), Warehouse.below l f p o i → Warehouse.below l g p o i
+'Warehouse.monotone' does not depend on any axioms
+@Warehouse.advanceCut : ∀ {l : Warehouse.Log} {f : Warehouse.Cut} {c : Warehouse.Saved},
+  Warehouse.matchesCut l f c → ∀ (p : Nat), Warehouse.matchesCut l (Warehouse.bump f p) (c ++ [(p, f p, l p (f p))])
+'Warehouse.advanceCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.replaySafe : ∀ {n : Nat} {q : Nat → Nat} {s : Warehouse.State} {l : Warehouse.Log} {f : Warehouse.Cut}
+  {c : Warehouse.Saved},
+  Warehouse.Replay n q l f c s → Warehouse.matchesCut l f c ∧ Warehouse.valid n q (Warehouse.history c) s
+'Warehouse.replaySafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.projection : ∀ {l : Warehouse.Log} {f : Warehouse.Cut} {c : Warehouse.Saved},
+  Warehouse.matchesCut l f c → Warehouse.ids (Warehouse.history c) = Warehouse.cutKeys l f
+'Warehouse.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Warehouse.readySafe : ∀ {n : Nat} {q : Nat → Nat} {s : Warehouse.State} {l : Warehouse.Log} {f t : Warehouse.Cut}
+  {c : Warehouse.Saved},
+  Warehouse.Replay n q l f c s →
+    Warehouse.before t f →
+      Warehouse.matchesCut l f c ∧
+        s.fst = Warehouse.total q (List.range n) (Warehouse.cutKeys l f) ∧
+          s.snd = Warehouse.cutKeys l f ∧ Warehouse.before t f
+'Warehouse.readySafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Warehouse.concrete : (n : Nat) → (q : Nat → Nat) → Warehouse.Machine n q Warehouse.State
+'Warehouse.concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+inductive Warehouse.Replay : Nat →
+  (Nat → Nat) → Warehouse.Log → Warehouse.Cut → Warehouse.Saved → Warehouse.State → Prop
+number of parameters: 3
+constructors:
+Warehouse.Replay.check : ∀ {n : Nat} {q : Nat → Nat} {l : Warehouse.Log} {f : Warehouse.Cut} {c : Warehouse.Saved}
+  {s : Nat × Warehouse.Keys},
+  Warehouse.matchesCut l f c →
+    s = (Warehouse.fresh n q (Warehouse.history c), Warehouse.ids (Warehouse.history c)) → Warehouse.Replay n q l f c s
+Warehouse.Replay.consume : ∀ {n : Nat} {q : Nat → Nat} {l : Warehouse.Log} {f : Warehouse.Cut} {c : Warehouse.Saved}
+  {s : Warehouse.State} (p : Nat),
+  Warehouse.Replay n q l f c s →
+    l p (f p) < n →
+      Warehouse.Replay n q l (Warehouse.bump f p) (c ++ [(p, f p, l p (f p))]) (Warehouse.step q s (l p (f p)))
+def Warehouse.before : Warehouse.Cut → Warehouse.Cut → Prop :=
+fun f g => ∀ (p : Nat), f p ≤ g p
+def Warehouse.matchesCut : Warehouse.Log → Warehouse.Cut → Warehouse.Saved → Prop :=
+fun l f c => ∀ (p o i : Nat), (p, o, i) ∈ c ↔ Warehouse.below l f p o i
+def Warehouse.valid : Nat → (Nat → Nat) → Warehouse.History → Warehouse.State → Prop :=
+fun n q h s => s.fst = Warehouse.fresh n q h ∧ s.snd = Warehouse.ids h

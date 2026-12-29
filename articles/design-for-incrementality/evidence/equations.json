@@ -1,0 +1,214 @@
+{
+  "receipts": {
+    "block": "two-histories-08",
+    "tex": "I(H)=\\{i\\mid i\\;\\mathrm{occurs\\ in}\\;H\\},\\qquad F(H)=\\sum_{i\\,\\in\\, I(H)} q(i)",
+    "svgSHA256": "afedb99c20f2966f7e48cf42112f84526c34d5b969c7ee71c700f260996da9b1",
+    "form": "Definition and decomposition",
+    "assumptions": "Finite history, distinct finite support, stable positive integer quantity per ID.",
+    "method": "Occurrence recurrence, zero and successor contributions, base and step for summing the contributions.",
+    "obligations": {
+      "distinct-contribution": "e78f0da858c07927c059a7c80f01ff41521f7903abf6c2c2faf4e7a96c836dcf",
+      "finite-fold-base": "f48be49292204b655a890eaeb58a49c3af9f3b98d5641d2f1208f2f57baeecb3",
+      "finite-fold-step": "3c231d51c2a7e81640fce910412856fd98e80a32e845d66cd6b4d6ebaa7caf56",
+      "occurrence-append": "e188045aa1a681e442a7fed8c14fa26a004dc993e102af7e3cd3fc6fb1e6dc7f",
+      "occurrence-base": "c949eaba1d7cf16182d8d710753bdff63c3ad9afd1632000180c4e9cbd445585"
+    },
+    "lean": [
+      "occurrence",
+      "delta"
+    ]
+  },
+  "forget": {
+    "block": "two-histories-10",
+    "tex": "M(H_1)=M(H_2)\\quad\\Longrightarrow\\quad \\forall Z,\\; F(H_1\\cdot Z)=F(H_2\\cdot Z)",
+    "svgSHA256": "43b9c09b5d5a61277b958001aedaf543821281c64f9fb898fcd22bd24229f38c",
+    "form": "Necessary condition",
+    "assumptions": "One-step deterministic transitions and correct current readout for every legal history. All words on n keys legal, quantity twelve for the bound.",
+    "method": "Lean induction and injection from Fin (2^n). The auxiliary SMT congruence lemma assumes correct resumed reads.",
+    "obligations": {
+      "empty-universe": "905583e7eb4111e0d59cd0805b436e4cea2577f5803bc8b7ddf590a00541adf6",
+      "indistinguishable-continuations": "879948de203576c25ca484bc8ed670f78ff4fd101475c2e30c9bf94705364514",
+      "separating-retry": "dbfc41dc0633783cee90abba3a4a18d240a06c4fcb23bfc379b02b997999f6b2",
+      "subset-doubling": "8b47da153a4ce7e680ef6df0a17a69cfdbdcd49df1d603b836d026c79cade2fc",
+      "subset-encoding": "2b25eaea090bfef0ede21907f241eae56d890a43f0387f0390da4b22ea6908ed",
+      "subset-inverse": "770b1d5e4bf3ebcfe27f823801ce12bed3816766d3eafbd7d6eb95a0406ddf5e",
+      "total-range": "6a85dbdc17c277c7cd91aae85fe8d9aa60fa942bc5836a8bc3284a41d984db4c"
+    },
+    "lean": [
+      "concrete",
+      "continuation",
+      "lowerBound",
+      "totalRange",
+      "reachableTotal"
+    ]
+  },
+  "update": {
+    "block": "correctness-04",
+    "tex": "U((b,D),x)=\\left(b+q(x)\\,\\mathbf{1}_{x\\notin D},\\ D\\cup\\{x\\}\\right)",
+    "svgSHA256": "aea21a4101da2fd5f17bbe0a5cbe82d231974f8fbd2a8d8d766438bd9dd48847",
+    "form": "Definition and refinement",
+    "assumptions": "State is a balance and a set. No overflow.",
+    "method": "Two program branches implement the indicator and union pointwise. A symbolic three-ID instance checks the aggregate delta.",
+    "obligations": {
+      "branch-to-indicator": "c3738b3a04d53fc8c727dbcbd394c55b51cad2bd7d04324df04ec08a442090c9",
+      "pointwise-indicator": "dac741fb9d4710a3c7caba3d294b9567d9f862671cd4042bb4db87a5895059e5",
+      "singleton-delta": "62d448b451405c2422ddbe26509dcc2734273af304c2485d302319f2462e3f7c"
+    },
+    "lean": [
+      "indicator",
+      "delta"
+    ]
+  },
+  "invar": {
+    "block": "correctness-08",
+    "tex": "V(H,s)\\;\\equiv\\; b=F(H)\\;\\wedge\\;D=I(H),\\qquad s=(b,D)",
+    "svgSHA256": "bc6b1cc3300b8b6efd14c188801d718b60128b8c5339d2b026f9dd5bd016d1ce",
+    "form": "Definition and characterisation",
+    "assumptions": "Exact balance, positive quantities and a legal retry of each ID.",
+    "method": "Equality of membership is equivalent pointwise to agreement on the next receipt when the original balance is correct.",
+    "obligations": {
+      "one-step-characterisation": "e1f93176d9588944d91eb94d3630a8d0d2dccc07305ce18eebcdc7ed6521bda9"
+    },
+    "lean": [
+      "preserve"
+    ]
+  },
+  "step": {
+    "block": "correctness-10",
+    "tex": "V(\\varepsilon,s_0)\\qquad V(H,s)\\;\\Longrightarrow\\; V(H\\cdot x,\\, U(s,x))",
+    "svgSHA256": "1488746a078aff77cf62e30e948287431071c367fcb21cf1040c29fbdefe9c94",
+    "form": "Induction over input length",
+    "assumptions": "Empty initial state. Only the displayed update transition.",
+    "method": "Base and preservation for three symbolic IDs with unbounded counts. Arbitrary-support proof splits out the unique changed ID, leaving the sum of all others fixed. See receipts finite-fold lemmas.",
+    "obligations": {
+      "all-other-ids": "d94e37d6be3c79fde5efc5dcfc5bb6a1aafda3d8f3eae9af5ae6af25df67c956",
+      "arbitrary-support": "1ee26205532ffb5caf0ef10327b248ad7ad249a604eddf8beacd9a26d5304052",
+      "invariant-base": "6efcb05d0abd27efc50b965f9a281221ec615bd07f534633d2384e4207e85d0a",
+      "invariant-step": "5229d530014a0cd8742830676019d9d9989cdfdd73881ea77fef6415c07324ef"
+    },
+    "lean": [
+      "base",
+      "preserve",
+      "run",
+      "splitRun"
+    ]
+  },
+  "vector": {
+    "block": "frontier-07",
+    "tex": "H_{<f}=\\{(p,o,x)\\in H\\mid o<f_p\\},\\qquad f\\preceq g\\;\\Leftrightarrow\\;\\forall p,\\ f_p\\leq g_p",
+    "svgSHA256": "b36a7c456583579c7be0660b5aabf66b6abbe421f5d0e06901a96fa4dc39f9b7",
+    "form": "Definition and order laws",
+    "assumptions": "Nonnegative exclusive offsets, fixed partition identities and rules.",
+    "method": "One arbitrary position for membership and separating offsets. Product order and incomparability on two components. Empty offsets need no visible record.",
+    "obligations": {
+      "cut-membership": "5170abe3029aa6b79b7bd044779d400e3cb97bf5bc3a80b7d58ef2c8a394ac5c",
+      "incomparable-frontiers": "7a28a8c8e72a5638721207acbccd0d3ea56a6a38b7e8ed9b7b7f5979e7c15ad3",
+      "prefix-inclusion": "441c7153b0b74ffbe369926c1adc71bf889f42353dc77656c09c58909087e483",
+      "product-order": "7de2bdc53f41351cb98db00fac7a4793efe0f26edf3ba4185e76c57dc01bfd57",
+      "separating-offset": "bbaf7feb89f82ee018540998a1d59b745a3edf3409d394da82dadc56c60d86be"
+    },
+    "lean": [
+      "monotone",
+      "advanceCut"
+    ]
+  },
+  "ready": {
+    "block": "recovery-07",
+    "tex": "\\mathrm{Ready}(t)\\;\\Longrightarrow\\;\\mathrm{SamePrefix}(C,H)\\wedge V(H_{<f},s)\\wedge t\\preceq f",
+    "svgSHA256": "051ac34dccab8e14963e73faa3cedd9157bac9af02d49283de172904cd7d2126",
+    "form": "Safety invariant",
+    "assumptions": "Two dense streams, target scoped to source and rule, sound prefix evidence, compatible rules, timely invalidation, atomic replay, reference extension laws.",
+    "method": "Z3 admission and latch induction. Lean connects exact dense replay to the located source records within a fixed generation. Sound validation, timely generation changes and atomic updates remain contracts.",
+    "obligations": {
+      "accept-checkpoint": "04bb3e1d7ffe1082cd7f63f2cdc43c0b5a3c75fe9dd4bce9bf117cbb45a8c120",
+      "admit-at-target": "5bbd70629064502d9aff22a782cfc3e2dbd8466f3b359b91b86b52ffb8120aaf",
+      "buffer-past-gap": "d17e6aff27f9240c804aa12cd805ba19d4005c8f8341aabbe86b0e5debbcc27f",
+      "controller-base": "8ed1f5004d169e398c6da275513e45326570e9becd4a2f808b40d51d56942f7f",
+      "controller-step": "8d3b138d287e7bfb54603bb05a0ce811373c089a36b0a756f49592b73842d974",
+      "no-unverified-admission": "6ba910ac755c44eedab1911379982cb647499f73ca6b392622f7ac7abf875e37",
+      "ready-safety": "3be51ae44329db55405c360e209167b5c3add00b3dddf03ab7a272bdc10c3d97",
+      "reject-checkpoint": "3e565548c607b5b2e55ead7f2efe2fce10bbb1d3cd321bb0fc47c5268146d563",
+      "reject-other-target-domain": "b863d84b69923338f810e6300e0f5a65a86b24e4232b5563cd0b6833560c8883",
+      "replay-preserves-state": "bd1302835a5128242fc8299944aa52abe82db43511ac1c16770a1b366a35b887",
+      "retarget-before-serving": "e437ffe35b1f27cc1c58e633f4f8b5aafe0a7a8ab8aa246ddb29e843dedc7c94",
+      "withdraw-on-change": "1ed244260b117bd06f6c60c129e26c919aae7cafc9ce43b8403a9e5f4fecdd44",
+      "replay-coordinate": "00bfeace798a9991e8cb2d618548a098ae228f6ffb50364d92473c1ff4778f2f"
+    },
+    "lean": [
+      "advanceCut",
+      "replaySafe",
+      "projection",
+      "readySafe"
+    ]
+  },
+  "count": {
+    "block": "restart-05",
+    "tex": "\\sum_{n=0}^{6} 3^n = 1{,}093,\\qquad \\sum_{n=0}^{6}(n+1)\\,3^n=7{,}108",
+    "svgSHA256": "c67e331dcbaf950479923eab2dd9db73c30a4fc91b247d449ffa313a7a89921d",
+    "form": "Exact bounded sums",
+    "assumptions": "Three possible IDs, lengths 0 to 6, all n+1 restart positions.",
+    "method": "Expand powers and both finite sums using integer arithmetic, then check three times the cut count.",
+    "obligations": {
+      "count-histories-and-cuts": "7aee16293122c06997976b7f2ae4fbe63156723730cd24a9ed90014e03f8abe0"
+    }
+  },
+  "error": {
+    "block": "restart-10",
+    "tex": "b_{\\mathrm{final}}-F(H)=12\\,\\left|\\left(I(P)\\setminus D_{\\mathrm{saved}}\\right)\\cap I(Z)\\right|",
+    "svgSHA256": "a27b039470d740cf55504c3721a61c1088885cd33c3092c6809bdb48b8869eeb",
+    "form": "Induction over suffix and support",
+    "assumptions": "Correct saved balance. Saved IDs form a subset of prefix IDs. Twelve boxes each. No other corruption.",
+    "method": "One ID, suffix recurrence, additive base and induction step over distinct IDs, plus three-ID instance.",
+    "obligations": {
+      "error-fold-base": "bf2d24318d87f5f5b73d0f9dfa07cfc1491c531ebcf4626c7f6418ad98d2d77c",
+      "error-fold-step": "95acf8da4f7a51e05cd2ebdd602d28b19bd46d5937d5328783cc6830bb5881e2",
+      "per-id": "3b3844dfd65b3a3719acee2b943b9e7eaaa971d5df1486e6b31357fe07388862",
+      "suffix-base": "36d31a76f20a4cf97cf37564cb39d64e7214f9af31423551c3a2f836b16af1c0",
+      "suffix-step": "864acb934a0be61142885eaa8c1a16a4875210954dd0f3ff03f742ac3e7d3a77",
+      "three-ids": "48d3226de8dbd8852802820ee1cbda537c3dbf7168df94b7cc86b3c1965b4d20"
+    },
+    "lean": [
+      "suffix",
+      "partition",
+      "overcount"
+    ]
+  },
+  "work": {
+    "block": "cost-04",
+    "tex": "W_{\\mathrm{rescan}}(n)=\\sum_{k=1}^{n}k=\\frac{n(n+1)}{2},\\qquad W_{\\mathrm{lookup}}(n)=n",
+    "svgSHA256": "c919e1d8aa507f664f57a1d0f5969694b461b16c3514bb08b68bc959d714465f",
+    "form": "Induction over arrivals",
+    "assumptions": "After arrival k, rescan visits k records. Incremental path uses exactly one membership lookup per arrival.",
+    "method": "Base, successor, exact division and 80,000 example. Operations, independent of elapsed time.",
+    "obligations": {
+      "work-base": "76cbe7bae07853e761328651b3ff96559c28c55afdd8c615ab4eae2d5a301a8d",
+      "work-eighty-thousand": "28a57f209f172269bc911500268139ccfa3c9be8852da6931f091c1a64a4f58b",
+      "work-exact-division": "9faceb905de86419aa0c0d91f0bfadc037c881a9a0baf03d03bc231471505607",
+      "work-successor": "5a99ae62e252288c0eff1fdf5f0068476b6e043f72fca40b1fba3242d7becf24"
+    },
+    "lean": [
+      "cost",
+      "visits"
+    ]
+  },
+  "queue": {
+    "block": "cost-08",
+    "tex": "L(t)=\\max\\{0,L_0+(\\lambda-\\mu)t\\},\\qquad T_{\\rm catch}=\\frac{L_0}{\\mu-\\lambda}\\quad(\\mu>\\lambda)",
+    "svgSHA256": "1c956a78619c459f95bf1e48c1642c917690d516f7e9bcb0b182fc45c498a5b9",
+    "form": "Continuous model",
+    "assumptions": "Nonnegative initial backlog, time, constant nonnegative real arrival and processing rates, work conserving. Positive net capacity for the division.",
+    "method": "Cumulative service bound, reflected lag, first catch, zero initial lag, no catch with positive backlog and insufficient service, numeric examples.",
+    "obligations": {
+      "queue-closed-form": "a24153807251f272b717217571867b653e3655c01a7f2154b951a3546c9fa70a",
+      "queue-example-100": "4d521b2a2685c3c5638baedcad52f0680eac0188e36fd3da76a25c475c50286d",
+      "queue-example-120": "38c9aec6b0b83624f1d224b8d7a28585888bde41caa6cb912b0c4bff885af3ec",
+      "queue-example-130": "fa36b382a2167da2d1e8b2fead1215fdd2a61bb12c4f622039ca7d503ce14ecb",
+      "queue-first-hit": "76dc96ad2f2cec46a087bb223e4dd8ea4361dbc4e41173b52a6a2282b02cc29d",
+      "queue-initial": "b810984a74ea130c47cd98f357d2b33567f84ad55dc4b41696d908cf1e671497",
+      "queue-interval": "ab945240aec8e42ddbea996bcf8624c400d2cf4f2c9fc186347ece422bc4da04",
+      "queue-minimal-regulator": "fed0c3cd27b9c0e6aed22fc6042086dc9fc39855fc9c6f1292be8abea6eacf00",
+      "queue-no-catch": "4c5dbf580a667c63bdc8eaaf3975ef0213a60b875f2e7a9cc5b81b19407e675e",
+      "queue-zero-initial": "9a8f39819c3f7e58059a6c5c669b4c6a1c44364ac7ff08275c21633372c9a97b"
+    }
+  }
+}

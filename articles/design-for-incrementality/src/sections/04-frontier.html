@@ -1,0 +1,48 @@
+<!-- frontier-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Progress across partitions</span></header>
+
+<!-- frontier-02 -->
+<h2>What does a frontier promise?</h2>
+
+<!-- frontier-03 -->
+<p>A <strong>frontier</strong> marks the boundary of the work a system claims to have completed. I’ll use an exclusive application frontier. For each input partition <i>p</i>, the saved state includes every visible record (one the source makes available to this reader) below offset <i>f</i><sub>p</sub>, and no effects at or beyond it. Duplicates count as processed even when they add zero boxes.</p>
+
+<!-- frontier-04 -->
+<figure class="diagram" data-key="frontier"><img src="data:image/svg+xml;base64,{{figures/frontier.svg}}" alt="On P0, R42 at offset 1 is pending while 2 and 3 are buffered. P1 has included two receipts. Frontier (1, 2)." data-alt="On P0, R42 at offset 1 is pending while 2 and 3 are buffered. P1 has included two receipts. Frontier (1, 2)." data-open="data:image/svg+xml;base64,{{figures/frontier.svg}}" data-closed="data:image/svg+xml;base64,{{figures/finished.svg}}">
+<figcaption>Initially, the dark lines mark (1, 2). Our application works on several offsets at once. P0’s worker has prepared offsets 2 and 3, but offset 1 is still in flight. The later receipts wait outside the published balance. We check their IDs against the running set when we commit them in order.</figcaption>
+</figure>
+
+<!-- frontier-05 -->
+<div class="webonly gapcontrol"><button id="gap">Finish P0 offset 1</button><output id="gapResult" aria-live="polite">f = (1, 2) · R17 · 12 boxes</output></div>
+
+<!-- frontier-06 -->
+<p>At (1, 2) we’ve seen three copies of R17. Advancing P0 to 4 now would skip R42. When R42 finishes, we can commit the next three P0 results together. R42 adds twelve, R17 adds zero and R89 adds twelve. The balance goes from 12 to 36.</p>
+
+<!-- frontier-07 -->
+<div class="eq" data-key="vector"><img style="width:495.5px" src="data:image/svg+xml;base64,{{figures/vector.svg}}" alt="H below f consists of records whose offset o is less than f for their partition p. f precedes g exactly when every component is at most the corresponding component in g."></div>
+
+<!-- frontier-08 -->
+<p>Here we describe the history as a set of records. Each triple <i>(p, o, x)</i> gives the partition, offset and ID. The frontier <i>f</i> now has one component per partition. To calculate the balance at a cut, take the IDs of the included records in any order. In this warehouse deliveries only add stock, so the sum depends only on which IDs occur. With fixed sources and rules, <strong>(4, 2) and (1, 3) are incomparable.</strong> Each includes work the other lacks. Neither vector alone establishes a transactionally consistent snapshot across partitions.</p>
+
+<!-- frontier-09 -->
+<h3>Which number did you store?</h3>
+
+<!-- frontier-10 -->
+<p>Kafka’s consumer position advances on delivery by <i>poll</i>. A committed offset records where a group can restart. The high watermark marks the replicated end. A reader restricted to committed transactions can have an earlier limit. None of those numbers alone proves that our warehouse transaction committed. Kafka offsets can legitimately skip numbers. The gap here is a <em>known delivered record</em> awaiting completion.</p>
+
+<!-- frontier-11 -->
+<aside>Apache Kafka 4.1.2, <a href="https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">KafkaConsumer</a>, “Offsets and Consumer Position” and <i>endOffsets</i>. Our line marks completed work. Timely Dataflow looks ahead. Its frontier is an antichain that gives a lower bound on logical times that might still arrive at a location. See Brun et al., <a href="https://drops.dagstuhl.de/storage/00lipics/lipics-vol193-itp2021/LIPIcs.ITP.2021.10/LIPIcs.ITP.2021.10.pdf#page=12"><i>Verified Progress Tracking for Timely Dataflow</i></a>, ITP 2021, §5.</aside>
+
+<!-- frontier-gap -->
+<div class="counter" id="case-gap">
+<h3>Can I fill the gap later?</h3>
+<p>Try a riskier rule on one partition. Accept any offset at or above the cursor and move straight past it. For anything lower, answer “already covered”. Offer R42 at offset 1 before R17 at offset 0.</p>
+<div class="claim"><b>Claim</b> With this rule, every receipt below the cursor has been counted.</div>
+{{trace-gap}}
+<dl>
+<dt>Result</dt><dd>The cursor is already wrong after one offer. The trace goes one step further to show the first false “covered” reply, for R17. The stock row still shows 12 boxes instead of 24.</dd>
+<dt>Assumptions</dt><dd>Two known records, each offered once. Only their order changes.</dd>
+<dt>Replay</dt><dd>The JavaScript caller skips R17 before it reaches SQLite. With the guard below, the first jump fails and the caller rolls back.</dd>
+<dt>Limit</dt><dd>There’s a real receipt in the gap. A reader that tracks unfinished offsets separately can still go back for it.</dd>
+</dl>
+</div>

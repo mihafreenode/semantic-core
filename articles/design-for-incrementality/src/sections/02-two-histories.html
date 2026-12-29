@@ -1,0 +1,61 @@
+<!-- two-histories-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>A counterexample</span></header>
+
+<!-- two-histories-02 -->
+<h2>Twelve boxes, two histories</h2>
+
+<!-- two-histories-03 -->
+<p>A warehouse receives boxes of bolts. Each delivery gets a stable ID. A scanner can send the same receipt more than once, even after a restart. Count a delivery once. Every receipt here is for twelve boxes. An ID always means the same delivery. Any sequence of IDs is possible, including a retry years later.</p>
+
+<!-- two-histories-04 -->
+<p>Yesterday the shelf was empty. One delivery arrived. The system saved a balance of twelve and restarted. This morning the scanner sends <span class="tag">R17</span>. What should the screen say?</p>
+
+<!-- two-histories-05 -->
+<figure class="receipts">
+<div class="case">
+<div class="printin">This morning’s message  ·  R17   +12 boxes</div>
+<div class="controls" role="group" aria-label="Choose this morning’s receipt"><span>Choose this morning’s receipt (+12)</span><button aria-pressed="true" data-id="R17">R17</button><button aria-pressed="false" data-id="R42">R42</button><button aria-pressed="false" data-id="R89">R89</button></div>
+<div class="livecase" aria-live="polite" aria-atomic="true"><div class="pair"><div data-yesterday="R17">
+<div class="eyebrow">Yesterday  ·  A</div>
+<div class="history"><span>R17</span><b>+12 boxes</b></div>
+<div class="outcome"><span>12</span> <small>boxes now</small></div>
+<div class="explain">R17 was counted yesterday.</div></div><div data-yesterday="R42">
+<div class="eyebrow">Yesterday  ·  B</div>
+<div class="history"><span>R42</span><b>+12 boxes</b></div>
+<div class="outcome"><span>24</span> <small>boxes now</small></div>
+<div class="explain">R17 is a new delivery.</div></div></div></div>
+<div class="staticcase"><div class="pair"><div data-yesterday="R17">
+<div class="eyebrow">Yesterday  ·  A</div>
+<div class="history"><span>R17</span><b>+12 boxes</b></div>
+<div class="outcome"><span>12</span> <small>boxes now</small></div>
+<div class="explain">R17 was counted yesterday.</div></div><div data-yesterday="R42">
+<div class="eyebrow">Yesterday  ·  B</div>
+<div class="history"><span>R42</span><b>+12 boxes</b></div>
+<div class="outcome"><span>24</span> <small>boxes now</small></div>
+<div class="explain">R17 is a new delivery.</div></div></div></div>
+</div>
+<figcaption>With R17 this morning, A gets a retry and B gets a delivery. A function given only the old balance and the incoming message receives identical inputs in both cases.</figcaption>
+</figure>
+
+<!-- two-histories-06 -->
+<h3>What is safe to forget?</h3>
+
+<!-- two-histories-07 -->
+<p>Let <i>H</i> be the message history, <i>I(H)</i> the set of receipt IDs it contains and <i>q(i)</i> the quantity on receipt <i>i</i>. The reference calculation sums once per ID.</p>
+
+<!-- two-histories-08 -->
+<div class="eq" data-key="receipts"><img style="width:439.3px" src="data:image/svg+xml;base64,{{figures/receipts.svg}}" alt="I(H) is the set of IDs occurring in H. F(H) is the sum of q(i) over all IDs in I(H)."></div>
+
+<!-- two-histories-09 -->
+<p>Let <i>M(H)</i> be everything the updater can still consult, including external lookups. Assume this state determines the displayed balance and that the state and the next legal message together determine the next state. So if two histories leave the same state, feeding both the same message keeps their states equal. Repeat for any sequence <i>Z</i> legal after both histories, even the empty sequence. A correct updater must then display the same balance for both. The dot joins two sequences.</p>
+
+<!-- two-histories-10 -->
+<div class="eq" data-key="forget"><img style="width:468.2px" src="data:image/svg+xml;base64,{{figures/forget.svg}}" alt="If M(H1) equals M(H2), then F(H1 followed by Z) equals F(H2 followed by Z) for every continuation Z."></div>
+
+<!-- two-histories-11 -->
+<p>With <i>n</i> possible IDs, any of 2<sup>n</sup> sets can have arrived. Sets of different sizes already give different balances. For two distinct sets of the same size, resend an ID that belongs to only one. The balances diverge. So the updater needs <strong>at least 2<sup>n</sup> distinguishable states</strong> even though the screen can show only <i>n</i> + 1 totals.</p>
+<aside>This is an exact distinct-count problem. Alon, Matias and Szegedy use a similar argument for deterministic algorithms that approximate the distinct count. See <a href="https://www.tau.ac.il/~nogaa/PDFS/amsz4.pdf#page=15"><i>The space complexity of approximating the frequency moments</i></a>, Proposition 3.7.</aside>
+
+<!-- two-histories-12 -->
+<p>The bound depends on allowing arbitrary IDs and retries of any age. If a scanner guarantees delivery in sequence or the warehouse refuses old retries, ask which histories can still be told apart by a legal next message. The argument above relies on being able to resend the distinguishing ID.</p>
+<p>Under the original rule a set of IDs is enough to continue counting. Keep only the set and you can no longer reconstruct the order of arrivals or independently audit the original messages.</p>

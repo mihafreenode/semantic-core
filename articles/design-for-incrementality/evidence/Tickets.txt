@@ -1,0 +1,143 @@
+Tickets.sameCut : ∀ (offset lastTicket : Nat), offset + 1 ≤ lastTicket ↔ offset < lastTicket
+'Tickets.sameCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tickets.sameLabels : ∀ (offset lastOffset : Nat), offset ≤ lastOffset ↔ offset < lastOffset + 1
+'Tickets.sameLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Tickets.sound : ∀ (m : Tickets.Model) (k : Nat) (s t : Tickets.State) (xs : List String),
+  Tickets.clearThrough m s k = true → xs.length ≤ k → Tickets.follow m s xs = some t → m.bad t = false
+'Tickets.sound' depends on axioms: [propext, Quot.sound]
+@Tickets.certify : ∀ {m : Tickets.Model} {a : String} {tail : List String},
+  Tickets.shortest m a tail = true → Tickets.FirstFailure m (a :: tail)
+'Tickets.certify' depends on axioms: [propext, Quot.sound]
+Tickets.lostIndex : Tickets.FirstFailure Tickets.restore ["receive", "partial", "receive"]
+'Tickets.lostIndex' depends on axioms: [propext, Quot.sound]
+Tickets.falseReply : Tickets.FirstFailure Tickets.gap ["second", "first"]
+'Tickets.falseReply' depends on axioms: [propext, Quot.sound]
+Tickets.repeatedCall : Tickets.FirstFailure Tickets.attempt ["abort", "submit"]
+'Tickets.repeatedCall' depends on axioms: [propext, Quot.sound]
+Tickets.wrongRecord : Tickets.FirstFailure Tickets.replace ["read", "reuse"]
+'Tickets.wrongRecord' depends on axioms: [propext, Quot.sound]
+Tickets.historicalOnly : Tickets.FirstFailure Tickets.confirm ["confirm", "clear"]
+'Tickets.historicalOnly' depends on axioms: [propext, Quot.sound]
+Tickets.healthyButWrong : Tickets.FirstFailure Tickets.live ["take17", "liveReset", "take42"]
+'Tickets.healthyButWrong' depends on axioms: [propext, Quot.sound]
+Tickets.progressInsufficient : ∀ (judge : Tickets.Dashboard → Bool),
+  ∃ lost kept,
+    Tickets.follow Tickets.live Tickets.start ["take17", "liveReset", "take42"] = some lost ∧
+      Tickets.follow Tickets.live Tickets.start ["take17", "restart", "take17", "take42"] = some kept ∧
+        Tickets.dashboard lost = (2, 0, true, 0) ∧
+          Tickets.dashboard kept = (2, 0, true, 0) ∧
+            lost.boxes = 12 ∧
+              lost.r17 = false ∧
+                lost.r42 = true ∧
+                  kept.boxes = 24 ∧
+                    kept.r17 = true ∧
+                      kept.r42 = true ∧
+                        (judge (Tickets.dashboard lost) ≠ Tickets.correctView lost ∨
+                          judge (Tickets.dashboard kept) ≠ Tickets.correctView kept)
+'Tickets.progressInsufficient' depends on axioms: [propext]
+Tickets.replyInsufficient : ∀ (decideNow : Bool → Bool),
+  ∃ lost kept,
+    Tickets.follow Tickets.confirm Tickets.start ["confirm", "clear"] = some lost ∧
+      Tickets.follow Tickets.confirm Tickets.start ["confirm", "inspect"] = some kept ∧
+        lost.confirmed = true ∧
+          kept.confirmed = true ∧
+            lost.r17 = false ∧
+              kept.r17 = true ∧ (decideNow lost.confirmed ≠ lost.r17 ∨ decideNow kept.confirmed ≠ kept.r17)
+'Tickets.replyInsufficient' depends on axioms: [propext]
+def Tickets.FirstFailure : Tickets.Model → List String → Prop :=
+fun m path =>
+  (∃ t, Tickets.follow m Tickets.start path = some t ∧ m.bad t = true) ∧
+    ∀ (xs : List String) (t : Tickets.State),
+      xs.length < path.length → Tickets.follow m Tickets.start xs = some t → m.bad t = false
+def Tickets.restore : Tickets.Model :=
+{
+  edges := fun s =>
+    (if s.last < 2 then [("receive", Tickets.post s (s.last + 1) false)] else []) ++
+      if s.last = 1 then
+        [("partial",
+            { last := s.last, boxes := s.boxes, r42 := s.r42, calls := s.calls, journalB := s.journalB,
+              confirmed := s.confirmed, covered := s.covered, nextRead := s.nextRead, halted := s.halted }),
+          ("intact", s)]
+      else [],
+  bad := fun s => decide (s.boxes > 12) }
+def Tickets.attempt : Tickets.Model :=
+{
+  edges := fun s =>
+    let tried :=
+      { last := s.last, boxes := s.boxes, r17 := s.r17, r42 := s.r42, calls := s.calls + 1, journalB := s.journalB,
+        confirmed := s.confirmed, covered := s.covered, nextRead := s.nextRead, halted := s.halted };
+    if s.last = 0 then [("abort", tried), ("submit", Tickets.post tried 1 false)]
+    else
+      [("submit",
+          { last := s.last, boxes := s.boxes, r17 := s.r17, r42 := s.r42, calls := s.calls, journalB := s.journalB,
+            confirmed := s.confirmed, covered := true, nextRead := s.nextRead, halted := s.halted })],
+  bad := fun s => decide (s.calls > 1) && s.last == 1 }
+def Tickets.gap : Tickets.Model :=
+{
+  edges := fun s =>
+    (if (s.covered || s.r17) = true then [] else [("first", Tickets.offer s 1 false)]) ++
+      if s.last < 2 then [("second", Tickets.offer s 2 true)] else [],
+  bad := fun s => s.covered && s.last == 2 && !s.r17 }
+def Tickets.replace : Tickets.Model :=
+{
+  edges := fun s =>
+    [("read", Tickets.offer s 1 s.journalB)] ++
+      if s.journalB = true then []
+      else
+        [("reuse",
+            { last := s.last, boxes := s.boxes, r17 := s.r17, r42 := s.r42, calls := s.calls, journalB := true,
+              confirmed := s.confirmed, covered := s.covered, nextRead := s.nextRead, halted := s.halted }),
+          ("invalidate",
+            let __src := Tickets.start;
+            { last := __src.last, boxes := __src.boxes, r17 := __src.r17, r42 := __src.r42, calls := __src.calls,
+              journalB := true, confirmed := __src.confirmed, covered := __src.covered, nextRead := __src.nextRead,
+              halted := __src.halted })],
+  bad := fun s => s.last == 1 && !if s.journalB = true then s.r42 else s.r17 }
+def Tickets.confirm : Tickets.Model :=
+{
+  edges := fun s =>
+    let posted := Tickets.post s 1 false;
+    (if s.last = 0 then
+          [("confirm",
+              { last := posted.last, boxes := posted.boxes, r17 := posted.r17, r42 := posted.r42, calls := posted.calls,
+                journalB := posted.journalB, confirmed := true, covered := posted.covered, nextRead := posted.nextRead,
+                halted := posted.halted })]
+        else []) ++
+        [("clear",
+            let __src := Tickets.start;
+            { last := __src.last, boxes := __src.boxes, r17 := __src.r17, r42 := __src.r42, calls := __src.calls,
+              journalB := __src.journalB, confirmed := s.confirmed, covered := __src.covered,
+              nextRead := __src.nextRead, halted := __src.halted }),
+          ("inspect", s)] ++
+      if s.last = 0 then [("replay", posted)] else [],
+  bad := fun s => s.confirmed && !s.r17 }
+def Tickets.live : Tickets.Model :=
+{
+  edges := fun s =>
+    if s.halted = true then []
+    else
+      (((if s.nextRead < 2 then
+              [(if s.nextRead = 0 then "take17" else "take42",
+                  let __src := Tickets.post s (s.nextRead + 1) (s.nextRead == 1);
+                  { last := __src.last, boxes := __src.boxes, r17 := __src.r17, r42 := __src.r42, calls := __src.calls,
+                    journalB := __src.journalB, confirmed := __src.confirmed, covered := __src.covered,
+                    nextRead := s.nextRead + 1, halted := __src.halted })]
+            else []) ++
+            if s.last > 0 then
+              [("liveReset",
+                  let __src := Tickets.start;
+                  { last := __src.last, boxes := __src.boxes, r17 := __src.r17, r42 := __src.r42, calls := __src.calls,
+                    journalB := __src.journalB, confirmed := __src.confirmed, covered := __src.covered,
+                    nextRead := s.nextRead, halted := __src.halted })]
+            else []) ++
+          if s.nextRead > 0 then [("restart", Tickets.start)] else []) ++
+        if (decide (s.nextRead < 2) && s.nextRead != s.last) = true then
+          [("guard",
+              { last := s.last, boxes := s.boxes, r17 := s.r17, r42 := s.r42, calls := s.calls, journalB := s.journalB,
+                confirmed := s.confirmed, covered := s.covered, nextRead := s.nextRead, halted := true })]
+        else [],
+  bad := fun s => decide (Tickets.dashboard s = (2, 0, true, 0)) && !Tickets.correctView s }
+def Tickets.dashboard : Tickets.State → Tickets.Dashboard :=
+fun s => (s.last, 2 - s.last, !s.halted, if s.halted = true then 1 else 0)
+def Tickets.correctView : Tickets.State → Bool :=
+fun s => s.r17 && s.r42 && s.boxes == 24

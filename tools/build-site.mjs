@@ -1,5 +1,6 @@
 /**
- * Generate the browsable corpus site into site/.
+ * Generate the welcome page, articles and browsable corpus into site/.
+ * The rules below apply to corpus and catalog pages.
  *
  * Adapted from Situation Room's Atlas share pack, and it keeps the three
  * rules that made that pack trustworthy:
@@ -20,12 +21,14 @@
  *   node tools/build-site.mjs
  */
 
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { CLASSIFICATIONS, derive, loadCorpus } from "./corpus.mjs";
 import { catalogPages } from "./catalog-site.mjs";
+import { articles } from "../articles/index.mjs";
+import { welcomePage } from "./welcome.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "site");
@@ -44,7 +47,7 @@ function build() {
   mkdirSync(path.join(OUT, "catalog"), { recursive: true });
 
   const pages = new Map();
-  pages.set("index.html", overviewPage());
+  pages.set("overview.html", overviewPage());
   pages.set("scenarios.html", scenariosPage());
   pages.set("vocabulary.html", markdownPage("Vocabulary", "corpus/vocabulary.md", "Vocabulary"));
   pages.set("negative-space.html", markdownPage("Deliberate negative space", "corpus/negative-space.md", "Negative space"));
@@ -63,6 +66,22 @@ function build() {
     process.exit(1);
   }
   for (const [file, html] of catalog.pages) pages.set(file, html);
+  mkdirSync(path.join(OUT, "images"), { recursive: true });
+  const notes = articles.map(({ href, label, title, introduction, illustration, render }) => {
+    const slug = /^articles\/([a-z0-9-]+)\/index\.html$/.exec(href)?.[1];
+    if (!slug || pages.has(href) || !label || !title || !introduction ||
+        !illustration?.alt || !Number.isInteger(illustration.width) || illustration.width < 1 ||
+        !Number.isInteger(illustration.height) || illustration.height < 1 || !/^[a-z0-9-]+\.(png|webp|jpg|svg)$/.test(illustration.file)) {
+      throw new Error("Invalid or duplicate article listing: " + href);
+    }
+    const dir = path.dirname(href);
+    mkdirSync(path.join(OUT, dir), { recursive: true });
+    pages.set(href, render());
+    const src = "images/" + slug + path.extname(illustration.file);
+    copyFileSync(path.join(ROOT, dir, "src/figures", illustration.file), path.join(OUT, src));
+    return { href, label, title, introduction, illustration: { ...illustration, src } };
+  });
+  pages.set("index.html", welcomePage(notes, escape));
 
   for (const [file, html] of pages) {
     writeFileSync(path.join(OUT, file), html, "utf8");
@@ -250,7 +269,8 @@ function markdownPage(title, file, active) {
 // -- shell --------------------------------------------------------------------
 
 const NAV = [
-  { href: "index.html", label: "Overview" },
+  { href: "index.html", label: "Home" },
+  { href: "overview.html", label: "Overview" },
   { href: "scenarios.html", label: "Scenarios" },
   { href: "vocabulary.html", label: "Vocabulary" },
   { href: "negative-space.html", label: "Negative space" },
@@ -258,12 +278,14 @@ const NAV = [
   { href: "catalog/index.html", label: "Catalog" },
   { href: "catalog/router.html", label: "Router" },
   { href: "catalog/collisions.html", label: "Collisions" },
+  ...articles,
 ];
 
 function page(input) {
   const up = "../".repeat(input.depth ?? 0);
   return [
     `<!doctype html>`,
+    `<html lang="en">`,
     `<meta charset="utf-8">`,
     `<meta name="viewport" content="width=device-width, initial-scale=1">`,
     `<title>${escape(input.title)}</title>`,
@@ -273,7 +295,7 @@ function page(input) {
     `  <h1>${escape(input.heading)}</h1>`,
     input.standfirst === "" ? "" : `  <p class="sub">${escape(input.standfirst)}</p>`,
     `</header>`,
-    `<nav class="packnav">${NAV.map(
+    `<nav class="packnav" aria-label="Site">${NAV.map(
       (entry) =>
         `<a class="tab${entry.label === input.active ? " on" : ""}" href="${up}${entry.href}">${escape(entry.label)}</a>`,
     ).join("")}</nav>`,
@@ -423,7 +445,7 @@ main{max-width:1100px;margin:0 auto;padding:0 20px 40px}
 .packnav{max-width:1100px;margin:8px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:6px}
 .tab{font:inherit;font-size:13px;background:var(--paper);border:2px solid var(--line);border-radius:14px 14px 4px 14px;padding:5px 13px;text-decoration:none;display:inline-block}
 .tab.on{background:var(--ink);color:var(--paper)}
-.paper{background:var(--paper);border:2px solid var(--line);border-radius:12px 22px 12px 22px;padding:16px 18px;margin:14px 0;box-shadow:2px 3px 0 #0001}
+.paper{overflow-x:auto;background:var(--paper);border:2px solid var(--line);border-radius:12px 22px 12px 22px;padding:16px 18px;margin:14px 0;box-shadow:2px 3px 0 #0001}
 .paper.derived{border-style:dashed;box-shadow:none;background:#faf7ee}
 .hint{color:var(--dim);font-size:12px;margin:2px 0}
 .caveat{border:2px dashed var(--warn);color:var(--warn);border-radius:10px;padding:7px 11px;font-size:12px;margin:10px 0}

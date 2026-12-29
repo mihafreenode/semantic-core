@@ -1,0 +1,39 @@
+<!-- observation-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>A reported observation</span></header>
+
+<!-- observation-02 -->
+<h1>The cost of starting over</h1>
+
+<!-- observation-03 -->
+<p class="author"><strong>Miha Pirnat</strong><i>·</i> Notes on software assurance</p>
+<p class="author disclosure"><a href="#authorship">AI-generated, human-directed. Human review is pending.</a></p>
+
+<!-- observation-04 -->
+<img class="hero" alt="At a warehouse desk, a clerk follows a ribbon of old printouts back to a mountain of folded paper." src="data:image/png;base64,{{figures/hero.png}}">
+
+<!-- observation-05 -->
+<p class="lead">How long should a computer take to answer “Are you ready?”</p>
+
+<!-- observation-06 -->
+<p>In one development run, 28.9 seconds. That was the readiness check alone. At that history size the service failed to start within its 30-second deadline.</p>
+
+<!-- observation-07 -->
+<p>In the owner’s account, each successful execution left a record. On startup the service read its history to reconstruct its state. The readiness check also inspected old records. Here’s how both timings changed as the history grew.</p>
+
+<!-- observation-08 -->
+<figure class="measurement">
+<table class="measure" aria-label="Startup and readiness duration at four history sizes">
+<thead><tr><th scope="col">Executions</th><th scope="col">Startup</th><th scope="col">Readiness check</th></tr></thead>
+<tbody>{{measurements}}</tbody></table>
+<figcaption>One development setup with consecutive inputs. Both scales run to 30 seconds. The striped bar marks a timeout. The report gives no completion time beyond that deadline.</figcaption>
+</figure>
+
+<!-- observation-09 -->
+<p>The project owner reported that one busy part of the system could keep its neighbours on the host waiting. Each retry began with the first record. Suppose we double the timeout. How much time should we allow for another year in which everything goes well?</p>
+
+<!-- observation-10 -->
+<p>How much of yesterday’s work can I keep? The answer depends on what I need it for. A number can be right today and useless for processing the very next message.</p>
+<p><strong>Design for incrementality</strong> even when a full scan is still cheap. You can put off building the faster updater. Start keeping the evidence it will need today.</p>
+
+<!-- observation-11 -->
+<aside>These are reported timings from one development setup. The original traces aren’t available. The warehouse that follows is a separate model small enough to test exhaustively over short histories.</aside>

@@ -1,0 +1,290 @@
+{
+  "repository": "mihafreenode/semantic-core",
+  "revision": "b621d930db56368eebb7aed945f9fbb80ebd053c",
+  "documents": {
+    ".agents/skills/architecture/incrementality.md": "e029a858dddfcdd8d91986f4d0601389ae03f9df1d0b4db2696b55e3591c6799",
+    "docs/design-for-incrementality-research-2026-12-28.md": "4228a334aaed0e3b8e9426e7e25af2101c7bd7013809f248d23e2dd7ad61111d"
+  },
+  "asOf": "2026-12-29",
+  "referencePolicy": "Public citations are reading links. Moving documentation can change. No external binaries or remote pages are executed by offline checks.",
+  "sources": {
+    "hammer": {
+      "title": "Hammer et al., Incremental Computation with Names, OOPSLA 2015",
+      "url": "https://www.cs.tufts.edu/~jfoster/papers/oopsla15.pdf#page=25",
+      "locator": "Abstract and Theorem B.13, extended version, PDF p. 25",
+      "supports": "The result and the consistency of the output graph under the theorem's assumptions. No theorem about warehouse persistence.",
+      "kind": "primary reference",
+      "quotation": "the same answer as simply re-running the computation."
+    },
+    "doi": {
+      "title": "ACM bibliographic identifier",
+      "url": "https://doi.org/10.1145/2814270.2814305",
+      "locator": "10.1145/2814270.2814305",
+      "supports": "Identifier for Hammer et al.",
+      "kind": "primary reference"
+    },
+    "kafka": {
+      "title": "Apache Kafka 4.1.2 KafkaConsumer",
+      "url": "https://kafka.apache.org/41/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html",
+      "locator": "Offsets and Consumer Position, endOffsets, Storing Offsets Outside Kafka",
+      "supports": "Positions, visibility, offset gaps and storing a result and position together.",
+      "kind": "primary reference"
+    },
+    "brun": {
+      "title": "Brun et al., Verified Progress Tracking for Timely Dataflow, ITP 2021",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol193-itp2021/LIPIcs.ITP.2021.10/LIPIcs.ITP.2021.10.pdf#page=12",
+      "locator": "§5, p. 10:12, definition of a frontier",
+      "supports": "Related antichain semantics, distinct from this exclusive application cut.",
+      "kind": "primary reference"
+    },
+    "raft": {
+      "title": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm, extended version",
+      "url": "https://raft.github.io/raft.pdf#page=7",
+      "locator": "§5.3, Log Matching",
+      "supports": "Matching term and index under Raft. Never infer this from an ordinary receipt ID.",
+      "kind": "primary reference"
+    },
+    "timelines": {
+      "title": "PostgreSQL 17, Continuous Archiving and Point-in-Time Recovery",
+      "url": "https://www.postgresql.org/docs/17/continuous-archiving.html#BACKUP-TIMELINES",
+      "locator": "§25.3.6, Timelines",
+      "supports": "Distinguish divergent histories.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S57",
+        "line": 234,
+        "sha256": "9ac9764d687953f8052e63d73493b956130b8f2a701e5d8bfaf71e9da49b08c1",
+        "role": "Project lead from the research catalogue. Check the linked primary passage."
+      }
+    },
+    "changes": {
+      "title": "SQLite core functions",
+      "url": "https://sqlite.org/lang_corefunc.html#changes",
+      "locator": "changes()",
+      "supports": "Row count for the last relevant statement on this connection.",
+      "kind": "primary reference"
+    },
+    "transaction": {
+      "title": "SQLite transactions",
+      "url": "https://sqlite.org/lang_transaction.html",
+      "locator": "BEGIN IMMEDIATE, COMMIT, ROLLBACK",
+      "supports": "Transaction semantics. PHYSICAL durability is outside the experiment.",
+      "kind": "primary reference"
+    },
+    "rust-bug": {
+      "title": "Announcing Rust 1.52.1",
+      "url": "https://blog.rust-lang.org/2021/05/10/Rust-1.52.1/",
+      "locator": "Incremental compilation, May 2021",
+      "supports": "Incremental compilation bug and temporary opt-in workaround.",
+      "kind": "primary reference"
+    },
+    "wal": {
+      "title": "PostgreSQL 17, WAL Configuration",
+      "url": "https://www.postgresql.org/docs/17/wal-configuration.html",
+      "locator": "§28.5, opening paragraphs and checkpoint frequency",
+      "supports": "Latest checkpoint record identifies the REDO starting point. The page simulation is illustrative.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S57",
+        "line": 234,
+        "sha256": "9ac9764d687953f8052e63d73493b956130b8f2a701e5d8bfaf71e9da49b08c1",
+        "role": "Related PostgreSQL timelines only. Use §28.5 for REDO."
+      }
+    },
+    "rustc": {
+      "title": "Rust Compiler Development Guide",
+      "url": "https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation-in-detail.html",
+      "locator": "Incremental compilation in detail, Improving accuracy, red-green algorithm",
+      "supports": "A recomputed query may become green again.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S4",
+        "line": 35,
+        "sha256": "111628e9cb6de63a697f0404ad375b01becdc895e4b4d096b31c831e743e907f",
+        "role": "Same guide, different passage about accuracy."
+      }
+    },
+    "go": {
+      "title": "Go Modules Reference",
+      "url": "https://go.dev/ref/mod#checksum-database",
+      "locator": "Checksum database, lookup and log consistency",
+      "supports": "The go command establishes inclusion and consistency. The list test assumes trustworthy observations.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S47",
+        "line": 78,
+        "sha256": "41481dec4f85f54171e81e7df9d9b445d544fbbfcad0b033a242529ab1d41540",
+        "role": "Design proposal, supplemented by the current Go reference."
+      },
+      "design": "https://go.googlesource.com/proposal/+/master/design/25530-sumdb.md"
+    },
+    "flink": {
+      "title": "Apache Flink 1.20 state backends",
+      "url": "https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/ops/state/state_backends/",
+      "locator": "Incremental Checkpoints and changelog upload discussion",
+      "supports": "Previous checkpoints may be shared. Compaction may cause reuploads.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S32",
+        "line": 63,
+        "sha256": "c3cdd0073081b729146f9068998343d99f56a01150f3d28e9250ebbf7c5e9df4",
+        "role": "Project lead from the research catalogue. Check the linked primary passage."
+      }
+    },
+    "openzfs": {
+      "title": "OpenZFS zfs-receive(8)",
+      "url": "https://openzfs.github.io/openzfs-docs/man/v2.3/8/zfs-receive.8.html",
+      "locator": "Description, ordinary incremental receive",
+      "supports": "The most recent destination snapshot must match the source base. No force or rollback options modeled.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S44",
+        "line": 75,
+        "sha256": "777364d2b09c0c15d813d35dec66be3ecb3379768ce9880fa29717363f5fd208",
+        "role": "Project lead from the research catalogue. Check the linked primary passage."
+      }
+    },
+    "iceberg": {
+      "title": "Apache Iceberg evolution",
+      "url": "https://iceberg.apache.org/docs/1.10.0/evolution/",
+      "locator": "Schema evolution, Correctness",
+      "supports": "Unique column IDs prevent accidental reuse of old data under a new field.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S35",
+        "line": 66,
+        "sha256": "73d623704cbb5d02983a2b2febdfacc2fd947cff3341bacf04cf8b07a8f54469",
+        "role": "Project lead from the research catalogue. Check the linked primary passage."
+      }
+    },
+    "jest": {
+      "title": "Jest CLI",
+      "url": "https://jestjs.io/docs/30.0/cli#--onlychanged",
+      "locator": "--onlyChanged",
+      "supports": "Static dependency graph restriction. No claim that every runtime dependency is missed.",
+      "kind": "primary reference",
+      "research": {
+        "id": "S55",
+        "line": 86,
+        "sha256": "7bb76ddbf3f608403257d5ba37bd71adca3ca71ae871f6ce07e9ee78d1fd3dbd",
+        "role": "Project lead from the research catalogue. Check the linked primary passage."
+      }
+    },
+    "observation": {
+      "kind": "repository",
+      "title": "Design for incrementality",
+      "locator": "§8",
+      "supports": "Owner observation transcribed into measurement.json. No raw timing log.",
+      "url": "https://github.com/mihafreenode/semantic-core/blob/b621d930db56368eebb7aed945f9fbb80ebd053c/.agents/skills/architecture/incrementality.md#L199-L224"
+    },
+    "taxonomy": {
+      "kind": "repository",
+      "title": "Design for incrementality",
+      "locator": "§1",
+      "supports": "Seven categories and their intended meanings.",
+      "url": "https://github.com/mihafreenode/semantic-core/blob/b621d930db56368eebb7aed945f9fbb80ebd053c/.agents/skills/architecture/incrementality.md#L26-L36"
+    },
+    "authored": {
+      "kind": "editorial",
+      "scope": "Reader guidance, byline, headings, questions, assumptions and proposed engineering choices."
+    },
+    "hero": {
+      "kind": "illustration",
+      "scope": "Original AI-generated warehouse scene in supplied v2. Reused unchanged with its embedded Content Credentials."
+    },
+    "live-observation": {
+      "kind": "reported experiment",
+      "scope": "Final samples from a separate Kafka and PostgreSQL exercise outside its supported reset contract. The four-record comparison is an observation. The public proof and tests use no code or data from that setup."
+    },
+    "traces": {
+      "kind": "execution",
+      "path": "witnesses.mjs",
+      "scope": "Six synthetic transition systems, bounded checks in proofs/Tickets.lean, two-path renders in trace-svg.mjs and SQLite replays in witnesses.test.mjs."
+    },
+    "scenario": {
+      "kind": "model",
+      "scope": "A synthetic, fixed-quantity warehouse. Three receipt IDs in executable tests."
+    },
+    "js": {
+      "kind": "execution",
+      "path": "receipts.mjs",
+      "scope": "Set-based restart experiment and SQLite child process exits."
+    },
+    "laws": {
+      "kind": "execution",
+      "path": "test/laws.mjs",
+      "scope": "Independent bitmask calculation, trace, classification, work and frontier examples."
+    },
+    "ui": {
+      "kind": "execution",
+      "path": "test/release.mjs",
+      "scope": "Offline Playwright run against the staged article."
+    },
+    "fig": {
+      "kind": "illustration",
+      "path": "artwork/diagrams.py",
+      "scope": "Original explanatory drawings. Layout, captions and abstraction choices require review."
+    },
+    "seven": {
+      "kind": "execution",
+      "path": "seven.mjs",
+      "scope": "Executable analogies. Upstream systems were not exercised."
+    },
+    "demo-computation": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "computation",
+      "relatedPrimary": "rustc",
+      "results": "experiments.test.mjs"
+    },
+    "demo-verification": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "verification",
+      "relatedPrimary": "go",
+      "results": "experiments.test.mjs"
+    },
+    "demo-persistence": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "persistence",
+      "relatedPrimary": "flink",
+      "results": "experiments.test.mjs"
+    },
+    "demo-synchronisation": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "synchronisation",
+      "relatedPrimary": "openzfs",
+      "results": "experiments.test.mjs"
+    },
+    "demo-recovery": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "recovery",
+      "relatedPrimary": "wal",
+      "results": "experiments.test.mjs"
+    },
+    "demo-migration": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "migration",
+      "relatedPrimary": "iceberg",
+      "results": "experiments.test.mjs"
+    },
+    "demo-testing": {
+      "kind": "example",
+      "path": "seven.mjs",
+      "function": "testing",
+      "relatedPrimary": "jest",
+      "results": "experiments.test.mjs"
+    },
+    "ams": {
+      "kind": "primary reference",
+      "title": "Alon, Matias and Szegedy, The Space Complexity of Approximating the Frequency Moments",
+      "url": "https://www.tau.ac.il/~nogaa/PDFS/amsz4.pdf#page=15",
+      "locator": "Proposition 3.7, pp. 15–16",
+      "supports": "Related common-suffix argument for deterministic approximation of the distinct count. The exact warehouse bound is proved separately."
+    }
+  }
+}

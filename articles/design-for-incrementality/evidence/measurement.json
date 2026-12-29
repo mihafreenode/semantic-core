@@ -1,0 +1,9 @@
+{
+  "source": "observation",
+  "unit": "s",
+  "deadline": 30,
+  "columns": ["executions", "startup", "readiness"],
+  "rows": [[10000, 2.7, 2.0], [20000, 4.8, 4.0], [40000, 13.8, 7.9], [80000, null, 28.9]],
+  "null": "deadline exceeded, actual completion time unknown",
+  "scope": "One owner-reported observation on contiguous inputs. Raw traces and execution environment are unavailable."
+}

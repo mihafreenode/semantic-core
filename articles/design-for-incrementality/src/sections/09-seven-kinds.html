@@ -1,0 +1,91 @@
+<!-- seven-kinds-01 -->
+<header><span><b>01</b>Design for incrementality</span><span>Seven kinds of reuse</span></header>
+
+<!-- seven-kinds-02 -->
+<h2>Seven ways to reuse the wrong work</h2>
+
+<!-- seven-kinds-03 -->
+<p>Suppose the warehouse now updates a balance in one lookup. How much work does it take to save that balance, move it to another machine, or change the receipt format? Here are seven small simulations inspired by open source projects. Each asks what evidence would justify reuse.</p>
+
+<!-- seven-kinds-04 -->
+<p class="try"><a download="seven.mjs" href="data:text/plain;base64,{{seven.mjs}}">Save the seven examples</a> and run <code>node seven.mjs</code> with Node.js 24. They show how reuse can fail or leave too little to rebuild.</p>
+
+<!-- seven-kinds-05 -->
+<h3>1. Computation begins with a dependency</h3>
+
+<!-- seven-kinds-06 -->
+<p>The <a href="https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation-in-detail.html">Rust compiler</a> can rerun a query after an edit and discover that its answer stayed the same. In its red-green algorithm, that dependency is green again. If all the other inputs are green too, the compiler can skip the dependent query.</p>
+
+<!-- seven-kinds-07 -->
+<p>I modelled a label printer fed by a receipt parser. Removing the spaces around <code>R17</code> cost zero new label evaluations. Changing the ID to <code>R42</code> cost one. Blindly reusing the label would have printed <em>Receipt R17</em> on the wrong delivery.</p>
+
+<!-- seven-kinds-08 -->
+<h3>2. Verification needs a memory</h3>
+
+<!-- seven-kinds-09 -->
+<p>Before trusting a new record from the <a href="https://go.dev/ref/mod#checksum-database">Go module checksum database</a>, the Go command checks that the record belongs to the log and that the log is consistent with the history it has already observed. The two proofs answer different questions.</p>
+
+<!-- seven-kinds-10 -->
+<p>Try it with literal lists. Yesterday I saw <code>[R17, R42]</code>. Today both <code>[R17, R42, R89]</code> and <code>[R11, R42, R89]</code> contain R89. Only the first preserves yesterday’s prefix. Searching for the new receipt alone accepts both.</p>
+
+<!-- seven-kinds-11 -->
+<h3>3. Persistence depends on what changed on disk</h3>
+
+<!-- seven-kinds-12 -->
+<p>The RocksDB backend in <a href="https://nightlies.apache.org/flink/flink-docs-release-1.20/docs/ops/state/state_backends/">Apache Flink 1.20</a> can save changes since the last completed checkpoint. Compaction can also rewrite older data into new files, so a small input can still cause a large upload.</p>
+
+<!-- seven-kinds-13 -->
+<p>In the model my checkpoint listed files <code>a</code> and <code>b</code>. Adding R89 uploaded only <code>c</code>. Restoring from <code>c</code> alone failed because the new checkpoint still needed both older files. After compaction I uploaded one file again, this time containing all three receipts.</p>
+
+<!-- seven-kinds-14 -->
+<h3>4. Synchronisation starts from a shared snapshot</h3>
+
+<!-- seven-kinds-15 -->
+<p>For a plain incremental <a href="https://openzfs.github.io/openzfs-docs/man/v2.3/8/zfs-receive.8.html">OpenZFS receive</a>, the destination’s most recent snapshot must match the source snapshot on which the stream is based.</p>
+
+<!-- seven-kinds-16 -->
+<p>I checked the base of an S1-to-S2 stream against two simulated destinations. S1 stands for the exact snapshot. The one at <code>[S0, S1]</code> passed the base check. The one at <code>[S0, S1, local]</code> failed. Both still had S1. Only one was at S1.</p>
+
+<!-- seven-kinds-17 -->
+<h3>5. Recovery has a precise starting point</h3>
+
+<!-- seven-kinds-18 -->
+<p>After a crash, <a href="https://www.postgresql.org/docs/17/wal-configuration.html">PostgreSQL</a> reads the latest checkpoint record to find where to start replaying its write-ahead log. The documentation calls that starting point the redo record.</p>
+
+<!-- seven-kinds-19 -->
+<p>In my simplified log, entry 1 set shelf B to 12, entry 2 marked the checkpoint and entry 3 set A to 24. Replay from entry 1 restored <code>(24, 12)</code>. Starting at the checkpoint record itself left me with <code>(24, 0)</code>.</p>
+
+<!-- seven-kinds-20 -->
+<h3>6. Migration needs a stable identity</h3>
+
+<!-- seven-kinds-21 -->
+<p><a href="https://iceberg.apache.org/docs/1.10.0/evolution/">Apache Iceberg</a> tracks a column by field ID. Renaming a column can leave the old data files in place. A new column that takes the old name gets a fresh ID.</p>
+
+<!-- seven-kinds-22 -->
+<p>I renamed field 7 from <code>receipt</code> to <code>delivery</code>, then added a new optional <code>receipt</code> field with ID 9 and no explicit default. Reading an old row by ID put R17 in <code>delivery</code> and left field 9 empty. Matching by name put R17 in the new field instead.</p>
+
+<!-- seven-kinds-23 -->
+<h3>7. Testing depends on which edges you can see</h3>
+
+<!-- seven-kinds-24 -->
+<p>In a Git or Mercurial repository, <a href="https://jestjs.io/docs/30.0/cli#--onlychanged">Jest</a> offers <code>--onlyChanged</code> to select tests affected by changed files. That selection relies on a static dependency graph. A module chosen at runtime can escape it.</p>
+
+<!-- seven-kinds-25 -->
+<p>In the simulation a changed parser stops trimming spaces. The known dependencies select <code>stock.test</code>, which passes with <code>r17</code>. Add the edge from the plugin loader to the parser and the run also selects <code>plugin.test</code>. It fails on the same ID padded with spaces.</p>
+
+<!-- seven-kinds-26 -->
+<aside class="closing"><strong>Try this on your own system.</strong> Pick one change. For each of the seven operations, name the old work you keep, the evidence that makes it safe to keep, and the smallest change that would invalidate it. Then put that change in a test.</aside>
+
+<!-- seven-kinds-27 -->
+<p>I’d start the small warehouse with a simple sum over distinct receipt IDs, as long as a full scan fits the time we have. I’d keep the receipts and their stable IDs from day one. We can speed up the sum later. If we save only the total, we may never find out whether tomorrow’s R17 is a retry.</p>
+
+<!-- seven-kinds-28 -->
+<aside id="authorship" tabindex="-1" aria-labelledby="authorship-heading">
+<h2 id="authorship-heading">A note on authorship and verification</h2>
+<p>GPT-6.3 Astra generated this article under Miha Pirnat’s direction. Claude Fable 5.2 reviewed drafts of both editions. Fable’s third review focused on the corrections and the live-reset example. We made further edits after that review. <strong>Human review is pending.</strong></p>
+<p>The first person is the voice of the worked example. The research draws on original papers, official documentation, open-source implementations and reported engineering observations. The warehouse is fictional and the illustration is AI-generated. The opening timings come from a single development setup. The four-record Kafka and PostgreSQL observation is reported separately from the reproducible warehouse tests.</p>
+<p>Lean checks the warehouse invariant, the lower bound on distinguishable states, the overcount equation and the six short traces. Z3 checks arithmetic and a model of recovery. The recovery argument assumes reliable validation and detection of source changes. Lean’s readiness theorem assumes the frontier has reached the target.</p>
+<p>We compared the small models with JavaScript and replayed the bounded traces using SQLite. SQLite stores the balance, receipt IDs and position. The test program supplies the journal switches and remembers replies. These experiments and our diagram checks do not prove the SQL, drawings or a deployed readiness procedure correct.</p>
+<p>A machine-checked proof establishes a formal statement under its assumptions. Readers still need to judge whether those assumptions fit the problem and whether the statement captures the article’s claim.</p>
+<p>The project repository keeps the sources, proofs, experiments, verification tools and review decisions alongside the article so others can inspect, reproduce and challenge the work.</p>
+</aside>
