@@ -1,15 +1,18 @@
 <h2>Which questions would I move earlier?</h2>
 <p>There’s an awkward question about all this work. How much did asking the agent help?</p>
-<p>Remember our five tests? I’d like to borrow just the inputs. We’ll grant release on all five. What should the expected answers be?</p>
-<p>Depends which question we’re asking. Give me 5, 5 and 6, ten spaces per truck and <em>withhold</em> release. Can I load the trucks? Yes. May I confirm the booking? No. Same input, two perfectly good tests, opposite expected answers.</p>
-<p>We made up eight little decisions about these trucks and worked out the expected answers for each one separately. We put mistakes in four proposed rules. In two other tasks we waited until we wrote the code to introduce the mistake. We left two tasks alone.</p>
-<p>Two fresh agent sessions each got a mixture of rules and code for related tasks. Between them they reviewed each task once as a proposed rule and once as code. We checked their examples. The rule reviews found all four faulty designs.</p>
-<p>How many mistakes would we catch if we also ran the five tests? And what if we’d picked better tests?</p>
-<p>I did have one small advantage when I picked the replacements. I knew where all six mistakes were. I kept three inputs and swapped in 5, 6 and 6 with release granted and 5, 5 and 6 with release withheld, both at capacity ten. We reused the saved reviews. Nobody got a second go.</p>
+<p>Remember our <a href="two-trucks/examples.py">five tests</a>? I’d like to borrow just the inputs. Grant release on all five. Take the third one, our old friend the eleven, with two ones and ten spaces per truck.</p>
+<p>Can we load the orders whole? No. May we confirm a booking that requires whole orders and release? Still no. Can we carry all the pallets if we’re free to split orders? Yes.</p>
+<p>Those are the three questions we used in <a href="evidence/b8/design/PROTOCOL.md">eight little tasks</a>. Each task asked one of them. We wrote a proposed rule and a piece of code together for each task. Four mistakes appeared in both the rule and the code. Two appeared only in code. We left two tasks alone.</p>
+<p>Two fresh agent sessions each got a mixture of rules and code. Between them they reviewed each task once as a proposed rule and once as code. We checked their examples. The rule reviews found all four faulty designs.</p>
+<p>There’s a wrinkle. Each reviewer could see a correct version of the whole-order rule elsewhere in the same message. I don’t know how much that helped.</p>
+<p>We ran all five inputs against each piece of code, working out the expected answer for the question it was supposed to answer. Catch the same faulty task three times and it counts once.</p>
+<p>How much did the reviews add? I’d like to show you how easily I can change the answer.</p>
+<p>I already knew where all six mistakes were. I threw out <strong>2, 3, 4</strong> and <strong>8, 8, 8</strong>, both at capacity ten. Neither caught anything this time. I kept the eleven and the two exact fills. In went our opening shipment of <strong>5, 6, 6</strong> with release granted and <strong>5, 5, 6</strong> with release withheld, both at ten. We reused the saved reviews. Nobody got a second go.</p>
 {{comparison}}
-<p>Look at the original five. The tests caught three mistakes on their own. They even caught one that first appeared in code. Somebody had changed “up to and including” to “less than”.</p>
-<p>The entire difference between the two review rows comes down to the other code change. We’d put in an exception for trucks with exactly seven spaces. Good luck spotting that in a proposed rule that never mentioned it.</p>
-<p>With the revised five, the tests alone catch five. And in <a href="evidence/draft-review-01/sensitivity.txt">one more try</a>, we changed the held shipment to 3, 4 and 7 with seven spaces per truck. The tests caught all six.</p>
+<p>Look at the original five. The tests caught three mistakes on their own. They even caught one that appeared only in code. Somebody had changed “up to and including” to “less than”.</p>
+<p>Why five with design review and six with code review in that first column? It comes down to the other code change. If a truck had exactly seven spaces, we’d made the code turn down an order of exactly seven pallets. Good luck spotting that in a proposed rule that never mentioned it.</p>
+<p>Back to my first swap, with the eleven still in and 5, 5, 6 on hold. Those five tests caught five mistakes on their own. Keep the two new examples but vary which three originals survive. Only <a href="evidence/draft-review-02/inputs.txt">five of the ten choices</a> do that well. Throw out the eleven and you lose the only example that catches a size limit someone slipped into the rule for split orders.</p>
+<p>One more try. Keep my three originals and change the held shipment to 3, 4 and 7 with seven spaces per truck. Three plus four on one truck. Seven on the other. There goes our wonderfully specific exception. The five tests now catch all six mistakes.</p>
 <p>Did the agent save us any time? We didn’t measure it. Finding those examples took work too. What I’d keep from this exercise is a question for the next review. Which example would I add to the tests even if I never asked the agent again?</p>
 <p>If you’re working on a change this week, pick one function that returns a Boolean. I’d try three questions.</p>
 <ol class="questions">
@@ -22,7 +25,7 @@
 
 <aside id="authorship" tabindex="-1" aria-labelledby="credits">
 <h2 id="credits">A note on authorship and verification</h2>
-<p>AI-generated under Miha Pirnat’s direction. <strong>Second draft. Human review is pending.</strong> The first person is the voice of the worked example. The prompts are suggested ways to repeat the investigation. The dispatcher, release policy and bookings are fictional.</p>
+<p>AI-generated under Miha Pirnat’s direction. <strong>Third draft. Human review is pending.</strong> The first person is the voice of the worked example. The prompts are suggested ways to repeat the investigation. The dispatcher, release policy and bookings are fictional.</p>
 <p>The <a href="two-trucks/README.md">original experiments</a> include the Python implementations and the mathematical model. The interactive figures use small local JavaScript calculations or recorded results. The solver ran separately. The <a href="evidence/b8/README.md">eight-task pilot</a> used related examples and two sessions from the same model family. The <a href="REVIEW.md">subsequent review</a> tested a different baseline. Neither comparison measured human productivity.</p>
 <p><a href="EXPERIMENTS.md">Replay the experiments</a> · <a href="CLAIMS.md">Check the claims</a> · <a href="evidence/b7/DISPATCHER.md">Take the questions to a dispatcher</a></p>
 </aside>

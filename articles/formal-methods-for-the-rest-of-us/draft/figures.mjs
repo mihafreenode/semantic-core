@@ -148,6 +148,9 @@ function figure(id) {
   return '<figure id="demo-'+id+'"><div class="case"><div class="printin">'+selection(d,initial)+'</div>'+controls+
     '<div class="livecase"'+(id==='assignments'?'':' aria-live="polite" aria-atomic="true"')+'>'+fixed+'</div>'+'<div class="staticcase">'+fixed+'</div></div><figcaption>'+d.caption+'</figcaption></figure>'
 }
+function pilotSummary([alone,design,code]){
+  return 'The revised tests catch '+alone+' of 6. Design review adds '+(design-alone)+'. Code review adds '+(code-alone)+'.'
+}
 function activate(){
   for(const [id,d] of Object.entries(demos)){
     const panel=document.getElementById('demo-'+id)
@@ -172,7 +175,25 @@ function activate(){
       })
     }
   }
+  const pilot=document.getElementById('pilot')
+  const discard=pilot.querySelector('#discard')
+  const held=pilot.querySelector('#held')
+  function refresh(){
+    const removed=discard.selectedOptions[0]
+    const first=3*held.selectedIndex
+    const values=removed.dataset.totals.split(',').slice(first,first+3).map(Number)
+    pilot.querySelectorAll('tbody td:last-child').forEach((cell,i)=>{
+      cell.querySelector('span').textContent=values[i]+' of 6'
+      cell.querySelector('i').style.setProperty('--n',values[i])
+    })
+    pilot.querySelector('.printin').textContent='Removed '+removed.text+' · Held '+held.selectedOptions[0].text
+    pilot.querySelector('.retained').textContent='Kept · '+removed.dataset.retained
+    pilot.querySelector('[role=status]').textContent=pilotSummary(values)
+  }
+  pilot.addEventListener('change',refresh)
+  window.addEventListener('pageshow',refresh)
+  refresh()
   document.documentElement.classList.add('js')
 }
 // Module exports
-export {figure,screen,shipments,sets,assignments,best,sweep,decision,demos}
+export {figure,pilotSummary,screen,shipments,sets,assignments,best,sweep,decision,demos}

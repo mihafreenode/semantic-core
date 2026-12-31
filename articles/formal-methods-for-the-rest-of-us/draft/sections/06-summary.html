@@ -2,7 +2,7 @@
 <p>Back to whole orders. We’d now like to handle more than three. Someone suggests sending the planner a summary to keep the message small.</p>
 <p>Four orders. Twenty pallets. Largest order eight. Two trucks with room for ten each. Can we take them?</p>
 {{collision}}
-<p>The eight can travel with the two. The two fives go on the other truck. In the other shipment the eight has to travel alone, leaving twelve pallets for one driver.</p>
+<p>In the four-order example, the eight can travel with the two. The two fives go on the other truck. In the other shipment the eight has to travel alone, leaving twelve pallets for one driver.</p>
 <p>Here’s the request I’d make before agreeing on the fields in the API.</p>
 <blockquote>Give me two requests that look identical in every field we intend to send, but need opposite answers. Show me a loading for one and tell me why the other can’t work.</blockquote>
 <p>In <a href="incrementality.html"><i>Design for incrementality</i></a> we had twelve boxes on a shelf and a receipt for twelve more. Should the balance become twenty-four? It depended on whether we’d already counted that receipt. Here we’ve managed to lose the information we need before the first call.</p>

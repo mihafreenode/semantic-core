@@ -2,7 +2,7 @@
 <p>Here’s where I’d ask my agent to do a little formal methods work. Write down two precise descriptions of a yes. In one, at least one of the eight assignments works. In the other, the two checks on the sorted orders pass.</p>
 <p>Now give a program the job of finding numbers that make one description true and the other false. That program is called a <em>solver</em>. We used Z3.</p>
 <blockquote>Can you find positive integers for which the shortcut and the eight possible assignments disagree? Show me the assumptions you gave the solver.</blockquote>
-<p>Z3 answered <code>unsat</code>. There’s no such disagreement in the arithmetic we gave it. The limit of ten is gone. I still need to read <a href="two-trucks/proof.smt2">what we asked</a>. Z3 hasn’t read the Python or spoken to the dispatcher.</p>
+<p>Z3 answered <code>unsat</code>. There’s no such disagreement in the arithmetic we gave it. The limit of ten is gone. Remember how we sorted the orders in Python? In <a href="two-trucks/proof.smt2">the file we gave Z3</a>, look for question four and the definition of <code>repair</code>. We get the sum of the two smallest by subtracting the largest from the total. That’s the sort of detail I still need to check. Z3 hasn’t read the Python or spoken to the dispatcher.</p>
 <p>Now let’s take out the check that the largest order fits. All we have left is the sum of the two smallest. The two ones in our shipment of 1, 1 and 11 will do nicely. The eleven should get us into trouble again.</p>
 <blockquote>Before you run anything, tell me which example ought to break this version. Can our generator actually produce it?</blockquote>
 {{grid}}
