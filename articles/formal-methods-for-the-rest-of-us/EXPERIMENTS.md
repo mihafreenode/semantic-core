@@ -10,7 +10,9 @@ If the installer puts z3 in a separate bin directory, add that directory to PATH
 
 The [new transcript](evidence/replay/windows.txt) matched all original stdout after newline conversion. The runner compares full text including models and also calls Z3 directly. A different valid model or formatting can cause a comparison failure. Check the query and witness before interpreting any difference. Direct invocation checks the wrapper, using the same solver. The library fallback was not exercised here.
 
-## Subsequent trial
+## Subsequent trials
+
+[B1](evidence/b1/README.md) compares generator restrictions on the original and B2 grids and extends the capacity-ten boundary by one pallet.
 
 [B2](evidence/b2/README.md) froze a rule-only derivation before comparison. Its results are separate from the original replay.
 

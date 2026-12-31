@@ -1,10 +1,10 @@
 # Research backlog
 
-Research tasks, ordered by when the question can first influence a decision. Each row proposes a small, reviewable deliverable. B2 has one completed trial. The remaining trials are open.
+Research tasks, ordered by when the question can first influence a decision. Each row proposes a small, reviewable deliverable. B1 and B2 each have a completed trial. The remaining trials are open.
 
 | ID | Ask the agent | Evidence to bring back |
 | --- | --- | --- |
-| B1 | Which inputs does the rule allow that our generator never emits? | Compare the written domain, validation and generator predicates. Run with and without the individual-fit restriction, count excluded cases and retain a smallest mismatch. Check ties and oversized orders in each position. Extends D4. |
+| B1 | Which inputs does the rule allow that our generator never emits? | Compare the written domain, validation and generator predicates. Run with and without the individual-fit restriction, count excluded cases and retain a smallest mismatch. Check ties and oversized orders in each position. Extends D4. [Completed paired trial](evidence/b1/README.md) with count checks and minimal witnesses (D6–D7). |
 | B2 | Given only RULE.md, how would you decide this for tiny inputs? | Freeze a fresh session’s interpretation, code and tests before showing any other files. Record inputs and exposure, compare on a held-out grid, shrink differences, then have a human resolve disputed readings. [Completed one trial](evidence/b2/README.md). Both references agreed. Shared assumptions recorded, H2 remains open. |
 | B3 | Which way does each implication run? | Write screen, feasibility and promise separately. Seek counterexamples in both directions. Require a loading for a positive feasibility answer. Repeat P1 with splitting allowed and state exactly what may split. |
 | B4 | What should make this proof fail? | Beyond D4, remove a distinct partition and change a boundary to strict. Predict outcomes first. Check premise satisfiability and surviving equivalent edits. Feed unknown, missing queries and wrong models to a disposable checker. Retain the matrix of expected and observed failures. |

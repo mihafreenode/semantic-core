@@ -1,0 +1,26 @@
+generator kept excluded legal screen weak strict omitA omitB omitC
+original 10000 0 2110 200 990 350 130 130 130
+  minima screen=(2, 2, 2, 3) weak=(1, 1, 3, 2) strict=(1, 1, 1, 2) omitA=(4, 1, 1, 3) omitB=(1, 4, 1, 3) omitC=(1, 1, 4, 3)
+original-fit 3025 6975 2110 200 0 350 0 0 0
+  minima screen=(2, 2, 2, 3) strict=(1, 1, 1, 2)
+B2 106480 0 29835 3100 19005 2075 3495 3495 3495
+  minima screen=(6, 6, 6, 11) weak=(1, 1, 12, 11) strict=(5, 6, 6, 11) omitA=(12, 1, 1, 11) omitB=(1, 12, 1, 11) omitC=(1, 1, 12, 11)
+B2-fit 41075 65405 29835 3100 0 2075 0 0 0
+  minima screen=(6, 6, 6, 11) strict=(5, 6, 6, 11)
+q10 1000 0 710 70 0 88 0 0 0
+  minima screen=(5, 6, 6, 10) strict=(5, 5, 5, 10)
+q10-fit 1000 0 710 70 0 88 0 0 0
+  minima screen=(5, 6, 6, 10) strict=(5, 5, 5, 10)
+q10-plus 1331 0 710 70 135 88 36 36 36
+  minima screen=(5, 6, 6, 10) weak=(1, 1, 11, 10) strict=(5, 5, 5, 10) omitA=(11, 1, 1, 10) omitB=(1, 11, 1, 10) omitC=(1, 1, 11, 10)
+q10-plus-fit 1000 331 710 70 0 88 0 0 0
+  minima screen=(5, 6, 6, 10) strict=(5, 5, 5, 10)
+ascending 2200 7800 470 56 200 80 0 0 80
+  minima screen=(2, 2, 2, 3) weak=(1, 1, 3, 2) strict=(1, 1, 1, 2) omitC=(1, 1, 4, 3)
+distinct 7200 2800 1500 96 780 240 100 100 100
+  minima screen=(3, 4, 5, 6) weak=(1, 2, 4, 3) strict=(1, 2, 3, 3) omitA=(5, 1, 2, 4) omitB=(1, 5, 2, 4) omitC=(1, 2, 5, 4)
+legal-only 2110 7890 2110 0 0 350 0 0 0
+  minima strict=(1, 1, 1, 2)
+no-pair-equality 9290 710 1760 200 630 0 130 130 130
+  minima screen=(2, 2, 2, 3) weak=(1, 1, 4, 3) omitA=(4, 1, 1, 3) omitB=(1, 4, 1, 3) omitC=(1, 1, 4, 3)
+Permutation expansion, positional probes and tied boundaries passed.
