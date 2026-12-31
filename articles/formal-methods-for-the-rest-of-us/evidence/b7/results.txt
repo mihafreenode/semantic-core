@@ -1,0 +1,23 @@
+Z3 version 4.13.4 - 64 bit
+cases SWPFCR
+shortlist 100111
+oversized 000101
+held 110110
+released 111111
+overload 000000
+attainable rows 000000 000100 000101 100110 100111 110110 111111
+true separated 14 indistinguishable SC
+distinguished by SW SP SF SR WP WF WC WR PF PC PR FC FR CR
+individual separated 12 indistinguishable SF SC FC
+released separated 12 indistinguishable SC WP FR
+(and individual released) separated 8 indistinguishable SF SC SR WP FC FR CR
+size 1 covering sets 0 of 7
+size 2 covering sets 0 of 21
+size 3 covering sets 3 of 35
+omit shortlist lose SW WC
+omit oversized lose SF FC
+omit held lose WP FR
+release changes P R
+admit-screened allowed answers ['yes']
+guarantee-whole allowed answers ['no']
+both allowed answers []

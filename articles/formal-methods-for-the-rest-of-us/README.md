@@ -2,7 +2,7 @@
 
 **Preliminary research · software assurance series · provisional title · 2026-12-31**
 
-[Original draft](evidence/original/All-ten-bugs.md) · [Sources](SOURCES.md) · [Experiments and corrections](EXPERIMENTS.md) · [Claims register](CLAIMS.md) · [Research backlog](BACKLOG.md) · [B1 generator assumptions](evidence/b1/README.md) · [B2 independent derivation](evidence/b2/README.md) · [B3 necessary and sufficient conditions](evidence/b3/README.md) · [B4 proof sensitivity](evidence/b4/README.md) · [B5 shipment summaries](evidence/b5/README.md) · [B6 order trace](evidence/b6/README.md)
+[Original draft](evidence/original/All-ten-bugs.md) · [Sources](SOURCES.md) · [Experiments and corrections](EXPERIMENTS.md) · [Claims register](CLAIMS.md) · [Research backlog](BACKLOG.md) · [B1 generator assumptions](evidence/b1/README.md) · [B2 independent derivation](evidence/b2/README.md) · [B3 necessary and sufficient conditions](evidence/b3/README.md) · [B4 proof sensitivity](evidence/b4/README.md) · [B5 shipment summaries](evidence/b5/README.md) · [B6 order trace](evidence/b6/README.md) · [B7 specification questions](evidence/b7/README.md)
 
 The working question is when an engineer should ask an agent to find a counterexample. Before agreeing to a delivery, can we show which truck takes each order? Before agreeing to the API, could two shipments look identical to our code and require opposite answers?
 

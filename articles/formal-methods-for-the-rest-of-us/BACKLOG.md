@@ -1,6 +1,6 @@
 # Research backlog
 
-Research tasks, ordered by when the question can first influence a decision. Each row proposes a small, reviewable deliverable. B1 through B6 each have a completed trial. The remaining trials are open.
+Research tasks, ordered by when the question can first influence a decision. Each row proposes a small, reviewable deliverable. B1 through B7 each have a completed research trial. B7 stakeholder answers and B8 remain open.
 
 | ID | Ask the agent | Evidence to bring back |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Research tasks, ordered by when the question can first influence a decision. Eac
 | B4 | What should make this proof fail? | Beyond D4, remove a distinct partition and change a boundary to strict. Predict outcomes first. Check premise satisfiability and surviving equivalent edits. Feed unknown, missing queries and wrong models to a disposable checker. Retain the matrix of expected and observed failures. [Completed trial](evidence/b4/README.md) with frozen predictions, proof mutations and checker controls (D10–D12). |
 | B5 | Which two requests look identical at the API but demand opposite decisions? | Reproduce P2 before adding fields. Search for collisions after adding the minimum, recording bounds and exact loadings. A failed bounded search leaves sufficiency open. [Completed trial](evidence/b5/README.md) with a four-order proof and counterexamples from five onward (D13, P4–P5). |
 | B6 | Who guarantees each input, and who acts on the answer? | Trace one synthetic order from units and grouping through validation, generator, summary and planner to shortlist, commitment and cancellation. Mark each assumption checked, promised by a named role or unresolved. Show which consumer breaks when it changes. [Completed synthetic trace](evidence/b6/README.md) with plan reconciliation and cancellation controls (D14–D16). |
-| B7 | Before coding, which example would settle the meaning of “can take”? | Give a dispatcher the 5,6,6 case under screening and commitment. Record the decision owner, permitted action and unresolved constraints. Write competing predicates and acceptance scenarios before selecting an interface. No invented stakeholder answer. |
+| B7 | Before coding, which example would settle the meaning of “can take”? | Give a dispatcher the 5,6,6 case under screening and commitment. Record the decision owner, permitted action and unresolved constraints. Write competing predicates and acceptance scenarios before selecting an interface. No invented stakeholder answer. [Completed specification experiment](evidence/b7/README.md) with frozen cases (D17–D19, P6). [Dispatcher worksheet](evidence/b7/DISPATCHER.md) remains unanswered. |
 | B8 | At what cost did an earlier question change a decision? | Compare matched tasks with ordinary review, agent-assisted review after implementation and agent-assisted specification work first. Rotate order and reviewers. Log human minutes, model and compute cost, follow-up, false alarms, missed seeded defects and rework. Independently adjudicate useful findings. Report ranges, null results and break-even assumptions separately from O2. |
 
 ## Opportunities for anonymised examples
