@@ -1,0 +1,21 @@
+<h1>Formal methods for the rest of us</h1>
+<p class="subtitle">What I’d ask my coding agent much earlier</p>
+<p class="author"><strong>Miha Pirnat</strong><i>·</i> Notes on software assurance</p>
+<p class="author disclosure"><a href="#authorship">AI-generated, human-directed. Human review is pending.</a></p>
+
+<p class="lead">Our tests caught all ten bugs we put in the code. They missed the one that was there to begin with.</p>
+
+<p>Two empty trucks. Ten pallet spaces apiece. One trip each. We have three orders for five, six and six pallets. Each order has to travel together.</p>
+<p>I’ve put the first two orders on separate trucks for you. Where would you put the third?</p>
+{{load}}
+<p>Would you phone the customer and tell them we can take all three? Here’s the function the dispatcher gets to consult.</p>
+<pre class="test"><code>def fits(a, b, c, capacity):
+    return (max(a, b, c) &lt;= capacity
+            and a + b + c &lt;= 2 * capacity)</code></pre>
+<p>It says yes. Each order fits on a truck. Seventeen pallets between them, twenty spaces available. And after loading the first two orders, we’ve got nine spaces left for the last six pallets.</p>
+<p>Unfortunately, the driver with five spaces can’t borrow one from the driver with four.</p>
+<p>Putting the two sixes together makes things worse. Even the lightest pair comes to eleven pallets. Somebody’s going to have to make a rather different phone call.</p>
+<p>Here’s a question I’d now ask my coding agent before we agreed on the name of the function.</p>
+<blockquote>Find two things the caller could mean by yes. Give me an example where the difference matters.</blockquote>
+<p>If yes puts the shipment on a shortlist for a planner to consider, I’m quite happy to see it there. If yes means we’ve worked out how to load it, I’d like to see the plan.</p>
+<aside>This is a deliberately flawed example I put together with a coding agent. The <a href="two-trucks/RULE.md">rule for the exercise</a> asks whether a loading exists. The dispatcher and the phone call are there to help us work out why we’d ask.</aside>

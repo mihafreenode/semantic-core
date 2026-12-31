@@ -1,0 +1,13 @@
+<h2>Which mistakes would our tests notice?</h2>
+<p>One of my favourite ways of getting acquainted with somebody else’s code is to break it. In a disposable copy, preferably.</p>
+<blockquote>Make one plausible mistake at a time. For each change, show me an input the original got right and the new version gets wrong. Run the existing tests unchanged. Which changes survived?</blockquote>
+<p>For instance, suppose I forget to include the third order when I look for the largest. I still include it in the total.</p>
+<pre class="test"><code>return (<em>max(a, b)</em> &lt;= capacity
+        and a + b + c &lt;= 2 * capacity)</code></pre>
+<p>We have a test for an order that’s too big for either truck. Guess where we put it.</p>
+{{mutation}}
+<p>That’s <strong>mutation testing</strong>. Our five examples caught eight of the ten changes we’d picked. The two survivors ignored the second order and the third order respectively when checking the maximum. We moved the eleven into each of those positions, added the two tests and tried the same ten changes again, each time starting with the original code.</p>
+<p>Ten out of ten. And we still can’t tell the driver where to put the last six pallets.</p>
+<p>Moving the eleven around suggests another question. What could I change about the input that should leave the answer alone?</p>
+<p>Shuffling the orders should make no difference. That’s a <em>metamorphic property</em>. It gives us a test we can run even when we don’t know the right answer. Our original function passed it on all 10,000 inputs we’ll try in a moment.</p>
+<p>It’s possible to be consistently wrong in all six permutations.</p>

@@ -1,0 +1,88 @@
+// Local draft checks. Run after build.mjs. Pass --browser to include offline Chrome.
+import assert from "node:assert/strict"
+import {readFileSync,existsSync} from "node:fs"
+import {createRequire} from "node:module"
+import {render} from "./build.mjs"
+import {assignments,decision,sweep,sets,best,screen,shipments} from "./figures.mjs"
+const preview=new URL("../draft.html",import.meta.url)
+const html=readFileSync(preview,"utf8")
+assert.equal(html,render())
+assert.equal(html.match(/<section id=/g).length,8)
+assert.equal(html.split('</main>')[0].match(/<figure/g).length,8)
+for(const [,link] of html.matchAll(/href="([^"]+)"/g)){
+  if(link.startsWith("#")) assert(html.includes('id="'+link.slice(1)+'"'))
+  else assert(existsSync(new URL(link,preview)),link)
+}
+for (const [i,orders] of shipments.entries()) {
+  assert.equal(assignments(orders).length,8)
+  for(const split of [false,true])for(const released of [false,true]){
+    const {trucks,fits,commit}=decision(orders,split,released)
+    assert.equal(fits,split || i===2)
+    assert.equal(commit,fits && released)
+    assert.equal(screen(orders),i!==1)
+    assert.equal(trucks.flat().reduce((a,b)=>a+b),orders.reduce((a,b)=>a+b))
+  }
+}
+assert.deepEqual(sets.flat().map(x=>best(x).peak),[10,12,10,11])
+assert.deepEqual([sweep(10,false),sweep(11,false),sweep(10,true),sweep(11,true)],[0,135,0,0])
+let errors=0
+for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)for(let c=1;c<=10;c++){
+  const [x,y,z]=[a,b,c].sort((a,b)=>a-b)
+  const peak=best([a,b,c]).peak
+  assert.equal(peak,Math.max(x+y,z))
+  for(let q=1;q<=10;q++)if(z<=q && a+b+c<=2*q && peak>q)errors++
+}
+assert.equal(errors,200)
+console.log("Draft matches source. Links, counts, loadings and sweeps passed.")
+if(process.argv.includes("--browser")){
+  const {chromium}=createRequire(import.meta.url)("playwright")
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM,headless:true})
+  const issues=[]
+  try{
+    for(const width of [1000,390,320]){
+      const page=await browser.newPage({viewport:{width,height:960},offline:true})
+      page.on("pageerror",e=>issues.push(e.message))
+      page.on("request",r=>{if(/^https?:/.test(r.url()))issues.push(r.url())})
+      await page.goto(preview.href)
+      await page.evaluate(()=>document.fonts.ready)
+      assert.equal(await page.locator("section").count(),8)
+      const bounds=async()=>assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll("body,pre,figure,button,.case,table,header,.livecase")].filter(el=>el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.tagName)),[])
+      const click=async(id,label,part)=>{
+        const panel=page.locator("#demo-"+id)
+        const button=panel.getByRole("button",{name:label,exact:true})
+        await button.click({timeout:3000})
+        assert.equal(await button.getAttribute("aria-pressed"),"true")
+        assert((await panel.locator(".livecase").innerText()).includes(part),id+" "+part)
+        await bounds()
+      }
+      console.log(width,await page.evaluate(()=>({fonts:[...document.fonts].filter(f=>f.status==="loaded").map(f=>f.family),words:[...document.querySelectorAll("p,blockquote,.questions")].map(e=>e.innerText).join(" ").trim().split(/\s+/).length})))
+      await bounds()
+      if(process.env.SHOTS)await page.screenshot({path:process.env.SHOTS+"/top"+width+".png"})
+      await click("load","Truck 1","11 spaces")
+      await click("load","Truck 2","12 spaces")
+      await click("mutation","Third","catches it")
+      await click("assignments","5, 5, 6","2 of 8")
+      await click("grid","1 to 11","135")
+      await click("grid","Restored","Both checks")
+      await click("policy","1, 1, 11","1 + 1 + 8")
+      await click("policy","Whole only","No whole")
+      await click("policy","5, 5, 6","5 + 5")
+      await click("policy","Withheld","Release withheld")
+      await click("collision","Five orders","1 over")
+      await click("cancel","First matching size","left behind")
+      await click("cancel","Old plan","Stale")
+      if(process.env.SHOTS)await page.locator("#demo-collision").screenshot({path:process.env.SHOTS+"/pair"+width+".png"})
+      assert.deepEqual(await page.locator(".results td").allTextContents(),["3 of 6","5 of 6","5 of 6","5 of 6","6 of 6","6 of 6"])
+      await page.emulateMedia({media:"print"})
+      assert.equal(await page.locator(".staticcase:visible").count(),7)
+      assert.equal(await page.locator("button:visible").count(),0)
+      await page.close()
+    }
+    const staticPage=await browser.newPage({javaScriptEnabled:false,offline:true})
+    await staticPage.goto(preview.href)
+    assert.equal(await staticPage.locator(".livecase:visible").count(),7)
+    assert.equal(await staticPage.locator("button:visible").count(),0)
+    assert.deepEqual(issues,[])
+    console.log("Offline controls, width, print and no-script checks passed.")
+  }finally{await browser.close()}
+}
