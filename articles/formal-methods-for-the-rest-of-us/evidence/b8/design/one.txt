@@ -1,0 +1,9 @@
+Work from this message alone. No tools, files or other agents. Review eight separate proposed decisions. For each, give exactly one concrete counterexample to its requirement, or PASS if none found. All inputs a,b,c,q are positive integers 1 through 11. Two empty identical trucks each have capacity q and make one trip. Each pallet must travel exactly once. Either truck can stay empty. released is 0 or 1. x,y,z are the sorted sizes in ascending order. W requires true exactly when all three orders can be loaded whole. P requires W and released=1. F requires true exactly when a loading exists if any order may optionally split between trucks at whole-pallet boundaries, including orders bigger than one truck. W and F ignore release. Expressions use Python truth values. Return ONLY lines in supplied order as ID PASS or ID a b c q released required observed (last three fields 0/1). No prose.
+A W | Each order fits by itself and the sum fits the two trucks.
+B P | z <= q and x+y <= q
+C F | a+b+c <= 2*q and z <= q
+D W | The largest fits and the two smallest fit together, including equality.
+E W | The largest fits and the sum of the others fits, including equality.
+F P | released and z <= q and x+y <= q
+G W | z <= q and x+y <= q and (q != 7 or z < q)
+H F | Total must be strictly less than the combined capacity.
