@@ -1,0 +1,24 @@
+Chrome 159.0.8154.113
+320 px 29 states checked, overflow []
+Truck 2 selection: visible C cells 4 of 6
+11, split, withheld: No/Yes/No
+Printed policy: Yes/Yes/Yes
+Print after choosing 11 and restored: Generate each order · 1 to 10 / Largest-order check · Removed
+Forced colors: distinct button styles 1 of 7
+Rows in atomic live region 8
+390 px 29 states checked, overflow []
+Truck 2 selection: visible C cells 4 of 6
+11, split, withheld: No/Yes/No
+Printed policy: Yes/Yes/Yes
+Print after choosing 11 and restored: Generate each order · 1 to 10 / Largest-order check · Removed
+Forced colors: distinct button styles 1 of 7
+Rows in atomic live region 8
+1000 px 29 states checked, overflow []
+Truck 2 selection: visible C cells 4 of 6
+11, split, withheld: No/Yes/No
+Printed policy: Yes/Yes/Yes
+Print after choosing 11 and restored: Generate each order · 1 to 10 / Largest-order check · Removed
+Forced colors: distinct button styles 1 of 7
+Rows in atomic live region 8
+No-script controls 0 policy shown Orders · 5, 6, 6 / Loading · Split allowed / Release · Granted
+Series link ../design-for-incrementality/README.md
