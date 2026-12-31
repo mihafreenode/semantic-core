@@ -1,0 +1,13 @@
+examples 5 CDH remaining ABG
+B7-first-three 3 ABCD remaining GH
+examples+B7-first-three 8 ABCDH remaining G
+added to combined by early -
+added to combined by post G
+B1-domain-released 10000 ACDGH remaining B
+B1-domain-both 20000 ABCDGH remaining -
+B8-domain 29282 ABCDGH remaining -
+replace-two 5 ABCDH remaining G
+early extra triage 0 earlier 4 extra detections 0 illustrative delta H12 T1 D0 L6 12
+post extra triage 6 earlier 0 extra detections 1 illustrative delta H12 T1 D0 L6 12
+Judge expressions match frozen implementation prompts: 7/7
+G exception removed from judge input: original findings unchanged, expression comparison differs

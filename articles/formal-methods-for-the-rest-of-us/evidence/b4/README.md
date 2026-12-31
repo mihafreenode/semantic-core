@@ -2,7 +2,7 @@
 
 **Research record · 2026-12-31 UTC.** [Predictions](PREDICTIONS.md) frozen in 090d1a0 before execution. [Source](../../two-trucks/proof.smt2) and [wrapper](../../two-trucks/verify.py) preserved unchanged at research base daa3fa8.
 
-Try three one-pallet orders and two trucks with two spaces each. Put two orders together and one on its own. Now change “at most” to “strictly less than” in both the proposed solution and the definition of a legal loading. Both reject that shipment. **Z3 still finds no disagreement.** Both sides now describe the same wrong rule. The example from the [written requirement](../../two-trucks/RULE.md) is what exposes the change.
+Try three one-pallet orders and two trucks with two spaces each. Put two orders together and one on its own. Now change “at most” to “strictly less than” in both the proposed solution and the definition of a legal loading. Both reject that shipment. **Z3 still finds no disagreement.** Both sides now describe the same wrong rule. The investigator’s [hand probe](PREDICTIONS.md) exposes the change by exercising the inclusive boundary in the [written requirement](../../two-trucks/RULE.md).
 
 ## Reproduce
 

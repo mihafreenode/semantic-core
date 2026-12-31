@@ -12,6 +12,8 @@ The [new transcript](evidence/replay/windows.txt) matched all original stdout af
 
 ## Subsequent trials
 
+The [B1–B8 review](REVIEW.md) adds baseline and judge controls. Run `python -B evidence/review-01/replay_all.py` from this directory to compare all recorded transcripts, including those controls.
+
 [B1](evidence/b1/README.md) compares generator restrictions on the original and B2 grids and extends the capacity-ten boundary by one pallet.
 
 [B2](evidence/b2/README.md) froze a rule-only derivation before comparison. Its results are separate from the original replay.

@@ -2,7 +2,9 @@
 
 **Synthetic pilot · 2026-12-31 UTC.** [Frozen protocol](design/PROTOCOL.md) · [Scores](observations/scores.txt) · [Cost illustrations](observations/economics.txt) · [Prospective human study](FIELD-STUDY.md)
 
-The most useful extra test in this batch was for a truck with **seven spaces**. The design allowed an order to fill the truck. The code added an exception at seven. The five existing examples never asked about seven, and a reviewer seeing only the design had no reason to suspect it. The code reviewer supplied (1,1,7,7), which fits by putting the seven alone.
+The [subsequent review](../../REVIEW.md) found that replacing two baseline examples changes the extra detections from three to one for code review and from two to zero for design review. The original comparison below uses the frozen five examples. Only the separate review control compares judge expressions with the frozen prompts.
+
+The only seed separating the two assisted detection totals concerned a truck with **seven spaces**. The design allowed an order to fill the truck. The code added an exception at seven. The five existing examples never asked about seven, and a reviewer seeing only the design had no reason to suspect it. The code reviewer supplied (1,1,7,7), which fits by putting the seven alone.
 
 Conversely, an earlier question about release could expose task B before anyone built the wrong commitment rule. Even perfect implementation of that design would have made the wrong decision. These two examples explain why the price of an escaped error and the cost of changing a design later pull the comparison in different directions.
 
