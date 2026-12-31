@@ -1,0 +1,26 @@
+# Initial evidence and claims register
+
+For the underlying records see [provenance](SOURCES.md) and [the replay and qualifications](EXPERIMENTS.md). D entries are observations of executable behaviour under stated bounds. P entries give mathematical arguments under explicit premises. No inference about deployed systems follows.
+
+| ID | Kind | Claim | Evidence and limit |
+| --- | --- | --- | --- |
+| D1 | Demonstrated result | Five then seven examples detect 8 then 10 of ten curated regressions. | [Mutation transcript](two-trucks/results.txt), replayed. Reusing the same edits makes the second round targeted. |
+| D2 | Demonstrated result | Even after all ten edits are detected, the unchanged candidate accepts 200 impossible tuples. The repair agrees throughout. | [Grid and subset check](evidence/replay/windows.txt). Ordered finite grid, no operational distribution. |
+| D3 | Demonstrated result | Permutation symmetry survives all those errors. No witness exists for the 200 bad answers in the search. | [Witness run](two-trucks/more-results.txt), replayed. Symmetry alone is weak. |
+| D4 | Demonstrated result | A weakened rule escapes detection under a restricted premise. Removing it exposes a disagreement. | [Queries 5–6](two-trucks/proof.smt2). A deliberate control, no claim about mutation coverage. |
+| P1 | Mathematical proof | Capacity screening is necessary and insufficient. The sorted repair is exact for three orders. | Argument below and [queries 1–4](two-trucks/proof.smt2). Positive mathematical integers only. |
+| P2 | Mathematical proof | Count, sum and maximum cannot always decide four-order feasibility at capacity ten. | Argument below and [two witnesses](evidence/replay/windows.txt). No minimal sufficient summary established. |
+| O1 | Observation | The draft reports a routing generator that missed nonmetric travel times. | [Closing section](evidence/original/All-ten-bugs.md). Personal report only. No generator or incident evidence supplied. |
+| O2 | Observation | The author reports a change in what assurance work felt affordable. | Same closing section. No baseline, hours or costs recorded. |
+| H1 | Hypothesis | Asking for a separating example before fixing an interface reduces later rework. | Compare timing and cost in B7–B8. |
+| H2 | Hypothesis | Rule-only derivations expose assumptions shared by implementations and tests. | B2 can also reveal common misunderstandings or no difference. |
+| E1 | Editorial idea | Start with what a yes permits and introduce the solver after a reader has checked one loading. | Try with readers unfamiliar with formal methods. |
+| E2 | Editorial idea | Link a forgotten retry ID to a discarded order size. | [Series connection](README.md). Each example must stand alone. |
+
+## P1
+
+Write the sizes in order x ≤ y ≤ z. With two initially empty trucks of capacity q and indivisible positive orders, any legal assignment implies z ≤ q and total ≤ 2q. At least two orders share a truck, so x + y ≤ q as well. Conversely if z ≤ q and x + y ≤ q, send z alone and the other two together. This constructs a loading. At q = 10 the triple (5,6,6) passes the original screen but even the lightest pair weighs 11. For any false acceptance at ten, x + y ≥ 11 implies y ≥ 6 and hence z ≥ 6. Thus 17 is minimal.
+
+## P2
+
+Both shipments have summary (4,20,8). With (4,4,4,8) the eight must travel alone and twelve remain. With (2,8,5,5) the pairs (2,8) and (5,5) each fill a truck. A function of the summary and fixed capacity must give the same answer to both. At least one answer must therefore be wrong if an exact Boolean decision is required. A screen allowed to return “needs planning” has a different obligation.

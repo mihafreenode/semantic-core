@@ -1,0 +1,16 @@
+sat
+((a 5)
+ (b 6)
+ (c 6)
+ (q 10))
+unsat
+unsat
+unsat
+unsat
+sat
+((a 1)
+ (b 1)
+ (c 4)
+ (q 3)
+ (weakened true)
+ (pack false))

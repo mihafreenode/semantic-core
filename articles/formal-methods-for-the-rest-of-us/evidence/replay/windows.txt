@@ -1,0 +1,57 @@
+Attachment hashes, 13 extracted members and both draft copies match.
+3.12.14 win32 Z3 version 4.13.4 - 64 bit
+--- run.py
+Examples passed: 5
+1 caught regression (1, 1, 4, 3)
+2 caught regression (4, 1, 1, 3)
+3 survived regression (1, 4, 1, 3)
+4 survived regression (1, 1, 4, 3)
+5 caught regression (1, 1, 2, 2)
+6 caught regression (1, 1, 2, 2)
+7 caught regression (1, 1, 1, 2)
+8 caught regression (1, 1, 1, 1)
+9 caught regression (1, 1, 1, 1)
+10 caught regression (1, 1, 1, 1)
+Caught: 8 of 10
+Examples passed: 7
+1 caught regression (1, 1, 4, 3)
+2 caught regression (4, 1, 1, 3)
+3 caught regression (1, 4, 1, 3)
+4 caught regression (1, 1, 4, 3)
+5 caught regression (1, 1, 2, 2)
+6 caught regression (1, 1, 2, 2)
+7 caught regression (1, 1, 1, 2)
+8 caught regression (1, 1, 1, 1)
+9 caught regression (1, 1, 1, 1)
+10 caught regression (1, 1, 1, 1)
+Caught: 10 of 10
+Grid: 10000 disagreements: 200 false accepts: 200
+Capacity 10: 70 of 1000
+Smallest by total then lexicographic at 10: (5, 6, 6, 10) [(17, 0), (11, 6), (11, 6), (5, 12), (12, 5), (6, 11), (6, 11), (0, 17)]
+Smallest across grid: (2, 2, 2, 3)
+Original and reference on the new middle-position test: False False
+Repaired rule matches reference on all 10000 tuples.
+--- more.py
+Permutation violations, original: 0 yes without loading: 200
+(4, 4, 4, 8) summary: 4 20 8 assignment: None
+(2, 8, 5, 5) summary: 4 20 8 assignment: (0, 0, 1, 1)
+--- verify.py
+sat
+((a 5)
+ (b 6)
+ (c 6)
+ (q 10))
+unsat
+unsat
+unsat
+unsat
+sat
+((a 1)
+ (b 1)
+ (c 4)
+ (q 3)
+ (weakened true)
+ (pack false))
+All three transcripts and direct solver output match.
+Subset sums agree with reference on 10000 inputs. False accepts and minima: (200, 70, (2, 2, 2, 3), (5, 6, 6, 10))
+Subset sums confirm opposite decisions for the two four-order shipments.
