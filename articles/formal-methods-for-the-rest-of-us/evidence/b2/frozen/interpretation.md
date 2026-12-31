@@ -1,0 +1,1 @@
+A legal loading exists exactly when the largest order fits on one truck and the two smaller orders fit together on the other. At least two orders must share a truck, and the two smallest have the least possible combined size. The stated input contract guarantees positive integers.

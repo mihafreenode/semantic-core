@@ -1,0 +1,8 @@
+Work solely from the RULE.md text below. Do not use any tools, files, other agents, workspace context or external sources. Independently derive a Python 3 reference implementation named reference(a, b, c, capacity). Return your interpretation, reasoning, assumptions and executable tests with expected answers. Put implementation and tests together in one Python code block runnable as a standalone file using only the standard library, with tests guarded by if __name__ == '__main__'. Return your work in your final answer only.
+
+RULE.md
+Two identical trucks each make one trip. Each carries at most capacity
+pallets. Three orders contain a, b and c pallets. Each order travels
+whole on one truck. Both trucks start empty and either can stay empty.
+All four inputs are positive integers. Return true exactly when a legal
+loading exists. Ignore all other constraints.
