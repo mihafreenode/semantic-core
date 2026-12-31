@@ -11,7 +11,7 @@ It is not an architecture textbook. A concern earns a place here when it is a qu
 
 One concern is written so far: **incrementality** (`incrementality.md`): *what happens after an operation succeeds ten million times?* Other concerns are candidates only, recorded in `docs/architecture-skill-direction-2026-12-28.md`; nothing in this skill should be read as covering them.
 
-This skill is loaded progressively: read this file, then the one concern that matches the decision in front of you.
+Read this file, then only the guidance that matches the decision in front of you.
 
 ## When this applies
 
@@ -26,6 +26,7 @@ It does not apply to deciding what the system means (`.agents/skills/semantic-mo
 
 1. This file.
 2. `incrementality.md` whenever state grows and anything is computed, verified, persisted, synchronised, recovered, migrated or tested over it. In practice: almost always.
+3. [Testing an intermittent failure](intermittent-failure.md) when designing how to observe and reproduce a lifecycle transition. An optional testability question, still a candidate.
 
 ## Three rules that override everything else in this skill
 
