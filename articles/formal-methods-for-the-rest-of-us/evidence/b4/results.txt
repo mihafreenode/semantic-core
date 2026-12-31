@@ -1,0 +1,25 @@
+Z3 version 4.13.4 - 64 bit
+trial premise disagreement repair-drift pack-drift hand-probe
+base S U U U SUSSS
+mirror S U U U SUSSS
+partition S S U S SSSSU
+empty S U U U SUSSS
+strict S S S U SSSUS
+masked S U S U USSUS
+impossible U U S U USSUS
+shared S U S S SUSUU
+real-Z3 source-unchanged wrapper exact witness
+baseline Y Y Y Y
+repeat-Q3 N Y Y Y
+dead-Q4 N Y Y Y
+delete-Q4 N N N N
+injected-stdout wrapper exact witness
+baseline Y Y Y
+unknown N N N
+missing N N N
+extra N N N
+error N N N
+wrong-tuple Y N N
+wrong-boolean Y N N
+no-models Y N N
+spacing Y N Y
