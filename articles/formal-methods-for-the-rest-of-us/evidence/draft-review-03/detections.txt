@@ -1,0 +1,27 @@
+Baseline CDH design reports ABCH code reports ABCDGH
+(5, 6, 6, 10, 1) hits A beyond baseline A
+(5, 5, 6, 10, 0) hits BD beyond baseline B
+(3, 4, 7, 7, 0) hits BDGH beyond baseline BG
+kept | held orders | tests | design adds | code adds | three totals
+123 | (5, 5, 6) | ABCDH | - | G | (5, 5, 6)
+123 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+124 | (5, 5, 6) | ABDH | C | CG | (4, 5, 6)
+124 | (3, 4, 7) | ABDGH | C | C | (5, 6, 6)
+125 | (5, 5, 6) | ABDH | C | CG | (4, 5, 6)
+125 | (3, 4, 7) | ABDGH | C | C | (5, 6, 6)
+134 | (5, 5, 6) | ABCD | H | GH | (4, 5, 6)
+134 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+135 | (5, 5, 6) | ABCDH | - | G | (5, 5, 6)
+135 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+145 | (5, 5, 6) | ABDH | C | CG | (4, 5, 6)
+145 | (3, 4, 7) | ABDGH | C | C | (5, 6, 6)
+234 | (5, 5, 6) | ABCDH | - | G | (5, 5, 6)
+234 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+235 | (5, 5, 6) | ABCDH | - | G | (5, 5, 6)
+235 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+245 | (5, 5, 6) | ABDH | C | CG | (4, 5, 6)
+245 | (3, 4, 7) | ABDGH | C | C | (5, 6, 6)
+345 | (5, 5, 6) | ABCDH | - | G | (5, 5, 6)
+345 | (3, 4, 7) | ABCDGH | - | - | (6, 6, 6)
+Totals shared by distinct test detections
+(4, 5, 6) ABCD ABDH
