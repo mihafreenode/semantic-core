@@ -1,0 +1,10 @@
+9 tests passed
+Submitted test exposing candidate: (4, 4, 4, 6) expected False
+Original 10000 inputs, 2110 feasible
+derived 0 false accepts, 0 false rejects
+candidate 200 false accepts, 0 false rejects
+Minimum disagreement: (2, 2, 2, 3) enumeration False
+Held out 106480 inputs, 29835 feasible
+derived 0 false accepts, 0 false rejects
+candidate 3100 false accepts, 0 false rejects
+Minimum disagreement: (6, 6, 6, 11) enumeration False

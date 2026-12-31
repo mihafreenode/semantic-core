@@ -8,12 +8,13 @@ For the underlying records see [provenance](SOURCES.md) and [the replay and qual
 | D2 | Demonstrated result | Even after all ten edits are detected, the unchanged candidate accepts 200 impossible tuples. The repair agrees throughout. | [Grid and subset check](evidence/replay/windows.txt). Ordered finite grid, no operational distribution. |
 | D3 | Demonstrated result | Permutation symmetry survives all those errors. No witness exists for the 200 bad answers in the search. | [Witness run](two-trucks/more-results.txt), replayed. Symmetry alone is weak. |
 | D4 | Demonstrated result | A weakened rule escapes detection under a restricted premise. Removing it exposes a disagreement. | [Queries 5–6](two-trucks/proof.smt2). A deliberate control, no claim about mutation coverage. |
+| D5 | Demonstrated result | A rule-only submission matched enumeration on 116,480 inputs. One of its nine tests caught the candidate. | [B2 freeze and comparison](evidence/b2/README.md). Same sorted rule as the earlier repair, one fresh session. |
 | P1 | Mathematical proof | Capacity screening is necessary and insufficient. The sorted repair is exact for three orders. | Argument below and [queries 1–4](two-trucks/proof.smt2). Positive mathematical integers only. |
 | P2 | Mathematical proof | Count, sum and maximum cannot always decide four-order feasibility at capacity ten. | Argument below and [two witnesses](evidence/replay/windows.txt). No minimal sufficient summary established. |
 | O1 | Observation | The draft reports a routing generator that missed nonmetric travel times. | [Closing section](evidence/original/All-ten-bugs.md). Personal report only. No generator or incident evidence supplied. |
 | O2 | Observation | The author reports a change in what assurance work felt affordable. | Same closing section. No baseline, hours or costs recorded. |
 | H1 | Hypothesis | Asking for a separating example before fixing an interface reduces later rework. | Compare timing and cost in B7–B8. |
-| H2 | Hypothesis | Rule-only derivations expose assumptions shared by implementations and tests. | B2 can also reveal common misunderstandings or no difference. |
+| H2 | Hypothesis | Rule-only derivations expose assumptions shared by implementations and tests. | D5 exposed a candidate error and no disagreement between references. One trial leaves H2 open. |
 | E1 | Editorial idea | Start with what a yes permits and introduce the solver after a reader has checked one loading. | Try with readers unfamiliar with formal methods. |
 | E2 | Editorial idea | Link a forgotten retry ID to a discarded order size. | [Series connection](README.md). Each example must stand alone. |
 

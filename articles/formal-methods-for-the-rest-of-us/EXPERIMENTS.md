@@ -10,6 +10,10 @@ If the installer puts z3 in a separate bin directory, add that directory to PATH
 
 The [new transcript](evidence/replay/windows.txt) matched all original stdout after newline conversion. The runner compares full text including models and also calls Z3 directly. A different valid model or formatting can cause a comparison failure. Check the query and witness before interpreting any difference. Direct invocation checks the wrapper, using the same solver. The library fallback was not exercised here.
 
+## Subsequent trial
+
+[B2](evidence/b2/README.md) froze a rule-only derivation before comparison. Its results are separate from the original replay.
+
 ## What ran
 
 * [run.py](two-trucks/run.py) against [results.txt](two-trucks/results.txt). Five [examples](two-trucks/examples.py) caught eight single edits to [dispatch.py](two-trucks/dispatch.py). Edits 3 and 4 omit the second or third order from the maximum. Moving the oversized order to those positions caught both. Each edit starts afresh and has an input where the candidate agreed with the [reference](two-trucks/reference.py) before the edit. The printed regression need not be the test that caught it.
