@@ -1,0 +1,17 @@
+Source (('L1', 'A', 2, 'pair'), ('L2', 'A', 2, 'pallet'), ('L3', 'B', 6, 'pallet'), ('L4', 'C', 4, 'pallet'))
+Rejected unknown unit, duplicate line, zero and Boolean quantity.
+baseline q 10 sizes {'A': 6, 'B': 6, 'C': 4} summary (3, 16, 6, 4) shortlist True plan {'A': 0, 'B': 1, 'C': 0} release True commit True valid-plan True
+capacity-9 q 9 sizes {'A': 6, 'B': 6, 'C': 4} summary (3, 16, 6, 4) shortlist True plan None release True commit False valid-plan False
+C-plus-one q 10 sizes {'A': 6, 'B': 6, 'C': 5} summary (3, 17, 6, 5) shortlist True plan None release True commit False valid-plan False
+ignore-unit q 10 sizes {'A': 4, 'B': 6, 'C': 5} summary (3, 15, 6, 4) shortlist True plan {'A': 0, 'B': 0, 'C': 1} release True commit True valid-plan False
+split-lines q 10 sizes {'L1': 4, 'L2': 2, 'L3': 6, 'L4': 5} summary (4, 17, 6, 2) shortlist True plan {'L1': 0, 'L2': 1, 'L3': 0, 'L4': 1} release True commit True valid-plan False
+trust-screen q 10 sizes {'A': 6, 'B': 6, 'C': 5} summary (3, 17, 6, 5) shortlist True plan None release True commit True valid-plan False
+held q 10 sizes {'A': 6, 'B': 6, 'C': 4} summary (3, 16, 6, 4) shortlist True plan {'A': 0, 'B': 1, 'C': 0} release False commit False valid-plan True
+skip-release q 10 sizes {'A': 6, 'B': 6, 'C': 4} summary (3, 16, 6, 4) shortlist True plan {'A': 0, 'B': 1, 'C': 0} release False commit True valid-plan True
+all cases 10 wrong decision C values (unit, grouping, screen) [[5, 6, 7, 8, 9, 10], [5, 6, 7, 8], [5, 6, 7, 8]]
+all cases 10 unsupported commitment C values (unit, grouping, screen) [[1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [5, 6, 7, 8], [5, 6, 7, 8]]
+feasible-only cases 4 wrong decision C values (unit, grouping, screen) [[], [], []]
+feasible-only cases 4 unsupported commitment C values (unit, grouping, screen) [[1, 2, 3, 4], [], []]
+by-ID removed B summary (2, 10, 6, 4) dispatch {'A': 0, 'C': 0} cancelled-on-truck [] missing-live []
+by-size removed A summary (2, 10, 6, 4) dispatch {'B': 0, 'C': 0} cancelled-on-truck ['B'] missing-live ['A']
+stale removed None summary (3, 16, 6, 4) dispatch {'A': 0, 'B': 1, 'C': 0} cancelled-on-truck ['B'] missing-live []
