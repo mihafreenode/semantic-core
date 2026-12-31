@@ -1,0 +1,1 @@
+triple,task,family,arm,sequence,reviewer_code,role,rate_per_hour,currency,setup_min,setup_batches,spec_min,build_min,review_min,owner_min,triage_min,repair_min,retest_min,elapsed_min,model_cost,compute_cost,calls,confirmed_unique,duplicates,false_reports,inconclusive,seeded_misses,decision_changes,reworked_artifacts,followup_days,extra_escape_cost,completion,evidence_ref

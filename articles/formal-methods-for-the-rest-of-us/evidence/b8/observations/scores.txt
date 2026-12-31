@@ -1,0 +1,16 @@
+task design-errors code-errors / 29282 inputs each
+A 590 590
+B 3060 3060
+C 1200 1200
+D 0 910
+E 0 0
+F 0 0
+G 0 126
+H 1080 1080
+arm baseline confirmed overlap false-reports found missed
+examples CDH - - - CDH ABG
+  ideal early fixes - first-build faulty ABCDGH wrong rows 6966 late catches CDH escapes ABG triage events 3
+post CDH ABCDGH CDH - ABCDGH -
+  ideal early fixes - first-build faulty ABCDGH wrong rows 6966 late catches ABCDGH escapes - triage events 9
+early CDH ABCH CH - ABCDH G
+  ideal early fixes ABCH first-build faulty DG wrong rows 1036 late catches D escapes G triage events 5

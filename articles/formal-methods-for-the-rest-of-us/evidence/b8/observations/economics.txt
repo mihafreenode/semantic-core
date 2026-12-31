@@ -1,0 +1,34 @@
+task design-errors code-errors / 29282 inputs each
+A 590 590
+B 3060 3060
+C 1200 1200
+D 0 910
+E 0 0
+F 0 0
+G 0 126
+H 1080 1080
+arm baseline confirmed overlap false-reports found missed
+examples CDH - - - CDH ABG
+  ideal early fixes - first-build faulty ABCDGH wrong rows 6966 late catches CDH escapes ABG triage events 3
+post CDH ABCDGH CDH - ABCDGH -
+  ideal early fixes - first-build faulty ABCDGH wrong rows 6966 late catches ABCDGH escapes - triage events 9
+early CDH ABCH CH - ABCDH G
+  ideal early fixes ABCH first-build faulty DG wrong rows 1036 late catches D escapes G triage events 5
+examples recorded replay us min/median/max 103.848 115.529 127.817
+post recorded replay us min/median/max 133.531 143.327 156.207
+early recorded replay us min/median/max 122.790 132.756 156.103
+illustrations: incremental minutes vs examples (negative favours assistance)
+scenario overhead triage earlier miss | post early
+no-benefit 12 1 0 0 | 18 14
+tie 12 1 0 6 | 0 2
+repair-saving 12 1 5 6 | 0 -18
+costly-miss 12 1 5 60 | -162 -126
+high-overhead 36 2 2 5 | 33 22
+no-cost-no-value 0 0 0 0 | 0 0
+zero incremental cost: break-even miss penalty in minutes at overhead=12, triage=1
+post earlier 0 threshold 6.0
+post earlier 2 threshold 6.0
+post earlier 5 threshold 6.0
+early earlier 0 threshold 7.0
+early earlier 2 threshold 3.0
+early earlier 5 threshold -3.0

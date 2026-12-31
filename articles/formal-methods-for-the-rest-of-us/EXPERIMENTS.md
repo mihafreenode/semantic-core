@@ -26,6 +26,8 @@ The [new transcript](evidence/replay/windows.txt) matched all original stdout af
 
 [B7](evidence/b7/README.md) compares six proposed meanings before selecting an interface and tests a minimal set of distinguishing cases.
 
+[B8](evidence/b8/README.md) scores stored reviewer replies against seeded tasks and separates measured local replay from simulated rework and hypothetical costs.
+
 ## What ran
 
 * [run.py](two-trucks/run.py) against [results.txt](two-trucks/results.txt). Five [examples](two-trucks/examples.py) caught eight single edits to [dispatch.py](two-trucks/dispatch.py). Edits 3 and 4 omit the second or third order from the maximum. Moving the oversized order to those positions caught both. Each edit starts afresh and has an input where the candidate agreed with the [reference](two-trucks/reference.py) before the edit. The printed regression need not be the test that caught it.
