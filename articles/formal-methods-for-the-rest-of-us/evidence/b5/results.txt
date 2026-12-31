@@ -1,0 +1,21 @@
+P2 q 10 summary (4, 20, 8)
+  True (2, 8, 5, 5) min 2 best peak 10 assignment (0, 0, 1, 1) trucks ((2, 8), (5, 5))
+  False (4, 4, 4, 8) min 4 best peak 12 assignment (0, 0, 0, 1) trucks ((4, 4, 4), (8,))
+q=10: n multisets | groups mixed involved opposite-pairs | same with minimum
+3 220 | 100 0 0 0 | 220 0 0 0
+4 715 | 145 8 60 108 | 385 0 0 0
+5 2002 | 190 6 67 148 | 550 8 42 52
+6 5005 | 235 5 58 66 | 715 3 19 16
+first capacity q 7 summary (5, 14, 4)
+  True (1, 2, 3, 4, 4) min 1 best peak 7 assignment (0, 0, 1, 0, 1) trucks ((1, 2, 4), (3, 4))
+  False (1, 1, 4, 4, 4) min 1 best peak 8 assignment (0, 0, 0, 1, 1) trucks ((1, 1, 4), (4, 4))
+ten q 10 summary (5, 19, 6)
+  True (1, 2, 4, 6, 6) min 1 best peak 10 assignment (0, 0, 1, 0, 1) trucks ((1, 2, 6), (4, 6))
+  False (1, 1, 5, 6, 6) min 1 best peak 11 assignment (0, 0, 1, 0, 1) trucks ((1, 1, 6), (5, 6))
+first capacity q 9 summary (6, 18, 5)
+  True (1, 1, 2, 4, 5, 5) min 1 best peak 9 assignment (0, 0, 0, 1, 0, 1) trucks ((1, 1, 2, 5), (4, 5))
+  False (1, 1, 1, 5, 5, 5) min 1 best peak 10 assignment (0, 0, 0, 0, 1, 1) trucks ((1, 1, 1, 5), (5, 5))
+ten q 10 summary (6, 20, 6)
+  True (1, 1, 2, 4, 6, 6) min 1 best peak 10 assignment (0, 0, 0, 1, 0, 1) trucks ((1, 1, 2, 6), (4, 6))
+  False (1, 1, 1, 5, 6, 6) min 1 best peak 11 assignment (0, 0, 0, 1, 0, 1) trucks ((1, 1, 1, 6), (5, 6))
+Scaled family checked for 5 through 12 orders.
