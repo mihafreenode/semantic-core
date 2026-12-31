@@ -1,0 +1,9 @@
+Chrome 159.0.8154.113 width 320 CSS px
+default Four orders gaps in px 10.6, 6.9, 10.6, 6.9
+default Five orders gaps in px 10.6, 6.9, 10.6, 6.9
+spaced Four orders gaps in px -3.4, -7.1, -3.4, -7.1
+spaced Five orders gaps in px -3.4, -7.1, -3.4, -7.1
+Orders · 5, 6, 6 / Loading · Whole only / Release · Granted
+We can put the two ones and eight pallets from the eleven on the first truck. That leaves three for the second. The original function turns down a shipment we can carry.
+Compare · Five orders
+The eight can travel with the two. The two fives go on the other truck. In the other shipment the eight has to travel alone, leaving twelve pallets for one driver.
