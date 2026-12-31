@@ -1,0 +1,31 @@
+Grid 10000
+whole 2110
+one 2700
+split 2700
+screen 2310
+total 2700
+repair 2110
+capped 2310
+A B | A without B (minimum) | B without A (minimum)
+screen whole | 200 (2, 2, 2, 3) | 0 None
+screen split | 0 None | 390 (1, 1, 4, 3)
+screen capped | 0 None | 0 None
+repair whole | 0 None | 0 None
+repair split | 0 None | 590 (1, 1, 4, 3)
+total whole | 590 (1, 1, 4, 3) | 0 None
+total split | 0 None | 0 None
+one split | 0 None | 0 None
+whole released False screen without promise 2310 promise without screen 0
+whole released False whole without promise 2110 promise without whole 0
+whole released True screen without promise 200 promise without screen 0
+whole released True whole without promise 0 promise without whole 0
+split released False screen without promise 2310 promise without screen 0
+split released False split without promise 2700 promise without split 0
+split released True screen without promise 0 promise without screen 390
+split released True split without promise 0 promise without split 0
+(2, 2, 2, 3) screen True whole None split ((2, 1, 0), (0, 1, 2))
+(5, 6, 6, 10) screen True whole None split ((5, 5, 0), (0, 1, 6))
+(1, 1, 4, 3) screen False whole None split ((1, 1, 1), (0, 0, 3))
+(1, 1, 11, 10) screen False whole None split ((1, 1, 8), (0, 0, 3))
+(1, 1, 5, 3) screen False whole None split None
+Witness controls passed.
