@@ -33,7 +33,10 @@ pre code{font:inherit}
 .bed i{background:#edf3f2;border:1px dashed #b6cccb;font:16px/36px var(--mono);text-align:center}
 .bed .cargo{background:var(--accent);border:1px solid #0001;color:white}
 .bed .B{background:var(--ink)}
-.bed .C{background:#f3c1a0;color:#532711}
+.controls button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.excess{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:6px;font-size:14px}
+.excess i{font:15px/26px var(--mono);width:26px;text-align:center;border:1px dashed currentColor}
+.excess .C,.bed .C{background:#f3c1a0;color:#532711}
 .choices :is(th,td){padding:6px 8px}
 .choices td{font:15px/1.32 var(--mono)}
 .choices td span{display:inline-block;width:4em;color:var(--muted)}
@@ -59,7 +62,8 @@ pre code{font:inherit}
  button{padding:8px 11px}
  .eyebrow{letter-spacing:.8px;font-size:11px}
  .readings{gap:6px}
- .readings>div{flex:1 1 0;font-size:25px}
+ .readings>div{flex:1 1 0;font-size:25px;display:flex;flex-direction:column}
+ .readings .eyebrow{flex:1}
  .readings>div+div{padding-left:8px}
  .strip{grid-template-columns:50px 1fr 44px;gap:4px}
  .strip strong,.strip b{font-size:14px}
@@ -77,8 +81,9 @@ pre code{font:inherit}
  main section,main section:nth-child(n){width:auto;margin:22px 0;min-height:0;padding:0;break-after:auto;font-size:16px;line-height:1.45}
  figure,blockquote,pre,aside{break-inside:avoid}
  h1,h2,h3,header{break-after:avoid}
- .controls,.js .controls,.livecase{display:none}
- .staticcase,.printin{display:block}
+ .controls,.js .controls{display:none}
+ .printin,.js .printin,.js .staticcase{display:block}
+ .staticcase,.js .livecase{display:none}
 }
 .strip>span{white-space:nowrap;font-size:14px}
 @media (max-width:380px){
@@ -86,4 +91,3 @@ pre code{font:inherit}
  .truck>div:first-child{gap:7px;font-size:14px}
  .eyebrow{letter-spacing:.35px}
 }
-@media print{.staticcase{display:none}.js .staticcase{display:block}.livecase{display:block}.js .livecase{display:none}}

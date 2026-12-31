@@ -19,7 +19,8 @@ function sweep(limit,guard) {
   for(let a=1;a<=limit;a++) for(let b=1;b<=limit;b++) for(let c=1;c<=limit;c++){
     const [x,y,z]=[a,b,c].sort((a,b)=>a-b)
     const claim=x+y<=10 && (!guard || z<=10)
-    if(claim && best([a,b,c]).peak>10) wrong++
+    const possible=best([a,b,c]).peak<=10
+    if(claim && !possible) wrong++
   }
   return wrong
 }
@@ -42,8 +43,9 @@ function rack(id,sizes) {
   const cargo=sizes.flatMap(([label,n])=>Array(n).fill(label))
   const slots=Array.from({length:10},(_,i)=>cargo[i] ? '<i class="cargo '+cargo[i]+'">'+cargo[i]+'</i>' : '<i></i>').join('')
   const excess=cargo.length-10
+  const overflow=excess>0 ? '<div class="excess">No space for '+cargo.slice(10).map(l=>'<i class="cargo '+l+'">'+l+'</i>').join('')+'</div>' : ''
   const label=excess>0 ? status(excess+' over',false) : excess===0 ? 'Full' : -excess+' free'
-  return '<div class="truck"><div>Truck '+id+'<span>'+sizes.map(([l,n])=>l+' × '+n).join(' + ')+'</span><b>'+label+'</b></div><div class="bed" aria-hidden="true">'+slots+'</div></div>'
+  return '<div class="truck"><div>Truck '+id+'<span>'+sizes.map(([l,n])=>l+' × '+n).join(' + ')+'</span><b>'+label+'</b></div><div class="bed" aria-hidden="true">'+slots+'</div>'+overflow+'</div>'
 }
 const sets=[
   [[2,8,5,5],[4,4,4,8]],
@@ -52,7 +54,7 @@ const sets=[
 const demos={
   load:{
     groups:[['Order C · 6 pallets',['Waiting','Truck 1','Truck 2']]],
-    caption:'Each square is one pallet space. A, B and C are separate orders. Both trucks start with ten spaces.',
+    caption:'Each truck has ten spaces. Each square holds one pallet. All six C pallets must fit on the same truck.',
     render([pos]){
       const t=[[['A',5]],[['B',6]]]
       if(pos)t[pos-1].push(['C',6])
@@ -82,7 +84,7 @@ const demos={
           const ids=[...'ABC'].filter((_,i)=>((n>>(2-i))&1)===k).join('') || '–'
           return '<td><span>'+ids+'</span>'+status(v,v<=10)+'</td>'
         }).join('')+'<td>'+yes(peak<=10)+'</td></tr>').join('')+
-        '</tbody></table><div class="answer">'+rows.filter(row=>row.peak<=10).length+' of 8 assignments fit.</div>'
+        '</tbody></table><div class="answer" role="status" aria-atomic="true">'+rows.filter(row=>row.peak<=10).length+' of 8 assignments fit.</div>'
     }
   },
   grid:{
@@ -95,8 +97,9 @@ const demos={
     }
   },
   policy:{
+    initial:[1,0,0],
     groups:[['Orders',['5, 6, 6','1, 1, 11','5, 5, 6']],['Loading',['Split allowed','Whole only']],['Release',['Granted','Withheld']]],
-    caption:'Here a commitment requires a loading and release. There’s no separate size cap on split orders. The original screen always uses its old rule.',
+    caption:'Screen uses the original size and total checks. Can load follows your choice of whole or freely split orders. May commit also requires release.',
     render([idx,whole,held]){
       const sizes=shipments[idx], {trucks,fits,commit}=decision(sizes,!whole,!held)
       return columns([['Screen',yes(screen(sizes))],['Can load',yes(fits)],['May commit',yes(commit)]])+
@@ -131,24 +134,41 @@ const demos={
   }
 }
 
+function selection(d,state){
+  return d.groups.map(([label,choices],i)=>label+' · '+choices[state[i]]).join(' / ')
+}
+function start(d){
+  return d.initial?.slice() ?? d.groups.map(()=>0)
+}
 function figure(id) {
-  const d=demos[id], initial=d.groups.map(()=>0)
+  const d=demos[id], initial=start(d)
   const controls=d.groups.map(([label,choices],i)=>'<div class="controls" role="group" aria-label="'+label+'"><span>'+label+'</span>'+
-    choices.map((name,j)=>'<button type="button" data-group="'+i+'" data-choice="'+j+'" aria-pressed="'+(j===0)+'">'+name+'</button>').join('')+'</div>').join('')
+    choices.map((name,j)=>'<button type="button" data-group="'+i+'" data-choice="'+j+'" aria-pressed="'+(j===initial[i])+'">'+name+'</button>').join('')+'</div>').join('')
   const fixed=d.render(initial)
-  return '<figure id="demo-'+id+'"><div class="case"><div class="printin">'+d.groups.map(([label,choices])=>label+' · '+choices[0]).join(' / ')+'</div>'+controls+
-    '<div class="livecase" aria-live="polite" aria-atomic="true">'+fixed+'</div><div class="staticcase">'+fixed+'</div></div><figcaption>'+d.caption+'</figcaption></figure>'
+  return '<figure id="demo-'+id+'"><div class="case"><div class="printin">'+selection(d,initial)+'</div>'+controls+
+    '<div class="livecase"'+(id==='assignments'?'':' aria-live="polite" aria-atomic="true"')+'>'+fixed+'</div>'+'<div class="staticcase">'+fixed+'</div></div><figcaption>'+d.caption+'</figcaption></figure>'
 }
 function activate(){
   for(const [id,d] of Object.entries(demos)){
     const panel=document.getElementById('demo-'+id)
-    const state=d.groups.map(()=>0)
+    const state=start(d)
+    const live=panel.querySelector('.livecase')
+    const count=live.querySelector('[role=status]')
     for(const button of panel.querySelectorAll('button')){
       button.addEventListener('click',()=>{
         const i=Number(button.dataset.group)
         state[i]=Number(button.dataset.choice)
         for(const peer of panel.querySelectorAll('[data-group="'+i+'"]')) peer.setAttribute('aria-pressed',String(peer===button))
-        panel.querySelector('.livecase').innerHTML=d.render(state)
+        const content=d.render(state)
+        if(count){
+          // Keep the status node mounted while the eight rows change.
+          const next=document.createElement('template')
+          next.innerHTML=content
+          live.querySelector('table').replaceWith(next.content.querySelector('table'))
+          count.textContent=next.content.querySelector('.answer').textContent
+        }else live.innerHTML=content
+        panel.querySelector('.printin').textContent=selection(d,state)
+        panel.querySelector('.staticcase').innerHTML=content
       })
     }
   }

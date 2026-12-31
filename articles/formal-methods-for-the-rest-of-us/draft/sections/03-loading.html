@@ -1,15 +1,16 @@
 <h2>Could you show me the loading?</h2>
 <p>I’d quite like my agent to write a second version of the function. I have a fairly unusual performance requirement for this one. It can be hopelessly slow.</p>
-<blockquote>Give a fresh session just the written rule. Ask it to solve tiny cases by trying every possibility. Compare the answers with our code. Find a disagreement small enough for me to check by hand.</blockquote>
+<blockquote>Give a fresh session just the <a href="two-trucks/RULE.md">written rule</a>. Ask it to solve tiny cases by trying every possibility. Compare the answers with our code. Find a disagreement small enough for me to check by hand.</blockquote>
 <p>Each order has a choice of two trucks. That gives us two times two times two assignments, including the two where one driver gets the day off. <a href="two-trucks/reference.py">The search</a> can stop as soon as it finds one that works. To say no this way we have to exhaust the choices.</p>
 {{assignments}}
-<p>Take one pallet off the middle order and try again. Now we have an answer I can check without trusting the search. Put both fives on the first truck and the six on the second. Start with ten spaces on each truck, cross off each order once and see how many spaces remain.</p>
+<p>What if the middle order shrinks by one pallet? With 5, 5 and 6, two of the eight assignments work. Now we have an answer I can check without trusting the search. Put both fives on the first truck and the six on the second. Start with ten spaces on each truck, cross off each order once and see how many spaces remain.</p>
 <p>That loading is a <strong>witness</strong>. It’s particularly useful when finding an answer takes considerably more ingenuity than checking one.</p>
 <p>Comparing the two programs is <em>differential testing</em>. We varied the three order sizes and the capacity independently from one to ten. On those 10,000 ordered inputs the original accepted <strong>200 impossible shipments</strong>. At capacity ten, our seventeen pallets are the smallest total that gets us into trouble. How often that happens at a warehouse is anybody’s guess.</p>
-<p>In the original experiment the same assistant wrote both versions. We later gave a <a href="evidence/b2/README.md">fresh session</a> just the rule and instructions for the task. One of its nine tests caught the bug. It also came up with the same shortcut we’d worked out.</p>
+<p>In the original experiment the same assistant wrote both versions. We later gave a <a href="evidence/b2/README.md">fresh session</a> the rule and <a href="evidence/b2/frozen/prompt.txt">a slightly different request</a>. We left the choice of algorithm open. Before we compared anything, we saved its answer. One of its nine tests caught the bug. It skipped the search altogether and came up with the same shortcut we’d worked out.</p>
 <pre class="test"><code>x, y, z = sorted((a, b, c))
 return z &lt;= capacity and x + y &lt;= capacity</code></pre>
 <p>At least two orders must share a truck. If the two smallest can’t share, no pair can. And the largest has to fit somewhere. Both checks are <em>necessary</em>.</p>
 <p>They’re also <em>sufficient</em>. Send the largest on its own and the two smallest together.</p>
 <p>There’s our proof. We’ve even told the drivers what to do.</p>
-<p>Notice where we stopped testing. The grid ran out at ten. We made an argument about <em>any</em> three positive order sizes and <em>any</em> positive capacity. That’s the bit of formal methods I’d like to make a habit of asking for.</p>
+<p>Our ten thousand tests found a mistake. What would ten thousand more tell us about a truck with room for a million pallets?</p>
+<p>The little argument about the lightest pair works for <em>every</em> positive integer capacity and any three positive integer orders. All it needs is two identical empty trucks making one trip each and a promise to keep each order together.</p>

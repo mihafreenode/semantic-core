@@ -1,6 +1,6 @@
 <h2>Which mistakes would our tests notice?</h2>
 <p>One of my favourite ways of getting acquainted with somebody else’s code is to break it. In a disposable copy, preferably.</p>
-<blockquote>Make one plausible mistake at a time. For each change, show me an input the original got right and the new version gets wrong. Run the existing tests unchanged. Which changes survived?</blockquote>
+<blockquote>Make one plausible mistake at a time. For each change, show me an input the original got right and the new version gets wrong. How do we know the original got it right? Show me the loading or explain why none can work. Run the existing tests unchanged. Which changes survived?</blockquote>
 <p>For instance, suppose I forget to include the third order when I look for the largest. I still include it in the total.</p>
 <pre class="test"><code>return (<em>max(a, b)</em> &lt;= capacity
         and a + b + c &lt;= 2 * capacity)</code></pre>

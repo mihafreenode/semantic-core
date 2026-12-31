@@ -1,5 +1,6 @@
 <h2>Can we break the proof?</h2>
-<p>We can put the same question to a solver. We used Z3. I find it helps to ask for the thing I hope it can’t find.</p>
+<p>Here’s where I’d ask my agent to do a little formal methods work. Write down two precise descriptions of a yes. In one, at least one of the eight assignments works. In the other, the two checks on the sorted orders pass.</p>
+<p>Now give a program the job of finding numbers that make one description true and the other false. That program is called a <em>solver</em>. We used Z3.</p>
 <blockquote>Can you find positive integers for which the shortcut and the eight possible assignments disagree? Show me the assumptions you gave the solver.</blockquote>
 <p>Z3 answered <code>unsat</code>. There’s no such disagreement in the arithmetic we gave it. The limit of ten is gone. I still need to read <a href="two-trucks/proof.smt2">what we asked</a>. Z3 hasn’t read the Python or spoken to the dispatcher.</p>
 <p>Now let’s take out the check that the largest order fits. All we have left is the sum of the two smallest. The two ones in our shipment of 1, 1 and 11 will do nicely. The eleven should get us into trouble again.</p>
@@ -10,4 +11,4 @@
 <p>In the full grid we did generate oversized orders for smaller trucks. The blind spot was particularly easy to miss in the slice we’d chosen to explain the example.</p>
 <p>We played the same trick on the proof. We removed the largest-order check from the solution and told Z3 that every order fitted on a truck. The proof went through. We’d put the missing line back in the assumptions.</p>
 <p>Drop that assumption and try 1, 1 and 4 with capacity three. Z3 confirms the disagreement.</p>
-<aside>In <a href="evidence/b4/README.md">another run</a> we replaced the question about the repair with a repeat of an earlier question. The complete solver output stayed the same. Comparing the questions themselves caught the change.</aside>
+<aside>In <a href="evidence/b4/README.md">another run</a> we replaced the question about the repair with a repeat of an earlier question. The complete solver output stayed the same. Comparing the input file byte for byte with the archived copy caught the change. It would also have caught an extra space. I still have to read the question.</aside>

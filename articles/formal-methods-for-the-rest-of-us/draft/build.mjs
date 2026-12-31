@@ -1,6 +1,7 @@
 import {readFileSync,writeFileSync,readdirSync} from "node:fs"
 import {fileURLToPath} from "node:url"
 import {dirname,join,resolve} from "node:path"
+import {render as previousArticle} from "../../design-for-incrementality/build.mjs"
 import {figure} from "./figures.mjs"
 import assert from "node:assert/strict"
 
@@ -28,14 +29,17 @@ export function render(){
   assert.equal(files.length,titles.length)
   const sections=files.map((f,i)=>{
     const id=f.slice(3,-5)
-    return '<section id="'+id+'">\n<header><span><b>02</b>Formal methods</span><span>'+(i?titles[i]:'First draft · Unpublished')+'</span></header>\n'+read("sections/"+f).trim()+'\n</section>'
+    return '<section id="'+id+'">\n<header><span><b>02</b>Formal methods</span><span>'+(i?titles[i]:'Second draft · Unpublished')+'</span></header>\n'+read("sections/"+f).trim()+'\n</section>'
   }).join("\n").replace(/\{\{(\w+)\}\}/g,(_,name)=>name==="comparison"?comparison():figure(name))
   const style=read(prior+"style.css").replace(/\{\{(fonts\/\w+\.ttf)\}\}/g,(_,f)=>readFileSync(join(home,prior,f)).toString("base64"))
   const js=read("figures.mjs").split("// Module exports")[0]
-  const page='<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">\n<title>Formal methods for the rest of us · First draft</title>\n<style>'+style+'\n'+read("style.css")+'</style></head>\n<body><main>\n'+sections+'\n</main>\n<script>\n'+js+'\nactivate()\n</script></body></html>\n'
+  const page='<!doctype html>\n<html lang="en"><head><meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">\n<title>Formal methods for the rest of us · Second draft</title>\n<style>'+style+'\n'+read("style.css")+'</style></head>\n<body><main>\n'+sections+'\n</main>\n<script>\n'+js+'\nactivate()\n</script></body></html>\n'
   assert(!page.includes("{{"))
   return page
 }
 if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  // The local companion has no site root. Link back to this preview.
+  writeFileSync(join(home,"../incrementality.html"),previousArticle().replace(
+    '<a href="../../index.html">← semantic-core</a>', '<a href="draft.html#summary">← Formal methods for the rest of us</a>'))
   writeFileSync(join(home,"../draft.html"),render())
 }
