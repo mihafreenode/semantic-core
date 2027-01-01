@@ -6,6 +6,8 @@ Read this, then `README.md` and `PHILOSOPHY.md` for intent. For any semantic-mod
 
 For a possible contribution from private work, load `.agents/skills/upstream-knowledge/SKILL.md` before extracting anything. Keep the pin read-only. Only a separately authorized, freshly reconstructed handover may enter a public integration workspace.
 
+When finishing implementation before review, writing or revising a pull request title and description, preparing an engineering handoff or planning proportionate verification of a change, use `.agents/skills/change-assurance/SKILL.md`. It directs reviewer attention and grants no approval.
+
 ## Principles that bind every task
 
 1. **The semantic specification is authoritative.** SQL, APIs, diagrams, code, wireframes and documentation are perspectives on it. Fix the model and regenerate; never round-trip a fix between perspectives.
