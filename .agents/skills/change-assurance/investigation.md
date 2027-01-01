@@ -14,6 +14,8 @@ Write one sentence a stakeholder could dispute. Under which starting conditions 
 
 If the risk is a requirement nobody thought to write, [compare how another implementation handles the same task](../reconnaissance/examples/comparing-implementations.md) when useful. Bring back the smallest scenario and the question it raises. Justify any proposed requirement separately.
 
+If a change relies on a rule inferred from existing behaviour, [choose an observation that could overturn it](../reconnaissance/examples/choosing-an-observation.md). Replay earlier cases after each revision and report any lost coverage. Reserve a fresh case for a claim about unseen inputs.
+
 Spend effort where an error would matter or be hard to undo or see. For a local reversible edit, an existing focused check and a sentence about its reach may suffice. A change to a shared invariant, durable effect or poorly understood boundary deserves a deliberate attempt to break it. Choose the cheapest observation that would change the decision. Stop when the residual risk is clear and the next check would add little, or record what prevents the next useful check.
 
 ## Try to defeat your own account

@@ -1,6 +1,6 @@
 ---
 name: architecture
-description: Use when an agent designs, reviews or changes the architecture of a system: choosing how state is stored, derived, verified, exchanged, recovered, migrated and tested, whether the system is being built forward from a semantic model or an existing one is being changed. Holds cross-cutting design concerns that apply to any system regardless of domain; the first is design for incrementality, which asks of every operation over growing state whether its cost follows the change or the accumulated history.
+description: "Use when an agent designs, reviews or changes the architecture of a system: choosing how state is stored, derived, verified, exchanged, recovered, migrated and tested, whether the system is being built forward from a semantic model or an existing one is being changed. Holds cross-cutting design concerns that apply to any system regardless of domain; the first is design for incrementality, which asks of every operation over growing state whether its cost follows the change or the accumulated history."
 ---
 
 # Architecture
@@ -27,6 +27,7 @@ It does not apply to deciding what the system means (`.agents/skills/semantic-mo
 1. This file.
 2. `incrementality.md` whenever state grows and anything is computed, verified, persisted, synchronised, recovered, migrated or tested over it. In practice: almost always.
 3. [Testing an intermittent failure](intermittent-failure.md) when designing how to observe and reproduce a lifecycle transition. An optional testability question, still a candidate.
+4. [Which booking changed?](../reconnaissance/examples/choosing-an-observation.md#which-booking-changed) When designing records for a consequential action, could a reviewer compare the authorised target with the actual change and detect even a temporary change to its neighbour? An optional design question, still a candidate.
 
 ## Three rules that override everything else in this skill
 

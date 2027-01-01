@@ -1,6 +1,6 @@
 ---
 name: reconnaissance
-description: Use when the task is to understand or document an existing software system from its documentation, source, tests, schemas, user-interface source, screenshots and stakeholder notes, or to analyse a proposed change to one: reconstruct a working semantic model from evidence, render product documentation and a low-fidelity sketch of its screens over it, derive a semantic delta, follow propagation to a candidate blast surface, write the brief a deeper repository agent will work from, decompose the evidenced impact into work items, and produce a rough, ranged, assumption-bearing estimate for internal judgement.
+description: "Use when the task is to understand or document an existing software system from its documentation, source, tests, schemas, user-interface source, screenshots and stakeholder notes, or to analyse a proposed change to one: reconstruct a working semantic model from evidence, render product documentation and a low-fidelity sketch of its screens over it, derive a semantic delta, follow propagation to a candidate blast surface, write the brief a deeper repository agent will work from, decompose the evidenced impact into work items, and produce a rough, ranged, assumption-bearing estimate for internal judgement."
 ---
 
 # Reconnaissance
@@ -31,6 +31,7 @@ It does not apply to designing a new system from intent (that is the `semantic-m
 | --- | --- |
 | the request is to document how an existing application, area, feature or workflow works, for readers who will not open the repository; or a readable functional draft and a list of what the implementation gets wrong are wanted from a reconstruction | `workflows/document.md` first, then the examples it names for each step |
 | reading documentation, code, tests, schemas and proposing what the system means | `examples/discovering-semantics.md` |
+| several rules explain the same observations, a new case defeats them all, or a revised rule needs checking | [Choosing the next observation](examples/choosing-an-observation.md) |
 | looking for questions our requirements omit by comparing independently developed implementations (optional) | [Comparing implementations](examples/comparing-implementations.md) |
 | screenshots, annotated screenshots, stakeholder notes, questions, requests or design proposals are among the inputs; or an area is to be documented and later settled with the people who own it | `examples/reading-stakeholder-material.md` |
 | user-interface source, screenshots or a running system's screens are among the evidence; or a sketch of an area's screens is wanted from the model | `examples/reading-screens.md` (and a `technologies/` note if one matches the stack) |

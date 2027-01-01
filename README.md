@@ -190,6 +190,21 @@ It has been tried once against an unrelated system, with and without semantic-co
 
 Since then it has been used to document real systems that cannot be named here, and each run came back with findings about the method: a declaration recorded as enforcement when nothing reached it, a negative claim resting on a search by one naming convention, a hedge written where an hour of reading would have settled the question, a consequence the model itself refuted, drafts that passed every check and still contradicted each other. Each travelled back as a neutral scenario and an open question, `corpus/open-questions.md` from Q21 onward, and each changed the skill, the machinery or both. That loop, not the trial, is the evidence the method is worth anything.
 
+### Which observation would change the answer?
+
+A student cancels a place in a full class. Can we advertise it? The [worked example](.agents/skills/reconnaissance/examples/choosing-an-observation.md) follows two plausible rules through a case that separates them, a case that defeats both and a repair that quietly breaks an earlier answer.
+
+Our sister project [semantic-cdc](https://github.com/mihafreenode/semantic-cdc) studies how to recover business events from database changes. Four lessons from its controlled experiments inform the example.
+
+| What to ask | What happened in the lab |
+| --- | --- |
+| Did the recorded action match the instruction? | A diagnostic replay faithfully showed a [€213 reversal when the task specified €528](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/reports/08.md#two-binding-failures-in-the-best-looking-run). Both paths end with zero due. The [follow-up with two equal payments](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/reports/09.md#what-passed) checked which payment link disappeared and which survived. |
+| Which question did the evidence settle? | [One read cut 128 possible policies to 16](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/reports/13.md#acquisition) and answered none of seven questions. Under the supplied model, one carefully chosen quote per company answered all seven in both trials. |
+| What could every candidate miss? | [Six four-cent lines](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/reports/14.md#pricing-results) yielded zero tax. A single 20% tax predicted six cents when rounded per line and five when rounded on the total. Two 10% components rounded separately on each line explained the zero. |
+| What did replay establish? | [Fixing quote 12 broke quote 10](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/reports/16.md#replay-falsification-and-stopping). Replay caught the regression. All four final pricing strategies matched their earlier observations, and each missed at least one of five unseen quotes. |
+
+The example works offline. For more from the same research programme, see [when to stop investigating](https://github.com/mihafreenode/semantic-cdc/blob/a5ff8b1ed732dcb1613d602671ca7f1ced8110c9/research/phase15-guidance.md#a-practical-stopping-rule).
+
 ## Start with what you have
 
 You do not need a formal specification.
