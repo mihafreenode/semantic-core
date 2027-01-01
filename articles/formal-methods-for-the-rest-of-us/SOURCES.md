@@ -12,3 +12,11 @@ The [bundle notes](two-trucks/README.md) describe a synthetic, deliberately flaw
 [replay.py](replay.py) checks both hashes and archive members before execution. [Windows output](evidence/replay/windows.txt) is the new run. Its subset calculation was written after inspecting the original. The [claims](CLAIMS.md), [review notes](EXPERIMENTS.md) and [backlog](BACKLOG.md) are subsequent analysis. Keep future changes in dated records with the input revision, tool versions, command, full result and claim IDs affected. Preserve failures alongside repairs.
 
 The series connection draws on [the previous review obligations, items 1–4](../design-for-incrementality/OBLIGATIONS.md) at repository revision f2f0808379d558117a891df9acf77358b41b73d1. They supply an analogy about distinguishability, without establishing any packing result.
+
+## Additional research · 2027-01-01
+
+The [integration review](RESEARCH-REVIEW-2027-01-01.md) connects the third draft and B1–B8 to material merged from main at `06a139c`. Keep the linked files as the source copies.
+
+- [Flink teardown](../formal-methods/flink-39330.md) and [requirements from comparison](../formal-methods/requirements-from-comparison.md) are readings of linked public sources. The questions drawn from them are editorial interpretations.
+- [Empty warehouse](../formal-methods/empty-warehouse.md), [verification pipeline](../formal-methods/verification-pipeline.md) and [route checker](../formal-methods/route-checker.md) pair anonymised accounts with new illustrations. The illustrations can be checked locally. Historical outcomes retain the qualifications in each note.
+- [Runnable counterexamples](../../docs/formal-methods/counterexamples.mjs) are separate constructed exercises. Their checks are independent of the two-truck replay.
