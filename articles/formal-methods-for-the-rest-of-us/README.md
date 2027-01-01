@@ -28,3 +28,7 @@ For the optional browser checks, make Playwright available to Node and set CHROM
 The third draft was checked offline with Node 24.19.0, Playwright 1.62.1 and local Chrome on Windows. The checks cover links, loading arithmetic, recorded counts, demo interactions at 320, 390 and 1,000 pixels, selected values under print media, keyboard activation, forced colours and an initial view with JavaScript disabled. They do not establish accessibility conformance or print pagination. For the separate research replay see [EXPERIMENTS.md](EXPERIMENTS.md).
 
 The second-draft review informed the third draft. Human editorial review remains pending. The public article index and Pages build do not include it.
+
+## Additional research
+
+[Reaching the wrong answer twice as efficiently](evidence/search-order/README.md) asks whether scoring every examined candidate correctly guarantees the best candidate ever gets a turn. Includes a runnable card game and proposed exercises. Research only.

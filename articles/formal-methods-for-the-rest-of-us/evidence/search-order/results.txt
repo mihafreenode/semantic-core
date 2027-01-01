@@ -1,0 +1,7 @@
+72 paired traces agree
+deck mode first-four last best cost prepared scored
+LMR eager MLML L M 2 128 64
+LMR lazy MLML L M 2 64 64
+LRM eager RLRL L L 4 128 64
+LRM lazy RLRL L L 4 64 64
+Ceiling 3: reject R, take M, then exhaust the alternatives.

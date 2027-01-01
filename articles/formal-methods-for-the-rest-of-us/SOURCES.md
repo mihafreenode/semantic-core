@@ -20,3 +20,7 @@ The [integration review](RESEARCH-REVIEW-2027-01-01.md) connects the third draft
 - [Flink teardown](../formal-methods/flink-39330.md) and [requirements from comparison](../formal-methods/requirements-from-comparison.md) are readings of linked public sources. The questions drawn from them are editorial interpretations.
 - [Empty warehouse](../formal-methods/empty-warehouse.md), [verification pipeline](../formal-methods/verification-pipeline.md) and [route checker](../formal-methods/route-checker.md) pair anonymised accounts with new illustrations. The illustrations can be checked locally. Historical outcomes retain the qualifications in each note.
 - [Runnable counterexamples](../../docs/formal-methods/counterexamples.mjs) are separate constructed exercises. Their checks are independent of the two-truck replay.
+
+## Search order · 2027-01-01
+
+[Reaching the wrong answer twice as efficiently](evidence/search-order/README.md) is a synthetic companion to [B1](evidence/b1/README.md). Every choice is available. One is never priced. The [card exercise](evidence/search-order/cards.mjs) compares 72 pairs of eager and lazy traces. Its [output](evidence/search-order/results.txt) counts preparations and evaluations, without timing the example. [Possible review questions](evidence/search-order/review-questions.md) remain proposals. No change to D1–D24 or P1–P6.
