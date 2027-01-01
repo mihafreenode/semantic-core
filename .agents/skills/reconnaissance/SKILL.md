@@ -31,6 +31,7 @@ It does not apply to designing a new system from intent (that is the `semantic-m
 | --- | --- |
 | the request is to document how an existing application, area, feature or workflow works, for readers who will not open the repository; or a readable functional draft and a list of what the implementation gets wrong are wanted from a reconstruction | `workflows/document.md` first, then the examples it names for each step |
 | reading documentation, code, tests, schemas and proposing what the system means | `examples/discovering-semantics.md` |
+| looking for questions our requirements omit by comparing independently developed implementations (optional) | [Comparing implementations](examples/comparing-implementations.md) |
 | screenshots, annotated screenshots, stakeholder notes, questions, requests or design proposals are among the inputs; or an area is to be documented and later settled with the people who own it | `examples/reading-stakeholder-material.md` |
 | user-interface source, screenshots or a running system's screens are among the evidence; or a sketch of an area's screens is wanted from the model | `examples/reading-screens.md` (and a `technologies/` note if one matches the stack) |
 | the reading is large enough that several readers, people or agents, will work at once and merge their findings | `examples/dividing-a-reconstruction.md` |

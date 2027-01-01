@@ -12,6 +12,8 @@ Identify the diff and relevant revision or working state. Read the actual assert
 
 Write one sentence a stakeholder could dispute. Under which starting conditions and inputs must what observable result follow? What must stay unchanged (the frame), for whom, and at which moments? Name the basis for the expectation. If two readings imply different results, give the smallest example separating them and identify who can decide. Keep checking what they share.
 
+If the risk is a requirement nobody thought to write, [compare how another implementation handles the same task](../reconnaissance/examples/comparing-implementations.md) when useful. Bring back the smallest scenario and the question it raises. Justify any proposed requirement separately.
+
 Spend effort where an error would matter or be hard to undo or see. For a local reversible edit, an existing focused check and a sentence about its reach may suffice. A change to a shared invariant, durable effect or poorly understood boundary deserves a deliberate attempt to break it. Choose the cheapest observation that would change the decision. Stop when the residual risk is clear and the next check would add little, or record what prevents the next useful check.
 
 ## Try to defeat your own account
